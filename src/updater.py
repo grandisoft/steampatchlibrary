@@ -10,10 +10,14 @@
   等当前进程退出 → 覆盖 exe（带重试，防杀软/索引服务临时占用）→ 启动新版本。
   脚本用 UTF-8 BOM 写盘，路径含中文也不会乱码。
 
+  发布资产有两种：`SteamPatchLibrary.exe`（单文件）与 `SteamPatchLibrary_vX.Y.Z.7z`
+  （完整包 = 主程序 + 全部配置）。优先用完整包，下完就地解出主程序再走替换流程；
+  包里只有主程序会被取出，配置一律交给启动时的仓库同步处理，绝不覆盖用户改过的文件。
+
 安全检查
   - 体积必须与 Release 里声明的一致；
   - 有 sha256 就校验，不一致直接丢弃；
-  - 落地前确认文件头是 MZ（真的是 PE 可执行文件）。
+  - 落地前确认文件头：exe 是 MZ，7z 包是 `7z¼¯'\x1c`；解出来的 exe 再核一次 MZ。
 """
 from __future__ import annotations
 
@@ -43,6 +47,11 @@ PAGE_URL = f"{REPO_URL}/releases/latest"
 CHECK_TIMEOUT = (6, 15)
 DOWNLOAD_TIMEOUT = (10, 90)
 CHUNK = 128 * 1024
+
+# 完整包（主程序 + 配置）用 7z，压缩率比单文件 exe 高；解包只取主程序
+PACKAGE_SUFFIX = ".7z"
+MAGIC_EXE = b"MZ"
+MAGIC_7Z = b"7z\xbc\xaf\x27\x1c"
 
 ProgressFn = Callable[[int, int], None]
 CancelFn = Callable[[], bool]
@@ -106,8 +115,16 @@ def is_newer(remote: str, local: str = __version__) -> bool:
 
 
 # ------------------------------------------------------------------ 解析
+def is_package(name: str) -> bool:
+    """资产名是不是完整包（7z）。"""
+    return str(name or "").lower().endswith(PACKAGE_SUFFIX)
+
+
 def parse_release(payload: dict) -> ReleaseInfo | None:
-    """解析 GitHub Release JSON。优先挑名字像本程序的 .exe 资产。"""
+    """解析 GitHub Release JSON。
+
+    优先挑完整包 `.7z`（主程序 + 配置，体积更小），没有才退回裸 `.exe`。
+    """
     if not isinstance(payload, dict):
         return None
     tag = str(payload.get("tag_name") or "").strip()
@@ -116,18 +133,22 @@ def parse_release(payload: dict) -> ReleaseInfo | None:
         return None
 
     best: dict | None = None
+    best_rank = -1
     for asset in payload.get("assets") or []:
         if not isinstance(asset, dict):
             continue
         name = str(asset.get("name") or "")
-        if not name.lower().endswith(".exe"):
+        if is_package(name):
+            rank = 2
+        elif name.lower().endswith(".exe"):
+            rank = 1
+        else:
             continue
-        if best is None:
-            best = asset
-            continue
-        # 命中程序名的优先，别把别的工具当成安装包
-        if REPO.lower() in name.lower() and REPO.lower() not in str(best.get("name", "")).lower():
-            best = asset
+        # 同名次里再优先带程序名的那份，别把别的工具当成安装包
+        if REPO.lower() in name.lower():
+            rank += 2
+        if rank > best_rank:
+            best, best_rank = asset, rank
     if best is None:
         return None
 
@@ -148,12 +169,26 @@ def parse_release(payload: dict) -> ReleaseInfo | None:
 
 
 def parse_version_file(payload: dict) -> ReleaseInfo | None:
-    """解析仓库根目录的 version.json（API 限流时的兜底来源）。"""
+    """解析仓库根目录的 version.json（API 限流时的兜底来源）。
+
+    `package` 字段是完整包（7z），有就用它；老客户端只认 `asset`（裸 exe），互不影响。
+    """
     if not isinstance(payload, dict):
         return None
     version = str(payload.get("version") or "").strip().lstrip("vV")
     if not parse_version(version):
         return None
+    package = str(payload.get("package") or "")
+    if package:
+        asset_name = str(payload.get("package_name") or f"SteamPatchLibrary_v{version}.7z")
+        asset_url = package
+        asset_size = int(payload.get("package_size") or 0)
+        asset_sha256 = str(payload.get("package_sha256") or "")
+    else:
+        asset_name = str(payload.get("asset_name") or "SteamPatchLibrary.exe")
+        asset_url = str(payload.get("asset") or "")
+        asset_size = int(payload.get("size") or 0)
+        asset_sha256 = str(payload.get("sha256") or "")
     return ReleaseInfo(
         version=version,
         tag=str(payload.get("tag") or f"v{version}"),
@@ -161,10 +196,10 @@ def parse_version_file(payload: dict) -> ReleaseInfo | None:
         notes=str(payload.get("notes") or ""),
         published_at=str(payload.get("date") or ""),
         page_url=str(payload.get("release") or PAGE_URL),
-        asset_name=str(payload.get("asset_name") or "SteamPatchLibrary.exe"),
-        asset_url=str(payload.get("asset") or ""),
-        asset_size=int(payload.get("size") or 0),
-        asset_sha256=str(payload.get("sha256") or ""),
+        asset_name=asset_name,
+        asset_url=asset_url,
+        asset_size=asset_size,
+        asset_sha256=asset_sha256,
     )
 
 
@@ -299,6 +334,10 @@ def download_asset(
         raise UpdateError("该版本没有可下载的安装包")
     say = log or (lambda _m: None)
     target = Path(target)
+    # 完整包别用 .exe 结尾存，否则解出来要覆盖自己
+    package = is_package(info.asset_name) or is_package(target.name)
+    if package and not is_package(target.name):
+        target = target.with_name(target.stem + PACKAGE_SUFFIX)
     target.parent.mkdir(parents=True, exist_ok=True)
     part = target.with_name(target.name + ".part")
     part.unlink(missing_ok=True)   # 令牌签名的重定向跨源不通用，先清干净
@@ -331,7 +370,7 @@ def download_asset(
         raise UpdateError("安装包体积异常（可能是错误页面），已丢弃")
     digest = hashlib.sha256()
     with open(part, "rb") as fh:
-        head = fh.read(2)
+        head = fh.read(8)
         digest.update(head)
         for chunk in iter(lambda: fh.read(1024 * 1024), b""):
             digest.update(chunk)
@@ -339,12 +378,61 @@ def download_asset(
     if info.asset_sha256 and actual.lower() != info.asset_sha256.lower():
         part.unlink(missing_ok=True)
         raise UpdateError("安装包校验失败（SHA256 不一致），已丢弃")
-    if head != b"MZ":
+    package = is_package(info.asset_name) or is_package(target.name)
+    if not head.startswith(MAGIC_7Z if package else MAGIC_EXE):
         part.unlink(missing_ok=True)
-        raise UpdateError("下载到的文件不是 Windows 可执行文件，已丢弃")
+        raise UpdateError("下载到的文件格式不对（既不是 exe 也不是 7z 包），已丢弃")
     part.replace(target)
     say(f"[更新] 安装包已就绪（{size / 1048576:.1f} MB）")
+    if package:
+        return extract_package_exe(target, log=say)
     return target
+
+
+def extract_package_exe(package: Path, log: LogFn | None = None) -> Path:
+    """从完整包（7z）里解出主程序，返回 exe 路径，并删掉包装文件。
+
+    只取主程序：配置由启动时的仓库同步按「只补缺、不覆盖」补齐，
+    这里要是整包铺开，反而会盖掉用户自己改过的配置。
+    """
+    say = log or (lambda _m: None)
+    package = Path(package)
+    try:
+        import py7zr
+    except ImportError as exc:      # 打包漏了 py7zr 时给个能读懂的原因
+        raise UpdateError("当前程序缺少 7z 解包组件，请到发布页手动下载") from exc
+
+    say("[更新] 正在从完整包中解出主程序 …")
+    out_dir = package.parent / f"unpack-{int(time.time())}"
+    try:
+        with py7zr.SevenZipFile(package, mode="r") as archive:
+            wanted = [n for n in archive.getnames()
+                      if n.replace("\\", "/").rstrip("/").split("/")[-1].lower()
+                      == "steampatchlibrary.exe"]
+            if not wanted:
+                raise UpdateError("完整包里没有 SteamPatchLibrary.exe")
+            archive.extract(path=str(out_dir), targets=[wanted[0]])
+    except UpdateError:
+        raise
+    except Exception as exc:  # noqa: BLE001 —— py7zr 的异常类型随版本变，一律兜住
+        raise UpdateError(f"解压完整包失败：{exc}") from exc
+
+    produced = out_dir / Path(wanted[0].replace("\\", "/"))
+    if not produced.exists():
+        raise UpdateError("完整包解压后没找到主程序")
+    if produced.stat().st_size < 1024 * 1024:
+        raise UpdateError("完整包里的主程序体积异常")
+    with open(produced, "rb") as fh:
+        if fh.read(2) != MAGIC_EXE:
+            raise UpdateError("完整包里的主程序不是有效的 exe")
+    final = package.parent / "SteamPatchLibrary.exe"
+    if final.exists():
+        final.unlink()
+    shutil.move(str(produced), str(final))
+    shutil.rmtree(out_dir, ignore_errors=True)
+    package.unlink(missing_ok=True)      # 包体几十 MB，留着没意义
+    say(f"[更新] 已解出主程序（{final.stat().st_size / 1048576:.1f} MB）")
+    return final
 
 
 # ------------------------------------------------------------------ 自我更新

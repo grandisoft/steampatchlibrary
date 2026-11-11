@@ -246,11 +246,34 @@ def main() -> int:
     assert new_info and new_info.version == "9.9.9", new_info
     assert new_info.asset_sha256 == "deadbeef" and new_info.has_asset
     assert updater.parse_release({"tag_name": "v1.0.1", "assets": []}) is None, \
-        "没有 exe 资产的版本应被跳过"
+        "没有任何安装包资产的版本应被跳过"
+    # 完整包优先：同时挂了 .7z 与裸 exe 时，应挑 7z（体积更小、含配置）
+    both = updater.parse_release({
+        "tag_name": "v9.9.9", "assets": [
+            {"name": "SteamPatchLibrary.exe", "size": 100,
+             "browser_download_url": "https://example.com/a.exe", "digest": "sha256:aa"},
+            {"name": "SteamPatchLibrary_v9.9.9.7z", "size": 90,
+             "browser_download_url": "https://example.com/a.7z", "digest": "sha256:bb"},
+        ],
+    })
+    assert both and both.asset_name.endswith(".7z") and both.asset_sha256 == "bb", both
+    only_pkg = updater.parse_release({
+        "tag_name": "v9.9.9",
+        "assets": [{"name": "SteamPatchLibrary_v9.9.9.7z", "size": 90,
+                    "browser_download_url": "https://example.com/a.7z"}],
+    })
+    assert only_pkg and only_pkg.has_asset, "只有完整包的版本也应可更新"
     from_file = updater.parse_version_file(
         {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1, "sha256": "x"}
     )
     assert from_file and from_file.version == "9.9.9" and from_file.asset_url
+    assert from_file.asset_name.endswith(".exe"), "没有 package 字段时用裸 exe"
+    pkg_file = updater.parse_version_file(
+        {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1,
+         "package": "https://example.com/a.7z", "package_name": "SteamPatchLibrary_v9.9.9.7z",
+         "package_size": 90, "package_sha256": "bb"}
+    )
+    assert pkg_file and pkg_file.asset_name.endswith(".7z") and pkg_file.asset_size == 90, pkg_file
     assert updater.parse_version_file({"version": "不是版本号"}) is None
 
     self_ok, self_reason = updater.can_self_update()
@@ -381,7 +404,46 @@ def main() -> int:
             else:
                 raise AssertionError("全部源失败时应抛错")
         assert not (Path(td) / "x.exe.part").exists(), "失败后不应留下 .part 文件"
-    print("更新下载：多源回退 / 断点续传接线 / 全失败清理 验证通过")
+
+        # 完整包（7z）：下载 → 只解出主程序 → 删包、不铺开配置
+        import py7zr  # noqa: PLC0415
+
+        stage = Path(td) / "pack_src"
+        (stage / "config").mkdir(parents=True)
+        payload = b"MZ" + os.urandom(2 * 1024 * 1024)      # 不可压缩，才撑得起体积校验
+        (stage / "SteamPatchLibrary.exe").write_bytes(payload)
+        (stage / "config" / "1234560.json").write_text('{"appid": 1234560}', encoding="utf-8")
+        pkg = Path(td) / "SteamPatchLibrary_v9.9.9.7z"
+        with py7zr.SevenZipFile(pkg, "w") as archive:
+            archive.writeall(str(stage), arcname="")
+        pkg_bytes = pkg.read_bytes()
+        assert pkg_bytes.startswith(updater.MAGIC_7Z), "7z 文件头不对"
+
+        pkg_info = updater.ReleaseInfo(
+            version="9.9.9", asset_name=pkg.name,
+            asset_url="https://example.com/a.7z", asset_size=len(pkg_bytes),
+        )
+        def fake_pkg_fetch(url, part, info, proxies, progress, cancel):
+            part.write_bytes(pkg_bytes)
+            return len(pkg_bytes)
+
+        with mock.patch.object(updater, "_fetch_into", side_effect=fake_pkg_fetch):
+            exe_path = updater.download_asset(pkg_info, Path(td) / "out" / "SteamPatchLibrary.exe")
+        assert exe_path.name == "SteamPatchLibrary.exe", exe_path
+        assert exe_path.read_bytes()[:2] == b"MZ", "解出来的应是 exe"
+        assert exe_path.stat().st_size == len(payload), "解出来的体积不对"
+        assert not (exe_path.parent / "SteamPatchLibrary.7z").exists(), "用完应删掉 7z 包"
+        assert not (exe_path.parent / "config").exists(), "不应把整包配置铺开"
+        # 包里没有主程序 → 明确报错，而不是塞个空文件去替换
+        with py7zr.SevenZipFile(pkg, "w") as archive:
+            archive.writeall(str(stage / "config"), arcname="config")
+        try:
+            updater.extract_package_exe(pkg)
+        except updater.UpdateError as exc:
+            assert "没有 SteamPatchLibrary.exe" in str(exc), exc
+        else:
+            raise AssertionError("包里缺主程序时应报错")
+    print("更新下载：多源回退 / 断点续传接线 / 全失败清理 / 7z 完整包解包 验证通过")
 
     print("补丁包归档目录:", window.downloads_root, "存在:", window.downloads_root.exists())
     assert window.downloads_root.exists(), "downloads/<APPID>/ 未创建"

@@ -6,6 +6,17 @@
 
 ![界面预览（一般向模式）](assets/preview_general.png)
 
+## 下载
+
+到 [Releases](https://github.com/wknet1988/SteamPatchLibrary/releases/latest) 挑一个，都是解压即用、免安装：
+
+| 文件 | 说明 |
+| --- | --- |
+| `SteamPatchLibrary_v1.1.1.7z` | **推荐**。主程序 + 全部 438 份游戏配置 + README 一起打包，7z 极限压缩（LZMA2 + BCJ，固实块），解压到任意目录就能跑，离线也是完整库。 |
+| `SteamPatchLibrary.exe` | 只有一个 exe（约 58 MB）。首次启动会联网把缺的配置补齐，适合只想拿单文件、或者让自动更新去换程序的人。 |
+
+两种包功能完全一致：程序启动时都会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
+
 ## 功能
 
 - **游戏库列表**：按 APPID 扫描 `config/`，异步抓取头图（本地 → Steam → SteamDB → 第三方有序回退），滚动可视区优先加载。
@@ -36,7 +47,7 @@
 
 - 启动后会查一次 Release 频道（`/releases/latest`）；失败时退到仓库根的 `version.json`，再退到 jsDelivr 上的同一份文件，全部不可达就安静跳过。
 - 远端版本大于当前版本才提示；对话框显示更新说明，并提供「打开发布页」「稍后提醒」「跳过此版本」「立即更新」。
-- 「立即更新」下载 Release 里的 `SteamPatchLibrary.exe`，核对体积、SHA256（资产带 `digest` 时）与 PE 文件头，全部通过才动手。
+- 「立即更新」优先下载 Release 里的 **7z 完整包**（`SteamPatchLibrary_v<版本>.7z`，优先，体积更小），就地解出主程序后再走替换流程；Release 里没有 7z 时退回裸 `SteamPatchLibrary.exe`。下载文件会核对体积、SHA256（资产带 `digest` 时）与文件头（exe 认 `MZ`、7z 认自己的魔数），解出来的 exe 再核一次 `MZ`，全部通过才动手。解包只取主程序，配置不会被整包覆盖。
 - 下载源按 **官方直链 → 加速镜像**（`gh-proxy.com` / `ghproxy.net` / `ghfast.top`）依次回退，并支持断点续传：官方直链被墙或中途断开时自动接着下，任何一个源拿到的都是同一个文件，校验不过一律丢弃。
 - 替换由一个临时系统脚本完成：**等当前进程退出 → 覆盖 exe（带重试）→ 启动新版本 → 清理临时文件**。脚本按 UTF-8 BOM 写盘，安装路径含中文也不会乱码；失败时日志留在 `%TEMP%\SteamPatchLibrary-update-*\update.log`。
 - 只对**单文件 exe** 生效；源码运行与 `--onedir` 目录形态只提示去发布页手动下载。配置文件、`downloads/`、`backups/` 均不受影响。

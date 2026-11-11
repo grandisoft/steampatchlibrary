@@ -1,13 +1,22 @@
-"""发布 Release：上传 dist/SteamPatchLibrary.exe，并刷新仓库里的 version.json。
+"""发布 Release：上传安装包，并刷新仓库里的 version.json。
+
+两种资产可以一起发（推荐都发）：
+
+  - `SteamPatchLibrary_v<版本>.7z` —— 完整包，主程序 + 全部配置，7z 极限压缩，体积更小；
+  - `SteamPatchLibrary.exe`        —— 裸单文件，给只认 .exe 的旧客户端与想直接换 exe 的人。
+
+新版客户端优先下 7z 完整包（`parse_release` 挑 .7z，`version.json` 里读 `package` 字段），
+旧版只认 `asset` 字段，所以 `version.json` 里两套字段都写。
 
 维护者脚本（不参与打包）。用法：
 
-    python tools/release.py                  # 按 src/__init__.py 的版本发布
-    python tools/release.py --notes 更新说明.txt
-    python tools/release.py --delete v1.2.0  # 删掉某个标签的 Release（清理测试版）
+    python tools/release.py                                   # 只发 exe
+    python tools/release.py --package dist/x_v1.1.1.7z         # 完整包 + 裸 exe 一起发
+    python tools/release.py --package ... --no-exe             # 只发完整包
+    python tools/release.py --notes 更新说明.txt --proxy http://127.0.0.1:61080
+    python tools/release.py --delete v1.2.0                    # 删掉某个标签的 Release
 
 令牌取自 Windows 凭据管理器（git credential fill），不落盘。
-需要走代理时加 --proxy http://127.0.0.1:61080。
 """
 from __future__ import annotations
 
@@ -114,7 +123,11 @@ def upload_asset(session, release: dict, asset: Path) -> dict:
     return data
 
 
-def write_version_json(version: str, release: dict, asset: dict, notes: str) -> Path:
+def write_version_json(version: str, release: dict, exe_asset: dict | None,
+                       pkg_asset: dict | None, notes: str) -> Path:
+    def digest(asset: dict) -> str:
+        return (asset.get("digest") or "").split(":", 1)[-1]
+
     payload = {
         "version": version,
         "tag": f"v{version}",
@@ -122,11 +135,21 @@ def write_version_json(version: str, release: dict, asset: dict, notes: str) -> 
         "date": (release.get("published_at") or "")[:10],
         "notes": notes.strip()[:1500],
         "release": release.get("html_url"),
-        "asset_name": asset.get("name"),
-        "asset": asset.get("browser_download_url"),
-        "size": asset.get("size"),
-        "sha256": (asset.get("digest") or "").split(":", 1)[-1],
     }
+    if exe_asset:                      # 旧客户端只读这几个字段
+        payload.update({
+            "asset_name": exe_asset.get("name"),
+            "asset": exe_asset.get("browser_download_url"),
+            "size": exe_asset.get("size"),
+            "sha256": digest(exe_asset),
+        })
+    if pkg_asset:                      # 新客户端优先用完整包
+        payload.update({
+            "package_name": pkg_asset.get("name"),
+            "package": pkg_asset.get("browser_download_url"),
+            "package_size": pkg_asset.get("size"),
+            "package_sha256": digest(pkg_asset),
+        })
     VERSION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
     print(f"已写入 {VERSION_FILE.relative_to(ROOT)}")
@@ -136,7 +159,9 @@ def write_version_json(version: str, release: dict, asset: dict, notes: str) -> 
 def main() -> None:
     parser = argparse.ArgumentParser(description="发布 SteamPatchLibrary Release")
     parser.add_argument("--version", default="", help="默认取 src/__init__.py")
-    parser.add_argument("--asset", default=str(DEFAULT_ASSET))
+    parser.add_argument("--asset", default=str(DEFAULT_ASSET), help="裸 exe 路径")
+    parser.add_argument("--package", default="", help="完整包（7z：主程序 + 配置）路径")
+    parser.add_argument("--no-exe", action="store_true", help="只发完整包，不上传裸 exe")
     parser.add_argument("--notes", default="", help="更新说明文件路径；不填用默认模板")
     parser.add_argument("--proxy", default="", help="如 http://127.0.0.1:61080")
     parser.add_argument("--delete", default="", help="删除指定 tag 的 Release 后退出")
@@ -151,9 +176,13 @@ def main() -> None:
 
     version = (args.version or source_version()).lstrip("vV")
     tag = f"v{version}"
-    asset_path = Path(args.asset)
-    if not asset_path.exists():
-        raise SystemExit(f"找不到安装包：{asset_path}")
+    asset_path = None if args.no_exe else Path(args.asset)
+    package_path = Path(args.package) if args.package else None
+    for label, path in (("裸 exe", asset_path), ("完整包", package_path)):
+        if path is not None and not path.exists():
+            raise SystemExit(f"找不到{label}：{path}")
+    if asset_path is None and package_path is None:
+        raise SystemExit("至少要有一个要上传的资产")
 
     if args.notes:
         notes = Path(args.notes).read_text(encoding="utf-8")
@@ -181,11 +210,15 @@ def main() -> None:
         release = api(session, "POST", f"/repos/{OWNER}/{REPO}/releases", json=body)
         print(f"已创建 Release {tag}")
 
-    asset = upload_asset(session, release, asset_path)
-    print(f"本地 sha256 = {sha256_of(asset_path)}")
+    pkg_asset = upload_asset(session, release, package_path) if package_path else None
+    exe_asset = upload_asset(session, release, asset_path) if asset_path else None
+    if asset_path:
+        print(f"本地 exe sha256 = {sha256_of(asset_path)}")
+    if package_path:
+        print(f"本地 7z sha256 = {sha256_of(package_path)}")
 
     if not args.no_version_json:
-        write_version_json(version, release, asset, notes)
+        write_version_json(version, release, exe_asset, pkg_asset, notes)
         print("记得提交 version.json：git add version.json && git commit -m \"发布 v%s\" && git push" % version)
 
     print(f"发布页：{release.get('html_url')}")
