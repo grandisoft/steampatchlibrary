@@ -1,0 +1,27 @@
+{
+  "appid": "962148156",
+  "name": "住在下体升级岛上的贫乳该如何是好？（抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？）",
+  "installDir": "",
+  "notes": "来源：Visual Novel Patch Collections（https://galpatch-collection.pages.dev/galgame-patch-collections/）→ Internet Archive 的 @vn_patch 存档（https://archive.org/details/@vn_patch?tab=uploads）。\n原作：抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？／制作社 Qruppo；汉化：善雅鸽汉化组。\n\n【下载方式】补丁 URL 是 archive.org 的条目详情页，不是补丁直链。程序会自动读取该条目的文件清单并挑选补丁包直链下载；若自动选中的不是你要的文件，可在页面 DOWNLOAD OPTIONS → SHOW ALL 里查看真实文件名，把本补丁的 url 改成 https://archive.org/download/nukitashi-chs-patch-v2/<文件名> 即可。也可点「复制链接并打开下载页」手动下载，把文件放到 downloads/962148156/ 后再点「选择文件并安装」。\n\n【可能需要代理网络】archive.org 属海外站点，直连可能打不开或下载失败；卡片标题旁的蓝色地球徽标即为此提示，请在设置里开启代理后重试。\n\n【适用范围】本补丁面向日文原版（PC 光盘／DLsite 版），Steam 或其他平台的移植版、HD Remake、全年齢版不保证适用；安装前请自行确认游戏本体版本。\n\n【内部占位 ID】未能确认该游戏的真实 Steam APPID（VNDB→Steam 发行版映射无对应），本文件使用 9 开头的内部占位 ID，因此不会自动定位游戏目录、也没有 Steam 头图。请在配置里填写 installDir，或在设置里手动指定游戏安装目录。\n\n【安装】解压后把包内文件覆盖到游戏根目录，覆盖前程序会自动备份，可用「回滚」还原；游戏更新或重装后可能需要重新打补丁。第三方非官方汉化，不显示认证徽标。",
+  "patches": [
+    {
+      "id": "galpatch-nukitashi-chs-patch-v2",
+      "name": "善雅鸽汉化组 简体中文汉化补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://archive.org/details/nukitashi-chs-patch-v2",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "住在下体升级岛上的贫乳该如何是好？（抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？，制作社 Qruppo）的简体中文汉化补丁，由 善雅鸽汉化组 制作，Internet Archive 存档页：https://archive.org/details/nukitashi-chs-patch-v2。程序会自动解析该条目的文件清单并挑选补丁包直链；若选错文件，可在页面 DOWNLOAD OPTIONS → SHOW ALL 里查看真实文件名后把 url 改成单文件直链。解压后覆盖到游戏目录，覆盖前自动备份。archive.org 属海外站点，可能需要代理网络。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "补丁已解压覆盖到游戏目录。若游戏仍显示日文，请确认补丁面向的版本与游戏本体一致（本补丁面向日文原版），并检查是否需要以日语区域／转区环境运行。建议先备份存档；游戏更新后需重新打补丁。",
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    }
+  ]
+}

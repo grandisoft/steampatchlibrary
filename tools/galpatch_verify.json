@@ -1,0 +1,455 @@
+{
+  "source": "https://galpatch-collection.pages.dev/galgame-patch-collections/",
+  "verified_at": "2026-11-12 01:17:10",
+  "total_in_page": 39,
+  "skipped_existing": 22,
+  "created": 17,
+  "proxy_tag": "全部补丁显式 needsProxy: true（蓝色地球徽标，悬浮提示「可能需要代理网络」）",
+  "checks": [
+    {
+      "name": "页面快照与生成报告一致",
+      "state": "OK",
+      "detail": "页面 39 款 = 跳过 22 + 新增 17"
+    },
+    {
+      "name": "新增配置文件齐全",
+      "state": "OK",
+      "detail": "17 份 config/*.json 全部存在"
+    },
+    {
+      "name": "config / dist/config 逐字节一致",
+      "state": "OK",
+      "detail": "17 份同步完成"
+    },
+    {
+      "name": "GameConfig.from_dict 全部解析通过",
+      "state": "OK",
+      "detail": "17 份全部通过"
+    },
+    {
+      "name": "全部打标「可能需要代理网络」",
+      "state": "OK",
+      "detail": "17 个补丁 needsProxy=true 且地球徽标生效"
+    },
+    {
+      "name": "archive.org 条目页按自动解析处理",
+      "state": "OK",
+      "detail": "url 均为 /details/<item>，identifier 与页面一致，is_netdisk=False（自动取直链）"
+    },
+    {
+      "name": "notes 关键说明齐全",
+      "state": "OK",
+      "detail": "代理提示 / 占位 ID / installDir / 手动兜底均写入"
+    },
+    {
+      "name": "内部占位 ID 合法且唯一",
+      "state": "OK",
+      "detail": "17 个 9 位占位 ID 无重复、不与现有配置冲突"
+    },
+    {
+      "name": "补丁 id 唯一",
+      "state": "OK",
+      "detail": "17 个 galpatch-* 编号无重复"
+    },
+    {
+      "name": "未改动任何现有配置",
+      "state": "OK",
+      "detail": "跳过的 22 款对应配置里均无 galpatch-* 补丁（原文件保持原样）"
+    },
+    {
+      "name": "ConfigStore 全库加载",
+      "state": "OK",
+      "detail": "680 份配置全部有效，0 错误"
+    }
+  ],
+  "failed": 0,
+  "links": [
+    {
+      "label": "来源页 · Patch List",
+      "url": "https://galpatch-collection.pages.dev/galgame-patch-collections/",
+      "code": "200",
+      "type": "text/html;",
+      "note": "可达"
+    },
+    {
+      "label": "恋花绽放樱飞时",
+      "url": "https://archive.org/details/koisakura_chs_patch",
+      "code": "000",
+      "type": "",
+      "note": "当前网络/代理不可达（非链接失效判定）"
+    },
+    {
+      "label": "千之刃涛，桃花染之皇姬",
+      "url": "https://archive.org/details/augest-hatou-chs-patch",
+      "code": "000",
+      "type": "",
+      "note": "当前网络/代理不可达（非链接失效判定）"
+    },
+    {
+      "label": "夏天的谎言",
+      "url": "https://archive.org/details/natsuuso-chs-patch",
+      "code": "000",
+      "type": "",
+      "note": "当前网络/代理不可达（非链接失效判定）"
+    },
+    {
+      "label": "恋色空模样",
+      "url": "https://archive.org/details/koisora-chs-patch",
+      "code": "000",
+      "type": "",
+      "note": "当前网络/代理不可达（非链接失效判定）"
+    }
+  ],
+  "games": [
+    {
+      "appid": "993531520",
+      "chs": "恋花绽放樱飞时",
+      "jpn": "恋がさくころ桜どき",
+      "item": "koisakura_chs_patch",
+      "group": "星冈樱南镇守府",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/koisakura_chs_patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "949344328",
+      "chs": "千之刃涛，桃花染之皇姬",
+      "jpn": "千の刃濤、桃花染の皇姫",
+      "item": "augest-hatou-chs-patch",
+      "group": "弥生月汉化组",
+      "production": "AUGEST",
+      "url": "https://archive.org/details/augest-hatou-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "906217435",
+      "chs": "夏天的谎言",
+      "jpn": "ナツウソ Ahead Of The Reminiscence",
+      "item": "natsuuso-chs-patch",
+      "group": "天之圣杯汉化组",
+      "production": "CAMPUS",
+      "url": "https://archive.org/details/natsuuso-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "988103528",
+      "chs": "恋色空模样",
+      "jpn": "恋色空模様",
+      "item": "koisora-chs-patch",
+      "group": "绿茶汉化组",
+      "production": "すたじお緑茶",
+      "url": "https://archive.org/details/koisora-chs-patch",
+      "note": "incl. Fix.20201002 / 包含漢化組提供的20201002修復補丁",
+      "needsProxy": true
+    },
+    {
+      "appid": "962148156",
+      "chs": "住在下体升级岛上的贫乳该如何是好？",
+      "jpn": "抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？",
+      "item": "nukitashi-chs-patch-v2",
+      "group": "善雅鸽汉化组",
+      "production": "Qruppo",
+      "url": "https://archive.org/details/nukitashi-chs-patch-v2",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "925126899",
+      "chs": "编织时间的约定",
+      "jpn": "時を紡ぐ約束",
+      "item": "tokisoku-chs-patch",
+      "group": "清隆汉化组",
+      "production": "あっぷりけ",
+      "url": "https://archive.org/details/tokisoku-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "901267928",
+      "chs": "羁绊辉耀的恋之伊吕波",
+      "jpn": "絆きらめく恋いろは",
+      "item": "mekuiro-chs-patch",
+      "group": "樱空汉化组",
+      "production": "CRYSTALiA",
+      "url": "https://archive.org/details/mekuiro-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "915405375",
+      "chs": "共结情缘的剑舞恋曲 -椿恋歌-",
+      "jpn": "絆きらめく恋いろは－椿恋歌－",
+      "item": "trenka-chs-patch",
+      "group": "天之圣杯汉化组",
+      "production": "CRYSTALiA",
+      "url": "https://archive.org/details/trenka-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "916534930",
+      "chs": "星辰恋曲的白色永恒-Finale-",
+      "jpn": "アストラエアの白き永遠 Finale 白き星の夢",
+      "item": "astralairfinale-cha-patch",
+      "group": "X'moe汉化组",
+      "production": "FAVORITE",
+      "url": "https://archive.org/details/astralairfinale-cha-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "980605436",
+      "chs": "想要传达给你的爱恋",
+      "jpn": "恋×シンアイ彼女",
+      "item": "koikake-chs-patch",
+      "group": "X'moe汉化组",
+      "production": "Us:track",
+      "url": "https://archive.org/details/koikake-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "904744347",
+      "chs": "花咲workspring！",
+      "jpn": "花咲ワークスプリング！",
+      "item": "hanasaki-chs-patch",
+      "group": "城彩学园汉化组",
+      "production": "SAGA PLANETS",
+      "url": "https://archive.org/details/hanasaki-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "994974644",
+      "chs": "缘之空",
+      "jpn": "ヨスガノソラ",
+      "item": "yosuga-chs-patch",
+      "group": "Sphere 中文化委员会",
+      "production": "Sphere",
+      "url": "https://archive.org/details/yosuga-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "999845366",
+      "chs": "宿星Girlfriend BugBug Append",
+      "jpn": "宿星のガールフレンド BugBug Append",
+      "item": "syukugar-bugbug-append-chs-patch",
+      "group": "绿茶汉化组",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar-bugbug-append-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "992234598",
+      "chs": "宿星Girlfriend 芙慈子篇",
+      "jpn": "宿星のガールフレンド 芙慈子編",
+      "item": "syukugar-yujiko-hen-chs-patch",
+      "group": "绿茶汉化组",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar-yujiko-hen-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "987426851",
+      "chs": "花色七芒星",
+      "jpn": "花色ヘプタグラム",
+      "item": "hanairo-heptagram-chs-patch",
+      "group": "樱空汉化组",
+      "production": "Lamp of Sugar",
+      "url": "https://archive.org/details/hanairo-heptagram-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "959079317",
+      "chs": "硬要无视与你的未来 ～Relay broadcast～",
+      "jpn": "あえて無視するキミとの未来 ～Relay broadcast～",
+      "item": "aete-chs-patch",
+      "group": "绿南广播部",
+      "production": "ALcot Honeycomb / ALcot ハニカム",
+      "url": "https://archive.org/details/aete-chs-patch",
+      "note": "",
+      "needsProxy": true
+    },
+    {
+      "appid": "910806691",
+      "chs": "白恋Sakura ＊ Gram",
+      "jpn": "白恋サクラ＊グラム",
+      "item": "shirogram-chs-patch",
+      "group": "天之圣杯汉化组",
+      "production": "NanaWind",
+      "url": "https://archive.org/details/shirogram-chs-patch",
+      "note": "",
+      "needsProxy": true
+    }
+  ],
+  "skipped": [
+    {
+      "chs": "野良与皇女与流浪猫之心 2",
+      "item": "nora-2-chs-patch",
+      "existing_appids": [
+        "1128260"
+      ]
+    },
+    {
+      "chs": "星光咖啡馆与死神之蝶",
+      "item": "cafe-stella-chs-patch",
+      "existing_appids": [
+        "1829980"
+      ]
+    },
+    {
+      "chs": "娇蛮任性HIGHSPEC",
+      "item": "wagahigh-chs-patch",
+      "existing_appids": [
+        "3943440"
+      ]
+    },
+    {
+      "chs": "苍蓝彼端的四重奏",
+      "item": "aokana-chs-patch",
+      "existing_appids": [
+        "1044620",
+        "1340130"
+      ]
+    },
+    {
+      "chs": "LAMUNATION！",
+      "item": "lamunation-chs-patch",
+      "existing_appids": [
+        "1025140"
+      ]
+    },
+    {
+      "chs": "金色Loveriche",
+      "item": "kinkoi-chs-patch",
+      "existing_appids": [
+        "1277940",
+        "1985260"
+      ]
+    },
+    {
+      "chs": "金色Loveriche -Golden Time-",
+      "item": "kinkoi-gt-chs-patch",
+      "existing_appids": [
+        "1985260"
+      ]
+    },
+    {
+      "chs": "世界与世界的中心",
+      "item": "sekachu-chs-patch",
+      "existing_appids": [
+        "1829650"
+      ]
+    },
+    {
+      "chs": "魔女的夜宴",
+      "item": "sothewitch-chs-patch",
+      "existing_appids": [
+        "888790"
+      ]
+    },
+    {
+      "chs": "9-nine-天色天歌天籁音",
+      "item": "nine-sorairo-chs-patch",
+      "existing_appids": [
+        "1033420"
+      ]
+    },
+    {
+      "chs": "9-nine-春色春恋春熙风",
+      "item": "nine-haruiro-chs-patch",
+      "existing_appids": [
+        "1142830"
+      ]
+    },
+    {
+      "chs": "9-nine-雪色雪花雪余痕",
+      "item": "nine-yukiiro-chs-patch",
+      "existing_appids": [
+        "1424660"
+      ]
+    },
+    {
+      "chs": "9-nine- 新章",
+      "item": "9-nine-new-ep-chs-patch",
+      "existing_appids": [
+        "1890120"
+      ]
+    },
+    {
+      "chs": "Summer Pockets REFLECTION BLUE",
+      "item": "summer-pockets-reflection-blue-chs-patch",
+      "existing_appids": [
+        "897220"
+      ]
+    },
+    {
+      "chs": "宿星Girlfriend",
+      "item": "syukugar-chs-patch",
+      "existing_appids": [
+        "2361700",
+        "2361740",
+        "2361750"
+      ]
+    },
+    {
+      "chs": "宿星Girlfriend 2",
+      "item": "syukugar2-chs-patch",
+      "existing_appids": [
+        "2361740"
+      ]
+    },
+    {
+      "chs": "宿星Girlfriend 3",
+      "item": "syukugar3-chs-patch",
+      "existing_appids": [
+        "2361750"
+      ]
+    },
+    {
+      "chs": "献给神明的你",
+      "item": "kamikimi-chs-patch",
+      "existing_appids": [
+        "3151240"
+      ]
+    },
+    {
+      "chs": "PRIMAL×HEARTS",
+      "item": "primal-hearts-chs-patch",
+      "existing_appids": [
+        "1359400",
+        "1368010"
+      ]
+    },
+    {
+      "chs": "野良与皇女与流浪猫之心",
+      "item": "noratoto-chs-patch",
+      "existing_appids": [
+        "1010600",
+        "1128260"
+      ]
+    },
+    {
+      "chs": "爱丽娅的明日盛典！Flowering Sky",
+      "item": "alias-carnival-flowering-sky-chs-patch",
+      "existing_appids": [
+        "2425410"
+      ]
+    },
+    {
+      "chs": "纯白交响曲",
+      "item": "mashifoni-chs-patch",
+      "existing_appids": [
+        "2737970",
+        "2737980"
+      ]
+    }
+  ]
+}

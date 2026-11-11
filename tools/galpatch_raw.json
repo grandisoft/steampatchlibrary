@@ -1,0 +1,399 @@
+{
+  "source": "https://galpatch-collection.pages.dev/galgame-patch-collections/",
+  "snapshot": "tools/galpatch_collection.html",
+  "fetched_at": "2026-11-12 01:06:46",
+  "uploads": "https://archive.org/details/@vn_patch?tab=uploads",
+  "count": 39,
+  "games": [
+    {
+      "jpn": "ノラと皇女と野良猫ハート２",
+      "chs": "野良与皇女与流浪猫之心 2",
+      "production": "HARUKAZE",
+      "url": "https://archive.org/details/nora-2-chs-patch",
+      "item": "nora-2-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "nora-2-chs-patch"
+    },
+    {
+      "jpn": "恋がさくころ桜どき",
+      "chs": "恋花绽放樱飞时",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/koisakura_chs_patch",
+      "item": "koisakura_chs_patch",
+      "group": "星冈樱南镇守府",
+      "note": "",
+      "slug": "koisakura-chs-patch"
+    },
+    {
+      "jpn": "千の刃濤、桃花染の皇姫",
+      "chs": "千之刃涛，桃花染之皇姬",
+      "production": "AUGEST",
+      "url": "https://archive.org/details/augest-hatou-chs-patch",
+      "item": "augest-hatou-chs-patch",
+      "group": "弥生月汉化组",
+      "note": "",
+      "slug": "augest-hatou-chs-patch"
+    },
+    {
+      "jpn": "喫茶ステラと死神の蝶",
+      "chs": "星光咖啡馆与死神之蝶",
+      "production": "ゆずソフト",
+      "url": "https://archive.org/details/cafe-stella-chs-patch",
+      "item": "cafe-stella-chs-patch",
+      "group": "弥生月汉化组",
+      "note": "",
+      "slug": "cafe-stella-chs-patch"
+    },
+    {
+      "jpn": "ナツウソ Ahead Of The Reminiscence",
+      "chs": "夏天的谎言",
+      "production": "CAMPUS",
+      "url": "https://archive.org/details/natsuuso-chs-patch",
+      "item": "natsuuso-chs-patch",
+      "group": "天之圣杯汉化组",
+      "note": "",
+      "slug": "natsuuso-chs-patch"
+    },
+    {
+      "jpn": "恋色空模様",
+      "chs": "恋色空模样",
+      "production": "すたじお緑茶",
+      "url": "https://archive.org/details/koisora-chs-patch",
+      "item": "koisora-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "incl. Fix.20201002 / 包含漢化組提供的20201002修復補丁",
+      "slug": "koisora-chs-patch"
+    },
+    {
+      "jpn": "抜きゲーみたいな島に住んでる貧乳はどうすりゃいいですか？",
+      "chs": "住在下体升级岛上的贫乳该如何是好？",
+      "production": "Qruppo",
+      "url": "https://archive.org/details/nukitashi-chs-patch-v2",
+      "item": "nukitashi-chs-patch-v2",
+      "group": "善雅鸽汉化组",
+      "note": "",
+      "slug": "nukitashi-chs-patch-v2"
+    },
+    {
+      "jpn": "ワガママハイスペック",
+      "chs": "娇蛮任性HIGHSPEC",
+      "production": "まどそふと",
+      "url": "https://archive.org/details/wagahigh-chs-patch",
+      "item": "wagahigh-chs-patch",
+      "group": "弥生月汉化组",
+      "note": "",
+      "slug": "wagahigh-chs-patch"
+    },
+    {
+      "jpn": "時を紡ぐ約束",
+      "chs": "编织时间的约定",
+      "production": "あっぷりけ",
+      "url": "https://archive.org/details/tokisoku-chs-patch",
+      "item": "tokisoku-chs-patch",
+      "group": "清隆汉化组",
+      "note": "",
+      "slug": "tokisoku-chs-patch"
+    },
+    {
+      "jpn": "蒼の彼方のフォーリズム",
+      "chs": "苍蓝彼端的四重奏",
+      "production": "Sprite",
+      "url": "https://archive.org/details/aokana-chs-patch",
+      "item": "aokana-chs-patch",
+      "group": "萌你妹汉化组",
+      "note": "汉化的不是原版，而是2018年发售的Perfect Edition版本",
+      "slug": "aokana-chs-patch"
+    },
+    {
+      "jpn": "LAMUNATION！",
+      "chs": "LAMUNATION！",
+      "production": "WhitePowder",
+      "url": "https://archive.org/details/lamunation-chs-patch",
+      "item": "lamunation-chs-patch",
+      "group": "大书库汉化组",
+      "note": "",
+      "slug": "lamunation-chs-patch"
+    },
+    {
+      "jpn": "金色ラブリッチェ",
+      "chs": "金色Loveriche",
+      "production": "SAGA PLANETS",
+      "url": "https://archive.org/details/kinkoi-chs-patch",
+      "item": "kinkoi-chs-patch",
+      "group": "仲夏夜会汉化组",
+      "note": "",
+      "slug": "kinkoi-chs-patch"
+    },
+    {
+      "jpn": "金色ラブリッチェ -Golden Time-",
+      "chs": "金色Loveriche -Golden Time-",
+      "production": "SAGA PLANETS",
+      "url": "https://archive.org/details/kinkoi-gt-chs-patch",
+      "item": "kinkoi-gt-chs-patch",
+      "group": "脆皮鸽汉化组",
+      "note": "incl. Fix 1.2 & 1.3 / 包含漢化組提供的1.2&1.3版本的補丁",
+      "slug": "kinkoi-gt-chs-patch"
+    },
+    {
+      "jpn": "世界と世界の真ん中で",
+      "chs": "世界与世界的中心",
+      "production": "Lump of Sugar",
+      "url": "https://archive.org/details/sekachu-chs-patch",
+      "item": "sekachu-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "sekachu-chs-patch"
+    },
+    {
+      "jpn": "絆きらめく恋いろは",
+      "chs": "羁绊辉耀的恋之伊吕波",
+      "production": "CRYSTALiA",
+      "url": "https://archive.org/details/mekuiro-chs-patch",
+      "item": "mekuiro-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "mekuiro-chs-patch"
+    },
+    {
+      "jpn": "絆きらめく恋いろは－椿恋歌－",
+      "chs": "共结情缘的剑舞恋曲 -椿恋歌-",
+      "production": "CRYSTALiA",
+      "url": "https://archive.org/details/trenka-chs-patch",
+      "item": "trenka-chs-patch",
+      "group": "天之圣杯汉化组",
+      "note": "",
+      "slug": "trenka-chs-patch"
+    },
+    {
+      "jpn": "サノバウィッチ",
+      "chs": "魔女的夜宴",
+      "production": "ゆずソフト",
+      "url": "https://archive.org/details/sothewitch-chs-patch",
+      "item": "sothewitch-chs-patch",
+      "group": "X'moe汉化组",
+      "note": "",
+      "slug": "sothewitch-chs-patch"
+    },
+    {
+      "jpn": "アストラエアの白き永遠 Finale 白き星の夢",
+      "chs": "星辰恋曲的白色永恒-Finale-",
+      "production": "FAVORITE",
+      "url": "https://archive.org/details/astralairfinale-cha-patch",
+      "item": "astralairfinale-cha-patch",
+      "group": "X'moe汉化组",
+      "note": "",
+      "slug": "astralairfinale-cha-patch"
+    },
+    {
+      "jpn": "恋×シンアイ彼女",
+      "chs": "想要传达给你的爱恋",
+      "production": "Us:track",
+      "url": "https://archive.org/details/koikake-chs-patch",
+      "item": "koikake-chs-patch",
+      "group": "X'moe汉化组",
+      "note": "",
+      "slug": "koikake-chs-patch"
+    },
+    {
+      "jpn": "花咲ワークスプリング！",
+      "chs": "花咲workspring！",
+      "production": "SAGA PLANETS",
+      "url": "https://archive.org/details/hanasaki-chs-patch",
+      "item": "hanasaki-chs-patch",
+      "group": "城彩学园汉化组",
+      "note": "",
+      "slug": "hanasaki-chs-patch"
+    },
+    {
+      "jpn": "9-nine-そらいろそらうたそらのおと",
+      "chs": "9-nine-天色天歌天籁音",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/nine-sorairo-chs-patch",
+      "item": "nine-sorairo-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "nine-sorairo-chs-patch"
+    },
+    {
+      "jpn": "9-nine-はるいろはるこいはるのかぜ",
+      "chs": "9-nine-春色春恋春熙风",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/nine-haruiro-chs-patch",
+      "item": "nine-haruiro-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "nine-haruiro-chs-patch"
+    },
+    {
+      "jpn": "9-nine-ゆきいろゆきはなゆきのあと",
+      "chs": "9-nine-雪色雪花雪余痕",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/nine-yukiiro-chs-patch",
+      "item": "nine-yukiiro-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "nine-yukiiro-chs-patch"
+    },
+    {
+      "jpn": "9-nine- 新章",
+      "chs": "9-nine- 新章",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/9-nine-new-ep-chs-patch",
+      "item": "9-nine-new-ep-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "9-nine-new-ep-chs-patch"
+    },
+    {
+      "jpn": "ヨスガノソラ",
+      "chs": "缘之空",
+      "production": "Sphere",
+      "url": "https://archive.org/details/yosuga-chs-patch",
+      "item": "yosuga-chs-patch",
+      "group": "Sphere 中文化委员会",
+      "note": "",
+      "slug": "yosuga-chs-patch"
+    },
+    {
+      "jpn": "Summer Pockets REFLECTION BLUE",
+      "chs": "Summer Pockets REFLECTION BLUE",
+      "production": "Key",
+      "url": "https://archive.org/details/summer-pockets-reflection-blue-chs-patch",
+      "item": "summer-pockets-reflection-blue-chs-patch",
+      "group": "枫笛汉化组",
+      "note": "",
+      "slug": "summer-pockets-reflection-blue-chs-patch"
+    },
+    {
+      "jpn": "宿星のガールフレンド",
+      "chs": "宿星Girlfriend",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar-chs-patch",
+      "item": "syukugar-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "syukugar-chs-patch"
+    },
+    {
+      "jpn": "宿星のガールフレンド BugBug Append",
+      "chs": "宿星Girlfriend BugBug Append",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar-bugbug-append-chs-patch",
+      "item": "syukugar-bugbug-append-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "syukugar-bugbug-append-chs-patch"
+    },
+    {
+      "jpn": "宿星のガールフレンド 2",
+      "chs": "宿星Girlfriend 2",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar2-chs-patch",
+      "item": "syukugar2-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "syukugar2-chs-patch"
+    },
+    {
+      "jpn": "宿星のガールフレンド 3",
+      "chs": "宿星Girlfriend 3",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar3-chs-patch",
+      "item": "syukugar3-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "syukugar3-chs-patch"
+    },
+    {
+      "jpn": "宿星のガールフレンド 芙慈子編",
+      "chs": "宿星Girlfriend 芙慈子篇",
+      "production": "mirai",
+      "url": "https://archive.org/details/syukugar-yujiko-hen-chs-patch",
+      "item": "syukugar-yujiko-hen-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "syukugar-yujiko-hen-chs-patch"
+    },
+    {
+      "jpn": "神様のような君へ",
+      "chs": "献给神明的你",
+      "production": "CUBE",
+      "url": "https://archive.org/details/kamikimi-chs-patch",
+      "item": "kamikimi-chs-patch",
+      "group": "绿茶汉化组",
+      "note": "",
+      "slug": "kamikimi-chs-patch"
+    },
+    {
+      "jpn": "花色ヘプタグラム",
+      "chs": "花色七芒星",
+      "production": "Lamp of Sugar",
+      "url": "https://archive.org/details/hanairo-heptagram-chs-patch",
+      "item": "hanairo-heptagram-chs-patch",
+      "group": "樱空汉化组",
+      "note": "",
+      "slug": "hanairo-heptagram-chs-patch"
+    },
+    {
+      "jpn": "PRIMAL×HEARTS",
+      "chs": "PRIMAL×HEARTS",
+      "production": "ま～まれぇど",
+      "url": "https://archive.org/details/primal-hearts-chs-patch",
+      "item": "primal-hearts-chs-patch",
+      "group": "天之圣杯汉化组",
+      "note": "",
+      "slug": "primal-hearts-chs-patch"
+    },
+    {
+      "jpn": "あえて無視するキミとの未来 ～Relay broadcast～",
+      "chs": "硬要无视与你的未来 ～Relay broadcast～",
+      "production": "ALcot Honeycomb / ALcot ハニカム",
+      "url": "https://archive.org/details/aete-chs-patch",
+      "item": "aete-chs-patch",
+      "group": "绿南广播部",
+      "note": "",
+      "slug": "aete-chs-patch"
+    },
+    {
+      "jpn": "ノラと皇女と野良猫ハート",
+      "chs": "野良与皇女与流浪猫之心",
+      "production": "HARUKAZE",
+      "url": "https://archive.org/details/noratoto-chs-patch",
+      "item": "noratoto-chs-patch",
+      "group": "「萌木同好会」/「心愿屋汉化组」",
+      "note": "",
+      "slug": "noratoto-chs-patch"
+    },
+    {
+      "jpn": "ALIA's CARNIVAL! Flowering Sky",
+      "chs": "爱丽娅的明日盛典！Flowering Sky",
+      "production": "NanaWind",
+      "url": "https://archive.org/details/alias-carnival-flowering-sky-chs-patch",
+      "item": "alias-carnival-flowering-sky-chs-patch",
+      "group": "白井木学园汉化组",
+      "note": "",
+      "slug": "alias-carnival-flowering-sky-chs-patch"
+    },
+    {
+      "jpn": "ましろ色シンフォニー",
+      "chs": "纯白交响曲",
+      "production": "ぱれっと",
+      "url": "https://archive.org/details/mashifoni-chs-patch",
+      "item": "mashifoni-chs-patch",
+      "group": "纯白汉化组&妹乃萌汉化组",
+      "note": "",
+      "slug": "mashifoni-chs-patch"
+    },
+    {
+      "jpn": "白恋サクラ＊グラム",
+      "chs": "白恋Sakura ＊ Gram",
+      "production": "NanaWind",
+      "url": "https://archive.org/details/shirogram-chs-patch",
+      "item": "shirogram-chs-patch",
+      "group": "天之圣杯汉化组",
+      "note": "",
+      "slug": "shirogram-chs-patch"
+    }
+  ]
+}
