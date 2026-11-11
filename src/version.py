@@ -109,8 +109,10 @@ def read_version() -> str:
 
 
 def artifact_stem(platform: str) -> str:
-    """产物文件名主干：``SteamPatchLibrary-windows-x64-v1.1.2``。
+    """发布产物文件名主干：``SteamPatchLibrary-windows-x64-v1.1.2``。
 
+    注意：Windows 主程序 exe **不用**这套名字，固定叫 ``SteamPatchLibrary.exe``；
+    这里只给 7z 完整包、AppImage、tar.gz 等「发布包装物」用。
     ``platform`` 既可用短名（windows / linux），也可直接给 PLATFORM_TAGS 里的
     完整标签（windows-x64 / linux-x64）；给别的值就原样当标签用。
     """
@@ -120,6 +122,6 @@ def artifact_stem(platform: str) -> str:
 
 
 def artifact_name(platform: str, suffix: str) -> str:
-    """完整产物名，``suffix`` 带点：``.exe`` / ``.7z`` / ``.tar.gz`` / ``.AppImage``。"""
+    """完整产物名，``suffix`` 带点：``.7z`` / ``.tar.gz`` / ``.AppImage``。"""
     tail = suffix if suffix.startswith(".") else f".{suffix}"
     return artifact_stem(platform) + tail

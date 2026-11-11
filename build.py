@@ -1,8 +1,8 @@
 """构建 Windows x64 可执行文件。
 
-默认产出单文件 `dist/SteamPatchLibrary-windows-x64-v<版本>.exe`（名字来自 version.env）；
-加 --onedir 可改为目录形式（启动更快，目录名不带版本）。
-config/ 是外部目录，会一并复制到输出位置，方便直接编辑配置文件。
+默认产出单文件 dist/SteamPatchLibrary.exe；加 --onedir 可改为目录形式（启动更快）。
+Windows 主程序按用户约定**不带平台与版本号**（它就是程序本体名，自更新与快捷方式都依赖它）；
+带平台与版本的是 7z 完整包与 Linux 产物。config/ 是外部目录，会一并复制到输出位置。
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import sign
-from src.version import artifact_name, read_version
+from src.version import read_version
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
@@ -61,16 +61,6 @@ def build(onedir: bool) -> Path:
     exe = DIST / (NAME if onedir else "") / f"{NAME}.exe"
     if not exe.exists():
         raise SystemExit(f"构建结束但没有找到 {exe}")
-
-    if not onedir:
-        # 产物名带平台与版本：SteamPatchLibrary-windows-x64-v1.1.2.exe。
-        # 程序本体（进程名、7z 包内文件名、桌面快捷方式）仍用 SteamPatchLibrary.exe，
-        # 打完整包时会再改回原名 —— 见 tools/make_win_package.py。
-        published = DIST / artifact_name("windows", ".exe")
-        if published != exe:
-            published.unlink(missing_ok=True)
-            exe.replace(published)
-            exe = published
 
     # 配置文件始终放在 exe 同级，属于用户可维护的外部数据
     target_config = exe.parent / "config"

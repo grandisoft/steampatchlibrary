@@ -4,8 +4,8 @@
 
 两种用法：
 1. 作为构建后步骤被 build.py 调用：sign_exe(exe_path)
-2. 命令行单独签名：python sign.py dist/SteamPatchLibrary-windows-x64-v1.1.2.exe
-   （不传路径时自动找 dist 里最新的带版本产物，再退裸名）
+2. 命令行单独签名：python sign.py dist/SteamPatchLibrary.exe
+   （Windows 主程序按约定不带平台与版本号）
 
 证书策略：
 - 若存在环境变量 SIGN_PFX（指向 .pfx）且其密码 SIGN_PFX_PASS 可用，则用它签名
@@ -155,18 +155,8 @@ def sign_exe(
     return False
 
 
-def _default_target() -> Path:
-    """命令行不指定路径时：dist 里最新的带版本产物，再退裸名。"""
-    dist = Path("dist")
-    candidates = sorted(dist.glob("SteamPatchLibrary-windows-x64-v*.exe"),
-                        key=lambda p: p.stat().st_mtime, reverse=True)
-    if candidates:
-        return candidates[0]
-    return dist / "SteamPatchLibrary.exe"
-
-
 if __name__ == "__main__":
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else _default_target()
+    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("dist/SteamPatchLibrary.exe")
     ts = os.environ.get("SIGN_TIMESTAMP", "").lower() in ("1", "true", "yes")
     ok = sign_exe(Path(target), timestamp=ts)
     sys.exit(0 if ok else 1)

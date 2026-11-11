@@ -14,9 +14,12 @@
 包里是**主程序 + 全部 680 份游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
 开箱就是完整补丁库，离线也能直接用；程序启动时照样会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
 
-产物文件名统一带平台与版本：`SteamPatchLibrary-<平台>-<架构>-v<版本>.<后缀>`。
-`windows-x64` 是 Windows 版，`linux-x64` 是 SteamOS / Linux 版（`.AppImage` 单文件、`.tar.gz` 目录版、
-`-src.tar.gz` 源码包）；解压后程序本体仍叫 `SteamPatchLibrary.exe` / `SteamPatchLibrary`，不随版本改名。
+除 Windows 主程序 exe 外，发布产物文件名统一带平台与版本：
+`SteamPatchLibrary-<平台>-<架构>-v<版本>.<后缀>`。
+`windows-x64` 是 Windows 完整包（`.7z`），`linux-x64` 是 SteamOS / Linux 版
+（`.AppImage` 单文件、`.tar.gz` 目录版、`-src.tar.gz` 源码包）。
+**Windows 主程序按约定固定叫 `SteamPatchLibrary.exe`，不带平台与版本号**：它就是程序本体名，
+自更新按这个名字覆盖、快捷方式也靠它；Linux 版本体同样固定叫 `SteamPatchLibrary`。
 
 ## 功能
 
@@ -50,7 +53,7 @@
 
 - 启动后会查一次 Release 频道（`/releases/latest`）；失败时退到仓库根的 `version.json`，再退到 jsDelivr 上的同一份文件，全部不可达就安静跳过。
 - 远端版本大于当前版本才提示；对话框显示更新说明，并提供「打开发布页」「稍后提醒」「跳过此版本」「立即更新」。
-- 「立即更新」优先下载 Release 里的 **7z 完整包**（`SteamPatchLibrary-windows-x64-v<版本>.7z`，优先，体积更小），就地解出主程序后再走替换流程；Release 里没有 7z 时退回裸 `SteamPatchLibrary-windows-x64-v<版本>.exe`。下载文件会核对体积、SHA256（资产带 `digest` 时）与文件头（exe 认 `MZ`、7z 认自己的魔数），解出来的 exe 再核一次 `MZ`，全部通过才动手。解包只取主程序，配置不会被整包覆盖。
+- 「立即更新」优先下载 Release 里的 **7z 完整包**（`SteamPatchLibrary-windows-x64-v<版本>.7z`，优先，体积更小），就地解出主程序后再走替换流程；Release 里没有 7z 时退回裸 `SteamPatchLibrary.exe`。下载文件会核对体积、SHA256（资产带 `digest` 时）与文件头（exe 认 `MZ`、7z 认自己的魔数），解出来的 exe 再核一次 `MZ`，全部通过才动手。解包只取主程序，配置不会被整包覆盖。
 - 下载源按 **官方直链 → 加速镜像**（`gh-proxy.com` / `ghproxy.net` / `ghfast.top`）依次回退，并支持断点续传：官方直链被墙或中途断开时自动接着下，任何一个源拿到的都是同一个文件，校验不过一律丢弃。
 - 替换由一个临时系统脚本完成：**等当前进程退出 → 覆盖 exe（带重试）→ 启动新版本 → 清理临时文件**。脚本按 UTF-8 BOM 写盘，安装路径含中文也不会乱码；失败时日志留在 `%TEMP%\SteamPatchLibrary-update-*\update.log`。
 - 只对**单文件 exe** 生效；源码运行与 `--onedir` 目录形态只提示去发布页手动下载。配置文件、`downloads/`、`backups/` 均不受影响。
@@ -66,7 +69,7 @@ python main.py
 打包单文件 exe：
 
 ```bash
-python build.py            # 产出 dist/SteamPatchLibrary-windows-x64-v<版本>.exe
+python build.py            # 产出 dist/SteamPatchLibrary.exe（不带平台与版本号）
 python build.py --onedir   # 目录形式，启动更快
 ```
 

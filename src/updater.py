@@ -10,11 +10,11 @@
   等当前进程退出 → 覆盖 exe（带重试，防杀软/索引服务临时占用）→ 启动新版本。
   脚本用 UTF-8 BOM 写盘，路径含中文也不会乱码。
 
-  发布资产有两种：`SteamPatchLibrary-windows-x64-vX.Y.Z.exe`（单文件）与
+  发布资产有两种：`SteamPatchLibrary.exe`（单文件，按约定不带平台与版本号）与
   `SteamPatchLibrary-windows-x64-vX.Y.Z.7z`（完整包 = 主程序 + 全部配置）。
   优先用完整包，下完就地解出主程序再走替换流程；包里只有主程序会被取出，
   配置一律交给启动时的仓库同步处理，绝不覆盖用户改过的文件。
-  （资产名带平台与版本，包内与装好的程序本体仍叫 `SteamPatchLibrary.exe`。）
+  （7z 包名带平台与版本，包内与装好的程序本体始终叫 `SteamPatchLibrary.exe`。）
 
 安全检查
   - 体积必须与 Release 里声明的一致；

@@ -1,10 +1,10 @@
 """发布 Release：上传安装包，并刷新仓库里的 version.json。
 
-默认只发完整包，产物名统一带平台与版本：
+默认只发完整包，产物名带平台与版本（Windows 主程序 exe 例外，固定名）：
 
   - `SteamPatchLibrary-windows-x64-v<版本>.7z` —— 主程序 + 全部配置，7z 极限压缩。
 
-裸 exe（`SteamPatchLibrary-windows-x64-v<版本>.exe`）只在 `--with-exe` 时额外挂一份
+裸 exe（`SteamPatchLibrary.exe`，按约定不带平台与版本号）只在 `--with-exe` 时额外挂一份
 （给只认 .exe 的老客户端救急，v1.1.1 起不再发）。客户端优先下 7z 完整包
 （`parse_release` 挑 .7z，`version.json` 里读 `package`），没有 .7z 才退回 `asset`。
 
@@ -13,7 +13,7 @@
     python tools/release.py                                    # 自动用 dist 里当前版本的 7z
     python tools/release.py --package dist/xxx.7z              # 指定完整包
     python tools/release.py --package ... --with-exe           # 完整包 + 裸 exe 一起发
-    python tools/release.py --asset dist/steam-...-v1.1.2.exe  # 只发裸 exe
+    python tools/release.py --asset dist/SteamPatchLibrary.exe    # 只发裸 exe
     python tools/release.py --package ... --notes 更新说明.txt --proxy http://127.0.0.1:61080
     python tools/release.py --delete v1.2.0                    # 删掉某个标签的 Release
 
@@ -39,12 +39,15 @@ APP_VERSION_FILE = ROOT / "version.env"
 
 
 def default_artifacts() -> tuple[Path, Path]:
-    """当前版本的默认产物：(裸 exe, 7z 完整包)。名字都由 version.env 决定。"""
+    """当前版本的默认产物：(裸 exe, 7z 完整包)。
+
+    exe 固定叫 SteamPatchLibrary.exe（不带平台/版本），7z 名由 version.env 决定。
+    """
     if str(ROOT) not in sys.path:
         sys.path.insert(0, str(ROOT))
     from src.version import artifact_name
 
-    return DIST / artifact_name("windows", ".exe"), DIST / artifact_name("windows", ".7z")
+    return DIST / "SteamPatchLibrary.exe", DIST / artifact_name("windows", ".7z")
 
 
 def source_version() -> str:
@@ -173,7 +176,7 @@ def write_version_json(version: str, release: dict, exe_asset: dict | None,
 def main() -> None:
     parser = argparse.ArgumentParser(description="发布 SteamPatchLibrary Release")
     parser.add_argument("--version", default="", help="默认取 version.env")
-    parser.add_argument("--asset", default="", help="裸 exe 路径（默认 dist 里当前版本的 exe）")
+    parser.add_argument("--asset", default="", help="裸 exe 路径（默认 dist/SteamPatchLibrary.exe）")
     parser.add_argument("--package", default="",
                         help="完整包（7z）路径；不填且 dist 里有当前版本的 7z 就用它")
     parser.add_argument("--with-exe", action="store_true",

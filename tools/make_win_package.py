@@ -1,11 +1,8 @@
 """打 Windows 完整包：主程序 + 全部配置 + README，7z 极限压缩。
 
-产物名带平台与版本：
-
-    dist/SteamPatchLibrary-windows-x64-v<版本>.7z
-
-包内保持 `SteamPatchLibrary.exe` 这个名字（不是带版本的那个）：程序本体名不随版本变，
-自更新解包后按当前 exe 名覆盖，快捷方式与命令行路径才不会每升一版就变一次。
+完整包带平台与版本：`dist/SteamPatchLibrary-windows-x64-v<版本>.7z`；
+**Windows 主程序 exe 不带平台与版本号**，产物与包内都叫 `SteamPatchLibrary.exe`
+（自更新按这个名字覆盖、快捷方式也靠它，每升一版改名只会多出一堆文件）。
 
 用法：
 
@@ -48,19 +45,17 @@ def find_sevenzip() -> Path:
     raise SystemExit(f"找不到 7-Zip：{SEVENZIP}（或 PATH 里的 7z）")
 
 
-def default_exe(version: str) -> Path:
-    """dist 里当前版本的 exe；没有就找最新的带版本 exe，再退裸名。"""
-    exact = DIST / artifact_name("windows", ".exe")
-    if exact.is_file():
-        return exact
+def default_exe() -> Path:
+    """Windows 主程序固定叫 SteamPatchLibrary.exe；兼容旧构建留下的带版本名 exe。"""
+    plain = DIST / INNER_EXE_NAME
+    if plain.is_file():
+        return plain
     candidates = sorted(DIST.glob("SteamPatchLibrary-windows-x64-v*.exe"),
                         key=lambda p: p.stat().st_mtime, reverse=True)
     if candidates:
+        print(f"提示：没找到 {plain.name}，改用 {candidates[0].name}（打包时会改回本体名）")
         return candidates[0]
-    plain = DIST / "SteamPatchLibrary.exe"
-    if plain.is_file():
-        return plain
-    raise SystemExit(f"dist 里没有可用的主程序，先跑 python build.py（期望 {exact.name}）")
+    raise SystemExit(f"dist 里没有可用的主程序，先跑 python build.py（期望 {plain}）")
 
 
 def sha256_of(path: Path) -> str:
@@ -110,8 +105,9 @@ def build(exe: Path, out: Path, with_readme: bool) -> Path:
     subprocess.check_call(cmd, cwd=str(STAGING))
 
     size = out.stat().st_size
+    src_label = "（包内同名）" if exe.name == INNER_EXE_NAME else f" → 包内 {INNER_EXE_NAME}"
     print(f"\n包：{out}")
-    print(f"版本：v{read_version()}｜配置：{games} 款｜主程序：{exe.name} → 包内 {INNER_EXE_NAME}")
+    print(f"版本：v{read_version()}｜配置：{games} 款｜主程序：{exe.name}{src_label}")
     print(f"大小：{size / 1048576:.1f} MB（{size} 字节）")
     print(f"sha256：{sha256_of(out)}")
     return out
@@ -124,8 +120,7 @@ def main() -> int:
     parser.add_argument("--no-readme", action="store_true", help="不把 README.md 打进包里")
     args = parser.parse_args()
 
-    version = read_version()
-    exe = (args.exe or default_exe(version)).resolve()
+    exe = (args.exe or default_exe()).resolve()
     if not exe.is_file():
         raise SystemExit(f"找不到主程序：{exe}")
     out = (args.out or DIST / artifact_name("windows", ".7z")).resolve()
