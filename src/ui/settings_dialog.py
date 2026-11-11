@@ -69,17 +69,23 @@ class SettingsDialog(QDialog):
     def __init__(self, root, parent=None, tools=None):
         super().__init__(parent)
         self.root = root
-        # 工具回调：{"help", "add_local", "open_config", "open_downloads", "reload"}
+        # 工具回调：{"help", "add_local", "open_config", "open_downloads", "sync_repo", "reload"}
         # 由主窗口注入，设置对话框本身不依赖主窗口类型。
         self._tools: dict = dict(tools or {})
         self.setWindowTitle("设置 · SteamPatchLibrary")
         self.setModal(True)
-        self.resize(520, 470)
+        self.resize(520, 660)
         self.setStyleSheet(QSS)
 
         self._settings = Settings.load(root)
         self._build_ui()
         self._load_into_controls()
+        # 分组多了以后固定高度会把工具按钮压扁（文字被裁），按布局实际需要的尺寸撑开
+        hint = self.layout().sizeHint()
+        self.resize(max(hint.width(), 520), hint.height())
+        # 宽度定下来后自动换行的提示文字行数会变，再按最终宽度算一次高度
+        self.layout().activate()
+        self.resize(self.width(), self.layout().sizeHint().height())
 
     def _build_ui(self) -> None:
         layout = QVBoxLayout(self)
@@ -158,6 +164,10 @@ class SettingsDialog(QDialog):
         t_layout.setContentsMargins(14, 14, 14, 14)
         t_layout.setSpacing(10)
 
+        # 启动时自动补齐配置：与下面的「立即同步配置」是同一套逻辑
+        self.chk_auto_sync = QCheckBox("启动时自动从仓库同步缺失的配置", tools_group)
+        t_layout.addWidget(self.chk_auto_sync)
+
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
         grid.setVerticalSpacing(8)
@@ -166,7 +176,8 @@ class SettingsDialog(QDialog):
             ("add_local", "本地添加…", "从本机补丁包生成一条新配置（自动刮削游戏资料）", 0, 1),
             ("open_config", "打开配置目录", "打开 config 文件夹，每个 APPID 一个 JSON 文件", 1, 0),
             ("open_downloads", "打开下载目录", "打开 downloads/<APPID>/，补丁包归档位置", 1, 1),
-            ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 2, 0),
+            ("sync_repo", "立即同步配置", "现在就检查仓库，补下载本地缺失的配置文件", 2, 0),
+            ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 0),
         ]
         self.tool_buttons: dict[str, QPushButton] = {}
         for key, text, tip, row, col in specs:
@@ -176,15 +187,15 @@ class SettingsDialog(QDialog):
             btn.setCursor(Qt.PointingHandCursor)
             btn.clicked.connect(lambda _=False, k=key: self._run_tool(k))
             self.tool_buttons[key] = btn
-            if key == "reload":
+            if key in ("sync_repo", "reload"):
                 grid.addWidget(btn, row, col, 1, 2)
             else:
                 grid.addWidget(btn, row, col)
         t_layout.addLayout(grid)
 
         tools_hint = QLabel(
-            "「配置说明」和「本地添加」会先关闭设置窗口再打开；打开目录与重新扫描即时生效，"
-            "不影响这里尚未保存的代理修改。",
+            "同步只补本地没有的配置（来源 GitHub 仓库 wknet1988/SteamPatchLibrary），"
+            "已有文件不会被覆盖；「配置说明」「本地添加」会先关掉设置窗口再打开。",
             tools_group,
         )
         tools_hint.setObjectName("helpText")
@@ -214,6 +225,7 @@ class SettingsDialog(QDialog):
         self.edit_host.setText(s.proxy_host)
         self.edit_port.setText(str(s.proxy_port) if s.proxy_port else "")
         self._on_enabled_toggled(s.proxy_enabled)
+        self.chk_auto_sync.setChecked(s.auto_sync_configs)
 
     def _on_enabled_toggled(self, checked: bool) -> None:
         self.combo_type.setEnabled(checked)
@@ -263,6 +275,8 @@ class SettingsDialog(QDialog):
             r18_mode=self._settings.r18_mode,
             # 界面语言由顶栏简繁开关控制，这里同样原样保留，否则会被重置成简体
             language=self._settings.language,
+            # 启动同步开关由本对话框勾选框决定
+            auto_sync_configs=self.chk_auto_sync.isChecked(),
             proxy_enabled=enabled,
             proxy_type=proxy_type,
             proxy_host=host,

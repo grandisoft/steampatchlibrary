@@ -9,7 +9,9 @@
    `r18_mode` 是旧版双档设置的兼容字段，恒等于 content_mode == "r18"；
    新代码一律读 / 写 content_mode，旧 settings.json 只有 r18_mode 时会自动推导。
 2. 网络代理：启用后所有联网下载（补丁包、游戏头图）都会经过指定代理；
-   不启用则沿用系统网络设置。
+   不启用则沿用系统网络设置。配置库同步也走同一套代理设置。
+3. 配置库同步：启动时是否从 GitHub 仓库补齐本地缺失的 config/<APPID>.json
+   （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
 
 代理类型：
 - http   ：HTTP 代理  http://host:port
@@ -49,6 +51,8 @@ class Settings:
     content_mode: str = ""
     r18_mode: bool = False          # 旧版兼容字段（派生值），勿单独读写
     language: str = DEFAULT_LANGUAGE
+    # 启动时自动从 GitHub 仓库补齐本地缺失的配置（只补缺，不覆盖已有文件）
+    auto_sync_configs: bool = True
     proxy_enabled: bool = False
     proxy_type: str = "http"
     proxy_host: str = ""
@@ -123,6 +127,7 @@ class Settings:
             content_mode=raw_mode,
             r18_mode=bool(data.get("r18_mode", False)),
             language=raw_lang,
+            auto_sync_configs=bool(data.get("auto_sync_configs", True)),
             proxy_enabled=bool(data.get("proxy_enabled", False)),
             proxy_type=raw_type if raw_type in VALID_PROXY_TYPES else "http",
             proxy_host=str(data.get("proxy_host", "")).strip(),

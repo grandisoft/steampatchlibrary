@@ -21,7 +21,7 @@ from ..downloader import (
 from ..archiveorg import resolve_direct_urls
 from ..header_sources import HeaderCandidate
 from ..installer import InstallError, install_archive
-from .. import local_add
+from .. import local_add, repo_sync
 from ..models import PatchEntry, PatchState
 from ..settings import Settings
 
@@ -469,3 +469,42 @@ class AddEntryWorker(QThread):
             self.log.emit(f"[错误] 未预期的错误：{exc}")
             self.log.emit(traceback.format_exc(limit=6))
             self.done.emit(False, f"生成配置失败：{exc}", "")
+
+
+class RepoSyncWorker(QThread):
+    """启动时 / 手动触发的配置库同步：从 GitHub 仓库补齐本地缺失的配置。
+
+    只在后台跑，界面不受影响；网络不通时安静失败，只往日志写一行说明。
+    只写本地没有的 APPID，已有配置一律不覆盖（可能被用户改过）。
+    """
+
+    log = Signal(str)
+    progress = Signal(int, int)      # 已完成份数, 总份数
+    done = Signal(bool, str, list)   # 是否成功, 结果摘要, 新增的 APPID 列表
+
+    def __init__(self, config_dir: Path, proxies: dict | None = None, parent=None):
+        super().__init__(parent)
+        self.config_dir = Path(config_dir)
+        self.proxies = proxies or {}
+        self.result: repo_sync.SyncResult | None = None
+        self._cancel = threading.Event()
+
+    def cancel(self) -> None:
+        self._cancel.set()
+
+    def run(self) -> None:
+        try:
+            result = repo_sync.sync_missing(
+                self.config_dir,
+                proxies=self.proxies,
+                log=self.log.emit,
+                progress=lambda done, total: self.progress.emit(done, total),
+                cancel=self._cancel.is_set,
+            )
+        except Exception as exc:  # noqa: BLE001 - 线程里兜底，别静默崩掉
+            self.log.emit(f"[配置同步] 未预期的错误：{exc}")
+            self.log.emit(traceback.format_exc(limit=6))
+            self.done.emit(False, f"配置同步失败：{exc}", [])
+            return
+        self.result = result
+        self.done.emit(result.ok, result.message, list(result.fetched))

@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QUrl
+from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import (
     QCheckBox,
@@ -50,7 +50,7 @@ from .widgets import (
     ContentModeSwitch, GameItemWidget, HeaderLabel, LangSwitch, PatchCard,
     make_library_refresh_button, make_steam_logo_label,
 )
-from .workers import HeaderLoader, PatchWorker
+from .workers import HeaderLoader, PatchWorker, RepoSyncWorker
 
 HEADER_W, HEADER_H = 460, 215
 HEADER_ROW_H = 62            # GameItemWidget 的固定行高，用于估算可视区域
@@ -78,6 +78,7 @@ class SteamPatchWindow(QMainWindow):
         self.steam_info = steam.SteamInfo(None, [])
         self._worker: PatchWorker | None = None
         self._header_loader: HeaderLoader | None = None
+        self._repo_sync: RepoSyncWorker | None = None   # 启动时的配置库同步线程
         self._header_sources: dict[str, str] = {}   # appid -> 实际生效的头图来源级别
         self._header_log_snapshot = ""              # 懒加载每轮空闲都会汇总，去重后再写日志
         self._queue: list[PatchEntry] = []
@@ -106,7 +107,10 @@ class SteamPatchWindow(QMainWindow):
         self.setStyleSheet(self._qss())
 
         self._build_ui()
-        self.reload_configurations(initial=True)
+        # 开了自动同步就不再塞示例配置：仓库里有真实配置，示例只会占着 APPID
+        self._auto_sync_enabled = _saved.auto_sync_configs
+        self.reload_configurations(initial=True, allow_samples=not self._auto_sync_enabled)
+        self._schedule_auto_sync()
 
     def _migrate_legacy_downloads(self) -> int:
         """把旧版 cache/downloads/<APPID>/<补丁ID>/ 迁移到 downloads/<APPID>/。"""
@@ -442,14 +446,69 @@ class SteamPatchWindow(QMainWindow):
         self.reload_configurations()
         self.log(f"[游戏库] 已重新扫描 config/：共 {len(self.games)} 款游戏。")
 
-    def reload_configurations(self, initial: bool = False) -> None:
+    # --------------------------------------------------------- 配置库同步
+    def _schedule_auto_sync(self) -> None:
+        """启动后稍等一下再同步：先把窗口画出来、首屏头图跑起来，再占带宽下配置。"""
+        if not self._auto_sync_enabled:
+            self.log("[配置同步] 设置里已关闭「启动时自动同步」，跳过。")
+            return
+        QTimer.singleShot(1200, lambda: self._start_repo_sync(manual=False))
+
+    def _start_repo_sync(self, manual: bool = False) -> None:
+        """后台跑一次「补齐本地缺失配置」。manual=True 由设置里的按钮触发。"""
+        worker = self._repo_sync
+        if worker is not None and worker.isRunning():
+            self.log("[配置同步] 正在同步中，请稍候 …")
+            return
+        if self._busy and not manual:
+            # 安装任务期间不抢带宽，也不去动 config/（改完还得刷新游戏库）
+            self.log("[配置同步] 当前有安装任务，跳过本次自动同步。")
+            return
+        if worker is not None:
+            # 上一轮的线程对象用完就回收，避免反复手动同步堆积 QThread
+            worker.deleteLater()
+        new_worker = RepoSyncWorker(
+            self.config_dir, proxies=Settings.load(self.root).proxies(), parent=self
+        )
+        new_worker.log.connect(self.log)
+        new_worker.progress.connect(self._on_repo_sync_progress)
+        new_worker.done.connect(self._on_repo_sync_done)
+        self._repo_sync = new_worker
+        self.log("[配置同步] 正在检查仓库里本地缺失的配置 …")
+        new_worker.start()
+
+    def _on_repo_sync_progress(self, done: int, total: int) -> None:
+        if total <= 0:
+            return
+        step = max(1, total // 4)
+        if done >= total or done % step == 0:
+            self.log(f"[配置同步] 已下载 {done}/{total} 份 …")
+
+    def _on_repo_sync_done(self, ok: bool, message: str, fetched: list) -> None:
+        self.log(f"[配置同步] {message}")
+        if fetched and not self._busy:
+            self.reload_configurations()
+            self.log(f"[配置同步] 已重新扫描 config/：共 {len(self.games)} 款游戏。")
+        elif fetched:
+            self.log("[配置同步] 当前有安装任务，稍后点游戏库标题旁的刷新按钮即可看到新配置。")
+        elif not ok and not self.games:
+            # 仓库连不上又本地没配置：退回旧行为，写几份示例配置撑住界面
+            created = self.store.create_sample_files()
+            if created:
+                self.log(
+                    f"[配置同步] 仓库不可用，已生成 {len(created)} 份示例配置；"
+                    "可稍后在设置里点「立即同步配置」重试。"
+                )
+                self.reload_configurations()
+
+    def reload_configurations(self, initial: bool = False, allow_samples: bool = True) -> None:
         if self._busy:
             QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再重新扫描配置。")
             return
         report: LoadReport = self.store.reload()
         self.games = report.games
 
-        if initial and not self.games and not report.errors:
+        if initial and allow_samples and not self.games and not report.errors:
             created = self.store.create_sample_files()
             if created:
                 self.log(f"已生成 {len(created)} 份示例配置，请把补丁地址替换为你自己的地址。")
@@ -1210,8 +1269,11 @@ class SteamPatchWindow(QMainWindow):
             ),
             # 与游戏库标题旁的小刷新按钮走同一条流程（含忙时提示与日志）
             "reload": self._refresh_library,
+            # 立即同步：后台线程，对话框可以继续开着
+            "sync_repo": lambda: self._start_repo_sync(manual=True),
         })
         if dialog.exec() == SettingsDialog.Accepted:
+            self._auto_sync_enabled = dialog._settings.auto_sync_configs
             if dialog._settings.is_proxy_configured():
                 self.log(
                     f"已更新代理设置：{dialog._settings.proxy_url()}（下次下载 / 拉取头图时生效）"
@@ -1296,4 +1358,7 @@ class SteamPatchWindow(QMainWindow):
         if self._header_loader and self._header_loader.isRunning():
             self._header_loader.stop()
             self._header_loader.wait(9000)
+        if self._repo_sync and self._repo_sync.isRunning():
+            self._repo_sync.cancel()
+            self._repo_sync.wait(4000)
         event.accept()

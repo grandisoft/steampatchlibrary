@@ -55,6 +55,8 @@ def main() -> int:
     # 固定从简体启动：上一轮若停在繁体，下面的文案断言会认不出按钮
     _boot = Settings.load(ROOT)
     _boot.language = "zh-Hans"
+    # 冒烟全程不联网：关掉启动时的配置库同步（联网逻辑由下方 repo_sync 单元断言覆盖）
+    _boot.auto_sync_configs = False
     _boot.save(ROOT)
 
     with mock.patch.object(mw_module, "HeaderLoader", LocalOnlyHeaderLoader):
@@ -76,6 +78,8 @@ def main() -> int:
         print(f"安装按钮 [{card.patch.id}] 全局位置 x={pos.x()} y={pos.y()}，可见={button.isVisible()}")
         assert pos.x() + button.width() <= window.width(), "安装按钮被挤出窗口右侧"
         assert button.isVisible(), "安装按钮不可见"
+    assert window._auto_sync_enabled is False, "关闭自动同步后窗口仍按开启处理"
+    assert "[配置同步]" in window.log_view.toPlainText(), "关闭自动同步时应写一行日志说明"
     print("Steam:", window.steam_info.message)
     print("配置目录文件:", [p.name for p in (ROOT / "config").glob("*.json")])
     print("日志:")
@@ -121,11 +125,82 @@ def main() -> int:
     tool_texts = [b.text() for b in settings_dlg.tool_buttons.values()]
     print("设置里的工具:", tool_texts)
     assert set(settings_dlg.tool_buttons) == {
-        "help", "add_local", "open_config", "open_downloads", "reload"
+        "help", "add_local", "open_config", "open_downloads", "sync_repo", "reload"
     }, f"设置工具入口缺失：{sorted(settings_dlg.tool_buttons)}"
     assert not any(t in top_texts for t in tool_texts), "工具按钮不应再出现在顶栏"
+    assert hasattr(settings_dlg, "chk_auto_sync"), "设置里缺少「启动时自动同步」勾选框"
+    assert settings_dlg.chk_auto_sync.isChecked() is False, "冒烟关闭自动同步后勾选框应未选中"
+    assert settings_dlg.chk_auto_sync.height() > 12, "勾选框被压缩（对话框高度不足）"
     settings_dlg_tools = set(settings_dlg.tool_buttons)
     settings_dlg.deleteLater()
+
+    # ---- 配置库同步：纯函数 / 离线降级 / 只补缺不覆盖（全部离线断言）----
+    from src import repo_sync  # noqa: E402
+    assert repo_sync.appid_from_path("config/1234560.json") == "1234560"
+    assert repo_sync.appid_from_path("config/_template.json") == ""
+    assert repo_sync.appid_from_path("config/headers/1.jpg") == ""
+    assert repo_sync.appid_from_path("src/x.json") == ""
+    tree_idx = repo_sync.parse_tree_index({"tree": [
+        {"path": "config/10.json", "type": "blob", "sha": "aaa"},
+        {"path": "src/x.py", "type": "blob", "sha": "bbb"},
+        {"path": "config", "type": "tree"},
+    ]})
+    assert tree_idx == {"10": "aaa"}, tree_idx
+    cdn_idx = repo_sync.parse_cdn_index({"files": [
+        {"name": "/config/20.json", "hash": "h"}, {"name": "/README.md"},
+    ]})
+    assert cdn_idx == {"20": "h"}, cdn_idx
+    assert repo_sync.validate_config(b'{"appid":"10","name":"x","patches":[]}', "10") == ""
+    assert "JSON" in repo_sync.validate_config(b"<html>404</html>", "10")
+    assert "appid" in repo_sync.validate_config(b'{"appid":"11","name":"x","patches":[]}', "10")
+    assert "patches" in repo_sync.validate_config(b'{"appid":"10","name":"x"}', "10")
+
+    with tempfile.TemporaryDirectory() as td:
+        # 两个索引源都不通：安静失败，只给可读原因，不抛异常
+        with mock.patch.object(repo_sync, "fetch_remote_index",
+                               side_effect=repo_sync.SyncError("GitHub API：超时；jsDelivr：超时")):
+            offline = repo_sync.sync_missing(Path(td))
+        assert offline.ok is False and "无法获取仓库配置清单" in offline.message, offline.message
+        assert not list(Path(td).glob("*.json")), "离线时不应写出任何文件"
+        # 只补缺：本地已有的 APPID 即使远端也有，也不能被覆盖
+        (Path(td) / "10.json").write_text('{"appid":"10","name":"本地改过","patches":[]}', encoding="utf-8")
+        remote_json = '{"appid":"11","name":"远端配置","patches":[]}'.encode("utf-8")
+        with mock.patch.object(repo_sync, "fetch_remote_index",
+                               return_value=({"10": "", "11": ""}, "测试")):
+            with mock.patch.object(repo_sync, "download_config", return_value=remote_json):
+                filled = repo_sync.sync_missing(Path(td))
+        assert filled.fetched == ["11"], filled.fetched
+        assert "本地改过" in (Path(td) / "10.json").read_text(encoding="utf-8"), \
+            "已存在的配置被覆盖了"
+    print("配置库同步：索引解析 / 内容校验 / 离线降级 / 只补缺不覆盖 验证通过")
+
+    # 手动同步入口的线程接线（假 worker，不联网）
+    from PySide6.QtCore import QObject, Signal  # noqa: E402
+    started: list = []
+
+    class FakeSyncWorker(QObject):
+        log = Signal(str)
+        progress = Signal(int, int)
+        done = Signal(bool, str, list)
+
+        def __init__(self, config_dir, proxies=None, parent=None):
+            super().__init__(parent)
+            started.append(self)
+
+        def isRunning(self) -> bool:
+            return False
+
+        def start(self) -> None:
+            self.done.emit(True, "已从仓库补充 2 份配置。", ["1111111", "2222222"])
+
+    with mock.patch.object(mw_module, "RepoSyncWorker", FakeSyncWorker):
+        with mock.patch.object(window, "reload_configurations") as reloaded:
+            window._start_repo_sync(manual=True)
+            app.processEvents()
+            assert reloaded.call_count == 1, "补充到新配置后应重新扫描一次游戏库"
+    assert started, "手动同步未创建后台线程"
+    assert "已从仓库补充 2 份配置" in window.log_view.toPlainText(), "同步结果未写入日志"
+    print("配置库同步：手动入口接线与日志验证通过")
     print("补丁包归档目录:", window.downloads_root, "存在:", window.downloads_root.exists())
     assert window.downloads_root.exists(), "downloads/<APPID>/ 未创建"
     assert not (ROOT / "cache" / "downloads").exists(), "旧版 cache/downloads 未迁移"
