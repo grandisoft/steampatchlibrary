@@ -332,6 +332,49 @@ def main() -> int:
     assert prompted == [], "旧版本号不应触发提示"
     print("版本更新：解析 / 比较 / 弹窗决策 / 非打包环境降级 验证通过")
 
+    # 下载：官方 → 镜像的顺序，前一个源失败就换下一个；全部失败才报错
+    cands = updater.candidate_urls(new_info)
+    assert cands[0][0] == "官方" and len(cands) == 1 + len(updater.MIRRORS), cands
+    assert all(url.endswith("a.exe") for _name, url in cands), cands[1:]
+
+    with tempfile.TemporaryDirectory() as td:
+        target = Path(td) / "SteamPatchLibrary.exe"
+        calls: list = []
+        blob = b"MZ" + b"\0" * (2 * 1024 * 1024)   # 2MB 假安装包
+
+        def fake_fetch(url, part, info, proxies, progress, cancel):
+            calls.append(url)
+            if len(calls) < 3:
+                # 模拟官方与第一个镜像被重置
+                raise updater.UpdateError("ConnectionError: Connection reset by peer")
+            part.write_bytes(blob)
+            return len(blob)
+
+        logs: list = []
+        # 体积与假安装包对齐，且不带 sha256（走「无摘要」分支）
+        dl_info = updater.ReleaseInfo(
+            version="9.9.9", asset_url="https://example.com/a.exe", asset_size=len(blob),
+        )
+        with mock.patch.object(updater, "_fetch_into", side_effect=fake_fetch):
+            got_path = updater.download_asset(
+                dl_info, target, log=logs.append,
+            )
+        assert got_path == target and target.stat().st_size == len(blob)
+        assert len(calls) == 3, f"应在第 3 个源成功，实际换了 {len(calls)} 次"
+        assert any("换下一个源" in line for line in logs), logs
+
+        # 全部源都失败：抛错且不留下半截文件
+        with mock.patch.object(updater, "_fetch_into",
+                               side_effect=updater.UpdateError("HTTP 502")):
+            try:
+                updater.download_asset(dl_info, Path(td) / "x.exe")
+            except updater.UpdateError as exc:
+                assert "所有下载源都失败" in str(exc), exc
+            else:
+                raise AssertionError("全部源失败时应抛错")
+        assert not (Path(td) / "x.exe.part").exists(), "失败后不应留下 .part 文件"
+    print("更新下载：多源回退 / 断点续传接线 / 全失败清理 验证通过")
+
     print("补丁包归档目录:", window.downloads_root, "存在:", window.downloads_root.exists())
     assert window.downloads_root.exists(), "downloads/<APPID>/ 未创建"
     assert not (ROOT / "cache" / "downloads").exists(), "旧版 cache/downloads 未迁移"

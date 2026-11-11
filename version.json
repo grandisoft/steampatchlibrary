@@ -7,6 +7,6 @@
   "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.0",
   "asset_name": "SteamPatchLibrary.exe",
   "asset": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.0/SteamPatchLibrary.exe",
-  "size": 60643480,
-  "sha256": "f62b5863ca13733947abff8daacff0863cd3ef396169a75842d8d1ba1dd486fe"
+  "size": 60645304,
+  "sha256": "f449953c499d3c717db5f934ff26f9ed2cfc85f5dcc41380bd84c2fc3ab5617f"
 }

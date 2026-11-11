@@ -606,6 +606,7 @@ class SteamPatchWindow(QMainWindow):
             info, target, proxies=Settings.load(self.root).proxies(), parent=self
         )
         progress = UpdateProgressDialog(info, self)
+        worker.log.connect(self.log)
         worker.progress.connect(progress.set_progress)
         worker.done.connect(
             lambda ok_, msg, path: self._on_update_downloaded(ok_, msg, path, info, progress)

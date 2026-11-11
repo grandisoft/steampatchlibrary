@@ -224,61 +224,126 @@ def make_update_dir() -> Path:
     return path
 
 
-def download_asset(
+# 官方直链在部分网络下会被重置（github.com 通、release-assets.githubusercontent.com 不通），
+# 所以按「官方 → 加速镜像」的顺序换源，镜像拿到的是同一个文件，最后照样要过体积与 sha256 校验。
+MIRRORS: tuple[tuple[str, str], ...] = (
+    ("gh-proxy", "https://gh-proxy.com/"),
+    ("ghproxy", "https://ghproxy.net/"),
+    ("ghfast", "https://ghfast.top/"),
+)
+
+
+def candidate_urls(info: ReleaseInfo) -> list[tuple[str, str]]:
+    """[(来源名, 下载地址)]，官方优先，其后依次是镜像。"""
+    if not info.asset_url:
+        return []
+    out = [("官方", info.asset_url)]
+    for name, prefix in MIRRORS:
+        out.append((name, prefix + info.asset_url))
+    return out
+
+
+def _fetch_into(
+    url: str,
+    part: Path,
     info: ReleaseInfo,
-    target: Path,
-    proxies: dict | None = None,
-    progress: ProgressFn | None = None,
-    cancel: CancelFn | None = None,
-) -> Path:
-    """下载安装包到 target，边下边算 sha256，校验通过才落到最终文件名。"""
-    if not info.has_asset:
-        raise UpdateError("该版本没有可下载的安装包")
-    target = Path(target)
-    target.parent.mkdir(parents=True, exist_ok=True)
-    part = target.with_name(target.name + ".part")
-    digest = hashlib.sha256()
-    got = 0
+    proxies: dict | None,
+    progress: ProgressFn | None,
+    cancel: CancelFn | None,
+) -> int:
+    """从单个地址把内容写进 part（有半截文件就续传），返回文件当前大小。"""
+    start = part.stat().st_size if part.exists() else 0
+    if info.asset_size and start >= info.asset_size:
+        return start
+    headers = {"Range": f"bytes={start}-"} if start else None
     session = make_session(proxies)
     session.headers.pop("Accept", None)  # 这里要二进制，别带 application/json
     try:
-        with session.get(info.asset_url, stream=True, timeout=DOWNLOAD_TIMEOUT,
-                         allow_redirects=True) as resp:
-            resp.raise_for_status()
-            total = int(resp.headers.get("Content-Length") or info.asset_size or 0)
-            with open(part, "wb") as fh:
+        with session.get(url, stream=True, timeout=DOWNLOAD_TIMEOUT,
+                         allow_redirects=True, headers=headers) as resp:
+            if resp.status_code not in (200, 206):
+                raise UpdateError(f"HTTP {resp.status_code}")
+            if start and resp.status_code == 200:
+                start = 0        # 服务器不认 Range，只能从头重写
+            total = int(resp.headers.get("Content-Length") or 0) + start
+            if not total and info.asset_size:
+                total = info.asset_size
+            got = start
+            with open(part, "ab" if start else "wb") as fh:
                 for chunk in resp.iter_content(CHUNK):
                     if cancel and cancel():
                         raise UpdateError("已取消下载")
                     if not chunk:
                         continue
                     fh.write(chunk)
-                    digest.update(chunk)
                     got += len(chunk)
                     if progress:
                         progress(got, total)
+            return got
     except requests.RequestException as exc:
-        part.unlink(missing_ok=True)
-        raise UpdateError(f"下载失败：{type(exc).__name__}: {exc}") from exc
-    except BaseException:
-        part.unlink(missing_ok=True)
-        raise
+        raise UpdateError(f"{type(exc).__name__}: {exc}") from exc
+    finally:
+        session.close()
 
-    if info.asset_size and got != info.asset_size:
+
+def download_asset(
+    info: ReleaseInfo,
+    target: Path,
+    proxies: dict | None = None,
+    progress: ProgressFn | None = None,
+    cancel: CancelFn | None = None,
+    log: LogFn | None = None,
+) -> Path:
+    """下载安装包到 target：多源回退 + 断点续传，校验通过才落到最终文件名。"""
+    if not info.has_asset:
+        raise UpdateError("该版本没有可下载的安装包")
+    say = log or (lambda _m: None)
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    part.unlink(missing_ok=True)   # 令牌签名的重定向跨源不通用，先清干净
+
+    problems: list[str] = []
+    for label, url in candidate_urls(info):
+        try:
+            say(f"[更新] 从 {label} 下载 …")
+            got = _fetch_into(url, part, info, proxies, progress, cancel)
+            if info.asset_size and got < info.asset_size:
+                raise UpdateError(f"只拿到 {got}/{info.asset_size} 字节")
+            break
+        except UpdateError as exc:
+            if cancel and cancel():
+                part.unlink(missing_ok=True)
+                raise
+            problems.append(f"{label}：{exc}")
+            say(f"[更新] {label} 失败（{exc}），换下一个源 …")
+    else:
         part.unlink(missing_ok=True)
-        raise UpdateError(f"安装包体积不符：下载 {got} 字节，应为 {info.asset_size} 字节")
-    if got < 1024 * 1024:
+        reason = "；".join(problems) or "没有可用下载地址"
+        raise UpdateError(f"所有下载源都失败：{reason}")
+
+    size = part.stat().st_size if part.exists() else 0
+    if info.asset_size and size != info.asset_size:
+        part.unlink(missing_ok=True)
+        raise UpdateError(f"安装包体积不符：下载 {size} 字节，应为 {info.asset_size} 字节")
+    if size < 1024 * 1024:
         part.unlink(missing_ok=True)
         raise UpdateError("安装包体积异常（可能是错误页面），已丢弃")
+    digest = hashlib.sha256()
+    with open(part, "rb") as fh:
+        head = fh.read(2)
+        digest.update(head)
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
     actual = digest.hexdigest()
     if info.asset_sha256 and actual.lower() != info.asset_sha256.lower():
         part.unlink(missing_ok=True)
         raise UpdateError("安装包校验失败（SHA256 不一致），已丢弃")
-    with open(part, "rb") as fh:
-        if fh.read(2) != b"MZ":
-            part.unlink(missing_ok=True)
-            raise UpdateError("下载到的文件不是 Windows 可执行文件，已丢弃")
+    if head != b"MZ":
+        part.unlink(missing_ok=True)
+        raise UpdateError("下载到的文件不是 Windows 可执行文件，已丢弃")
     part.replace(target)
+    say(f"[更新] 安装包已就绪（{size / 1048576:.1f} MB）")
     return target
 
 

@@ -534,8 +534,9 @@ class UpdateCheckWorker(QThread):
 
 
 class UpdateDownloadWorker(QThread):
-    """下载新版本安装包，边下边报进度；取消就删掉半截文件。"""
+    """下载新版本安装包：多源回退 + 断点续传，边下边报进度；取消就删掉半截文件。"""
 
+    log = Signal(str)
     progress = Signal(int, int)
     done = Signal(bool, str, str)           # ok, 提示, 本地文件路径
 
@@ -563,6 +564,7 @@ class UpdateDownloadWorker(QThread):
             path = updater.download_asset(
                 self.info, self.target, self.proxies,
                 progress=self._emit_progress, cancel=self._cancel.is_set,
+                log=self.log.emit,
             )
         except updater.UpdateError as exc:
             self.done.emit(False, str(exc), "")

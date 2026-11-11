@@ -37,6 +37,7 @@
 - 启动后会查一次 Release 频道（`/releases/latest`）；失败时退到仓库根的 `version.json`，再退到 jsDelivr 上的同一份文件，全部不可达就安静跳过。
 - 远端版本大于当前版本才提示；对话框显示更新说明，并提供「打开发布页」「稍后提醒」「跳过此版本」「立即更新」。
 - 「立即更新」下载 Release 里的 `SteamPatchLibrary.exe`，核对体积、SHA256（资产带 `digest` 时）与 PE 文件头，全部通过才动手。
+- 下载源按 **官方直链 → 加速镜像**（`gh-proxy.com` / `ghproxy.net` / `ghfast.top`）依次回退，并支持断点续传：官方直链被墙或中途断开时自动接着下，任何一个源拿到的都是同一个文件，校验不过一律丢弃。
 - 替换由一个临时系统脚本完成：**等当前进程退出 → 覆盖 exe（带重试）→ 启动新版本 → 清理临时文件**。脚本按 UTF-8 BOM 写盘，安装路径含中文也不会乱码；失败时日志留在 `%TEMP%\SteamPatchLibrary-update-*\update.log`。
 - 只对**单文件 exe** 生效；源码运行与 `--onedir` 目录形态只提示去发布页手动下载。配置文件、`downloads/`、`backups/` 均不受影响。
 - 「跳过此版本」记在 `settings.json` 的 `skipped_version`，同一版本不再弹窗，出更高版本时照常提示。
