@@ -52,6 +52,8 @@ def _split_title_row(window: Any, sidebar: Any) -> bool:
     """
     from PySide6.QtWidgets import QHBoxLayout
 
+    if sidebar is None:
+        return False
     layout = sidebar.layout()
     if layout is None or layout.count() == 0:
         return False
