@@ -1,12 +1,12 @@
 {
-  "version": "1.1.1",
-  "tag": "v1.1.1",
-  "title": "v1.1.1",
+  "version": "1.1.2",
+  "tag": "v1.1.2",
+  "title": "v1.1.2",
   "date": "2026-11-11",
-  "notes": "## SteamPatchLibrary v1.1.1\n\n### 下载方式变了：主程序 + 配置打成 7z 完整包\n- `SteamPatchLibrary_v1.1.1.7z`（58,505,352 字节）：**主程序 + 全部 438 份游戏配置 + README** 一起打包，\n  7z 极限压缩（LZMA2:64m、fb=273、BCJ 过滤器、固实块），解压到任意目录即可运行，开箱就是完整补丁库，\n  不用等首次启动联网补配置。\n- 只发这一个包，不再单独挂裸 exe。\n\n### 自动更新支持 7z 包\n- 检查更新仍然三源回退（Release API → `version.json` → jsDelivr），发现新版本弹窗提示。\n- 确认后**直接下载 7z 完整包**（比单文件 exe 还小一点）：下载 → 校验体积 / SHA256 / 7z 文件头 →\n  就地解出主程序 → 再核一次 `MZ` 和体积 → 交给替换脚本 → 自动重启。整包用完即删。\n- **只取主程序**：配置不会被整包覆盖，仍由启动时的仓库同步按「只补缺、不覆盖」补齐。\n\n### 兼容\n- v1.1.0 及更早的客户端不认识 7z 包，请手动下载本页的 7z、解压覆盖一次；从 v1.1.1 起自动更新可以直接吃 7z 包。\n- 界面、配置数量、补丁条目与 v1.1.0 完全一致，本次只有「发布形式 + 更新器」的变化。\n\n### 校验值\n`sha256:6176880c8cd56fbe0900b2447de1b3bec95d8f134f85efecd6e9d230e719280b`\n（也写在 `version.json` 的 `package_sha256` 里）\n\n> 本程序不提供任何补丁文件，只按配置下载、解压、备份与安装。",
-  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.1",
-  "package_name": "SteamPatchLibrary_v1.1.1.7z",
-  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.1/SteamPatchLibrary_v1.1.1.7z",
-  "package_size": 58505352,
-  "package_sha256": "6176880c8cd56fbe0900b2447de1b3bec95d8f134f85efecd6e9d230e719280b"
+  "notes": "### SteamPatchLibrary v1.1.2\n\n本次 Release **只提供 Windows 平台**的完整安装包：\n\n- `SteamPatchLibrary-windows-x64-v1.1.2.7z`（60,262,862 字节 / 57.5 MB）\n  **主程序 + 全部 680 款游戏配置（918 条补丁）+ README**，7z 极限压缩\n  （LZMA2:64m、fb=273、BCJ 过滤器、固实块）。解压到任意目录即可运行，\n  开箱就是完整补丁库，不用等首次启动联网补配置。\n- 解压后的程序本体固定叫 `SteamPatchLibrary.exe`，不带平台与版本号；\n  自动更新按这个名字替换，快捷方式路径不会随版本变化。\n- Linux / SteamOS 产物（AppImage、tar.gz）**本次不随 Release 发布**，\n  需要请到仓库 Actions 的构建产物中获取。\n\n### 与 v1.1.1 相比\n\n- 补丁库扩充到 **680 款 / 918 条**（新增 moyu.moe 鲲 Galgame 补丁库收录，\n  以及 17 款 galpatch 汉化配置）；配置全部随包附带，你本地改过的文件不会被覆盖。\n- 版本号改由仓库根 `version.env` 统一提供，代码里不再硬编码；\n  配套 `tools/bump_version.py` 一键升版本。\n- 发布产物文件名统一带平台与版本（Windows 主程序 exe 例外），\n  打包 / 发布 / 更新脚本同步适配。\n- 自动更新支持新的 7z 资产名：下载 → 校验体积 / SHA256 / 文件头 →\n  就地解出主程序 → 再核一次 `MZ` 与体积 → 替换并自动重启，整包用完即删。\n- 随附的 SteamOS / Linux 版修掉了 1280×800 等分辨率下侧栏被挤爆、头图溢出的问题，\n  窗口尺寸改为按屏幕可用区域取比例（本次 Release 不含该产物）。\n\n### 升级方式\n\nv1.1.0 及更早的客户端不认识 7z 包，请手动下载本页的 7z 解压覆盖一次；\nv1.1.1 起客户端可以直接自动更新到本版本。\n\n### 校验值\n\n`sha256: b4bd19ef3a3e1fd9f5c7086513d8bb8935daf4326e44fbbc6ebb0a83abc01c82`\n（也写在 `version.json` 的 `package_sha256` 里）\n\n> 本程序不提供任何补丁文件，只按配置下载、解压、备份与安装。",
+  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.2",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.2.7z",
+  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.2/SteamPatchLibrary-windows-x64-v1.1.2.7z",
+  "package_size": 60262862,
+  "package_sha256": "b4bd19ef3a3e1fd9f5c7086513d8bb8935daf4326e44fbbc6ebb0a83abc01c82"
 }
