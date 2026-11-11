@@ -115,7 +115,7 @@ SteamOS 是只读文件系统，把仓库放在 `/home/deck/` 下即可正常建
 | 1 · 依赖安装 | `build_linux.sh` | `steamos/.venv` + `requirements.txt` |
 | 2 · 编译 | `build_steamos.py --package` | `dist/SteamPatchLibrary/SteamPatchLibrary`（Linux ELF）+ 配置库 + tar.gz |
 | 3 · 组装 AppDir | `packaging/build_appimage.sh` | ELF + `_internal/` + `AppRun` + .desktop + 图标；`config/`、`assets/` 作为只读种子放进 `usr/share/steampatchlibrary/` |
-| 4 · 打包 | `appimagetool`（首次自动下载） | `dist/SteamPatchLibrary-SteamOS-x86_64.AppImage` |
+| 4 · 打包 | `appimagetool` + 静态 runtime（首次自动下载） | `dist/SteamPatchLibrary-SteamOS-x86_64.AppImage` |
 | 5 · 安装 | `install_appimage.sh` | `~/Applications/SteamPatchLibrary.AppImage` + `~/.local/share/applications/SteamPatchLibrary.desktop` + 图标 |
 
 `packaging/build_appimage.sh` 也能单独运行：发现 ELF 不存在就**自动调用编译链**，
@@ -137,7 +137,13 @@ CI 用 `APPIMAGE_EXTRACT_AND_RUN=1` 兼容没有 `/dev/fuse` 的容器，并把 
 
 AppImage 运行时 `APPDIR`/`APPIMAGE` 环境变量会被设置，因此 `deps.py` 识别为沙箱：
 不改动宿主系统，7-Zip 缺了只下载静态版到 `~/.local/bin`；Linux 画像也会标记 `packaging=appimage`。
-若系统缺少 FUSE，用 `./SteamPatchLibrary.AppImage --appimage-extract-and-run` 运行。
+
+打包时通过 `--runtime-file` 使用 **type2-runtime 的静态 runtime**，而不是 appimagetool 的默认
+runtime —— 后者动态链接 `libfuse2`，而 SteamOS 3 默认没装这个库，双击会直接报错退出。
+静态 runtime 把 FUSE 客户端静态编进去，Deck 上 `chmod +x` 后双击即可运行，无需装任何系统包。
+若运行环境连 `/dev/fuse` 设备都没有（部分容器/精简系统），用
+`./SteamPatchLibrary-SteamOS-x86_64.AppImage --appimage-extract-and-run` 解包运行。
+自检可用 `./xxx.AppImage --appimage-offset` 确认挂载点偏移是否正常。
 
 ## 产物
 

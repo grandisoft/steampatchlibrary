@@ -55,10 +55,12 @@ bash "$HERE/packaging/build_appimage.sh" ${BUILD_ARGS[@]+"${BUILD_ARGS[@]}"}
 
 echo
 echo "==> 构建产物"
-[ -x "$ELF" ] && echo "  Linux 可执行程序 (ELF)：$ELF"
-[ -f "$OUT" ] && echo "  单文件 AppImage：        $OUT"
-[ -f "$DIST/SteamPatchLibrary_SteamOS_x86_64.tar.gz" ] && \
+# 注意：不能写成 `[ -x X ] && echo`，set -e 下条件为假会让整个脚本退出
+if [ -x "$ELF" ]; then echo "  Linux 可执行程序 (ELF)：$ELF"; fi
+if [ -f "$OUT" ]; then echo "  单文件 AppImage：        $OUT"; fi
+if [ -f "$DIST/SteamPatchLibrary_SteamOS_x86_64.tar.gz" ]; then
     echo "  目录版发布包：           $DIST/SteamPatchLibrary_SteamOS_x86_64.tar.gz"
+fi
 
 # ---------------------------------------------------------------------- 安装
 if [ "$DO_INSTALL" -eq 1 ]; then
@@ -103,7 +105,8 @@ echo " 直接运行：$OUT"
 echo " 用户数据：$DATA_DIR（config / downloads / cache / backups 都在这里，可写）"
 echo
 echo " Steam Deck 游戏模式：在桌面模式把 AppImage 作为「非 Steam 游戏」加入 Steam；"
-echo " 若提示 FUSE 相关错误，改用：$OUT --appimage-extract-and-run"
+echo " AppImage 已内置静态 runtime，SteamOS 无需装 libfuse2 即可双击运行。"
+echo " 只有在完全没有 /dev/fuse 的环境才需要：$OUT --appimage-extract-and-run"
 echo " 重装配置库：删除 $DATA_DIR/config 后再次启动，会从 AppImage 内重新播种。"
 echo
 echo " 只想要原生 ELF（不打 AppImage）：bash steamos/build_linux.sh --package"
