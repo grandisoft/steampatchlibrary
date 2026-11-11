@@ -1,0 +1,94 @@
+# SteamPatchLibrary · 补丁库
+
+> by Grandisoft
+
+一个 Windows 桌面工具：按 **APPID** 读取独立配置目录里的补丁地址，自动下载、解压、备份并安装到 Steam 游戏目录。界面仿 Steam 客户端深色风格，左侧游戏列表、右侧头图与安装区。
+
+![界面预览](assets/preview_all_modes.png)
+
+## 功能
+
+- **游戏库列表**：按 APPID 扫描 `config/`，异步抓取头图（本地 → Steam → SteamDB → 第三方有序回退），滚动可视区优先加载。
+- **补丁卡片**：显示类型、分类、版本、说明、状态；官方认证 / 厂商认证徽标，海外源自动标「可能需要代理网络」。
+- **安装流程**：下载 → 校验 → 解压 → 备份原文件 → 写入游戏目录；失败可回滚。安装前自动备份到 `backups/<appid>/<patch_id>/<时间戳>/`。
+- **手动下载源**：百度网盘、Google Drive、MEGA、金山文档、论坛帖子页等非直链来源，一键「复制链接 + 打开资源页」，下载后通过「选择文件并安装」归档到 `downloads/<APPID>/` 再走统一安装队列。
+- **脚本安装型包**：只把压缩包解到指定子目录，并在日志与完成提示里写明需要用户手动运行的 `install.cmd` / 安装器。
+- **内容模式三档**：`一般向` / `全部` / `R18 Only`，按游戏级 `r18` 标记整款隐藏，补丁级 `category` 只影响徽标与筛选。
+- **界面简繁切换**：内置字表的本地转换（零依赖、零联网），切换即时生效。
+- **本地添加向导**：选补丁文件 + 自动识别 APPID / 游戏名 / 头图，生成或追加配置文件。
+
+## 快速开始
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
+
+打包单文件 exe：
+
+```bash
+python build.py            # 产出 dist/SteamPatchLibrary.exe
+python build.py --onedir   # 目录形式，启动更快
+```
+
+`config/` 与 exe 同级，是**用户数据**，位于打包产物之外，可直接编辑。
+
+## 配置格式
+
+`config/<APPID>.json`，文件名即 APPID；以 `_` 开头的文件会被跳过（模板用）。完整示例见 [`config/_template.json`](config/_template.json)。
+
+```json
+{
+  "appid": "367520",
+  "name": "游戏名",
+  "header": "",
+  "installDir": "",
+  "r18": false,
+  "notes": "",
+  "patches": [
+    {
+      "id": "language-pack",
+      "name": "简体中文语言包",
+      "type": "archive",
+      "category": "language",
+      "url": "https://example.com/patch.zip",
+      "localFile": "",
+      "target": "",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": true
+    }
+  ]
+}
+```
+
+| 字段 | 说明 |
+| --- | --- |
+| `type` | `archive` 自动解压直装；`installer` 下载后由用户执行安装向导 |
+| `category` | `language` / `r18` / `other`，仅影响徽标与筛选 |
+| `url` / `localFile` | 网络地址与本地文件至少一个；「复用」勾选时优先本地、其次已下载副本 |
+| `target` | 解压到游戏目录下的独立子文件夹，避免污染根目录 |
+| `stripRoot` | 压缩包只含一层根目录时自动剥掉 |
+| `backup` | 安装前备份被覆盖的文件，支持回滚 |
+| `sha256` | 可选校验值 |
+| `needsProxy` | 强制提示「可能需要代理网络」 |
+| `postNote` | 安装后提示用户手动执行的下一步 |
+| 游戏级 `r18` | 游戏本体为成人内容，一般向档下整款隐藏 |
+
+## 目录结构
+
+```
+src/            核心逻辑（download/install/备份回滚/头图/配置解析）
+src/ui/         PySide6 界面（主窗口、卡片、对话框、简繁 i18n）
+tools/          冒烟测试、端到端测试、打包核验与各来源的收录脚本
+config/         用户配置目录（不入库，仅保留模板）
+assets/         图标、7z 二进制、界面截图
+sign.py         打包后代码签名（可选）
+```
+
+## 说明与免责
+
+- 本程序**不内置任何补丁下载地址**，示例配置一律使用 `example.com` 占位；补丁内容与来源完全由使用者自己填写的配置决定。
+- 请自行确认所使用补丁的合法性与授权范围，尊重游戏厂商与汉化作者的版权。
+- 含成人内容的条目仅面向成年用户，请遵守所在地法律法规。
+- 仓库中的 `config/` 只保留模板，不包含任何真实游戏的补丁地址。
