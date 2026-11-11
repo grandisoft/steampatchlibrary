@@ -1,0 +1,940 @@
+"""离屏冒烟测试：启动窗口、加载配置、渲染截图，用于验证 UI 不崩溃。
+
+运行： QT_QPA_PLATFORM=offscreen python tools/smoke_test.py
+"""
+from __future__ import annotations
+
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+from unittest import mock
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from PySide6.QtGui import QFontDatabase  # noqa: E402
+from PySide6.QtWidgets import QApplication, QLabel  # noqa: E402
+
+from src.settings import MODE_ALL, MODE_GENERAL, Settings  # noqa: E402
+from src.ui.main_window import SteamPatchWindow  # noqa: E402
+
+
+def load_fonts() -> None:
+    """offscreen 平台不带系统字体库，手工挂载以便截图能显示中文。"""
+    fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+    for name in ("segoeui.ttf", "msyh.ttc", "msyhbd.ttc"):
+        path = fonts / name
+        if path.exists():
+            QFontDatabase.addApplicationFont(str(path))
+
+
+def main() -> int:
+    app = QApplication(sys.argv)
+    load_fonts()
+    # 冒烟测试只跑来源链里的「本地」级，不发网络请求；远程回退由下方 mock 断言覆盖
+    from src.ui import main_window as mw_module  # noqa: E402
+    from src.ui.workers import HeaderLoader as RealHeaderLoader  # noqa: E402
+
+    class LocalOnlyHeaderLoader(RealHeaderLoader):
+        """冒烟里保持一次性批量加载本地头图，不启动常驻懒加载线程。"""
+
+        def __init__(self, items, parent=None, proxies=None, **_kwargs):
+            local_only = [
+                (key, [c for c in plan if c.path is not None], dest)
+                for key, plan, dest in items
+            ]
+            # 故意不转发 persistent，窗口截图仍按旧的一次性流程渲染
+            super().__init__(local_only, parent, proxies)
+
+    # 窗口启动会按 settings.json 进入某一档，先留档原始字节，测试结束原样还原
+    settings_path = ROOT / "settings.json"
+    original_settings = settings_path.read_bytes() if settings_path.exists() else None
+    # 固定从简体启动：上一轮若停在繁体，下面的文案断言会认不出按钮
+    _boot = Settings.load(ROOT)
+    _boot.language = "zh-Hans"
+    _boot.save(ROOT)
+
+    with mock.patch.object(mw_module, "HeaderLoader", LocalOnlyHeaderLoader):
+        window = SteamPatchWindow(ROOT)
+    window.resize(1200, 780)
+    window.show()
+
+    deadline = time.monotonic() + 6.0
+    while time.monotonic() < deadline:
+        app.processEvents()
+        time.sleep(0.02)
+
+    print("游戏数量:", len(window.games))
+    print("选中 APPID:", window.current_appid)
+    print("补丁卡片:", len(window.cards))
+    for card in window.cards.values():
+        button = card.install_button
+        pos = button.mapToGlobal(button.rect().topLeft())
+        print(f"安装按钮 [{card.patch.id}] 全局位置 x={pos.x()} y={pos.y()}，可见={button.isVisible()}")
+        assert pos.x() + button.width() <= window.width(), "安装按钮被挤出窗口右侧"
+        assert button.isVisible(), "安装按钮不可见"
+    print("Steam:", window.steam_info.message)
+    print("配置目录文件:", [p.name for p in (ROOT / "config").glob("*.json")])
+    print("日志:")
+    print(window.log_view.toPlainText())
+
+    out = ROOT / "assets" / "preview.png"
+    window.grab().save(str(out), "PNG")
+    print("截图:", out, out.stat().st_size, "bytes")
+
+    from PySide6.QtWidgets import QPushButton, QWidget
+    topbar = window.findChild(QWidget, "topbar")
+    # 简繁开关的两个小按钮不算顶栏主按钮
+    top_texts = [
+        b.text() for b in topbar.findChildren(QPushButton)
+        if b.objectName() not in ("langHans", "langHant")
+    ]
+    print("顶栏按钮:", top_texts)
+    assert top_texts == ["设置", "关于"], f"顶栏应只保留设置/关于，实际 {top_texts}"
+
+    # 简繁开关：点「繁」→ 全库文案转繁体；点「简」→ 复原。跑完把 settings.json 还原，
+    # 免得冒烟污染用户的实际设置。
+    from src.ui.i18n import LANG_HANS, LANG_HANT
+    saved_settings = Settings.load(window.root)
+    lang_switch = topbar.findChild(QWidget, "langSwitch")
+    assert lang_switch is not None, "顶栏缺少简繁开关"
+    settings_btn = [b for b in topbar.findChildren(QPushButton) if b.text() == "设置"][0]
+
+    window.lang_switch.btn_hant.click()
+    print("切繁后顶栏:", [b.text() for b in topbar.findChildren(QPushButton)])
+    assert lang_switch.current_language() == LANG_HANT, "开关状态未切到繁体"
+    assert settings_btn.text() == "設置", f"繁体下按钮文案未转换：{settings_btn.text()}"
+    window.log("简繁切换自检")
+    assert "簡繁切換自檢" in window.log_view.toPlainText(), "日志区未跟随切换"
+
+    window.lang_switch.btn_hans.click()
+    assert settings_btn.text() == "设置", f"切回简体后文案未复原：{settings_btn.text()}"
+    assert "简繁切换自检" in window.log_view.toPlainText(), "日志区未切回简体"
+    saved_settings.save(window.root)
+
+    # 原先挤在顶栏的入口应全部收进设置的「工具与目录」
+    from src.ui.settings_dialog import SettingsDialog  # noqa: E402
+    settings_dlg = SettingsDialog(window.root, window, tools={})
+    tool_texts = [b.text() for b in settings_dlg.tool_buttons.values()]
+    print("设置里的工具:", tool_texts)
+    assert set(settings_dlg.tool_buttons) == {
+        "help", "add_local", "open_config", "open_downloads", "reload"
+    }, f"设置工具入口缺失：{sorted(settings_dlg.tool_buttons)}"
+    assert not any(t in top_texts for t in tool_texts), "工具按钮不应再出现在顶栏"
+    settings_dlg_tools = set(settings_dlg.tool_buttons)
+    settings_dlg.deleteLater()
+    print("补丁包归档目录:", window.downloads_root, "存在:", window.downloads_root.exists())
+    assert window.downloads_root.exists(), "downloads/<APPID>/ 未创建"
+    assert not (ROOT / "cache" / "downloads").exists(), "旧版 cache/downloads 未迁移"
+
+    # 找一个含 localFile 的补丁做本地文件渲染校验（占位示例配置已删除）
+    local_card = next((c for c in window.cards.values() if c.patch.has_local), None)
+    if local_card is None:
+        # 436670 是一般向游戏；只要上次运行不在一般向档，先切回一般向档
+        if window._content_mode != MODE_GENERAL:
+            window.mode_switch.btn_all.click()
+            app.processEvents()
+        window.select_game("436670")
+        app.processEvents()
+        local_card = window.cards.get("ed63-chs")
+    print("本地文件示例:", local_card.patch.source_label if local_card else "缺失")
+    assert local_card is not None and local_card.patch.has_local, "localFile 示例未加载"
+
+    # ---- 认证徽标：绿底=官方认证 / 蓝底=厂商认证 ----
+    from collections import Counter  # noqa: E402
+    from src.models import CERT_OFFICIAL, CERT_VENDOR  # noqa: E402
+    from src.ui.widgets import make_cert_badge  # noqa: E402
+
+    all_patches = [p for g in window.games for p in g.patches]
+    kinds = Counter(p.cert_kind for p in all_patches)
+    vendors = Counter(p.vendor_name for p in all_patches if p.cert_kind == CERT_VENDOR)
+    assert kinds[CERT_OFFICIAL] > 0 and kinds[CERT_VENDOR] > 0, "两种认证档位都应存在"
+    assert set(vendors) >= {"akaeroCore", "Kagura Games"}, f"厂商来源缺失: {vendors}"
+    print(f"认证分布：官方认证(绿) {kinds[CERT_OFFICIAL]} 个，"
+          f"厂商认证(蓝) {kinds[CERT_VENDOR]} 个，无标识 {kinds['']} 个；"
+          f"厂商：{dict(vendors)}")
+
+    def badge_base_color(kind: str):
+        img = make_cert_badge(kind=kind).pixmap().toImage()
+        return img.pixelColor(img.width() // 2, img.height() // 8)
+
+    green = badge_base_color(CERT_OFFICIAL)
+    blue = badge_base_color(CERT_VENDOR)
+    assert green.green() > green.red() and green.green() > green.blue(), "官方认证应为绿底"
+    assert blue.blue() > blue.red() and blue.blue() > blue.green(), "厂商认证应为蓝底"
+    print(f"徽标配色：官方 {green.name()}，厂商 {blue.name()}（均为白勾）")
+
+    # ---- 游戏库内容模式开关（绿=一般向 / 黄=全部 / 红=R18 Only）----
+    from src.models import PatchCategory  # noqa: E402
+
+    switch = window.mode_switch
+    r18_only = [g for g in window.games if g.is_r18_game]
+    general = [g for g in window.games if not g.is_r18_game]
+
+    def visible_count() -> int:
+        return sum(1 for item in window.items.values() if not item.isHidden())
+
+    assert [switch.btn_all.text(), switch.btn_every.text(), switch.btn_r18.text()] \
+        == ["一般向", "全部", "R18 Only"], \
+        "内容模式开关应按「一般向 / 全部 / R18 Only」顺序排列"
+    assert switch.btn_every.objectName() == "modeEvery", "黄色「全部」档应套用 modeEvery 样式"
+    for mode_btn in (switch.btn_all, switch.btn_every, switch.btn_r18):
+        assert mode_btn.width() >= mode_btn.fontMetrics().horizontalAdvance(mode_btn.text()), \
+            f"开关按钮宽度不足以显示「{mode_btn.text()}」"
+        assert mode_btn.isVisible(), f"「{mode_btn.text()}」按钮在侧栏里被挤出"
+
+    # 从固定起点开始：一般向档
+    if switch.current_mode() != MODE_GENERAL:
+        switch.btn_all.click()
+        app.processEvents()
+    assert not window._r18_mode, "默认应处于一般向档（绿色）"
+    assert visible_count() == len(general), "一般向档应只显示一般向游戏"
+    assert window.cat_filter.findData("r18") < 0, "一般向档的分类下拉仍含「R18 包」"
+    print(f"一般向档：显示 {visible_count()} / {len(window.games)} 款，隐藏 {len(r18_only)} 款 R18 游戏")
+
+    # 游戏级 R18 标记：纯汉化包（1177380）仍归 language，但整款在一般向档隐藏；
+    # 与之不同，King Exit 的 king_exit_cn_patch 经用户确认属 R18 补丁，归 r18（见下方断言）
+    adult = next(g for g in window.games if g.appid == "1177380")
+    assert adult.r18 is True and adult.is_r18_game, "1177380 未识别为 R18 游戏"
+    assert all(p.category is PatchCategory.LANGUAGE for p in adult.patches), \
+        "R18 游戏的汉化补丁应保持 language 分类"
+    assert window.items["1177380"].isHidden(), "一般向档未隐藏 1177380"
+    assert not window._game_allowed(adult), "一般向档不应允许展示 R18 游戏"
+    assert window.items["2696050"].isHidden(), "一般向档未隐藏 072 Project R18 游戏"
+    print("1177380：游戏级 R18 标记生效，汉化补丁分类保持 language")
+
+    # 切到红色 R18 Only 档：只显示 R18 游戏，一般向游戏整款隐藏
+    switch.btn_r18.click()
+    app.processEvents()
+    assert switch.is_r18() and window._r18_mode, "R18 Only 档切换失败"
+    assert visible_count() == len(r18_only), "R18 Only 档应只显示 R18 游戏"
+    assert window.cat_filter.findData("r18") >= 0, "R18 Only 档的分类下拉缺少「R18 包」"
+    assert Settings.load(ROOT).r18_mode is True, "R18 Only 档未持久化到 settings.json"
+    for aid in ("638970", "2552430", "436670"):
+        assert window.items[aid].isHidden(), f"R18 Only 档未隐藏一般向游戏 {aid}"
+        assert not window._game_allowed(next(g for g in window.games if g.appid == aid)), \
+            f"R18 Only 档不应允许展示一般向游戏 {aid}"
+    print(f"R18 Only 档：显示 {visible_count()} / {len(window.games)} 款，"
+          f"隐藏 {len(general)} 款一般向游戏")
+    if r18_only:
+        window.select_game(r18_only[0].appid)
+        app.processEvents()
+        assert all(not c.isHidden() for c in window.cards.values()), \
+            "R18 Only 档下 R18 游戏的补丁卡片应全部可见"
+    # R18 Only 档下 R18 游戏可正常打开，且其汉化补丁分类不被改写、仍可安装
+    window.select_game("1177380")
+    app.processEvents()
+    assert window.current_appid == "1177380", "R18 Only 档应能打开 R18 游戏 1177380"
+    assert not window.items["1177380"].isHidden(), "R18 Only 档未显示 1177380"
+    assert all(not c.isHidden() for c in window.cards.values()), \
+        "R18 Only 档下 1177380 的 language 汉化补丁也应可见"
+    assert window._current_enabled(), "R18 Only 档下 1177380 应有可安装补丁"
+
+    # 072 Project 官网补丁：非直链手动下载 + 蓝勾厂商认证 + 保留 data 目录
+    from src.netdisk import PROVIDERS  # noqa: E402
+    assert PROVIDERS["072project.com"]["name"] == "072 Project 官网", "官网来源应能被识别"
+    # 所有来源统一用默认浏览器打开资源页面，不再拉起网盘客户端（见下方 handle_netdisk 测试）
+    window.select_game("2696050")
+    app.processEvents()
+    card072 = next(iter(window.cards.values()))
+    p072 = card072.patch
+    assert p072.is_netdisk and p072.source_label == "072 Project 官网"
+    assert p072.cert_kind == CERT_VENDOR and p072.vendor_name == "072 Project"
+    assert p072.strip_root is False, "data 文件夹不能被剥离"
+    assert card072.netdisk_button.text() == "复制链接并打开下载页"
+    assert p072.local_file == "", "手动下载源不应再预填 localFile"
+    assert card072.install_button.isEnabled(), "手动下载源按钮应始终可用（文件点按钮再选）"
+    assert card072.install_button.text() == "选择文件并安装"
+    badge072 = card072.findChild(QLabel, "certBadge")
+    assert badge072 is not None and badge072.property("certKind") == CERT_VENDOR
+    window.grab().save(str(ROOT / "assets" / "preview_072project.png"), "PNG")
+    print("072 Project：官网手动下载源 + 蓝勾厂商认证 + 保留 data 目录")
+
+    # 选中一个 Kagura Games 补丁，确认卡片上是蓝底白勾的「厂商认证」
+    window.select_game("1011940")
+    app.processEvents()
+    vendor_badge = next(iter(window.cards.values())).findChild(QLabel, "certBadge")
+    assert vendor_badge is not None, "厂商补丁缺少认证徽标"
+    assert vendor_badge.property("certKind") == CERT_VENDOR, "厂商补丁应显示蓝勾"
+    assert "厂商认证" in vendor_badge.toolTip(), "厂商徽标未标明认证类型"
+    window.grab().save(str(ROOT / "assets" / "preview_r18.png"), "PNG")
+    print(f"R18 Only 档：显示 {visible_count()} / {len(window.games)} 款，蓝勾截图已保存")
+
+    # 切回绿色一般向档
+    switch.btn_all.click()
+    app.processEvents()
+    assert not switch.is_r18() and not window._r18_mode, "切回一般向档失败"
+    assert visible_count() == len(general), "切回一般向档未恢复互斥过滤"
+    assert window.cat_filter.findData("r18") < 0, "切回一般向档后分类下拉仍含 R18 包"
+    assert Settings.load(ROOT).r18_mode is False, "一般向档未持久化到 settings.json"
+    assert all(
+        c.isHidden() or c.patch.category is not PatchCategory.R18
+        for c in window.cards.values()
+    ), "一般向档仍显示 R18 补丁卡片"
+    assert not window._game_allowed(adult), "切回一般向档后 R18 游戏仍被允许"
+    before = window.current_appid
+    window.select_game("1177380")
+    assert window.current_appid == before, "一般向档不应能选中被隐藏的 R18 游戏"
+    print("一般向 ↔ R18 Only 往返切换、互斥过滤与持久化验证通过")
+
+    # ---- 黄色「全部」档：整库 + 全部分类补丁都不过滤 ----
+    switch.btn_every.click()
+    app.processEvents()
+    assert switch.current_mode() == MODE_ALL and switch.is_every() and not window._r18_mode, \
+        "全部档切换失败"
+    assert switch.btn_every.isChecked() and not switch.btn_all.isChecked() \
+        and not switch.btn_r18.isChecked(), "三档开关应同时只选中一个"
+    assert visible_count() == len(window.games), "全部档应显示全部游戏"
+    assert window.cat_filter.findData("r18") >= 0, "全部档的分类下拉应含「R18 包」"
+    st_all = Settings.load(ROOT)
+    assert st_all.content_mode == MODE_ALL and st_all.r18_mode is False, \
+        "全部档未持久化到 settings.json"
+    for aid in ("1177380", "2696050", "638970", "436670"):
+        assert not window.items[aid].isHidden(), f"全部档未显示 {aid}"
+    assert window._game_allowed(adult), "全部档应允许展示 R18 游戏"
+    assert window._show_r18_patches, "全部档应放行 R18 分类补丁"
+    window.select_game("712840")
+    app.processEvents()
+    assert window.current_appid == "712840", "全部档应能打开 R18 游戏"
+    assert all(not c.isHidden() for c in window.cards.values()), \
+        "全部档下补丁卡片应全部可见"
+    assert any(c.patch.category is PatchCategory.R18 and not c.isHidden()
+               for c in window.cards.values()), "全部档应显示 R18 分类补丁"
+    window.grab().save(str(ROOT / "assets" / "preview_all_modes.png"), "PNG")
+    print(f"全部档：显示 {visible_count()} / {len(window.games)} 款，"
+          "R18 分类补丁可见，黄色档截图已保存")
+
+    # 回到固定起点，保证后面的断言仍在一般向档
+    switch.btn_all.click()
+    app.processEvents()
+    assert switch.current_mode() == MODE_GENERAL and visible_count() == len(general), \
+        "从全部档切回一般向档失败"
+    assert Settings.load(ROOT).content_mode == MODE_GENERAL, "切回一般向档未持久化"
+
+    # 其乐 Keylol 转载帖（一般向游戏）：手动下载源 + 脚本安装型
+    assert PROVIDERS["keylol.com"]["name"] == "其乐 Keylol", "其乐来源应能被识别"
+    window.select_game("2552430")
+    app.processEvents()
+    card_kh = next(iter(window.cards.values()))
+    p_kh = card_kh.patch
+    assert p_kh.is_netdisk and p_kh.source_label == "其乐 Keylol"
+    assert p_kh.type.value == "archive" and p_kh.category is PatchCategory.LANGUAGE
+    assert p_kh.target == "KH2FM_CHS_Installer" and p_kh.strip_root is False, \
+        "安装包应解压到独立子目录并保留顶层结构"
+    assert p_kh.post_note and "Windows安装.exe" in p_kh.post_note, "应提示手动运行安装器"
+    assert not p_kh.is_certified and not p_kh.proxy_recommended
+    assert card_kh.netdisk_button.text() == "复制链接并打开下载页"
+    assert card_kh.install_button.text() == "选择文件并安装"
+    print("其乐 Keylol：转载帖手动下载源 + 四合一安装包解压到独立子目录 + 提示手动运行安装器")
+
+    # 如龙0：百度网盘手动下载源（含提取码），第三方无认证徽标
+    from src import netdisk as nd_yakuza  # noqa: E402
+    from src.models import PatchType  # noqa: E402
+    assert nd_yakuza.classify_url(
+        "https://pan.baidu.com/s/1Q-fg2QHFQ95PU5TqVRdH3A?pwd=t4w8"
+    ) == ("netdisk", "pan.baidu.com")
+    window.select_game("638970")
+    app.processEvents()
+    assert not window.items["638970"].isHidden(), "如龙0 汉化补丁应在一般向档可见"
+    card_yakuza = next(iter(window.cards.values()))
+    p_yakuza = card_yakuza.patch
+    assert p_yakuza.is_netdisk and p_yakuza.source_label == "百度网盘"
+    assert "pwd=t4w8" in p_yakuza.url and p_yakuza.local_file == ""
+    assert p_yakuza.category is PatchCategory.LANGUAGE and p_yakuza.type is PatchType.INSTALLER, \
+        "如龙0 应以 3DM 安装器（installer 类型）为准"
+    assert p_yakuza.cert_kind == "" and card_yakuza.findChild(QLabel, "certBadge") is None, \
+        "如龙0 是第三方补丁，不应显示认证徽标"
+    assert p_yakuza.alt_urls == [] and len(p_yakuza.all_urls) == 1, \
+        "只需单一百度网盘来源，不登记其它备用下载地址"
+    assert card_yakuza.netdisk_button.text() == "复制链接并打开下载页"
+    assert card_yakuza.install_button.text() == "选择文件并安装"
+    assert card_yakuza.install_button.isEnabled(), "手动下载源按钮应始终可用"
+    game_yakuza = next(g for g in window.games if g.appid == "638970")
+    assert "t4w8" in game_yakuza.notes and "只需下载 3DM 汉化安装器" in game_yakuza.notes, \
+        "配置说明应写清提取码与只需下载 3DM 安装器"
+    window.grab().save(str(ROOT / "assets" / "preview_yakuza0_638970.png"), "PNG")
+    print("如龙0：百度网盘手动下载源 + 提取码 + 无认证徽标验证通过")
+
+    # 选中一个 wknet1988 补丁，确认仍是绿底白勾的「官方认证」
+    window.select_game("1414250")
+    app.processEvents()
+    official_badge = next(iter(window.cards.values())).findChild(QLabel, "certBadge")
+    assert official_badge is not None, "官方补丁缺少认证徽标"
+    assert official_badge.property("certKind") == CERT_OFFICIAL, "官方补丁应显示绿勾"
+    print("卡片实测：官方认证绿勾 / 厂商认证蓝勾均正确")
+
+    # ---- 头图来源链：本地 → Steam → SteamDB → 其他第三方 ----
+    from src import header_sources as hs  # noqa: E402
+    from src.downloader import adopt_local_image, fetch_image  # noqa: E402
+    from src.ui import workers  # noqa: E402
+
+    assert hs.classify_url("https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg") == hs.LEVEL_STEAM
+    assert hs.classify_url("https://shared.fastly.steamstatic.com/store_item_assets/a.jpg") == hs.LEVEL_STEAMDB
+    assert hs.classify_url("https://example.com/a.jpg") == hs.LEVEL_THIRD
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        cache, cfg = tmp / "cache", tmp / "config"
+        (cache / "headers").mkdir(parents=True)
+        (cfg / "headers").mkdir(parents=True)
+        own = cfg / "headers" / "730.png"
+        own.write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 600)
+
+        plan = hs.header_plan("730", "", cache_root=cache, config_root=cfg, root=tmp)
+        assert plan[0].level == hs.LEVEL_LOCAL and plan[0].path == own, "本地头图应排第一"
+        rank = {hs.LEVEL_STEAM: 1, hs.LEVEL_STEAMDB: 2, hs.LEVEL_THIRD: 3}
+        remote_levels = [c.level for c in plan if c.path is None]
+        assert remote_levels == sorted(remote_levels, key=rank.get), "远程来源级别顺序不对"
+        assert set(remote_levels) == set(rank), "应包含 Steam / SteamDB / 其他第三方三级"
+        urls = [c.url for c in plan if c.url]
+        assert len(set(urls)) == len(urls), "候选 URL 未去重"
+
+        custom_url = "https://example.com/my.jpg"
+        with_custom = hs.remote_candidates("730", custom_url)
+        idx = next(i for i, c in enumerate(with_custom) if c.url == custom_url)
+        assert idx == min(i for i, c in enumerate(with_custom) if c.level == hs.LEVEL_THIRD), \
+            "自定义第三方 URL 应排在该级最前"
+        steam_custom = hs.remote_candidates(
+            "730", "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header_schinese.jpg"
+        )
+        assert steam_custom[0].level == hs.LEVEL_STEAM and steam_custom[0].url.endswith("header_schinese.jpg")
+
+        # 本地文件被采纳为缓存；有效缓存直接命中，不再联网
+        dest = cache / "headers" / "730.jpg"
+        assert adopt_local_image(own, dest) == dest
+        assert dest.read_bytes().startswith(b"\x89PNG")
+        assert fetch_image("https://example.com/never.jpg", dest) == dest
+
+        # 网页 / 错误页不会污染缓存；真图片才写入
+        bad = tmp / "bad.jpg"
+        html = mock.Mock(headers={"Content-Type": "text/html"}, content=b"<html>" + b"x" * 2000)
+        html.raise_for_status.return_value = None
+        with mock.patch("src.downloader.requests.get", return_value=html):
+            assert fetch_image("https://example.com/a.jpg", bad) is None
+            assert not bad.exists(), "HTML 不应写入头图缓存"
+        jpg = b"\xff\xd8\xff" + b"0" * 1000
+        ok_resp = mock.Mock(headers={"Content-Type": "image/jpeg"}, content=jpg)
+        ok_resp.raise_for_status.return_value = None
+        with mock.patch("src.downloader.requests.get", return_value=ok_resp):
+            assert fetch_image("https://example.com/a.jpg", bad) == bad
+        assert bad.read_bytes() == jpg
+
+        # 后台线程：Steam 三级失败后回退到 SteamDB，命中即停止
+        calls: list[str] = []
+        loader_dest = tmp / "loader.jpg"
+
+        def fake_fetch(url, dest_path, **_kw):
+            calls.append(url)
+            if "fastly" in url:
+                Path(dest_path).write_bytes(jpg)
+                return Path(dest_path)
+            return None
+
+        with mock.patch.object(workers, "fetch_image", side_effect=fake_fetch):
+            loader = workers.HeaderLoader([("730", hs.remote_candidates("730"), loader_dest)])
+            got = []
+            loader.loaded.connect(lambda a, p, s: got.append((a, p, s)))
+            loader.run()
+        assert len(got) == 1 and got[0][2] == hs.LEVEL_STEAMDB, "应在 SteamDB 级命中"
+        assert len(calls) == 4 and "fastly" in calls[-1], "应按顺序回退且命中后停止"
+
+        # 本地缓存存在时完全不联网
+        with mock.patch.object(workers, "fetch_image") as no_net:
+            loader2 = workers.HeaderLoader([("730", hs.header_plan(
+                "730", "", cache_root=cache, config_root=cfg, root=tmp), tmp / "loader2.jpg")])
+            got2 = []
+            loader2.loaded.connect(lambda a, p, s: got2.append((a, p, s)))
+            loader2.run()
+        assert got2 and got2[0][2] == hs.LEVEL_LOCAL and not no_net.called
+    print("头图来源链：本地 → Steam → SteamDB → 其他第三方 顺序与回退验证通过")
+
+    # ---- 头图懒加载：只排队可视区域，滚动重排优先级，旧任务让位 ----
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        keys = [f"id{i}" for i in range(8)]
+        lazy_items = []
+        for k in keys + ["new"]:
+            (tmp / f"{k}.png").write_bytes(b"\x89PNG\r\n\x1a\n" + b"0" * 300)
+        for k in keys:
+            lazy_items.append((
+                k, [hs.HeaderCandidate(hs.LEVEL_LOCAL, path=tmp / f"{k}.png")], tmp / f"{k}.jpg"
+            ))
+        lazy = workers.HeaderLoader(lazy_items, persistent=True)
+        assert lazy._order == [], "懒加载启动时不该排队任何游戏"
+        lazy.set_visible(["id5", "id6"])
+        assert lazy._order == ["id5", "id6"], "懒加载只应排队当前可视区，未看过的游戏不排队"
+        lazy.set_visible(["id2"])
+        assert lazy._order == ["id2", "id5", "id6"], \
+            "新可视区应插到队首，看过的区域降到队尾而非丢弃"
+
+        seen: list[str] = []
+
+        def fake_lazy_try(cand, dest, proxies):
+            seen.append(dest.stem)
+            if len(seen) == 2:
+                lazy.stop()       # 处理完两个可视区任务就结束，避免常驻 wait
+            return dest
+
+        with mock.patch.object(workers.HeaderLoader, "_try", staticmethod(fake_lazy_try)):
+            lazy.set_visible(["id7"])
+            lazy.run()
+        assert seen == ["id7", "id2"], f"应按可视区优先级处理，实际 {seen}"
+        assert len(seen) < len(keys), "懒加载不应把整库游戏都跑一遍"
+
+        # 已滚出视口、且队列里有可视区任务时，网络候选之间让位
+        yielder_items = [
+            ("old", [
+                hs.HeaderCandidate(hs.LEVEL_STEAM, url="https://example.com/a.jpg"),
+                hs.HeaderCandidate(hs.LEVEL_STEAMDB, url="https://example.com/b.jpg"),
+            ], tmp / "old.jpg"),
+            ("new", [hs.HeaderCandidate(hs.LEVEL_LOCAL, path=tmp / "new.png")], tmp / "new.jpg"),
+        ]
+        yielder = workers.HeaderLoader(yielder_items, persistent=True)
+        yield_order: list[str] = []
+
+        def fake_yield_try(cand, dest, proxies):
+            if dest.stem == "old":
+                yield_order.append("old-try")
+                yielder.set_visible(["new"])   # 用户滚动，新游戏进入视口
+                return None
+            yield_order.append("new-done")
+            yielder.stop()
+            return dest
+
+        with mock.patch.object(workers.HeaderLoader, "_try", staticmethod(fake_yield_try)):
+            yielder.set_visible(["old"])
+            yielder.run()
+        assert yield_order == ["old-try", "new-done"], f"旧任务应让位给新可视区：{yield_order}"
+        assert yielder._cursor.get("old") == 1, "让位应记录候选进度，回来不重复请求"
+    print("头图懒加载：可视区优先、队尾保序、旧任务让位验证通过")
+
+    # 窗口可视区域计算：R18 Only 档列表可滚动，上下滚动应得到不同的 APPID 集合
+    switch.btn_r18.click()
+    app.processEvents()
+    bar = window.game_scroll.verticalScrollBar()
+    assert bar.maximum() > 0, "R18 Only 档列表应可滚动"
+    bar.setValue(0)
+    app.processEvents()
+    top_ids = window._visible_appids()
+    assert top_ids and top_ids[0] == window.current_appid, "选中游戏应排最前"
+    assert len(top_ids) < len(window.games), "可视区域不该包含整库游戏"
+    bar.setValue(bar.maximum())
+    app.processEvents()
+    bottom_ids = window._visible_appids()
+    assert set(top_ids) != set(bottom_ids), "滚动后可视区域应变化"
+    assert bottom_ids[0] == window.current_appid, "详情大图始终最优先"
+    bar.setValue(0)
+    switch.btn_all.click()
+    app.processEvents()
+    print(f"可视区域：顶部 {len(top_ids)} 项 / 底部 {len(bottom_ids)} 项，共 {len(window.games)} 款游戏")
+
+    # ---- Archive.org 条目页：自动解析直链 + 手动下载兜底 ----
+    from src import archiveorg, netdisk  # noqa: E402
+    from src.downloader import DownloadError, DownloadResult  # noqa: E402
+    from src.ui import workers as wu  # noqa: E402
+
+    assert archiveorg.is_archive_item("https://archive.org/details/king_exit_cn_patch") == "king_exit_cn_patch"
+    assert archiveorg.is_archive_item("https://archive.org/download/king_exit_cn_patch/") == "king_exit_cn_patch"
+    assert archiveorg.is_archive_item("https://archive.org/download/id/patch.zip") is None
+    assert archiveorg.is_archive_item("https://example.com/details/id") is None
+    assert netdisk.classify_url("https://archive.org/details/king_exit_cn_patch") == ("netdisk", "archive.org")
+    assert netdisk.provider_name("https://archive.org/details/king_exit_cn_patch") == "Internet Archive"
+
+    meta_resp = mock.Mock()
+    meta_resp.raise_for_status.return_value = None
+    meta_resp.json.return_value = {"files": [
+        {"name": "_meta.xml", "size": "100", "source": "metadata"},
+        {"name": "cover.jpg", "size": "100", "source": "original"},
+        {"name": "King_Exit_CN_mac.zip", "size": "999999999", "source": "original"},
+        {"name": "King Exit CN Patch v1.20 win.zip", "size": "296000000", "source": "original"},
+        {"name": "old_patch.7z", "size": "100", "source": "original"},
+        {"name": "derived.zip", "size": "999999999", "source": "derivative"},
+        {"name": "secret.zip", "size": "999", "source": "original", "private": "true"},
+    ]}
+    with mock.patch("src.archiveorg.requests.get", return_value=meta_resp):
+        links = archiveorg.resolve_direct_urls("https://archive.org/details/king_exit_cn_patch")
+    assert len(links) == 2, "应只剩两个合格的 Windows 原始压缩包"
+    assert "win.zip" in links[0] and "%20" in links[0], "Windows 包应排第一且文件名已编码"
+    assert all("mac" not in u.lower() and "derived" not in u and "_meta" not in u
+               and ".jpg" not in u and "secret" not in u for u in links)
+    with mock.patch("src.archiveorg.requests.get", side_effect=OSError("offline")):
+        assert archiveorg.resolve_direct_urls("https://archive.org/details/x") == []
+    print("Archive.org 直链解析：元数据筛选、Windows 优先、URL 编码、离线回退通过")
+
+    archive_ids = ["4466620", "712840", "1794780", "720240", "680320"]
+    for aid in archive_ids:
+        g = next(x for x in window.games if x.appid == aid)
+        p = g.patches[0]
+        assert p.is_archive_item and not p.is_netdisk, f"{aid} 应能自动解析且不是手动来源"
+        assert p.source_label == "Archive.org" and p.cert_kind == "", f"{aid} 来源标签/认证不对"
+        assert g.is_r18_game, f"{aid} 应归属 R18 Only 档"
+        assert p.url.startswith("https://archive.org/details/"), f"{aid} 主地址应为条目页"
+    # 用户确认：king_exit_cn_patch 同样是 R18 补丁，5 个 Archive.org 条目统一归 R18 Only 档
+    assert all(
+        next(x for x in window.games if x.appid == aid).patches[0].category is PatchCategory.R18
+        for aid in archive_ids
+    ), "5 个 Archive.org 补丁应全部为 R18 分类"
+
+    switch.btn_r18.click()
+    app.processEvents()
+    window.select_game("4466620")
+    app.processEvents()
+    card = next(iter(window.cards.values()))
+    assert not card.netdisk_button.isHidden(), "Archive.org 卡片应保留打开下载页的手动入口"
+    assert card.install_button.text() == "安装补丁", "Archive.org 应走自动下载而非手动选文件"
+    window.grab().save(str(ROOT / "assets" / "preview_archive.png"), "PNG")
+
+    # King Exit：用户确认 king_exit_cn_patch 也是 R18 补丁，卡片徽标应显示「R18 包」
+    window.select_game("712840")
+    app.processEvents()
+    king_card = next(iter(window.cards.values()))
+    king_tag = king_card.findChild(QLabel, "patchTag")
+    assert king_tag is not None and king_tag.text() == "R18 包", \
+        "King Exit 卡片应显示「R18 包」徽标"
+    assert not king_card.isHidden(), "R18 Only 档下 King Exit 补丁卡片应可见"
+    window.grab().save(str(ROOT / "assets" / "preview_king_exit.png"), "PNG")
+    print("King Exit：king_exit_cn_patch 已按 R18 补丁显示")
+
+    switch.btn_all.click()
+    app.processEvents()
+    print("Archive.org：5 款新游戏配置、来源标签、无认证与卡片按钮验证通过")
+
+    # 用户按说明把 url 改成单文件直链时，不能被误判成「手动下载源」
+    from src.models import PatchEntry  # noqa: E402
+    direct_patch = PatchEntry(
+        id="d", name="d",
+        url="https://archive.org/download/king_exit_cn_patch/King_Exit_CN.zip",
+    )
+    assert not direct_patch.is_netdisk and not direct_patch.is_archive_item
+    assert direct_patch.source_label == "Archive.org"
+    assert direct_patch.all_urls == [direct_patch.url]
+
+    # 「复制链接并打开下载页」手动入口：全部 mock，不碰剪贴板也不启动浏览器
+    with mock.patch.object(netdisk, "copy_to_clipboard", return_value=True), \
+         mock.patch.object(netdisk.os, "startfile") as opener:
+        result = netdisk.handle_netdisk(
+            "https://archive.org/details/king_exit_cn_patch", log_cb=lambda _m: None
+        )
+    assert result["ok"] and result["provider"] == "Internet Archive" and opener.called
+    assert netdisk.classify_url("https://pan.baidu.com/s/abc?pwd=1234") == ("netdisk", "pan.baidu.com")
+    print("Archive.org：单文件直链边界与手动打开下载页入口验证通过")
+
+    # 安装队列确实把条目页换成解析出的直链，且不把 HTML 页面当补丁包
+    with tempfile.TemporaryDirectory() as td:
+        tmp2 = Path(td)
+        a_patch = next(x for x in window.games if x.appid == "4466620").patches[0]
+        worker = wu.PatchWorker(
+            a_patch, tmp2, tmp2 / "cache", tmp2 / "downloads", root=tmp2, reuse=False
+        )
+        seen: list[str] = []
+
+        def fake_download(url, _dest, **_kw):
+            seen.append(url)
+            return DownloadResult(path=tmp2 / "fake.zip", size=1, filename="fake.zip")
+
+        direct = [
+            "https://archive.org/download/si-ni-sistar-2-patch-v-1-3-0-win/Patch_win.zip",
+            "https://archive.org/download/si-ni-sistar-2-patch-v-1-3-0-win/Patch_win.7z",
+        ]
+        with mock.patch.object(wu, "resolve_direct_urls", return_value=direct), \
+             mock.patch.object(wu, "download", side_effect=fake_download):
+            worker._resolve_package("4466620", tmp2 / "downloads" / "4466620")
+        assert seen and seen[0] == direct[0], "应优先下载解析出的第一条直链"
+        assert all("details" not in u for u in seen), "条目页 HTML 不应进入下载队列"
+
+        with mock.patch.object(wu, "resolve_direct_urls", return_value=[]):
+            try:
+                worker._resolve_package("4466620", tmp2 / "downloads" / "4466620")
+            except DownloadError as exc:
+                assert "Archive.org" in str(exc)
+            else:
+                raise AssertionError("解析失败时应提示改用手动下载")
+    print("Archive.org 安装队列：直链替换与解析失败回退验证通过")
+
+    # 金山文档（kdocs.cn）手动下载源 + 需手动跑 cmd 脚本的汉化补丁
+    assert netdisk.classify_url("https://www.kdocs.cn/l/cnJBmdQaQ8K3") == ("netdisk", "kdocs.cn")
+    assert netdisk.provider_name("https://www.kdocs.cn/l/cmUOpQrgltuz") == "金山文档"
+    with mock.patch.object(netdisk, "copy_to_clipboard", return_value=True), \
+         mock.patch.object(netdisk.os, "startfile") as kd_opener:
+        kd_result = netdisk.handle_netdisk(
+            "https://www.kdocs.cn/l/cnJBmdQaQ8K3", log_cb=lambda _m: None
+        )
+    assert kd_result["ok"] and kd_result["provider"] == "金山文档" and kd_opener.called
+    for aid, script in (("609150", "install.cmd"), ("645730", "INSTALL.cmd")):
+        g = next(x for x in window.games if x.appid == aid)
+        p = g.patches[0]
+        assert p.category is PatchCategory.LANGUAGE and not g.is_r18_game, \
+            f"{aid} 应为一般向汉化补丁"
+        assert p.is_netdisk and p.source_label == "金山文档", f"{aid} 来源识别不对"
+        assert p.url.startswith("https://www.kdocs.cn/l/"), f"{aid} 下载页不对"
+        assert p.strip_root is False, f"{aid} 必须保留补丁文件夹供 cmd 脚本使用"
+        assert p.post_note and script in p.post_note, f"{aid} 缺少运行脚本的提示"
+        assert p.cert_kind == "" and p.local_file == "", f"{aid} 不应预填本地包路径"
+        assert not window.items[aid].isHidden(), f"{aid} 应在一般向档可见"
+    assert visible_count() == len(general), "一般向档可见数量应与一般向游戏数一致"
+    assert not window.items["609150"].isHidden() and not window.items["645730"].isHidden(), \
+        "两款金山文档汉化补丁应在一般向档可见"
+    window.select_game("609150")
+    app.processEvents()
+    kd_card = next(iter(window.cards.values()))
+    assert not kd_card.netdisk_button.isHidden(), "金山文档卡片应显示打开下载页按钮"
+    assert kd_card.install_button.text() == "选择文件并安装"
+    window.grab().save(str(ROOT / "assets" / "preview_kdocs.png"), "PNG")
+    print("金山文档：2 款汉化补丁、手动下载源、脚本提示与一般向档可见验证通过")
+
+    # 手动下载源新流程：选文件 -> 移动到归档目录 -> 再进入安装队列
+    from PySide6.QtWidgets import QFileDialog  # noqa: E402
+    kd_game = next(x for x in window.games if x.appid == "609150")
+    kd_patch = kd_game.patches[0]
+    window.select_game("609150")
+    app.processEvents()
+    with tempfile.TemporaryDirectory() as td:
+        tmp4 = Path(td)
+        user_dir = tmp4 / "user_downloads"
+        user_dir.mkdir()
+        payload = b"PK\x03\x04fake-patch"
+        src = user_dir / "SO4-CN-Delta-r2.zip"
+        src.write_bytes(payload)
+        drop_root = tmp4 / "downloads"
+
+        with mock.patch.object(window, "downloads_root", drop_root), \
+             mock.patch.object(QFileDialog, "getOpenFileName", return_value=(str(src), "")):
+            dest = window._choose_local_package(kd_patch, kd_game)
+        assert dest == drop_root / "609150" / "SO4-CN-Delta-r2.zip"
+        assert dest.exists() and dest.read_bytes() == payload
+        assert not src.exists(), "应移动补丁包而不是保留源文件"
+        assert kd_patch.local_file == str(dest), "应写入归档后的路径供安装队列使用"
+
+        # 文件已在归档目录时不重复移动
+        with mock.patch.object(window, "downloads_root", drop_root), \
+             mock.patch.object(QFileDialog, "getOpenFileName", return_value=(str(dest), "")):
+            assert window._choose_local_package(kd_patch, kd_game) == dest
+        assert dest.exists()
+
+        # 取消选择不进队列；确认选择后才进队列
+        with mock.patch.object(window, "downloads_root", drop_root), \
+             mock.patch.object(QFileDialog, "getOpenFileName", return_value=("", "")), \
+             mock.patch.object(window, "_start_queue") as cancel_queue:
+            window._install_one(kd_patch.id)
+            assert not cancel_queue.called, "取消选择不应进入安装队列"
+
+        payload2 = b"PK\x03\x04second-patch"
+        src2 = user_dir / "SO4-CN-Delta-r2.zip"
+        src2.write_bytes(payload2)
+        with mock.patch.object(window, "downloads_root", drop_root), \
+             mock.patch.object(QFileDialog, "getOpenFileName", return_value=(str(src2), "")), \
+             mock.patch.object(window, "_start_queue") as one_queue:
+            window._install_one(kd_patch.id)
+            assert one_queue.called and one_queue.call_args[0][0][0] is kd_patch
+            files = sorted((drop_root / "609150").iterdir())
+            assert len(files) == 2, "同名包应另取名字，不应互相覆盖"
+            assert {f.read_bytes() for f in files} == {payload, payload2}
+
+        # 批量安装：手动下载源选好文件后与其它补丁一起进队列
+        src3 = user_dir / "SO4-CN-Delta-r2.zip"
+        src3.write_bytes(payload)
+        with mock.patch.object(window, "downloads_root", drop_root), \
+             mock.patch.object(QFileDialog, "getOpenFileName", return_value=(str(src3), "")), \
+             mock.patch.object(window, "_start_queue") as all_queue:
+            window._install_all()
+            assert all_queue.called and kd_patch in all_queue.call_args[0][0]
+    print("手动下载源：选择文件 -> 移动归档 -> 继续安装（单个 / 批量 / 取消）验证通过")
+
+    # ---- 本地添加向导：选补丁 → 反查 APPID → 自动刮削 → 生成配置 ----
+    from PySide6.QtWidgets import QDialog  # noqa: E402
+    from src import local_add as la  # noqa: E402
+    from src import steam as steam_mod  # noqa: E402
+    from src.ui import main_window as mw_mod_add  # noqa: E402
+    from src.ui.add_local_dialog import AddLocalDialog  # noqa: E402
+    from src.ui.help_text import CONFIG_HELP  # noqa: E402
+
+    topbar_button_texts = [b.text() for b in topbar.findChildren(QPushButton)]
+    assert "本地添加…" not in topbar_button_texts, "顶栏不应再出现「本地添加」按钮（已收进设置）"
+    assert "add_local" in settings_dlg_tools, "设置里缺少「本地添加」入口"
+    assert "本地添加向导" in CONFIG_HELP, "配置说明里缺少本地添加向导章节"
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        wizard_root = tmp / "app"
+        (wizard_root / "config").mkdir(parents=True)
+        user_dir = tmp / "dl"
+        user_dir.mkdir()
+        pkg_a = user_dir / "MyGame_简体中文汉化补丁.zip"
+        pkg_a.write_bytes(b"PK\x03\x04wizard-a")
+        pkg_b = user_dir / "MyGame_R18_Uncensored.7z"
+        pkg_b.write_bytes(b"7z\xbc\xaf\x27\x1cwizard-b")
+
+        lib = tmp / "steamlib"
+        apps = lib / "steamapps"
+        game_dir = apps / "common" / "My Game"
+        game_dir.mkdir(parents=True)
+        (apps / "appmanifest_889900.acf").write_text(
+            '"AppState"\n{\n  "appid"  "889900"\n  "name"  "My Game"\n'
+            '  "installdir"  "My Game"\n}\n', encoding="utf-8"
+        )
+
+        dlg = AddLocalDialog(wizard_root, steam_mod.SteamInfo(lib, [lib]), window)
+        with mock.patch.object(QFileDialog, "getOpenFileNames",
+                               return_value=([str(pkg_a), str(pkg_b)], "")):
+            dlg._add_files()
+        assert len(dlg._specs) == 2 and dlg.file_table.rowCount() == 2, "补丁未加入表格"
+        assert dlg._specs[0].category == "language", "汉化包应自动识别为语言包"
+        assert dlg._specs[1].category == "r18", "R18 包应自动识别"
+        assert dlg.btn_ok.isEnabled() is False, "还没定位游戏时不应允许生成"
+
+        # 用户可覆盖自动识别结果
+        dlg.file_table.item(0, 1).setText("我的汉化包")
+        cat_combo = dlg.file_table.cellWidget(1, 3)
+        cat_combo.setCurrentIndex(cat_combo.findData("other"))
+
+        with mock.patch.object(QFileDialog, "getExistingDirectory", return_value=str(game_dir)):
+            dlg._browse_dir()
+        assert dlg.appid_edit.text() == "889900", "安装目录未反查到 APPID"
+        assert "appmanifest" in dlg.detect_label.text(), "未显示反查来源"
+        assert dlg.btn_ok.isEnabled(), "定位完成后生成按钮应可用"
+
+        store_fake = la.GameMeta(
+            appid="889900", name="刮削来的中文游戏名",
+            header_url="https://cdn.cloudflare.steamstatic.com/steam/apps/889900/header.jpg",
+            description="商店简介",
+        )
+
+        def fake_header(url, dest, **_kw):
+            Path(dest).parent.mkdir(parents=True, exist_ok=True)
+            Path(dest).write_bytes(b"\xff\xd8\xff" + b"0" * 600)
+            return Path(dest)
+
+        with mock.patch.object(la, "fetch_store_meta", return_value=store_fake), \
+             mock.patch.object(la, "fetch_image", side_effect=fake_header), \
+             mock.patch.object(la.steam, "locate_game", return_value=steam_mod.GamePathResult(
+                 game_dir, "已从游戏库自动定位", "My Game")):
+            dlg._on_generate()
+            deadline = time.monotonic() + 15
+            while time.monotonic() < deadline and dlg.result is None:
+                app.processEvents()
+                time.sleep(0.01)
+            if dlg._worker is not None:
+                dlg._worker.wait(5000)
+            app.processEvents()
+
+        assert dlg.result is not None and dlg.result.ok, "向导未成功生成配置"
+        assert dlg.result.appid == "889900" and not dlg.result.appended
+        import json  # noqa: E402
+        generated = json.loads(dlg.result.config_path.read_text(encoding="utf-8"))
+        assert generated["name"] == "刮削来的中文游戏名", "游戏名未写入刮削结果"
+        assert generated["installDir"] == str(game_dir), "安装目录未写入配置"
+        assert len(generated["patches"]) == 2, "两个补丁都应写进配置"
+        assert generated["patches"][0]["name"] == "我的汉化包", "用户改过的名称应保留"
+        assert generated["patches"][1]["category"] == "other", "用户改过的分类应保留"
+        assert all(p["url"] == "" and p["localFile"] for p in generated["patches"]), \
+            "本地补丁应只写 localFile"
+        assert not pkg_a.exists() and not pkg_b.exists(), "补丁包应被移动到归档目录"
+        assert all((wizard_root / p["localFile"]).exists() for p in generated["patches"])
+        assert (wizard_root / "cache" / "headers" / "889900.jpg").exists(), "头图未被刮削缓存"
+        assert any("刮削" in line for line in dlg.log_view.toPlainText().splitlines())
+        config_check = window.store.__class__(wizard_root / "config").reload()
+        assert not config_check.errors and len(config_check.games) == 1, \
+            "向导生成的配置应能被程序直接扫描加载"
+        assert config_check.games[0].patches[0].has_local
+        dlg.grab().save(str(ROOT / "assets" / "preview_add_local.png"), "PNG")
+        dlg.close()
+
+    # 主窗口接入：向导返回后写日志、重载并选中新条目（不改动真实配置）
+    fake_result = la.AddEntryResult(
+        ok=True, appid="696180", config_path=ROOT / "config" / "696180.json",
+        added_count=1, meta=la.GameMeta(appid="696180", name="Bullet Witch"),
+        logs=["[本地添加] 集成测试日志"], hidden_in_all_age=False,
+    )
+
+    class FakeAddDialog:
+        def __init__(self, *_args, **_kwargs):
+            self.result = fake_result
+            self.final_summary = "集成测试摘要"
+
+        def exec(self):
+            return QDialog.Accepted
+
+    with mock.patch.object(mw_mod_add, "AddLocalDialog", FakeAddDialog):
+        window._show_add_local()
+        app.processEvents()
+    assert "[本地添加] 集成测试日志" in window.log_view.toPlainText(), "日志未回写主窗口"
+    assert window.current_appid == "696180", "生成后未自动选中新条目"
+    print("本地添加：向导生成配置、自动刮削、APPID 反查与主窗口接入验证通过")
+
+    # 可能需要代理网络：蓝色地球徽标、悬浮提示与手动/自动识别
+    from src.models import GameConfig  # noqa: E402
+    from src.ui.widgets import PatchCard, make_proxy_badge  # noqa: E402
+    import json  # noqa: E402
+
+    globe = make_proxy_badge()
+    pm = globe.pixmap()
+    assert globe.objectName() == "proxyBadge", "地球徽标 objectName 不正确"
+    assert globe.property("proxyGlobe") is True, "地球徽标属性不正确"
+    assert globe.toolTip() == "可能需要代理网络", "地球徽标悬浮提示不符"
+    assert pm is not None and not pm.isNull(), "地球徽标图标未绘制"
+    img = pm.toImage()
+    has_blue = any(
+        (c := img.pixelColor(x, y)).alpha() > 200
+        and c.blue() > c.red() + 40 and c.blue() > 120
+        for y in range(img.height()) for x in range(img.width())
+    )
+    assert has_blue, "代理提示应为蓝色地球图标（而非旧的琥珀色三角警告）"
+
+    def proxy_cfg(appid):
+        p = ROOT / "config" / f"{appid}.json"
+        return GameConfig.from_dict(json.loads(p.read_text(encoding="utf-8")), p)
+
+    cb = proxy_cfg("1145360")  # CodeBay 汉化：配置里显式 needsProxy
+    assert cb.patches[0].needs_proxy is True and cb.patches[0].proxy_recommended, \
+        "CodeBay 补丁应标记为可能需要代理"
+    cb_card = PatchCard(cb.patches[0])
+    cb_warns = cb_card.findChildren(QLabel, "proxyBadge")
+    assert len(cb_warns) == 1, "CodeBay 卡片应显示 1 个 地球徽标"
+    assert cb_warns[0].toolTip() == "可能需要代理网络"
+
+    gd = proxy_cfg("1011940")  # Google Drive：按海外域名自动识别
+    assert gd.patches[0].proxy_recommended, "Google Drive 应自动识别为可能需要代理"
+    bd = proxy_cfg("638970")   # 百度网盘：国内来源不标
+    assert not any(p.proxy_recommended for p in bd.patches), "百度网盘不应打代理标"
+    print("代理提示：CodeBay 手动标 / Google Drive 自动标 / 国内源不标 / 地球徽标与悬浮提示验证通过")
+
+    # ---- 游戏库标题旁的小刷新按钮 ----
+    refresh = window.btn_library_refresh
+    assert refresh.objectName() == "libraryRefresh", "小刷新按钮 objectName 不正确"
+    assert refresh.text() == "", "小刷新按钮应是纯图标，不带文字"
+    assert refresh.width() <= 24 and refresh.height() <= 24, "小刷新按钮应保持小尺寸"
+    assert not refresh.icon().isNull(), "小刷新按钮应有自绘刷新图标"
+    assert refresh.isVisible() and refresh.isEnabled(), "小刷新按钮应可见可用"
+    assert "重新扫描" in refresh.toolTip(), "小刷新按钮缺少悬浮说明"
+    # 标题行不能被挤爆：刷新按钮在标题与三档开关之间，右侧开关与计数仍在侧栏内
+    sidebar = window.mode_switch.parentWidget()
+    assert refresh.x() > 0 and refresh.x() + refresh.width() <= window.mode_switch.x(), \
+        "小刷新按钮与三档开关重叠"
+    assert window.library_count.x() + window.library_count.width() <= sidebar.width() - 6, \
+        "加入刷新按钮后游戏库计数被挤出侧栏"
+    before = len(window.games)
+    with mock.patch.object(window, "reload_configurations", wraps=window.reload_configurations) as reloaded:
+        refresh.click()
+        app.processEvents()
+        assert reloaded.call_count == 1, "点击小刷新按钮应触发一次重新扫描"
+    assert len(window.games) == before, "刷新后游戏数应保持不变"
+    assert "已重新扫描 config/" in window.log_view.toPlainText(), "刷新后应写入日志反馈"
+    print(f"游戏库小刷新按钮：{refresh.width()}x{refresh.height()} 纯图标、标题行未溢出、"
+          f"点击重扫 {before} 款游戏验证通过")
+
+    # 冒烟测试不应改动用户的真实设置
+    if original_settings is None:
+        settings_path.unlink(missing_ok=True)
+    else:
+        settings_path.write_bytes(original_settings)
+
+    window.grab().save(str(out), "PNG")
+    window.close()
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

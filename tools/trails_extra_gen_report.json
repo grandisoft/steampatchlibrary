@@ -1,0 +1,72 @@
+{
+  "sources": {
+    "tokyo": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+    "zero_ao": "https://trails-game.com/resource/patches/patch-zero-ao/"
+  },
+  "date_modified": {
+    "tokyo": "2024-04-14",
+    "zero_ao": "2025-10-19"
+  },
+  "baidu_url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+  "baidu_code": "oz74",
+  "onedrive_url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+  "configs": [
+    {
+      "appid": "587260",
+      "name": "东京迷城eX+（Tokyo Xanadu eX+）",
+      "appid_kind": "steam",
+      "appid_note": "Steam storesearch 核实：Tokyo Xanadu eX+ = 587260",
+      "source": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+      "status": "written",
+      "patch_count": 6,
+      "patch_ids": [
+        "xanadu-step0",
+        "xanadu-step1",
+        "xanadu-step2",
+        "xanadu-step3",
+        "xanadu-step4",
+        "xanadu-step4w"
+      ],
+      "version": "20240414",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 32,
+      "synced": true
+    },
+    {
+      "appid": "900278837",
+      "name": "零之轨迹 欢乐百氏PC版（Trails from Zero · 非 Steam）",
+      "appid_kind": "synthetic",
+      "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+      "source": "https://trails-game.com/resource/patches/patch-zero-ao/",
+      "status": "written",
+      "patch_count": 3,
+      "patch_ids": [
+        "zero-pc-voice1",
+        "zero-pc-voice2",
+        "zero-pc-voice3"
+      ],
+      "version": "20251019",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 38,
+      "synced": true
+    },
+    {
+      "appid": "933110335",
+      "name": "碧之轨迹 欢乐百氏PC版（Trails to Azure · 非 Steam）",
+      "appid_kind": "synthetic",
+      "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+      "source": "https://trails-game.com/resource/patches/patch-zero-ao/",
+      "status": "written",
+      "patch_count": 3,
+      "patch_ids": [
+        "ao-pc-voice1",
+        "ao-pc-voice2",
+        "ao-pc-voice3"
+      ],
+      "version": "20251019",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 36,
+      "synced": true
+    }
+  ]
+}

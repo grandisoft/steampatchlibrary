@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>akaeroCore 补丁配置汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#0e1116;color:#e6e9ef;
+ font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:#fff}
+.sub{color:#8b96a8;margin-bottom:24px}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.card{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px 20px;min-width:130px}
+.card b{display:block;font-size:24px;color:#66c0f4;line-height:1.2}
+.card span{color:#8b96a8;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#171c26;border:1px solid #262d3b;
+ border-radius:10px;overflow:hidden}
+th{background:#1d2430;color:#a9b4c6;text-align:left;font-size:12px;
+ padding:11px 12px;border-bottom:1px solid #2a3242;white-space:nowrap}
+td{padding:12px;border-bottom:1px solid #232a37;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b2230}
+.id{font-family:Consolas,monospace;color:#8b96a8;white-space:nowrap}
+.meta{color:#7f8b9e;font-size:12px;margin-top:3px}
+a{color:#66c0f4;text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.dl{margin-bottom:10px}
+.dl:last-child{margin-bottom:0}
+.dl a{display:block;font-size:12px;max-width:320px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
+ margin-right:6px;border:1px solid}
+.tag.ok{color:#7ee0a8;border-color:#2b6045;background:#14291f}
+.tag.warn{color:#f0c674;border-color:#685526;background:#2a2416}
+.tag.sc{color:#9ecbff;border-color:#345274;background:#162534}
+.tag.tc{color:#e0a8c8;border-color:#6b3a55;background:#2a1824}
+.note{background:#171c26;border:1px solid #262d3b;border-radius:10px;
+ padding:16px 22px;margin-top:24px}
+.note h2{font-size:15px;margin:0 0 10px;color:#dce3ef}
+.note li{margin:5px 0;color:#b4bfd0}
+code{background:#222a38;padding:1px 5px;border-radius:4px;color:#c9d6e8}
+.netdisk a{font-size:12px}
+</style></head><body><div class="wrap">
+<h1>akaeroCore 官方补丁 · 配置生成汇总</h1>
+<div class="sub">来源 <a href="https://www.akaerocore.com/zh-cn/patches" target="_blank">akaeroCore 补丁页</a>
+（简中 / 繁中 / 英文三个语言版本交叉核对） · 生成于 2026-11-09T16:14:49</div>
+<div class="cards">
+<div class="card"><b>8</b><span>游戏 / 配置文件</span></div>
+<div class="card"><b>16</b><span>补丁条目（简 + 繁）</span></div>
+<div class="card"><b>15</b><span>官网直链</span></div>
+<div class="card"><b>16/16</b><span>直链探测通过</span></div>
+<div class="card"><b>8/8</b><span>配置字段校验通过</span></div>
+<div class="card"><b>0</b><span>整套配置加载错误</span></div>
+</div>
+<table><thead><tr>
+<th>APPID</th><th>游戏名称（简 / 繁 / 英）</th><th>开发商</th><th>安装方式</th>
+<th>简繁补丁直链</th><th>网盘备用</th><th>校验</th>
+</tr></thead><tbody><tr><td class="id">4176000</td><td><b>False Myth 2</b><div class="meta">False Myth 2<br>False Myth 2</div></td><td>不志陀羅亭</td><td>安装向导<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip" target="_blank" title="https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip">FalseMyth2_Patch_sc_20261105_2.zip</a><div class="meta">v20261105 · installer · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip" target="_blank" title="https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip">FalseMyth2_Patch_tc_20261105_2.zip</a><div class="meta">v20261105 · installer · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1TD6NQ65h61JmBuqrh7Zokw?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">4583960</td><td><b>妹系罗盘～在无人岛的悠闲慢活～</b><div class="meta">妹系羅盤～在無人島的悠閒慢活～<br>Sister Compass: Slow Life Loving with My Sisters on a Deserted Island</div></td><td>Twinkle STARs</td><td>安装向导<div class="meta">2026.10.08</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar" target="_blank" title="https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar">20261027_SisterCompassPatches_sc.rar</a><div class="meta">v20261027 · installer · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar" target="_blank" title="https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar">20261027_SisterCompassPatches_tc.rar</a><div class="meta">v20261027 · installer · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/13OFBQaB74NaWAMVty32ePg?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">3099780</td><td><b>我与空狐的日常</b><div class="meta">我與空狐的日常<br>My Sweet Waifu Konko</div></td><td>Megami Soft</td><td>安装向导<div class="meta">2026.10.08</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe" target="_blank" title="https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe">KonkoPatch_sc_20261007.exe</a><div class="meta">v20261007 · installer · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe" target="_blank" title="https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe">KonkoPatch_tc_20261007.exe</a><div class="meta">v20261007 · installer · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">3991720</td><td><b>想要诉说的心意</b><div class="meta">想要訴説的心意<br>Sisters Connect</div></td><td>光雪茶会</td><td>解压覆盖<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/SistersConnect/20260106_Patch.rar" target="_blank" title="https://download.akaerocore.com/SistersConnect/20260106_Patch.rar">20260106_Patch.rar</a><div class="meta">v20260106 · archive · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/SistersConnect/20260106_Patch.rar" target="_blank" title="https://download.akaerocore.com/SistersConnect/20260106_Patch.rar">20260106_Patch.rar</a><div class="meta">v20260106 · archive · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1thgLL1fjjeYRBDn_qSnRwA?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">4321510</td><td><b>与魔性的她…</b><div class="meta">與魔性的她…<br>With the Devilish Her…</div></td><td>まろん☆まろん</td><td>解压覆盖<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip" target="_blank" title="https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip">PlayerPatch_sc_20260821.zip</a><div class="meta">v20260821 · archive · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip" target="_blank" title="https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip">PlayerPatch_tc_20260821.zip</a><div class="meta">v20260821 · archive · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1qEuDQUWVWU5DJfhQAJ6bLA?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">4142300</td><td><b>MELFIAS－苍红界域－</b><div class="meta">MELFIAS－蒼紅界域－<br>MELFIAS －Azure and Crimson Verge－</div></td><td>dorgel</td><td>解压覆盖<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z" target="_blank" title="https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z">0420_MELFIAS_SteamPatch_CN.7z</a><div class="meta">v0420 · archive · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z" target="_blank" title="https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z">0420_MELFIAS_SteamPatch_TC.7z</a><div class="meta">v0420 · archive · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/11_ntNNTc1wJq0qN3zCyD_Q?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">3991640</td><td><b>爱与和平的魔法少女 Roseleaf</b><div class="meta">愛與和平的魔法少女 Roseleaf<br>Love, Peace, and Roseleaf</div></td><td>ひど作</td><td>解压覆盖<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip" target="_blank" title="https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip">20260112_Patch_CN.zip</a><div class="meta">v20260112 · archive · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip" target="_blank" title="https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip">20260112_Patch_TC.zip</a><div class="meta">v20260112 · archive · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1Gsi_-pNob16CVFa5Is7k6w?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr><tr><td class="id">4321500</td><td><b>幸福家里蹲的养成方法</b><div class="meta">幸福家裡蹲的養成方法<br>Raising a Happy NEET</div></td><td>るりりソフト</td><td>安装向导<div class="meta">未标注</div></td><td><div class="dl"><span class="tag sc">简体</span><a href="https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z" target="_blank" title="https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z">0519_Raising_a_Happy_NEET_Patch_CN.7z</a><div class="meta">v0519 · installer · HTTP <span class="tag ok">200</span></div></div><div class="dl"><span class="tag tc">繁體</span><a href="https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z" target="_blank" title="https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z">0519_Raising_a_Happy_NEET_Patch_TC.7z</a><div class="meta">v0519 · installer · HTTP <span class="tag ok">200</span></div></div></td><td class="netdisk"><a href="https://pan.baidu.com/s/1DNbDiE5ENtDdAo8FkuU6tQ?pwd=Core" target="_blank">百度网盘</a><div class="meta">简体备用</div></td><td><span class="tag ok">通过</span></td></tr></tbody></table>
+<div class="note"><h2>配置规则与注意事项</h2><ul>
+<li>程序规定「一个 APPID 一份 <code>config/&lt;APPID&gt;.json</code>」，因此简体与繁體中文补丁作为
+<b>两个互斥补丁条目</b>收在同一份配置里，安装时请只勾选其中一个。</li>
+<li>APPID 取自官网头图路径 <code>/media/steam/&lt;APPID&gt;/</code>，与 Steam 商店一致，头图走默认 Steam CDN。</li>
+<li><code>archive</code>：官网教程为「解压后全部覆盖」，程序自动解压、备份、可回滚；
+<code>installer</code>：官网教程要求运行安装向导，程序只下载并弹窗，exe 可直接运行，
+zip/rar/7z 包需在弹窗选「否」后到 <code>downloads/&lt;APPID&gt;/</code> 手动解压运行包内安装程序。</li>
+<li>百度网盘备用只写入<b>简体</b>条目的 <code>altUrls</code> 末位；它不是直链，程序无法自动下载，
+需手动下载后放入 <code>downloads/&lt;APPID&gt;/</code> 或填写 <code>localFile</code>。</li>
+<li>《想要诉说的心意》官网简繁共用同一个补丁包，两个条目地址相同，任选其一即可。</li>
+<li>安装前请把 Steam 游戏语言设为与补丁一致的语系；装错可用「验证游戏文件完整性」还原后重装。
+Steam 版本更新后补丁可能失效，需重新下载最新版。</li>
+<li>新建配置已同步到 <code>dist/config/</code>（exe 同级目录），可直接运行程序后点「重新扫描」。</li>
+</ul></div></div></body></html>

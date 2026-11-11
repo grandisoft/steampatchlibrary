@@ -1,0 +1,104 @@
+{
+  "source": "https://trails-game.com/resource/patches/patch-sen/",
+  "title": "闪之轨迹I/II/III/IV/创之轨迹 – 汉化补丁 | 轨迹系列 - Cafe",
+  "date_published": "2020-08-22",
+  "date_modified": "2026-05-28",
+  "baidu_url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+  "baidu_code": "oz74",
+  "onedrive_url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+  "appids": [
+    "538680",
+    "748490",
+    "991270",
+    "1198090",
+    "1668540"
+  ],
+  "configs": [
+    {
+      "appid": "538680",
+      "name": "闪之轨迹I（The Legend of Heroes: Trails of Cold Steel）",
+      "status": "written",
+      "netdisk_dir": "闪之轨迹I蒸汽版（或Steam版）",
+      "steam_dir": "Steam\\steamapps\\common\\Trails of Cold Steel",
+      "patch_count": 4,
+      "patch_ids": [
+        "sen1-step0",
+        "sen1-step1",
+        "sen1-step2",
+        "sen1-step3"
+      ],
+      "version": "20260528",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 31,
+      "synced": true
+    },
+    {
+      "appid": "748490",
+      "name": "闪之轨迹II（The Legend of Heroes: Trails of Cold Steel II）",
+      "status": "written",
+      "netdisk_dir": "闪之轨迹2蒸汽版（或Steam版）",
+      "steam_dir": "Steam\\steamapps\\common\\Trails of Cold Steel II",
+      "patch_count": 4,
+      "patch_ids": [
+        "sen2-step0",
+        "sen2-step1",
+        "sen2-step2",
+        "sen2-step3"
+      ],
+      "version": "20260528",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 31,
+      "synced": true
+    },
+    {
+      "appid": "991270",
+      "name": "闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）",
+      "status": "written",
+      "netdisk_dir": "闪之轨迹3蒸汽版（或Steam版）",
+      "steam_dir": "Steam\\steamapps\\common\\The Legend of Heroes Trails of Cold Steel III",
+      "patch_count": 3,
+      "patch_ids": [
+        "sen3-step1",
+        "sen3-step2",
+        "sen3-step3"
+      ],
+      "version": "20260528",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 27,
+      "synced": true
+    },
+    {
+      "appid": "1198090",
+      "name": "闪之轨迹IV（The Legend of Heroes: Trails of Cold Steel IV）",
+      "status": "written",
+      "netdisk_dir": "闪之轨迹4北美蒸汽平台原版+汉化原版+相克版MOD整合",
+      "steam_dir": "Steam\\steamapps\\common\\The Legend of Heroes Trails of Cold Steel IV",
+      "patch_count": 3,
+      "patch_ids": [
+        "sen4-step0",
+        "sen4-step1",
+        "sen4-step2"
+      ],
+      "version": "20260528",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 32,
+      "synced": true
+    },
+    {
+      "appid": "1668540",
+      "name": "创之轨迹（The Legend of Heroes: Trails into Reverie）",
+      "status": "written",
+      "netdisk_dir": "创之轨迹北美版蒸汽补丁（内测）",
+      "steam_dir": "",
+      "patch_count": 2,
+      "patch_ids": [
+        "reverie-step0",
+        "reverie-step1"
+      ],
+      "version": "20260528",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "notes_lines": 28,
+      "synced": true
+    }
+  ]
+}

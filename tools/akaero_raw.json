@@ -1,0 +1,302 @@
+[
+  {
+    "appid": "4176000",
+    "title_cn": "False Myth 2",
+    "title_tw": "False Myth 2",
+    "title_en": "False Myth 2",
+    "developer": "不志陀羅亭",
+    "links": {
+      "baidu": "https://pan.baidu.com/s/1TD6NQ65h61JmBuqrh7Zokw?pwd=Core",
+      "ja": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_ja_20261105.zip",
+      "ko": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_ko_20261105_2.zip",
+      "en": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_en_20261105_2.zip",
+      "sc": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip",
+      "tc": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip"
+    },
+    "links_tw": {
+      "baidu": "https://pan.baidu.com/s/1TD6NQ65h61JmBuqrh7Zokw?pwd=Core",
+      "ja": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_ja_20261105.zip",
+      "ko": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_ko_20261105_2.zip",
+      "en": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_en_20261105_2.zip",
+      "sc": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip",
+      "tc": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip"
+    },
+    "update_date": "",
+    "install_mode": "wizard",
+    "install_steps": [
+      "下载Patch",
+      "右键点击完整解压缩Patch包",
+      "进入Patch包文件夹，点击“FalseMyth2_Patch_sc.exe”进行安装",
+      "于安装程序中点击\"自动寻找Steam游戏\"或\"直接粘贴游戏文件夹链接\"进行安装",
+      "收藏库 → 右键点击游戏 → 管理 → 浏览本地文件",
+      "安装前建议先关闭游戏，运行中的文件无法被覆盖。",
+      "安装补丁前，请先于 Steam 库设置中确认游戏语言设置是否为你要安装的语系。",
+      "补丁与游戏内的语系设置各自独立，覆盖后若文字显示异常，可通过 Steam 的"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "4583960",
+    "title_cn": "妹系罗盘～在无人岛的悠闲慢活～",
+    "title_tw": "妹系羅盤～在無人島的悠閒慢活～",
+    "title_en": "Sister Compass: Slow Life Loving with My Sisters on a Deserted Island",
+    "developer": "Twinkle STARs",
+    "links": {
+      "ko": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_kr.rar",
+      "ja": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_jp.rar",
+      "en": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_en.rar",
+      "tc": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar",
+      "sc": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar",
+      "baidu": "https://pan.baidu.com/s/13OFBQaB74NaWAMVty32ePg?pwd=Core"
+    },
+    "links_tw": {
+      "ko": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_kr.rar",
+      "ja": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_jp.rar",
+      "en": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_en.rar",
+      "tc": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar",
+      "sc": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar",
+      "baidu": "https://pan.baidu.com/s/13OFBQaB74NaWAMVty32ePg?pwd=Core"
+    },
+    "update_date": "2026.10.08",
+    "install_mode": "wizard",
+    "install_steps": [
+      "下载Patch",
+      "右键点击完整解压缩Patch包",
+      "进入Patch包文件夹，点击“Patch Installer.exe”进行安装",
+      "在安装程序中粘贴游戏文件夹路径，并点击“安装补丁”",
+      "收藏库 → 右键点击游戏 → 管理 → 浏览本地文件",
+      "安装前建议先关闭游戏，运行中的文件无法被覆盖。",
+      "安装补丁前，请先于 Steam 库设置中确认游戏语言设置是否为你要安装的语系。",
+      "补丁与游戏内的语系设置各自独立，覆盖后若文字显示异常，可通过 Steam 的"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "3099780",
+    "title_cn": "我与空狐的日常",
+    "title_tw": "我與空狐的日常",
+    "title_en": "My Sweet Waifu Konko",
+    "developer": "Megami Soft",
+    "links": {
+      "ko": "https://download.akaerocore.com/konko/KonkoPatch_ko_20261007.exe",
+      "ja": "https://download.akaerocore.com/konko/KonkoPatch_ja_20261007.exe",
+      "en": "https://download.akaerocore.com/konko/KonkoPatch_en_20261007.exe",
+      "baidu": "https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core",
+      "sc": "https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe",
+      "tc": "https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe"
+    },
+    "links_tw": {
+      "ko": "https://download.akaerocore.com/konko/KonkoPatch_ko_20261007.exe",
+      "ja": "https://download.akaerocore.com/konko/KonkoPatch_ja_20261007.exe",
+      "en": "https://download.akaerocore.com/konko/KonkoPatch_en_20261007.exe",
+      "baidu": "https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core",
+      "sc": "https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe",
+      "tc": "https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe"
+    },
+    "update_date": "2026.10.08",
+    "install_mode": "wizard",
+    "install_steps": [
+      "下载Patch",
+      "点击“KonkoPatch_sc.exe”进行安装",
+      "于安装程序中点击\"自动寻找Steam游戏\"或\"直接粘贴游戏文件夹链接\"进行安装",
+      "收藏库 → 右键点击游戏 → 管理 → 浏览本地文件",
+      "安装前建议先关闭游戏，运行中的文件无法被覆盖。",
+      "安装补丁前，请先于 Steam 库设置中确认游戏语言设置是否为你要安装的语系。",
+      "补丁与游戏内的语系设置各自独立，覆盖后若文字显示异常，可通过 Steam 的",
+      "验证游戏文件完整性"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "3991720",
+    "title_cn": "想要诉说的心意",
+    "title_tw": "想要訴説的心意",
+    "title_en": "Sisters Connect",
+    "developer": "光雪茶会",
+    "links": {
+      "tc": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "sc": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "baidu": "https://pan.baidu.com/s/1thgLL1fjjeYRBDn_qSnRwA?pwd=Core",
+      "en": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "ja": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "ko": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar"
+    },
+    "links_tw": {
+      "tc": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "sc": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "baidu": "https://pan.baidu.com/s/1thgLL1fjjeYRBDn_qSnRwA?pwd=Core",
+      "en": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "ja": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "ko": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar"
+    },
+    "update_date": "",
+    "install_mode": "overwrite",
+    "install_steps": [
+      "下载补丁",
+      "在 Steam 库中对游戏按右键，选择",
+      "「管理」→「浏览本地文件」",
+      "，打开游戏的安装文件夹。",
+      "解压后，把里面的文件",
+      "全部复制到刚才打开的游戏文件夹",
+      "，遇到重复文件时选择",
+      "覆盖",
+      "。"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "4321510",
+    "title_cn": "与魔性的她…",
+    "title_tw": "與魔性的她…",
+    "title_en": "With the Devilish Her…",
+    "developer": "まろん☆まろん",
+    "links": {
+      "tc": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip",
+      "sc": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip",
+      "baidu": "https://pan.baidu.com/s/1qEuDQUWVWU5DJfhQAJ6bLA?pwd=Core",
+      "en": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_en_20260818.zip",
+      "ja": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_ja_20260818.zip",
+      "ko": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_ko_20260818.zip"
+    },
+    "links_tw": {
+      "tc": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip",
+      "sc": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip",
+      "baidu": "https://pan.baidu.com/s/1qEuDQUWVWU5DJfhQAJ6bLA?pwd=Core",
+      "en": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_en_20260818.zip",
+      "ja": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_ja_20260818.zip",
+      "ko": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_ko_20260818.zip"
+    },
+    "update_date": "",
+    "install_mode": "overwrite",
+    "install_steps": [
+      "下载补丁",
+      "在 Steam 库中对游戏按右键，选择",
+      "「管理」→「浏览本地文件」",
+      "，打开游戏的安装文件夹。",
+      "解压后，把里面的文件",
+      "全部复制到刚才打开的游戏文件夹",
+      "，遇到重复文件时选择",
+      "覆盖",
+      "。"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "4142300",
+    "title_cn": "MELFIAS－苍红界域－",
+    "title_tw": "MELFIAS－蒼紅界域－",
+    "title_en": "MELFIAS －Azure and Crimson Verge－",
+    "developer": "dorgel",
+    "links": {
+      "tc": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z",
+      "sc": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z",
+      "baidu": "https://pan.baidu.com/s/11_ntNNTc1wJq0qN3zCyD_Q?pwd=Core",
+      "en": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_EN.7z",
+      "ja": "https://download.akaerocore.com/MELFIAS/MELFIAS_SteamPatch_JP.7z",
+      "ko": "https://download.akaerocore.com/MELFIAS/MELFIAS_SteamPatch_KR.7z"
+    },
+    "links_tw": {
+      "tc": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z",
+      "sc": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z",
+      "baidu": "https://pan.baidu.com/s/11_ntNNTc1wJq0qN3zCyD_Q?pwd=Core",
+      "en": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_EN.7z",
+      "ja": "https://download.akaerocore.com/MELFIAS/MELFIAS_SteamPatch_JP.7z",
+      "ko": "https://download.akaerocore.com/MELFIAS/MELFIAS_SteamPatch_KR.7z"
+    },
+    "update_date": "",
+    "install_mode": "overwrite",
+    "install_steps": [
+      "下载补丁",
+      "在 Steam 库中对游戏按右键，选择",
+      "「管理」→「浏览本地文件」",
+      "，打开游戏的安装文件夹。",
+      "解压后，把里面的文件",
+      "全部复制到刚才打开的游戏文件夹",
+      "，遇到重复文件时选择",
+      "覆盖",
+      "。"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "3991640",
+    "title_cn": "爱与和平的魔法少女 Roseleaf",
+    "title_tw": "愛與和平的魔法少女 Roseleaf",
+    "title_en": "Love, Peace, and Roseleaf",
+    "developer": "ひど作",
+    "links": {
+      "tc": "https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip",
+      "sc": "https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip",
+      "baidu": "https://pan.baidu.com/s/1Gsi_-pNob16CVFa5Is7k6w?pwd=Core",
+      "en": "https://download.akaerocore.com/Roseleaf/1112_Patch_EN.zip",
+      "ja": "https://download.akaerocore.com/Roseleaf/1112_Patch_JP.zip",
+      "ko": "https://download.akaerocore.com/Roseleaf/1112_Patch_KR.zip"
+    },
+    "links_tw": {
+      "tc": "https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip",
+      "sc": "https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip",
+      "baidu": "https://pan.baidu.com/s/1Gsi_-pNob16CVFa5Is7k6w?pwd=Core",
+      "en": "https://download.akaerocore.com/Roseleaf/1112_Patch_EN.zip",
+      "ja": "https://download.akaerocore.com/Roseleaf/1112_Patch_JP.zip",
+      "ko": "https://download.akaerocore.com/Roseleaf/1112_Patch_KR.zip"
+    },
+    "update_date": "",
+    "install_mode": "overwrite",
+    "install_steps": [
+      "下载补丁",
+      "在 Steam 库中对游戏按右键，选择",
+      "「管理」→「浏览本地文件」",
+      "，打开游戏的安装文件夹。",
+      "解压后，把里面的文件",
+      "全部复制到刚才打开的游戏文件夹",
+      "，遇到重复文件时选择",
+      "覆盖",
+      "。"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  },
+  {
+    "appid": "4321500",
+    "title_cn": "幸福家里蹲的养成方法",
+    "title_tw": "幸福家裡蹲的養成方法",
+    "title_en": "Raising a Happy NEET",
+    "developer": "るりりソフト",
+    "links": {
+      "tc": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z",
+      "sc": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z",
+      "baidu": "https://pan.baidu.com/s/1DNbDiE5ENtDdAo8FkuU6tQ?pwd=Core",
+      "en": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_EN.7z",
+      "ja": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_JP.7z",
+      "ko": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_KR.7z"
+    },
+    "links_tw": {
+      "tc": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z",
+      "sc": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z",
+      "baidu": "https://pan.baidu.com/s/1DNbDiE5ENtDdAo8FkuU6tQ?pwd=Core",
+      "en": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_EN.7z",
+      "ja": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_JP.7z",
+      "ko": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_KR.7z"
+    },
+    "update_date": "",
+    "install_mode": "wizard",
+    "install_steps": [
+      "下载Patch",
+      "右键点击完整解压缩Patch包",
+      "进入Patch包文件夹，点击“Patch Installer.exe”进行安装",
+      "在安装程序中粘贴游戏文件夹路径，并点击“安装补丁”",
+      "收藏库 → 右键点击游戏 → 管理 → 浏览本地文件",
+      "安装前建议先关闭游戏，运行中的文件无法被覆盖。",
+      "安装补丁前，请先于 Steam 库设置中确认游戏语言设置是否为你要安装的语系。",
+      "补丁与游戏内的语系设置各自独立，覆盖后若文字显示异常，可通过 Steam 的"
+    ],
+    "source": "https://www.akaerocore.com/zh-cn/patches",
+    "install_notes_url": "https://www.akaerocore.com/zh-cn/patches"
+  }
+]

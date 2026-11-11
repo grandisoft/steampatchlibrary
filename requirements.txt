@@ -1,0 +1,4 @@
+PySide6>=6.8,<7
+requests>=2.31
+py7zr>=0.20
+PyInstaller>=6.11

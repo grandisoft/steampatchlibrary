@@ -1,0 +1,254 @@
+{
+  "generated_at": "2026-11-09T16:14:49",
+  "config_scan": {
+    "total_games": 247,
+    "errors": [],
+    "new_games_loaded": [
+      "4176000",
+      "4583960",
+      "3099780",
+      "3991720",
+      "4321510",
+      "4142300",
+      "3991640",
+      "4321500"
+    ]
+  },
+  "configs": [
+    {
+      "appid": "4176000",
+      "name": "False Myth 2",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "installer",
+        "installer"
+      ]
+    },
+    {
+      "appid": "4583960",
+      "name": "妹系罗盘～在无人岛的悠闲慢活～",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "installer",
+        "installer"
+      ]
+    },
+    {
+      "appid": "3099780",
+      "name": "我与空狐的日常",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "installer",
+        "installer"
+      ]
+    },
+    {
+      "appid": "3991720",
+      "name": "想要诉说的心意",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "archive",
+        "archive"
+      ]
+    },
+    {
+      "appid": "4321510",
+      "name": "与魔性的她…",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "archive",
+        "archive"
+      ]
+    },
+    {
+      "appid": "4142300",
+      "name": "MELFIAS－苍红界域－",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "archive",
+        "archive"
+      ]
+    },
+    {
+      "appid": "3991640",
+      "name": "爱与和平的魔法少女 Roseleaf",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "archive",
+        "archive"
+      ]
+    },
+    {
+      "appid": "4321500",
+      "name": "幸福家里蹲的养成方法",
+      "ok": true,
+      "issues": [],
+      "types": [
+        "installer",
+        "installer"
+      ]
+    }
+  ],
+  "link_check": [
+    {
+      "appid": "4176000",
+      "title": "False Myth 2",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip",
+      "http": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "appid": "4176000",
+      "title": "False Myth 2",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip",
+      "http": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "appid": "4583960",
+      "title": "妹系罗盘～在无人岛的悠闲慢活～",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar",
+      "http": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "appid": "4583960",
+      "title": "妹系罗盘～在无人岛的悠闲慢活～",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar",
+      "http": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "appid": "3099780",
+      "title": "我与空狐的日常",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe",
+      "http": "200",
+      "content_type": "application/x-msdownload",
+      "ok": true
+    },
+    {
+      "appid": "3099780",
+      "title": "我与空狐的日常",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe",
+      "http": "200",
+      "content_type": "application/x-msdownload",
+      "ok": true
+    },
+    {
+      "appid": "3991720",
+      "title": "想要诉说的心意",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    },
+    {
+      "appid": "3991720",
+      "title": "想要诉说的心意",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    },
+    {
+      "appid": "4321510",
+      "title": "与魔性的她…",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip",
+      "http": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "appid": "4321510",
+      "title": "与魔性的她…",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip",
+      "http": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "appid": "4142300",
+      "title": "MELFIAS－苍红界域－",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z",
+      "http": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "appid": "4142300",
+      "title": "MELFIAS－苍红界域－",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z",
+      "http": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "appid": "3991640",
+      "title": "爱与和平的魔法少女 Roseleaf",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    },
+    {
+      "appid": "3991640",
+      "title": "爱与和平的魔法少女 Roseleaf",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    },
+    {
+      "appid": "4321500",
+      "title": "幸福家里蹲的养成方法",
+      "lang": "sc",
+      "url": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    },
+    {
+      "appid": "4321500",
+      "title": "幸福家里蹲的养成方法",
+      "lang": "tc",
+      "url": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z",
+      "http": "200",
+      "content_type": "",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "games": 8,
+    "patches": 16,
+    "unique_direct_links": 15,
+    "links_ok": 16,
+    "links_unverified": 0,
+    "configs_ok": 8,
+    "loader_errors": 0
+  }
+}

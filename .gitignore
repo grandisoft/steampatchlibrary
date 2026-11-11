@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+.venv/
+
+# 构建产物
+build_cache/
+build/
+dist/
+*.spec
+
+# 运行期数据（补丁包、缓存、备份、头图缓存）
+cache/
+backups/
+downloads/
+config/headers/
+
+# 用户配置：只保留模板，真实补丁地址不入库
+config/*.json
+!config/_template.json
+
+# 本地设置与签名证书（私钥绝不入库）
+settings.json
+signing/
+signing/*.pfx
+
+# 编辑器 / 工具链 / 会话数据
+.workbuddy/
+.workbuddy-ai/
+.idea/
+.vscode/
+nul
+*.log

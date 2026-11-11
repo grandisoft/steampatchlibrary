@@ -1,0 +1,31 @@
+{
+  "appid": "696180",
+  "source_page": "https://dl.3dmgame.com/pc/124081.html",
+  "steam_name_checked": "Bullet Witch",
+  "page_meta": {
+    "og_title": "《灵弹魔女》中文免安装版-3DM单机",
+    "title": "灵弹魔女中文版_灵弹魔女 中文免安装版下载_3DM单机",
+    "updated": "2023-11-17",
+    "released": "2018年4月26日",
+    "developer": "XSEED",
+    "language": "3DM汉化",
+    "genre": "动作游戏",
+    "down_key": "/down?key=0583BAkEBVUIB1IJBVdVB1EFAlQDVQYHB1BSBg4GCwMEXlcZCw"
+  },
+  "down_relay": {
+    "box_url": "https://box.wsyhn.com:4433/down/124081-2.html"
+  },
+  "resource": {
+    "size": "3.53GB",
+    "pan_url": "https://pan.xunlei.com/s/VNi4TPbvMKfl0MAhA07PP_DVA1?pwd=nxn5",
+    "direct_url": "https://dl19.wsyhn.com/3DMGAME_Bullet_Witch.v1.0.3.CHS.Green.v2.0.rar",
+    "filename": "3DMGAME_Bullet_Witch.v1.0.3.CHS.Green.v2.0.rar"
+  },
+  "output": [
+    "config\\696180.json",
+    "dist\\config\\696180.json"
+  ],
+  "patch_count": 1,
+  "patch_type": "archive",
+  "category": "language"
+}

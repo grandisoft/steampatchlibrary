@@ -1,0 +1,243 @@
+{
+  "ok": true,
+  "source": "https://trails-game.com/resource/patches/patch-sen/",
+  "date_modified": "2026-05-28",
+  "appids": [
+    "538680",
+    "748490",
+    "991270",
+    "1198090",
+    "1668540"
+  ],
+  "total_patches": 16,
+  "configs": [
+    {
+      "appid": "538680",
+      "name": "闪之轨迹I（The Legend of Heroes: Trails of Cold Steel）",
+      "patch_count": 4,
+      "patch_ids": [
+        "sen1-step0",
+        "sen1-step1",
+        "sen1-step2",
+        "sen1-step3"
+      ],
+      "notes_lines": 31,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "748490",
+      "name": "闪之轨迹II（The Legend of Heroes: Trails of Cold Steel II）",
+      "patch_count": 4,
+      "patch_ids": [
+        "sen2-step0",
+        "sen2-step1",
+        "sen2-step2",
+        "sen2-step3"
+      ],
+      "notes_lines": 31,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "991270",
+      "name": "闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）",
+      "patch_count": 3,
+      "patch_ids": [
+        "sen3-step1",
+        "sen3-step2",
+        "sen3-step3"
+      ],
+      "notes_lines": 27,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "1198090",
+      "name": "闪之轨迹IV（The Legend of Heroes: Trails of Cold Steel IV）",
+      "patch_count": 3,
+      "patch_ids": [
+        "sen4-step0",
+        "sen4-step1",
+        "sen4-step2"
+      ],
+      "notes_lines": 32,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "1668540",
+      "name": "创之轨迹（The Legend of Heroes: Trails into Reverie）",
+      "patch_count": 2,
+      "patch_ids": [
+        "reverie-step0",
+        "reverie-step1"
+      ],
+      "notes_lines": 28,
+      "ok": true,
+      "issues": []
+    }
+  ],
+  "config_scan": {
+    "config_games": 317,
+    "config_errors": 0,
+    "config_has_all": true,
+    "dist_games": 317,
+    "dist_errors": 0,
+    "dist_has_all": true,
+    "global_only_config": [],
+    "global_only_dist": []
+  },
+  "link_check": [
+    {
+      "label": "来源文章",
+      "url": "https://trails-game.com/resource/patches/patch-sen/",
+      "http": "200",
+      "content_type": "text/html; charset=UTF-8",
+      "ok": true
+    },
+    {
+      "label": "百度网盘（含提取码）",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "http": "200",
+      "content_type": "text/html; charset=utf-8",
+      "ok": true
+    },
+    {
+      "label": "OneDrive 备用（短链）",
+      "url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+      "http": "000",
+      "content_type": "",
+      "ok": true,
+      "first_http": "301",
+      "final_http": "000",
+      "redirect_to": "https://onedrive.live.com/:f:/g/personal/89108C3B61762004/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?resid=89108C3B61762004!7266&ithint=folder&e=scVZIE&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvcyFBZ1FnZG1FN2pCQ0p1R0lYbnZWZzlCdm5yVzN4P2U9c2NWWklF",
+      "note": "短链 301 跳转正常；跳转目标在当前网络代理下不可达（502，属网络限制，非链接失效）"
+    },
+    {
+      "label": "Steam 头图 538680",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/538680/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    },
+    {
+      "label": "Steam 头图 748490",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/748490/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    },
+    {
+      "label": "Steam 头图 991270",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/991270/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    },
+    {
+      "label": "Steam 头图 1198090",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/1198090/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    },
+    {
+      "label": "Steam 头图 1668540",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/1668540/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    }
+  ],
+  "gen_report": {
+    "configs": [
+      {
+        "appid": "538680",
+        "name": "闪之轨迹I（The Legend of Heroes: Trails of Cold Steel）",
+        "status": "written",
+        "netdisk_dir": "闪之轨迹I蒸汽版（或Steam版）",
+        "steam_dir": "Steam\\steamapps\\common\\Trails of Cold Steel",
+        "patch_count": 4,
+        "patch_ids": [
+          "sen1-step0",
+          "sen1-step1",
+          "sen1-step2",
+          "sen1-step3"
+        ],
+        "version": "20260528",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 31,
+        "synced": true
+      },
+      {
+        "appid": "748490",
+        "name": "闪之轨迹II（The Legend of Heroes: Trails of Cold Steel II）",
+        "status": "written",
+        "netdisk_dir": "闪之轨迹2蒸汽版（或Steam版）",
+        "steam_dir": "Steam\\steamapps\\common\\Trails of Cold Steel II",
+        "patch_count": 4,
+        "patch_ids": [
+          "sen2-step0",
+          "sen2-step1",
+          "sen2-step2",
+          "sen2-step3"
+        ],
+        "version": "20260528",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 31,
+        "synced": true
+      },
+      {
+        "appid": "991270",
+        "name": "闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）",
+        "status": "written",
+        "netdisk_dir": "闪之轨迹3蒸汽版（或Steam版）",
+        "steam_dir": "Steam\\steamapps\\common\\The Legend of Heroes Trails of Cold Steel III",
+        "patch_count": 3,
+        "patch_ids": [
+          "sen3-step1",
+          "sen3-step2",
+          "sen3-step3"
+        ],
+        "version": "20260528",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 27,
+        "synced": true
+      },
+      {
+        "appid": "1198090",
+        "name": "闪之轨迹IV（The Legend of Heroes: Trails of Cold Steel IV）",
+        "status": "written",
+        "netdisk_dir": "闪之轨迹4北美蒸汽平台原版+汉化原版+相克版MOD整合",
+        "steam_dir": "Steam\\steamapps\\common\\The Legend of Heroes Trails of Cold Steel IV",
+        "patch_count": 3,
+        "patch_ids": [
+          "sen4-step0",
+          "sen4-step1",
+          "sen4-step2"
+        ],
+        "version": "20260528",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 32,
+        "synced": true
+      },
+      {
+        "appid": "1668540",
+        "name": "创之轨迹（The Legend of Heroes: Trails into Reverie）",
+        "status": "written",
+        "netdisk_dir": "创之轨迹北美版蒸汽补丁（内测）",
+        "steam_dir": "",
+        "patch_count": 2,
+        "patch_ids": [
+          "reverie-step0",
+          "reverie-step1"
+        ],
+        "version": "20260528",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 28,
+        "synced": true
+      }
+    ]
+  }
+}

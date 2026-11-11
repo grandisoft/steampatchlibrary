@@ -1,0 +1,277 @@
+"""设置对话框：网络代理 + 工具与目录（原顶栏的说明 / 目录 / 本地添加 / 重扫入口）。"""
+from __future__ import annotations
+
+from PySide6.QtCore import Qt, QTimer
+from PySide6.QtGui import QIntValidator
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QGridLayout,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..settings import Settings, VALID_PROXY_TYPES
+from .theme import ACCENT_DEEP, BASE, BASE_DARK, BORDER, TEXT, TEXT_BRIGHT, TEXT_MUTED
+
+QSS = f"""
+QDialog {{ background-color: {BASE}; }}
+QLabel#sectionTitle {{ color: {TEXT_BRIGHT}; font-size: 13px; font-weight: 600; }}
+QLabel#helpText {{ color: {TEXT_MUTED}; font-size: 11px; }}
+QFrame#groupBox {{ background-color: {BASE_DARK}; border: 1px solid {BORDER}; border-radius: 4px; }}
+QCheckBox {{ color: {TEXT}; spacing: 7px; }}
+QCheckBox::indicator {{ width: 15px; height: 15px; border: 1px solid #4a6a86; border-radius: 2px; background: #0e141c; }}
+QCheckBox::indicator:checked {{ background-color: {ACCENT_DEEP}; border-color: {ACCENT_DEEP}; }}
+QLineEdit#setEdit {{
+    background-color: #0e141c; border: 1px solid {BORDER}; border-radius: 3px;
+    padding: 7px 10px; color: {TEXT}; selection-background-color: {ACCENT_DEEP};
+}}
+QLineEdit#setEdit:focus {{ border-color: {ACCENT_DEEP}; }}
+QLineEdit#setEdit:disabled {{ color: #5d6b76; border-color: #2a3a48; }}
+QComboBox#setEdit {{
+    background-color: #0e141c; border: 1px solid {BORDER}; border-radius: 3px;
+    padding: 6px 10px; color: {TEXT};
+}}
+QComboBox#setEdit:focus {{ border-color: {ACCENT_DEEP}; }}
+QComboBox#setEdit::drop-down {{ subcontrol-origin: padding; subcontrol-position: top right;
+    width: 18px; border: none; }}
+QComboBox#setEdit QAbstractItemView {{
+    background-color: #0e141c; color: {TEXT}; selection-background-color: {ACCENT_DEEP};
+    border: 1px solid {BORDER};
+}}
+QPushButton#saveButton {{
+    background-color: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #8bc53f, stop:1 #5c911c);
+    color: #ffffff; font-size: 13px; font-weight: 600; border: none; border-radius: 3px;
+    padding: 9px 22px;
+}}
+QPushButton#saveButton:hover {{ background-color: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #a4d95b, stop:1 #6ba323); }}
+QPushButton#saveButton:pressed {{ background-color: #4c7a17; }}
+QPushButton#cancelButton {{
+    background-color: #2a475e; color: {TEXT_BRIGHT}; border: 1px solid #3f6585;
+    border-radius: 3px; padding: 9px 20px;
+}}
+QPushButton#cancelButton:hover {{ background-color: #3b6383; }}
+QPushButton#toolButton {{
+    background-color: #22384b; color: {TEXT_BRIGHT}; border: 1px solid #33506a;
+    border-radius: 3px; padding: 8px 12px; text-align: left;
+}}
+QPushButton#toolButton:hover {{ background-color: #2f5477; border-color: #4a7ba6; }}
+QPushButton#toolButton:pressed {{ background-color: #1b2c3c; }}
+"""
+
+
+class SettingsDialog(QDialog):
+    def __init__(self, root, parent=None, tools=None):
+        super().__init__(parent)
+        self.root = root
+        # 工具回调：{"help", "add_local", "open_config", "open_downloads", "reload"}
+        # 由主窗口注入，设置对话框本身不依赖主窗口类型。
+        self._tools: dict = dict(tools or {})
+        self.setWindowTitle("设置 · SteamPatchLibrary")
+        self.setModal(True)
+        self.resize(520, 470)
+        self.setStyleSheet(QSS)
+
+        self._settings = Settings.load(root)
+        self._build_ui()
+        self._load_into_controls()
+
+    def _build_ui(self) -> None:
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(18, 18, 18, 18)
+        layout.setSpacing(14)
+
+        title = QLabel("网络代理", self)
+        title.setObjectName("sectionTitle")
+        layout.addWidget(title)
+
+        group = QWidget(self)
+        group.setObjectName("groupBox")
+        g_layout = QVBoxLayout(group)
+        g_layout.setContentsMargins(14, 14, 14, 14)
+        g_layout.setSpacing(12)
+        layout.addWidget(group)
+
+        self.chk_enabled = QCheckBox("启用代理", group)
+        self.chk_enabled.toggled.connect(self._on_enabled_toggled)
+        g_layout.addWidget(self.chk_enabled)
+
+        # 代理类型
+        type_row = QHBoxLayout()
+        type_row.setSpacing(10)
+        type_label = QLabel("类型", group)
+        type_label.setObjectName("helpText")
+        type_row.addWidget(type_label)
+        self.combo_type = QComboBox(group)
+        self.combo_type.setObjectName("setEdit")
+        self.combo_type.addItem("HTTP 代理", "http")
+        self.combo_type.addItem("SOCKS5 代理", "socks5")
+        self.combo_type.setMinimumWidth(120)
+        type_row.addWidget(self.combo_type)
+        type_row.addStretch(1)
+        g_layout.addLayout(type_row)
+
+        row = QHBoxLayout()
+        row.setSpacing(10)
+        host_label = QLabel("地址", group)
+        host_label.setObjectName("helpText")
+        row.addWidget(host_label)
+        self.edit_host = QLineEdit(group)
+        self.edit_host.setObjectName("setEdit")
+        self.edit_host.setPlaceholderText("例如 127.0.0.1")
+        self.edit_host.setMinimumWidth(200)
+        row.addWidget(self.edit_host, 1)
+
+        port_label = QLabel("端口", group)
+        port_label.setObjectName("helpText")
+        row.addWidget(port_label)
+        self.edit_port = QLineEdit(group)
+        self.edit_port.setObjectName("setEdit")
+        self.edit_port.setPlaceholderText("例如 7890")
+        self.edit_port.setValidator(QIntValidator(1, 65535, self))
+        self.edit_port.setMaximumWidth(90)
+        row.addWidget(self.edit_port)
+        g_layout.addLayout(row)
+
+        help_text = QLabel(
+            "勾选并填写后，所有联网下载（补丁包与游戏头图）都会经过该代理；"
+            "SOCKS5 会通过代理远程解析域名（socks5h）。留空或取消勾选则使用系统网络设置。",
+            group,
+        )
+        help_text.setObjectName("helpText")
+        help_text.setWordWrap(True)
+        g_layout.addWidget(help_text)
+
+        # ---- 工具与目录：原先挤在顶栏的一排按钮都收在这里 ----
+        tools_title = QLabel("工具与目录", self)
+        tools_title.setObjectName("sectionTitle")
+        layout.addWidget(tools_title)
+
+        tools_group = QWidget(self)
+        tools_group.setObjectName("groupBox")
+        t_layout = QVBoxLayout(tools_group)
+        t_layout.setContentsMargins(14, 14, 14, 14)
+        t_layout.setSpacing(10)
+
+        grid = QGridLayout()
+        grid.setHorizontalSpacing(10)
+        grid.setVerticalSpacing(8)
+        specs = [
+            ("help", "配置说明", "config/<APPID>.json 的字段写法与完整示例", 0, 0),
+            ("add_local", "本地添加…", "从本机补丁包生成一条新配置（自动刮削游戏资料）", 0, 1),
+            ("open_config", "打开配置目录", "打开 config 文件夹，每个 APPID 一个 JSON 文件", 1, 0),
+            ("open_downloads", "打开下载目录", "打开 downloads/<APPID>/，补丁包归档位置", 1, 1),
+            ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 2, 0),
+        ]
+        self.tool_buttons: dict[str, QPushButton] = {}
+        for key, text, tip, row, col in specs:
+            btn = QPushButton(text, tools_group)
+            btn.setObjectName("toolButton")
+            btn.setToolTip(tip)
+            btn.setCursor(Qt.PointingHandCursor)
+            btn.clicked.connect(lambda _=False, k=key: self._run_tool(k))
+            self.tool_buttons[key] = btn
+            if key == "reload":
+                grid.addWidget(btn, row, col, 1, 2)
+            else:
+                grid.addWidget(btn, row, col)
+        t_layout.addLayout(grid)
+
+        tools_hint = QLabel(
+            "「配置说明」和「本地添加」会先关闭设置窗口再打开；打开目录与重新扫描即时生效，"
+            "不影响这里尚未保存的代理修改。",
+            tools_group,
+        )
+        tools_hint.setObjectName("helpText")
+        tools_hint.setWordWrap(True)
+        t_layout.addWidget(tools_hint)
+        layout.addWidget(tools_group)
+        layout.addStretch(1)
+
+        # 按钮
+        btn_row = QHBoxLayout()
+        btn_row.addStretch(1)
+        self.btn_cancel = QPushButton("取消", self)
+        self.btn_cancel.setObjectName("cancelButton")
+        self.btn_cancel.clicked.connect(self.reject)
+        btn_row.addWidget(self.btn_cancel)
+        self.btn_save = QPushButton("保存", self)
+        self.btn_save.setObjectName("saveButton")
+        self.btn_save.clicked.connect(self._on_save)
+        btn_row.addWidget(self.btn_save)
+        layout.addLayout(btn_row)
+
+    def _load_into_controls(self) -> None:
+        s = self._settings
+        self.chk_enabled.setChecked(s.proxy_enabled)
+        idx = self.combo_type.findData(s.proxy_type if s.proxy_type in VALID_PROXY_TYPES else "http")
+        self.combo_type.setCurrentIndex(max(idx, 0))
+        self.edit_host.setText(s.proxy_host)
+        self.edit_port.setText(str(s.proxy_port) if s.proxy_port else "")
+        self._on_enabled_toggled(s.proxy_enabled)
+
+    def _on_enabled_toggled(self, checked: bool) -> None:
+        self.combo_type.setEnabled(checked)
+        self.edit_host.setEnabled(checked)
+        self.edit_port.setEnabled(checked)
+
+    # 这些动作会再弹一个模态窗口，先把设置关掉（等同取消，不保存未保存的修改）
+    _CLOSE_FIRST = {"help", "add_local"}
+
+    def _run_tool(self, key: str) -> None:
+        callback = self._tools.get(key)
+        if callback is None:
+            return
+        if key in self._CLOSE_FIRST:
+            self.reject()
+            QTimer.singleShot(0, callback)
+        else:
+            callback()
+
+    def _on_save(self) -> None:
+        host = self.edit_host.text().strip()
+        port_text = self.edit_port.text().strip()
+        enabled = self.chk_enabled.isChecked()
+        proxy_type = self.combo_type.currentData() or "http"
+
+        if enabled:
+            if not host:
+                self._warn("请填写代理地址。")
+                return
+            if not port_text:
+                self._warn("请填写代理端口。")
+                return
+            try:
+                port = int(port_text)
+            except ValueError:
+                self._warn("端口必须是数字（1–65535）。")
+                return
+            if not (1 <= port <= 65535):
+                self._warn("端口必须在 1–65535 之间。")
+                return
+        else:
+            port = 0
+
+        new_settings = Settings(
+            # 内容模式由游戏库开关控制，这里整份原样保留（含「全部」档）
+            content_mode=self._settings.content_mode,
+            r18_mode=self._settings.r18_mode,
+            # 界面语言由顶栏简繁开关控制，这里同样原样保留，否则会被重置成简体
+            language=self._settings.language,
+            proxy_enabled=enabled,
+            proxy_type=proxy_type,
+            proxy_host=host,
+            proxy_port=port,
+        )
+        new_settings.save(self.root)
+        self._settings = new_settings
+        self.accept()
+
+    def _warn(self, message: str) -> None:
+        from PySide6.QtWidgets import QMessageBox
+        QMessageBox.warning(self, "设置不完整", message)

@@ -1,0 +1,92 @@
+{
+  "appid": "696180",
+  "config": "config\\696180.json",
+  "dist_config": "dist\\config\\696180.json",
+  "issues": [],
+  "ok": true,
+  "config_scan": {
+    "config": {
+      "games": 256,
+      "errors": []
+    },
+    "dist/config": {
+      "games": 256,
+      "errors": []
+    }
+  },
+  "model": {
+    "display_name": "Bullet Witch（灵弹魔女）",
+    "patch_count": 1,
+    "type": "archive",
+    "category": "language",
+    "archive_format": "rar",
+    "is_netdisk": false,
+    "cert_kind": "",
+    "all_urls": [
+      "https://dl19.wsyhn.com/3DMGAME_Bullet_Witch.v1.0.3.CHS.Green.v2.0.rar"
+    ],
+    "has_post_note": true
+  },
+  "link_check": [
+    {
+      "label": "补丁直链",
+      "url": "https://dl19.wsyhn.com/3DMGAME_Bullet_Witch.v1.0.3.CHS.Green.v2.0.rar",
+      "http": "200",
+      "content_type": "application/x-rar-compressed",
+      "length": "3790591198",
+      "ranges": "bytes",
+      "ok": true
+    },
+    {
+      "label": "迅雷网盘备用",
+      "url": "https://pan.xunlei.com/s/VNi4TPbvMKfl0MAhA07PP_DVA1?pwd=nxn5",
+      "http": "200",
+      "content_type": "text/html; charset=utf-8",
+      "length": "",
+      "ranges": "",
+      "ok": true
+    },
+    {
+      "label": "3DM 来源页",
+      "url": "https://dl.3dmgame.com/pc/124081.html",
+      "http": "200",
+      "content_type": "text/html",
+      "length": "",
+      "ranges": "",
+      "ok": true
+    },
+    {
+      "label": "3DM 资源落地页",
+      "url": "https://box.wsyhn.com:4433/down/124081-2.html",
+      "http": "200",
+      "content_type": "text/html; charset=utf-8",
+      "length": "",
+      "ranges": "",
+      "ok": true
+    },
+    {
+      "label": "Steam 头图",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/696180/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "length": "40401",
+      "ranges": "bytes",
+      "ok": true
+    }
+  ],
+  "rar_extraction": {
+    "sevenzip": "H:\\AI\\SteamPatchHelper\\assets\\bin\\7z.exe",
+    "sevenzip_version": "7-Zip 26.03 (x64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-09-03",
+    "declares_rar": true,
+    "rar_formats": "0  ...F..................  Rar      rar r00       R a r ! 1A 07 00\n0  ...F..................  Rar5     rar r00       R a r ! 1A 07 01 00",
+    "extract_via_7zip": true,
+    "sample_extracted": [
+      "Game\\hello.txt"
+    ],
+    "ok": true,
+    "logs": [
+      "正在解压 sample.rar（rar）…",
+      "已使用 7-Zip 解压：sample.rar"
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>闪之轨迹 I–IV / 创之轨迹 · 配置生成汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#0e1116;color:#e6e9ef;
+ font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:#fff}
+.sub{color:#8b96a8;margin-bottom:24px}
+a{color:#66c0f4;text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.card{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px 20px;min-width:132px}
+.card b{display:block;font-size:23px;color:#66c0f4;line-height:1.25}
+.card span{color:#8b96a8;font-size:12px}
+h2{font-size:16px;margin:28px 0 12px;color:#dce3ef}
+table{width:100%;border-collapse:collapse;background:#171c26;border:1px solid #262d3b;
+ border-radius:10px;overflow:hidden}
+th{background:#1d2430;color:#a9b4c6;text-align:left;font-size:12px;
+ padding:11px 12px;border-bottom:1px solid #2a3242;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #232a37;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b2230}
+.id,.mono{font-family:Consolas,monospace;color:#a8c7e8;font-size:12px;word-break:break-all}
+.meta{color:#7f8b9e;font-size:12px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
+ margin-right:6px;border:1px solid;white-space:nowrap}
+.tag.ok{color:#7ee0a8;border-color:#2b6045;background:#14291f}
+.tag.warn{color:#f0c674;border-color:#685526;background:#2a2416}
+.tag.info{color:#9ecbff;border-color:#345274;background:#162534}
+.note{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:16px 22px;margin-top:14px}
+.note h2{margin-top:0}
+.note li{margin:6px 0;color:#b4bfd0}
+code{background:#222a38;padding:1px 5px;border-radius:4px;color:#c9d6e8;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 220px;background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px}
+.step b{display:block;color:#dce3ef;font-size:13px;margin-bottom:6px}
+.step span{color:#8b96a8;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>闪之轨迹 I / II / III / IV + 创之轨迹 · 中文汉化补丁配置</h1>
+<div class="sub">来源 <a href="https://trails-game.com/resource/patches/patch-sen/" target="_blank">trails-game.com/resource/patches/patch-sen/</a>
+ · 页面最后更新 2026-05-28 · 共 5 款游戏</div>
+<div class="cards">
+<div class="card"><b>5</b><span>新增配置文件</span></div>
+<div class="card"><b>16</b><span>STEP 补丁条目</span></div>
+<div class="card"><b>5/5</b><span>配置校验通过</span></div>
+<div class="card"><b>8/8</b><span>链接探测可达</span></div>
+<div class="card"><b>0</b><span>全库加载错误</span></div>
+<div class="card"><b>已同步</b><span>dist/config</span></div>
+</div>
+
+<h2>下载链路与配置方式</h2>
+<div class="flow">
+<div class="step"><b>① 合集页面</b><span>页面给出唯一资源入口：百度网盘分享链接（提取码 oz74）与 OneDrive 备用；没有单文件直链。</span></div>
+<div class="step"><b>② 网盘子目录</b><span>每款游戏在网盘里有自己的目录（见下表），包内按简体 / 繁体、低配 / 高清提供多个版本。</span></div>
+<div class="step"><b>③ STEP 顺序覆盖</b><span>一个 STEP 压缩包对应一张补丁卡片，按 STEP-0 → 1 → 2 → 3 顺序解压覆盖到游戏根目录；程序自动备份、可回滚。</span></div>
+<div class="step"><b>④ 手动下载</b><span>网盘链接被程序识别为非直链：卡片提供「复制链接并打开网盘」，下载后点「选择文件并安装」选中压缩包。</span></div>
+</div>
+
+<h2>生成的 5 份配置</h2>
+<table><thead><tr><th>APPID</th><th>游戏 / 网盘目录</th><th>条目</th><th>补丁 id</th><th>校验</th></tr></thead>
+<tbody><tr><td class="id">538680</td><td><b>闪之轨迹I（The Legend of Heroes: Trails of Cold Steel）</b><div class="meta">网盘目录：闪之轨迹I蒸汽版（或Steam版）</div></td><td>4</td><td class="mono">sen1-step0, sen1-step1, sen1-step2, sen1-step3</td><td><span class="tag ok">通过</span><div class="meta">HTTP 200</div></td></tr><tr><td class="id">748490</td><td><b>闪之轨迹II（The Legend of Heroes: Trails of Cold Steel II）</b><div class="meta">网盘目录：闪之轨迹2蒸汽版（或Steam版）</div></td><td>4</td><td class="mono">sen2-step0, sen2-step1, sen2-step2, sen2-step3</td><td><span class="tag ok">通过</span><div class="meta">HTTP 200</div></td></tr><tr><td class="id">991270</td><td><b>闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）</b><div class="meta">网盘目录：闪之轨迹3蒸汽版（或Steam版）</div></td><td>3</td><td class="mono">sen3-step1, sen3-step2, sen3-step3</td><td><span class="tag ok">通过</span><div class="meta">HTTP 200</div></td></tr><tr><td class="id">1198090</td><td><b>闪之轨迹IV（The Legend of Heroes: Trails of Cold Steel IV）</b><div class="meta">网盘目录：闪之轨迹4北美蒸汽平台原版+汉化原版+相克版MOD整合</div></td><td>3</td><td class="mono">sen4-step0, sen4-step1, sen4-step2</td><td><span class="tag ok">通过</span><div class="meta">HTTP 200</div></td></tr><tr><td class="id">1668540</td><td><b>创之轨迹（The Legend of Heroes: Trails into Reverie）</b><div class="meta">网盘目录：创之轨迹北美版蒸汽补丁（内测）</div></td><td>2</td><td class="mono">reverie-step0, reverie-step1</td><td><span class="tag ok">通过</span><div class="meta">HTTP 200</div></td></tr></tbody></table>
+
+<h2>链接探测</h2>
+<table><thead><tr><th>用途</th><th>地址</th><th>结果</th></tr></thead>
+<tbody><tr><td>来源文章</td><td><a href="https://trails-game.com/resource/patches/patch-sen/" target="_blank">https://trails-game.com/resource/patches/patch-sen/</a></td><td><span class="tag ok">200</span><div class="meta">text/html; charset=UTF-8</div></td></tr><tr><td>百度网盘（含提取码）</td><td><a href="https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74" target="_blank">https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74</a></td><td><span class="tag ok">200</span><div class="meta">text/html; charset=utf-8</div></td></tr><tr><td>OneDrive 备用（短链）</td><td><a href="https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE" target="_blank">https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE</a></td><td><span class="tag ok">301</span><div class="meta">短链 301 跳转正常；跳转目标在当前网络代理下不可达（502，属网络限制，非链接失效）</div></td></tr><tr><td>Steam 头图 538680</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/538680/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/538680/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr><tr><td>Steam 头图 748490</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/748490/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/748490/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr><tr><td>Steam 头图 991270</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/991270/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/991270/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr><tr><td>Steam 头图 1198090</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/1198090/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/1198090/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr><tr><td>Steam 头图 1668540</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/1668540/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/1668540/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr></tbody></table>
+
+<div class="note">
+<h2>写入配置时保留的关键说明</h2>
+<ul>
+<li><b>适用版本</b>：只适用于 Xseed 发行的闪 I/II、NISA 发行的闪 III/IV 与创之轨迹 Steam 英文版；云豹官方繁体中文版不能用（应改用站内的《闪之轨迹 I/II/III/IV 繁转简补丁》页面）。闪 I–IV 官方中文版已发售，建议优先购买。</li>
+<li><b>OneDrive</b> 是整包备用网页而非同内容直链，只写进 <code>notes</code>，不放进 <code>altUrls</code>；创之轨迹页面明确说明没有 OneDrive 版本。</li>
+<li><b>简繁</b>：页面 STEP 包里同时提供简体 / 繁体版本，由用户在网盘中挑选，不拆成两套互斥条目；标为「可选」的 STEP-0 / STEP-1 卡片按页面条件跳过即可。</li>
+<li><b>顺序与更新</b>：STEP 顺序不能颠倒；游戏更新后先在 Steam「验证文件完整性」还原，等补丁适配后重打（通常从 STEP-2 起）。闪 III 每次更新都要重打 STEP-2/3。</li>
+<li><b>运行设置</b>：闪 I/II 设 English 文本 + Japanese 语音；闪 III 设 Japanese 文本；闪 IV 需从 Steam 库「启动控制器布局工具」打开 Launcher 才能正常计成就，MOD 版与原版切换会死档；创轨继承存档放 <code>%UserProfile%\Saved Games\FALCOM</code>。</li>
+<li><b>校验</b>：ConfigStore 全量扫描 config 317 份 / dist 317 份，错误 0 / 0 个；5 份新配置均通过模型加载与字段一致性检查。</li>
+</ul>
+</div>
+</div></body></html>

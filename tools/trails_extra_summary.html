@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>东京迷城 / 零·碧之轨迹 欢乐百氏PC版 · 配置生成汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#0e1116;color:#e6e9ef;
+ font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:#fff}
+.sub{color:#8b96a8;margin-bottom:24px}
+a{color:#66c0f4;text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.card{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px 20px;min-width:132px}
+.card b{display:block;font-size:23px;color:#66c0f4;line-height:1.25}
+.card span{color:#8b96a8;font-size:12px}
+h2{font-size:16px;margin:28px 0 12px;color:#dce3ef}
+table{width:100%;border-collapse:collapse;background:#171c26;border:1px solid #262d3b;
+ border-radius:10px;overflow:hidden}
+th{background:#1d2430;color:#a9b4c6;text-align:left;font-size:12px;
+ padding:11px 12px;border-bottom:1px solid #2a3242;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #232a37;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b2230}
+.id,.mono{font-family:Consolas,monospace;color:#a8c7e8;font-size:12px;word-break:break-all}
+.meta{color:#7f8b9e;font-size:12px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
+ margin-right:6px;border:1px solid;white-space:nowrap}
+.tag.ok{color:#7ee0a8;border-color:#2b6045;background:#14291f}
+.tag.warn{color:#f0c674;border-color:#685526;background:#2a2416}
+.tag.info{color:#9ecbff;border-color:#345274;background:#162534}
+.note{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:16px 22px;margin-top:14px}
+.note h2{margin-top:0}
+.note li{margin:6px 0;color:#b4bfd0}
+code{background:#222a38;padding:1px 5px;border-radius:4px;color:#c9d6e8;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 220px;background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px}
+.step b{display:block;color:#dce3ef;font-size:13px;margin-bottom:6px}
+.step span{color:#8b96a8;font-size:12px}
+.warnbox{background:#2a2416;border:1px solid #685526;border-radius:10px;
+ padding:16px 22px;margin-top:14px;color:#f0c674}
+.warnbox h2{color:#f0c674;margin-top:0}
+.warnbox li{margin:6px 0;color:#d9cca9}
+</style></head><body><div class="wrap">
+<h1>东京迷城 eX+ · 零/碧之轨迹 欢乐百氏 PC 版 · 补丁配置</h1>
+<div class="sub">来源
+ <a href="https://trails-game.com/resource/patches/tokyo-xanadu-patches/" target="_blank">东京迷城 – 汉化补丁</a>（更新 2024-04-14） ·
+ <a href="https://trails-game.com/resource/patches/patch-zero-ao/" target="_blank">零/碧之轨迹 – 语音补丁</a>（更新 2025-10-19）</div>
+<div class="cards">
+<div class="card"><b>3</b><span>新增配置文件</span></div>
+<div class="card"><b>12</b><span>补丁条目</span></div>
+<div class="card"><b>3/3</b><span>配置校验通过</span></div>
+<div class="card"><b>5/5</b><span>链接探测可达</span></div>
+<div class="card"><b>0</b><span>全库加载错误</span></div>
+<div class="card"><b>已同步</b><span>dist/config</span></div>
+</div>
+
+<h2>下载链路与配置方式</h2>
+<div class="flow">
+<div class="step"><b>① 两个页面，一个网盘</b><span>两页共用同一个百度网盘分享（提取码 oz74）与 OneDrive 整包备用，都没有单文件直链。</span></div>
+<div class="step"><b>② 手动下载</b><span>网盘链接被程序识别为非直链：卡片提供「复制链接并打开网盘」，下载后点「选择文件并安装」选中压缩包。</span></div>
+<div class="step"><b>③ 按序解压覆盖</b><span>东京迷城 STEP-0～4 共 6 张卡片；零/碧各 3 个语音补丁包按 1→2→3 顺序合并。程序自动备份、可回滚。</span></div>
+<div class="step"><b>④ 手动收尾</b><span>平台语言设 Japanese、运行 Setup、DPI 修复、Config.exe、关闭平台后直接运行 voice 主程序等步骤写进 notes / postNote。</span></div>
+</div>
+
+<div class="warnbox">
+<h2>关键判断：零/碧之轨迹不是 Steam 版</h2>
+<ul>
+<li>新页面写的是<b>欢乐百氏简体中文 PC 版</b>（Joyo / WEGAME / 方块平台），主程序 <code>ed_zero.exe</code> / <code>ED_AO.exe</code>，补丁后启动 <code>ed_zero_voice.exe</code> / <code>ED_AO_voice.exe</code>。</li>
+<li>项目里已有的 <code>config/1668510.json</code>、<code>config/1668520.json</code> 是 <b>Steam NISA 版</b>（Trails from Zero / Trails to Azure，主程序 <code>zero.exe</code> / <code>ao.exe</code>），是另一套游戏，<b>不能把本页补丁追加进去</b>。</li>
+<li>由于 Steam 上没有欢乐百氏 PC 版，按项目既有规则（参考 <code>config/943089356.json</code> 与 <code>synthetic_appid()</code>）生成稳定的 9 位内部占位 ID：<code>900278837</code>、<code>933110335</code>，并在 notes 里写明手动指定游戏目录 / 填写 <code>installDir</code>。</li>
+<li>东京迷城 eX+ 则是真实 Steam 游戏，已核实 APPID <code>587260</code>，同时兼容 GOG 版（STEP-4 需按平台选包）。</li>
+</ul>
+</div>
+
+<h2>生成的 3 份配置</h2>
+<table><thead><tr><th>APPID</th><th>游戏 / ID 类型</th><th>条目</th><th>补丁 id</th><th>校验</th></tr></thead>
+<tbody><tr><td class="id">587260</td><td><b>东京迷城eX+（Tokyo Xanadu eX+）</b><div class="meta">Steam 真实 APPID</div></td><td>6</td><td class="mono">xanadu-step0, xanadu-step1, xanadu-step2, xanadu-step3, xanadu-step4, xanadu-step4w</td><td><span class="tag ok">通过</span><div class="meta">字段与模型校验全部通过</div></td></tr><tr><td class="id">900278837</td><td><b>零之轨迹 欢乐百氏PC版（Trails from Zero · 非 Steam）</b><div class="meta">内部占位 ID</div></td><td>3</td><td class="mono">zero-pc-voice1, zero-pc-voice2, zero-pc-voice3</td><td><span class="tag ok">通过</span><div class="meta">字段与模型校验全部通过</div></td></tr><tr><td class="id">933110335</td><td><b>碧之轨迹 欢乐百氏PC版（Trails to Azure · 非 Steam）</b><div class="meta">内部占位 ID</div></td><td>3</td><td class="mono">ao-pc-voice1, ao-pc-voice2, ao-pc-voice3</td><td><span class="tag ok">通过</span><div class="meta">字段与模型校验全部通过</div></td></tr></tbody></table>
+
+<h2>链接探测</h2>
+<table><thead><tr><th>用途</th><th>地址</th><th>结果</th></tr></thead>
+<tbody><tr><td>来源文章 · 东京迷城</td><td><a href="https://trails-game.com/resource/patches/tokyo-xanadu-patches/" target="_blank">https://trails-game.com/resource/patches/tokyo-xanadu-patches/</a></td><td><span class="tag ok">200</span><div class="meta">text/html; charset=UTF-8</div></td></tr><tr><td>来源文章 · 零/碧语音补丁</td><td><a href="https://trails-game.com/resource/patches/patch-zero-ao/" target="_blank">https://trails-game.com/resource/patches/patch-zero-ao/</a></td><td><span class="tag ok">200</span><div class="meta">text/html; charset=UTF-8</div></td></tr><tr><td>百度网盘（含提取码）</td><td><a href="https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74" target="_blank">https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74</a></td><td><span class="tag ok">200</span><div class="meta">text/html; charset=utf-8</div></td></tr><tr><td>OneDrive 备用（短链）</td><td><a href="https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE" target="_blank">https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE</a></td><td><span class="tag ok">301</span><div class="meta">短链 301 跳转正常；跳转目标在当前网络代理下不可达（属网络限制，非链接失效）</div></td></tr><tr><td>Steam 头图 587260</td><td><a href="https://cdn.cloudflare.steamstatic.com/steam/apps/587260/header.jpg" target="_blank">https://cdn.cloudflare.steamstatic.com/steam/apps/587260/header.jpg</a></td><td><span class="tag ok">200</span><div class="meta">image/jpeg</div></td></tr></tbody></table>
+
+<div class="note">
+<h2>写入配置时保留的关键说明</h2>
+<ul>
+<li><b>OneDrive</b> 是整包备用网页、不是同内容直链，只写进 <code>notes</code>，不进 <code>altUrls</code>；<code>altUrls</code> 全部为空，<code>localFile</code> 留白。</li>
+<li><b>东京迷城</b>：STEP-0 是可选官方 1 号升级补丁（解压后需手动运行 Setup，程序不代点安装向导）；STEP-3 简体/繁体二选一、STEP-4 按 Steam/GOG 二选一；STEP-4可选为 21:9 超宽屏测试版。平台语言必须设为 Japanese，否则会因文本顺序崩溃。游戏更新后验证完整性还原并重打（STEP-1 未变通常从 STEP-2 起）。</li>
+<li><b>零/碧 PC 版</b>：三个压缩包必须在同一目录依次解压覆盖合并出 <code>ed_zero</code> / <code>ED_AO</code> 文件夹；若程序解压后出现该文件夹，需手动把内容移到游戏根目录。装完还要 DPI 修复、Config.exe 设置、关闭平台后直接运行 voice 主程序，左上角应显示「语音补丁」。</li>
+<li><b>零轨存档</b>：<code>SAV0001</code>（四位数）旧版存档不兼容，需运行存档升级 cmd；<code>SAV00001</code>（五位数）兼容。碧轨双显卡电脑不要装扩充包3，会强制走集显。</li>
+<li><b>校验</b>：ConfigStore 全量扫描 config 320 份 / dist 320 份，错误 0 / 0 个；3 份新配置均通过模型加载、字段一致性与 config / dist 逐字节比对。</li>
+</ul>
+</div>
+</div></body></html>

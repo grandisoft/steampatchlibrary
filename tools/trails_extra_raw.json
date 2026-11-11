@@ -1,0 +1,97 @@
+{
+  "pages": {
+    "tokyo": {
+      "key": "tokyo",
+      "source": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+      "title": "东京迷城 – 汉化补丁",
+      "date_published": "2021-01-22",
+      "date_modified": "2024-04-14",
+      "original_author": "科洛蒂娅公主",
+      "baidu_url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "baidu_code": "oz74",
+      "onedrive_url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+      "copyright": "本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本",
+      "package_labels": [
+        "STEP0",
+        "STEP1",
+        "STEP2",
+        "STEP3",
+        "STEP4",
+        "STEP4可选"
+      ],
+      "body_lines": 48,
+      "netdisk_dir": "Tokyo Xanadu ex+ 汉化补丁 / Xanadu下的东京迷城_Steam_GOG版汉化补丁",
+      "steam_dir": "Steam\\steamapps\\common\\Tokyo Xanadu eX+",
+      "game_exe": "Tokyo Xanadu.exe",
+      "platforms": "Steam / GOG"
+    },
+    "zero_ao": {
+      "key": "zero_ao",
+      "source": "https://trails-game.com/resource/patches/patch-zero-ao/",
+      "title": "零/碧之轨迹 – 语音补丁",
+      "date_published": "2020-08-22",
+      "date_modified": "2025-10-19",
+      "original_author": "科洛蒂娅公主",
+      "baidu_url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "baidu_code": "oz74",
+      "onedrive_url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+      "copyright": "本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本",
+      "package_labels": [
+        "零轨-语音补丁1",
+        "零轨-语音补丁2",
+        "零轨-语音补丁3",
+        "语音无效修复方法测试",
+        "碧轨-语音补丁1",
+        "碧轨-语音补丁2",
+        "碧轨-语音补丁3"
+      ],
+      "body_lines": 62,
+      "netdisk_dir": "",
+      "steam_dir": "",
+      "game_exe": "ed_zero.exe / ED_AO.exe",
+      "platforms": "欢乐百氏 Joyo / WEGAME / 方块平台"
+    }
+  },
+  "games": [
+    {
+      "key": "tokyo",
+      "appid": "587260",
+      "appid_kind": "steam",
+      "appid_note": "Steam storesearch 核实：Tokyo Xanadu eX+ = 587260",
+      "name_cn": "东京迷城eX+",
+      "name_en": "Tokyo Xanadu eX+",
+      "page": "tokyo",
+      "netdisk_dir": "Tokyo Xanadu ex+ 汉化补丁 / Xanadu下的东京迷城_Steam_GOG版汉化补丁",
+      "steam_dir": "Steam\\steamapps\\common\\Tokyo Xanadu eX+",
+      "game_exe": "Tokyo Xanadu.exe"
+    },
+    {
+      "key": "zero_pc",
+      "appid": "900278837",
+      "appid_kind": "synthetic",
+      "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+      "name_cn": "零之轨迹 欢乐百氏PC版",
+      "name_en": "Trails from Zero (Joyo PC)",
+      "page": "zero_ao",
+      "netdisk_dir": "",
+      "steam_dir": "",
+      "game_exe": "ed_zero.exe",
+      "voice_exe": "ed_zero_voice.exe",
+      "patch_folder": "ed_zero"
+    },
+    {
+      "key": "ao_pc",
+      "appid": "933110335",
+      "appid_kind": "synthetic",
+      "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+      "name_cn": "碧之轨迹 欢乐百氏PC版",
+      "name_en": "Trails to Azure (Joyo PC)",
+      "page": "zero_ao",
+      "netdisk_dir": "",
+      "steam_dir": "",
+      "game_exe": "ED_AO.exe",
+      "voice_exe": "ED_AO_voice.exe",
+      "patch_folder": "ED_AO"
+    }
+  ]
+}

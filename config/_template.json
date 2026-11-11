@@ -1,0 +1,64 @@
+{
+  "appid": "367520",
+  "name": "把文件名改成 APPID.json，例如 367520.json",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
+  "installDir": "",
+  "notes": "以下地址均为占位示例；url 与 localFile 二选一或都填，都填时复用选项开启会优先用本地文件。r18: true 表示游戏本体为成人内容，全年龄档下整款隐藏（补丁的 category 仍按补丁自身用途填写）",
+  "r18": false,
+  "patches": [
+    {
+      "id": "language-pack",
+      "name": "简体中文语言包（压缩包直装）",
+      "type": "archive",
+      "category": "language",
+      "url": "https://your-domain.example/patches/language-pack.zip",
+      "localFile": "",
+      "version": "1.0",
+      "description": "程序自动下载到 downloads/<APPID>/，解压、备份并写入游戏目录",
+      "target": "",
+      "archiveFormat": "auto",
+      "sha256": "",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": true
+    },
+    {
+      "id": "offline-pack",
+      "name": "本地已有的补丁包（离线复用，示例已禁用）",
+      "type": "archive",
+      "category": "language",
+      "localFile": "downloads/367520/language-pack.zip",
+      "description": "不填 url 也能用：勾选「复用」时直接读本地文件，完全不联网",
+      "target": "",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": false
+    },
+    {
+      "id": "manual-setup",
+      "name": "整合包（需在安装向导中手动执行）",
+      "type": "installer",
+      "category": "other",
+      "url": "https://your-domain.example/patches/modpack-setup.exe",
+      "localFile": "",
+      "version": "1.0",
+      "description": "下载完成后弹窗确认，再由用户运行安装程序",
+      "runArgs": "",
+      "sha256": "",
+      "enabled": true
+    },
+    {
+      "id": "r18-example",
+      "name": "R18 分类示例条目",
+      "type": "archive",
+      "category": "r18",
+      "url": "https://your-domain.example/patches/r18-pack.zip",
+      "localFile": "",
+      "description": "分类字段只影响界面徽标和筛选，不影响安装流程",
+      "target": "",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": false
+    }
+  ]
+}

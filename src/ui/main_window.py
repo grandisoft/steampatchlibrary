@@ -1,0 +1,1299 @@
+"""主窗口：模仿 Steam 客户端布局 —— 左侧游戏库列表，右侧头图详情与安装操作。"""
+from __future__ import annotations
+
+import shutil
+import sys
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+from PySide6.QtCore import Qt, QUrl
+from PySide6.QtGui import QDesktopServices, QIcon
+from PySide6.QtWidgets import (
+    QCheckBox,
+    QComboBox,
+    QDialog,
+    QFileDialog,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QMainWindow,
+    QMessageBox,
+    QProgressBar,
+    QPushButton,
+    QScrollArea,
+    QSizePolicy,
+    QSplitter,
+    QTextEdit,
+    QVBoxLayout,
+    QWidget,
+)
+
+from ..config_store import ConfigStore
+from ..header_sources import (
+    LEVEL_LOCAL, LEVEL_STEAM, LEVEL_STEAMDB, LEVEL_THIRD, header_plan,
+)
+from ..installer import InstallError, launch_installer, list_backups, restore_backup
+from ..models import GameConfig, LoadReport, PatchCategory, PatchEntry, PatchState
+from ..settings import (
+    LANG_HANS, LANG_HANT, MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
+    VALID_LANGUAGES, Settings,
+)
+from .. import steam
+from .help_text import CONFIG_HELP
+from .theme import ACCENT, CARD, TEXT_MUTED
+from .about import AboutDialog
+from .add_local_dialog import AddLocalDialog
+from .i18n import install as install_i18n, set_language as set_ui_language
+from .settings_dialog import SettingsDialog
+from .widgets import (
+    ContentModeSwitch, GameItemWidget, HeaderLabel, LangSwitch, PatchCard,
+    make_library_refresh_button, make_steam_logo_label,
+)
+from .workers import HeaderLoader, PatchWorker
+
+HEADER_W, HEADER_H = 460, 215
+HEADER_ROW_H = 62            # GameItemWidget 的固定行高，用于估算可视区域
+HEADER_PREFETCH_ROWS = 3     # 视口上下各多预取几行，滚动时不出现空白缩略图
+
+
+class SteamPatchWindow(QMainWindow):
+    def __init__(self, root: Path):
+        super().__init__()
+        self.root = Path(root)
+        self.config_dir = self.root / "config"
+        self.downloads_root = self.root / "downloads"   # 补丁包归档，按 APPID 分子目录
+        self.cache_root = self.root / "cache"           # 仅头图与临时解压目录
+        self.backups_root = self.root / "backups"
+        self.store = ConfigStore(self.config_dir)
+        self.downloads_root.mkdir(parents=True, exist_ok=True)
+        (self.cache_root / "headers").mkdir(parents=True, exist_ok=True)
+        (self.cache_root / "tmp").mkdir(parents=True, exist_ok=True)
+        self._migrated_count = self._migrate_legacy_downloads()
+
+        self.games: list[GameConfig] = []
+        self.items: dict[str, GameItemWidget] = {}
+        self.cards: dict[str, PatchCard] = {}
+        self.current_appid: str = ""
+        self.steam_info = steam.SteamInfo(None, [])
+        self._worker: PatchWorker | None = None
+        self._header_loader: HeaderLoader | None = None
+        self._header_sources: dict[str, str] = {}   # appid -> 实际生效的头图来源级别
+        self._header_log_snapshot = ""              # 懒加载每轮空闲都会汇总，去重后再写日志
+        self._queue: list[PatchEntry] = []
+        self._queue_total = 0
+        self._filter_cat: str = "all"
+        self._busy = False
+        # 内容模式：general（绿）/ all（黄）/ r18（红），三档状态持久化到 settings.json
+        _saved = Settings.load(self.root)
+        self._content_mode: str = _saved.content_mode
+        self._language: str = _saved.language
+        # 简繁转换钩子必须在任何 setText / setWindowTitle 之前装好（install 幂等）
+        install_i18n(self._language)
+
+        # 窗口标题栏（系统顶部边框）：名称末尾单独署上出品方
+        self.setWindowTitle("SteamPatchLibrary · 补丁库 by Grandisoft")
+        self.resize(1200, 780)
+        self.setMinimumSize(1000, 640)
+        icon_candidates = [self.root / "assets" / "icon.png"]
+        bundle = getattr(sys, "_MEIPASS", None)
+        if bundle:
+            icon_candidates.insert(0, Path(bundle) / "assets" / "icon.png")
+        for icon_path in icon_candidates:
+            if icon_path.exists():
+                self.setWindowIcon(QIcon(str(icon_path)))
+                break
+        self.setStyleSheet(self._qss())
+
+        self._build_ui()
+        self.reload_configurations(initial=True)
+
+    def _migrate_legacy_downloads(self) -> int:
+        """把旧版 cache/downloads/<APPID>/<补丁ID>/ 迁移到 downloads/<APPID>/。"""
+        legacy = self.cache_root / "downloads"
+        if not legacy.exists():
+            return 0
+        moved = 0
+        for src in legacy.rglob("*"):
+            if not src.is_file():
+                continue
+            parts = src.relative_to(legacy).parts
+            appid = parts[0] if parts and parts[0].isdigit() else "unknown"
+            dest_dir = self.downloads_root / appid
+            dest_dir.mkdir(parents=True, exist_ok=True)
+            dest = dest_dir / src.name
+            if dest.exists() and dest.stat().st_size == src.stat().st_size:
+                continue
+            if dest.exists():
+                prefix = parts[1] if len(parts) > 2 else "old"
+                dest = dest_dir / f"{prefix}_{src.name}"
+            try:
+                shutil.move(str(src), str(dest))
+                moved += 1
+            except OSError:
+                continue
+        shutil.rmtree(legacy, ignore_errors=True)
+        return moved
+
+    # ------------------------------------------------------------------ UI
+    def _qss(self) -> str:
+        from .theme import QSS
+        return QSS + f"""
+        QComboBox {{
+            background-color: #101822; border: 1px solid #2a3d50; border-radius: 3px;
+            padding: 5px 10px; color: {TEXT_MUTED}; min-width: 110px;
+        }}
+        QComboBox:hover {{ border-color: {ACCENT}; }}
+        QComboBox::drop-down {{ border: none; width: 18px; }}
+        QComboBox QAbstractItemView {{
+            background-color: {CARD}; color: #ffffff;
+            selection-background-color: #3b6383; border: 1px solid #3f6585;
+        }}
+        """
+
+    def _build_ui(self) -> None:
+        root = QWidget(self)
+        root.setObjectName("root")
+        self.setCentralWidget(root)
+        outer = QVBoxLayout(root)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+
+        outer.addWidget(self._build_topbar())
+
+        splitter = QSplitter(Qt.Horizontal, self)
+        splitter.setHandleWidth(1)
+        splitter.setStyleSheet("QSplitter::handle { background: #0e1218; }")
+        splitter.addWidget(self._build_sidebar())
+        splitter.addWidget(self._build_detail())
+        splitter.setStretchFactor(0, 0)
+        splitter.setStretchFactor(1, 1)
+        splitter.setSizes([320, 880])
+        outer.addWidget(splitter, 1)
+
+    def _build_topbar(self) -> QWidget:
+        bar = QWidget(self)
+        bar.setObjectName("topbar")
+        bar.setFixedHeight(58)
+        layout = QHBoxLayout(bar)
+        layout.setContentsMargins(18, 0, 18, 0)
+        layout.setSpacing(12)
+        layout.setAlignment(Qt.AlignVCenter)
+
+        steam_logo = make_steam_logo_label(bar, size=26)
+        steam_logo.setObjectName("steamLogo")
+        layout.addWidget(steam_logo)
+        brand = QLabel("PATCH LIBRARY", bar)
+        brand.setObjectName("brand")
+        layout.addWidget(brand)
+        layout.addSpacing(18)
+
+        self.steam_status = self._fit_label(QLabel("正在检测 Steam …", bar))
+        self.steam_status.setObjectName("steamStatus")
+        layout.addWidget(self.steam_status, 1)
+
+        # 顶栏只留「设置 / 关于」两个入口：配置说明、目录、本地添加、重新扫描
+        # 全部收进设置对话框的「工具与目录」分组，避免顶栏一排按钮越堆越长。
+        # 设置左侧再塞一个 50x22 的简繁小开关，切换走本地字表，不联网。
+        self.lang_switch = LangSwitch(self._language, bar)
+        self.lang_switch.languageChanged.connect(self._on_language_changed)
+        layout.addWidget(self.lang_switch, 0, Qt.AlignVCenter)
+
+        btn_settings = QPushButton("设置", bar)
+        btn_settings.setObjectName("topButton")
+        btn_settings.setToolTip("代理设置、配置说明、目录与重扫等工具入口")
+        btn_settings.clicked.connect(self._show_settings)
+        layout.addWidget(btn_settings)
+
+        btn_about = QPushButton("关于", bar)
+        btn_about.setObjectName("topButton")
+        btn_about.clicked.connect(self._show_about)
+        layout.addWidget(btn_about)
+        return bar
+
+    def _build_sidebar(self) -> QWidget:
+        sidebar = QWidget(self)
+        sidebar.setObjectName("sidebar")
+        sidebar.setMinimumWidth(280)
+        layout = QVBoxLayout(sidebar)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        title_row = QHBoxLayout()
+        # 三档开关比原来的两档宽，收紧标题行内边距，保证 280px 侧栏里不挤压
+        title_row.setContentsMargins(10, 14, 10, 8)
+        title_row.setSpacing(6)
+        title = QLabel("游戏库", sidebar)
+        title.setObjectName("sectionTitle")
+        title_row.addWidget(title)
+        # 小刷新按钮紧贴标题，放在 stretch 之前，不挤压右侧三档开关
+        self.btn_library_refresh = make_library_refresh_button(sidebar)
+        self.btn_library_refresh.clicked.connect(self._refresh_library)
+        title_row.addWidget(self.btn_library_refresh, 0, Qt.AlignVCenter)
+        title_row.addStretch(1)
+
+        self.mode_switch = ContentModeSwitch(self._content_mode, sidebar)
+        self.mode_switch.modeChanged.connect(self._on_mode_changed)
+        title_row.addWidget(self.mode_switch, 0, Qt.AlignVCenter)
+
+        self.library_count = QLabel("0 款", sidebar)
+        self.library_count.setObjectName("sectionTitle")
+        title_row.addWidget(self.library_count)
+        layout.addLayout(title_row)
+
+        from PySide6.QtWidgets import QLineEdit
+        self.search_box = QLineEdit(sidebar)
+        self.search_box.setObjectName("searchBox")
+        self.search_box.setPlaceholderText("搜索游戏名 / APPID / 补丁类型 …")
+        self.search_box.setClearButtonEnabled(True)
+        self.search_box.textChanged.connect(self._apply_filter)
+        search_row = QHBoxLayout()
+        search_row.setContentsMargins(12, 0, 12, 10)
+        search_row.addWidget(self.search_box)
+        layout.addLayout(search_row)
+
+        scroll = QScrollArea(sidebar)
+        scroll.setObjectName("gameScroll")
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.game_scroll = scroll
+        # 头图懒加载：滚动时立刻重排后台任务队列，新进入视口的游戏排到最前
+        scroll.verticalScrollBar().valueChanged.connect(
+            lambda _value: self._load_visible_headers()
+        )
+        self.list_host = QWidget(scroll)
+        self.list_layout = QVBoxLayout(self.list_host)
+        self.list_layout.setContentsMargins(0, 0, 0, 0)
+        self.list_layout.setSpacing(0)
+        self.list_layout.addStretch(1)
+        scroll.setWidget(self.list_host)
+        layout.addWidget(scroll, 1)
+
+        footer = QLabel("配置文件：config/<APPID>.json", sidebar)
+        footer.setObjectName("sectionTitle")
+        footer.setContentsMargins(14, 10, 14, 12)
+        layout.addWidget(footer)
+        return sidebar
+
+    def _build_detail(self) -> QWidget:
+        scroll = QScrollArea(self)
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        scroll.setStyleSheet("QScrollArea { border: none; background: #1b2838; }")
+
+        pane = QWidget(scroll)
+        pane.setObjectName("detailPane")
+        # 内容宽度跟随视口，绝不让长文本把右侧区域撑出窗口
+        pane.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        pane.setMinimumWidth(0)
+        self.detail_layout = QVBoxLayout(pane)
+        self.detail_layout.setContentsMargins(26, 22, 26, 22)
+        self.detail_layout.setSpacing(16)
+        scroll.setWidget(pane)
+        self.detail_pane = pane
+
+        # ---- 头图 + 概览 ----
+        hero = QHBoxLayout()
+        hero.setSpacing(20)
+        self.header_label = HeaderLabel(HEADER_W, HEADER_H, "", "", pane)
+        self.header_label.setStyleSheet("border-radius:3px; border:1px solid #2a3d50;")
+        hero.addWidget(self.header_label, 0, Qt.AlignTop)
+
+        info = QVBoxLayout()
+        info.setSpacing(7)
+        self.detail_title = self._fit_label(QLabel("请从左侧选择一个游戏", pane))
+        self.detail_title.setObjectName("detailTitle")
+        info.addWidget(self.detail_title)
+
+        self.detail_sub = self._fit_label(QLabel("", pane))
+        self.detail_sub.setObjectName("detailSub")
+        info.addWidget(self.detail_sub)
+
+        self.path_label = self._fit_label(QLabel("", pane))
+        self.path_label.setObjectName("detailPath")
+        self.path_label.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        info.addWidget(self.path_label)
+
+        self.path_status = QLabel("", pane)
+        self.path_status.setObjectName("pathBad")
+        info.addWidget(self.path_status)
+
+        info.addSpacing(6)
+        actions = QHBoxLayout()
+        actions.setSpacing(10)
+        self.btn_install_all = QPushButton("安装全部补丁", pane)
+        self.btn_install_all.setObjectName("installButton")
+        self.btn_install_all.setMinimumHeight(40)
+        self.btn_install_all.clicked.connect(self._install_all)
+        actions.addWidget(self.btn_install_all)
+
+        self.btn_open_game = QPushButton("打开目录", pane)
+        self.btn_open_game.setObjectName("secondaryButton")
+        self.btn_open_game.clicked.connect(self._open_game_dir)
+        actions.addWidget(self.btn_open_game)
+        actions.addStretch(1)
+        info.addLayout(actions)
+
+        self.chk_cache = QCheckBox("复用本地 / 已下载的补丁包", pane)
+        self.chk_cache.setChecked(True)
+        self.chk_cache.setToolTip(
+            "勾选：优先使用配置里的 localFile 本地补丁包（完全跳过下载），"
+            "其次复用 downloads/<APPID>/ 里已下载的副本。\n"
+            "取消勾选：忽略本地文件与已有副本，强制从 url 重新下载。"
+        )
+        info.addWidget(self.chk_cache)
+        info.addStretch(1)
+        hero.addLayout(info, 1)
+        self.detail_layout.addLayout(hero)
+
+        self.detail_layout.addWidget(self._divider())
+
+        # ---- 补丁列表 ----
+        patch_head = QHBoxLayout()
+        patch_head.setSpacing(12)
+        pt = QLabel("可用补丁", pane)
+        pt.setObjectName("groupTitle")
+        patch_head.addWidget(pt)
+        self.patch_count = QLabel("", pane)
+        self.patch_count.setObjectName("gameMeta")
+        patch_head.addWidget(self.patch_count)
+        patch_head.addStretch(1)
+
+        self.cat_filter = QComboBox(pane)
+        self._sync_cat_filter()   # 一般向档下不出现「R18 包」选项
+        self.cat_filter.currentIndexChanged.connect(self._on_filter_changed)
+        patch_head.addWidget(self.cat_filter)
+        self.detail_layout.addLayout(patch_head)
+
+        self.patch_host = QWidget(pane)
+        self.patch_layout = QVBoxLayout(self.patch_host)
+        self.patch_layout.setContentsMargins(0, 0, 0, 0)
+        self.patch_layout.setSpacing(9)
+        self.detail_layout.addWidget(self.patch_host)
+
+        # ---- 进度 ----
+        progress_box = QVBoxLayout()
+        progress_box.setSpacing(6)
+        progress_row = QHBoxLayout()
+        self.progress_label = QLabel("就绪", pane)
+        self.progress_label.setObjectName("gameMeta")
+        progress_row.addWidget(self.progress_label, 1)
+        self.btn_cancel = QPushButton("取消当前任务", pane)
+        self.btn_cancel.setObjectName("secondaryButton")
+        self.btn_cancel.setEnabled(False)
+        self.btn_cancel.clicked.connect(self._cancel_current)
+        progress_row.addWidget(self.btn_cancel)
+        progress_box.addLayout(progress_row)
+
+        self.progress_bar = QProgressBar(pane)
+        self.progress_bar.setObjectName("mainProgress")
+        self.progress_bar.setRange(0, 100)
+        self.progress_bar.setValue(0)
+        self.progress_bar.setFormat("%p%")
+        progress_box.addWidget(self.progress_bar)
+        self.detail_layout.addLayout(progress_box)
+
+        # ---- 日志 ----
+        log_head = QHBoxLayout()
+        log_title = QLabel("运行日志", pane)
+        log_title.setObjectName("groupTitle")
+        log_head.addWidget(log_title)
+        log_head.addStretch(1)
+        btn_clear = QPushButton("清空", pane)
+        btn_clear.setObjectName("smallButton")
+        btn_clear.clicked.connect(lambda: self.log_view.clear())
+        log_head.addWidget(btn_clear)
+        self.detail_layout.addLayout(log_head)
+
+        self.log_view = QTextEdit(pane)
+        self.log_view.setObjectName("logView")
+        self.log_view.setReadOnly(True)
+        self.log_view.setFixedHeight(140)
+        self.detail_layout.addWidget(self.log_view)
+        self.detail_layout.addStretch(1)
+        return scroll
+
+    @staticmethod
+    def _fit_label(label: QLabel) -> QLabel:
+        """长文本标签不参与横向宽度计算，避免撑破右侧滚动区域。"""
+        label.setWordWrap(True)
+        label.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        label.setMinimumWidth(0)
+        return label
+
+    @staticmethod
+    def _divider() -> QFrame:
+        line = QFrame()
+        line.setObjectName("divider")
+        line.setFrameShape(QFrame.HLine)
+        line.setFixedHeight(1)
+        return line
+
+    # ------------------------------------------------------------- 配置加载
+    def _refresh_library(self) -> None:
+        """游戏库标题旁的小刷新按钮：重新扫描 config/ 并给出日志反馈。
+
+        与设置里「重新扫描游戏库」走同一条加载流程（含列表重建、头图候选链重置），
+        只是入口更小、更贴近游戏库本身。
+        """
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再刷新游戏库。")
+            return
+        self.reload_configurations()
+        self.log(f"[游戏库] 已重新扫描 config/：共 {len(self.games)} 款游戏。")
+
+    def reload_configurations(self, initial: bool = False) -> None:
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再重新扫描配置。")
+            return
+        report: LoadReport = self.store.reload()
+        self.games = report.games
+
+        if initial and not self.games and not report.errors:
+            created = self.store.create_sample_files()
+            if created:
+                self.log(f"已生成 {len(created)} 份示例配置，请把补丁地址替换为你自己的地址。")
+                report = self.store.reload()
+                self.games = report.games
+
+        self.steam_info = steam.discover()
+        self.steam_status.setText(self.steam_info.message or "未检测到 Steam")
+        if self._migrated_count:
+            self.log(f"已迁移 {self._migrated_count} 个旧版补丁包到 downloads/<APPID>/")
+            self._migrated_count = 0
+        for path, err in report.errors:
+            self.log(f"[配置错误] {path.name}: {err}")
+
+        self._rebuild_list()
+        self._sync_cat_filter()
+        if self.games:
+            query = (self.search_box.text() or "").strip().lower()
+            current = self._current_game()
+            # 只选当前档位下可见的游戏，避免选到被另一档隐藏的内容
+            target = current.appid if current and self._game_matches(current, query) else ""
+            if not target:
+                # 首屏优先展示本机确实安装了的游戏，安装按钮才是可用状态
+                for game in self.games:
+                    if (self._game_matches(game, query)
+                            and steam.locate_game(game.appid, self.steam_info, game.install_dir).found):
+                        target = game.appid
+                        break
+            target = target or self._first_visible_appid()
+            if target:
+                self.select_game(target)
+            else:
+                self.current_appid = ""
+                self._show_empty_state()
+        else:
+            self.current_appid = ""
+            self._show_empty_state()
+        self._load_headers()
+
+    def _rebuild_list(self) -> None:
+        while self.list_layout.count():
+            item = self.list_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.setParent(None)
+                widget.deleteLater()
+        self.items.clear()
+        for game in self.games:
+            item = GameItemWidget(game, self.list_host)
+            item.set_content_mode(self._show_r18_patches)
+            item.clicked.connect(self.select_game)
+            self.list_layout.insertWidget(self.list_layout.count() - 1, item)
+            self.items[game.appid] = item
+        self._apply_filter(self.search_box.text() if hasattr(self, "search_box") else "")
+
+    # ------------------------------------------------------------- 内容模式
+    @property
+    def _r18_mode(self) -> bool:
+        """兼容旧代码 / 测试：当前是否为「R18 Only」档。"""
+        return self._content_mode == MODE_R18
+
+    @property
+    def _show_r18_patches(self) -> bool:
+        """「全部」与「R18 Only」档都显示 R18 分类补丁，只有一般向档隐藏。"""
+        return self._content_mode != MODE_GENERAL
+
+    @staticmethod
+    def _is_r18_game(game: GameConfig) -> bool:
+        """R18 游戏 —— 一般向档整款隐藏，另两档都可见。"""
+        return game.is_r18_game
+
+    def _game_allowed(self, game: GameConfig) -> bool:
+        """当前档位下是否允许展示 / 安装这款游戏。
+
+        general（一般向）：只显示一般向游戏，R18 游戏整款隐藏；
+        all（全部）      ：不做游戏维度过滤，整库都显示；
+        r18（R18 Only）  ：只显示 R18 游戏，一般向游戏整款隐藏。
+        「Only」只作用于游戏维度 —— R18 游戏自带的汉化 / 修复补丁仍在该档
+        完整显示，否则成人游戏会一个可安装补丁都看不到。
+        """
+        if self._content_mode == MODE_ALL:
+            return True
+        if self._content_mode == MODE_R18:
+            return self._is_r18_game(game)
+        return not self._is_r18_game(game)
+
+    def _patch_allowed(self, patch: PatchEntry) -> bool:
+        """补丁级过滤：仅一般向档隐藏 R18 分类补丁，「全部」档一律放行。"""
+        return self._show_r18_patches or patch.category is not PatchCategory.R18
+
+    def _game_matches(self, game: GameConfig, query: str) -> bool:
+        """综合「内容档位 + 搜索词」判断一款游戏是否应出现在游戏库里。"""
+        if not self._game_allowed(game):
+            return False
+        if not query:
+            return True
+        patches = [p for p in game.patches if self._patch_allowed(p)]
+        haystack = " ".join([
+            game.display_name, game.appid,
+            " ".join(p.name + " " + p.category.label for p in patches),
+        ]).lower()
+        return query in haystack
+
+    def _first_visible_appid(self) -> str:
+        query = (self.search_box.text() or "").strip().lower()
+        for game in self.games:
+            if self._game_matches(game, query):
+                return game.appid
+        return ""
+
+    def _sync_cat_filter(self) -> None:
+        """一般向档下，分类下拉里不出现「R18 包」选项。
+
+        「全部」与「R18 Only」档保留全部分类：R18 游戏里的汉化 / 其他补丁
+        也要能筛选，R18 分类补丁同样要在下拉里可选。
+        """
+        current = self.cat_filter.currentData() or "all"
+        hide_r18 = self._content_mode == MODE_GENERAL
+        self.cat_filter.blockSignals(True)
+        self.cat_filter.clear()
+        self.cat_filter.addItem("全部分类", "all")
+        for cat in PatchCategory:
+            if hide_r18 and cat is PatchCategory.R18:
+                continue
+            self.cat_filter.addItem(cat.label, cat.value)
+        wanted = "all" if (current == "r18" and hide_r18) else current
+        idx = self.cat_filter.findData(wanted)
+        self.cat_filter.setCurrentIndex(max(idx, 0))
+        self.cat_filter.blockSignals(False)
+        self._filter_cat = self.cat_filter.currentData() or "all"
+
+    def _on_mode_changed(self, mode: str) -> None:
+        mode = str(mode)
+        if mode not in VALID_CONTENT_MODES:
+            return
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再切换内容模式。")
+            self.mode_switch.set_mode(self._content_mode)
+            return
+        if mode == self._content_mode:
+            return
+        self._content_mode = mode
+        self.mode_switch.set_mode(mode)
+
+        settings = Settings.load(self.root)
+        settings.content_mode = mode
+        settings.save(self.root)
+
+        for item in self.items.values():
+            item.set_content_mode(self._show_r18_patches)
+        self._sync_cat_filter()
+        self._apply_filter(self.search_box.text())
+        self._on_filter_changed()
+
+        query = (self.search_box.text() or "").strip().lower()
+        current = self._current_game()
+        target = current.appid if current and self._game_matches(current, query) else ""
+        target = target or self._first_visible_appid()
+        if target:
+            self.select_game(target)
+        else:
+            self.current_appid = ""
+            self._show_empty_state()
+        self.log({
+            MODE_GENERAL: "已切换到一般向档（绿色）：R18 游戏与 R18 分类补丁已隐藏。",
+            MODE_ALL: "已切换到全部档（黄色）：显示全部游戏与全部补丁，不做内容过滤。",
+            MODE_R18: "已切换到 R18 Only 档（红色）：只显示 R18 游戏，一般向游戏已隐藏。",
+        }[mode])
+
+    def _on_language_changed(self, language: str) -> None:
+        """顶栏简繁开关：落盘 + 全量重设界面文案（含窗口标题、日志、工具提示）。"""
+        lang = language if language in VALID_LANGUAGES else LANG_HANS
+        if lang == self._language:
+            self.lang_switch.set_language(lang)
+            return
+        self._language = lang
+        # 内部遍历所有注册过的控件，按各自记下的简体原文重算一遍
+        set_ui_language(lang)
+        # 文案已由 refresh 重设，这里只把两段按钮的选中态同步过来
+        self.lang_switch.set_language(lang)
+
+        try:
+            settings = Settings.load(self.root)
+            settings.language = lang
+            settings.save(self.root)
+        except OSError:
+            pass
+
+        self.log(f"界面语言已切换为{'繁体中文' if lang == LANG_HANT else '简体中文'}。")
+
+    def _apply_filter(self, text: str) -> None:
+        query = (text or "").strip().lower()
+        visible = 0
+        for game in self.games:
+            item = self.items.get(game.appid)
+            if item is None:
+                continue
+            show = self._game_matches(game, query)
+            item.setVisible(show)
+            visible += int(show)
+        self._update_library_count(visible)
+        # 过滤后可见的行变了，重新调度可视区头图
+        self._load_visible_headers()
+
+    def _update_library_count(self, visible: int) -> None:
+        total = len(self.games)
+        self.library_count.setText(f"{visible} / {total} 款")
+        suffix = f"当前显示 {visible} / {total} 款（含搜索筛选结果）"
+        if self._content_mode == MODE_ALL:
+            self.library_count.setStyleSheet("color:#e5b84b; font-size:11px; font-weight:600;")
+            self.library_count.setToolTip(
+                f"全部档（黄色）：不做内容过滤，整库 {total} 款游戏与全部分类补丁都可见；" + suffix
+            )
+        elif self._content_mode == MODE_R18:
+            self.library_count.setStyleSheet("color:#e07b6f; font-size:11px; font-weight:600;")
+            general_hidden = sum(1 for g in self.games if not self._is_r18_game(g))
+            self.library_count.setToolTip(
+                f"R18 Only 档（红色）：已隐藏 {general_hidden} 款一般向游戏；" + suffix
+            )
+        else:
+            self.library_count.setStyleSheet("color:#a4d07a; font-size:11px; font-weight:600;")
+            r18_hidden = sum(1 for g in self.games if self._is_r18_game(g))
+            self.library_count.setToolTip(
+                f"一般向档（绿色）：已隐藏 {r18_hidden} 款 R18 游戏；" + suffix
+            )
+
+    def _load_headers(self) -> None:
+        """建立常驻头图线程，只登记候选链；真正下载由可视区域触发（懒加载）。"""
+        # 重新扫描时先停掉上一轮线程，避免两个线程同时写同一份缓存
+        if self._header_loader and self._header_loader.isRunning():
+            self._header_loader.stop()
+            self._header_loader.wait(3000)
+        self._header_sources.clear()
+        self._header_log_snapshot = ""
+
+        # 每款游戏生成一条「本地 → Steam → SteamDB → 其他第三方」的候选链。
+        # 生成过程只做本地文件判断、没有任何网络请求，成本很低。
+        tasks = []
+        for game in self.games:
+            dest = self.cache_root / "headers" / f"{game.appid}.jpg"
+            plan = header_plan(
+                game.appid, game.header_url,
+                cache_root=self.cache_root, config_root=self.config_dir,
+                root=self.root, lang="schinese",
+            )
+            tasks.append((game.appid, plan, dest))
+        if not tasks:
+            self._header_loader = None
+            return
+        proxies = Settings.load(self.root).proxies()
+        self._header_loader = HeaderLoader(tasks, self, proxies=proxies, persistent=True)
+        self._header_loader.loaded.connect(self._on_header_loaded)
+        self._header_loader.all_done.connect(self._on_headers_done)
+        self._header_loader.start()
+        self._load_visible_headers()
+
+    def _visible_appids(self) -> list[str]:
+        """当前左侧列表可视区域（含上下预取行）里的 APPID，选中游戏排最前。"""
+        scroll = getattr(self, "game_scroll", None)
+        if scroll is None:
+            return []
+        top = scroll.verticalScrollBar().value()
+        height = scroll.viewport().height()
+        if height <= 0:                       # 窗口尚未 show 时用窗口尺寸兜底
+            height = max(self.height() - 220, 420)
+        pad = HEADER_PREFETCH_ROWS * HEADER_ROW_H
+        lo, hi = top - pad, top + height + pad
+        out: list[str] = []
+        y = 0
+        for game in self.games:
+            item = self.items.get(game.appid)
+            if item is None or item.isHidden():
+                continue                      # 被内容模式 / 搜索隐藏的行不占位
+            row_h = item.height() or HEADER_ROW_H
+            if y < hi and y + row_h > lo:
+                out.append(game.appid)
+            y += row_h
+        # 右侧详情大图始终最优先，即使选中项被滚出了列表；但被当前内容档位
+        # / 搜索隐藏的残留选中项不能插到队首去发头图请求
+        if (self.current_appid and self.current_appid in self.items
+                and not self.items[self.current_appid].isHidden()):
+            out = [self.current_appid] + [a for a in out if a != self.current_appid]
+        return out
+
+    def _load_visible_headers(self) -> None:
+        """把可视区域顺序提交给后台线程（只重排队列，不发网络请求）。"""
+        if self._header_loader is not None:
+            self._header_loader.set_visible(self._visible_appids())
+
+    def showEvent(self, event) -> None:  # noqa: N802
+        """窗口显示后视口尺寸才确定，重新计算一次可视区域。"""
+        super().showEvent(event)
+        self._load_visible_headers()
+
+    def resizeEvent(self, event) -> None:  # noqa: N802
+        super().resizeEvent(event)
+        self._load_visible_headers()
+
+    def _on_header_loaded(self, appid: str, path: str, source: str = "") -> None:
+        self._header_sources[appid] = source or LEVEL_LOCAL
+        item = self.items.get(appid)
+        if item:
+            item.set_header(path)
+        if appid == self.current_appid:
+            self.header_label.show_image(path)
+
+    def _on_headers_done(self) -> None:
+        if not self._header_sources:
+            return
+        counts = Counter(self._header_sources.values())
+        order = (LEVEL_LOCAL, LEVEL_STEAM, LEVEL_STEAMDB, LEVEL_THIRD)
+        parts = [f"{level} {counts[level]} 张" for level in order if counts[level]]
+        parts += [f"{k} {v} 张" for k, v in counts.items() if k not in order and v]
+        text = "头图来源（按可视区域懒加载）：" + "、".join(parts)
+        if text == self._header_log_snapshot:
+            return
+        self._header_log_snapshot = text
+        self.log(text)
+
+    # ------------------------------------------------------------- 选中游戏
+    def select_game(self, appid: str) -> None:
+        if self._busy and appid != self.current_appid:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再切换游戏。")
+            return
+        game = next((g for g in self.games if g.appid == appid), None)
+        if game is None or not self._game_allowed(game):
+            return
+        self.current_appid = appid
+        for key, item in self.items.items():
+            item.set_selected(key == appid)
+
+        self.header_label.set_identity(appid, game.display_name)
+        cached = self.cache_root / "headers" / f"{appid}.jpg"
+        if cached.exists():
+            self.header_label.show_image(cached)
+        else:
+            self.header_label.set_placeholder()
+
+        self.detail_title.setText(game.display_name)
+        self.detail_sub.setText(
+            f"APPID {appid}   ·   {len(self._current_enabled())} 个可用补丁   ·   "
+            f"配置文件 {game.source_file.name if game.source_file else '—'}"
+            + (f"   ·   {game.notes}" if game.notes else "")
+        )
+        result = steam.locate_game(appid, self.steam_info, game.install_dir)
+        self.path_label.setText(f"安装目录：{result.path if result.path else '—'}")
+        self.path_status.setText(("● " + result.reason) if result.found else ("● " + result.reason))
+        self.path_status.setObjectName("pathOk" if result.found else "pathBad")
+        self.path_status.style().unpolish(self.path_status)
+        self.path_status.style().polish(self.path_status)
+        self.btn_open_game.setEnabled(result.found)
+        self.btn_install_all.setEnabled(result.found and bool(self._current_enabled()))
+
+        self._rebuild_patches(game)
+        # 选中项的大图优先级最高，立刻通知后台线程
+        self._load_visible_headers()
+
+    def _rebuild_patches(self, game: GameConfig) -> None:
+        while self.patch_layout.count():
+            item = self.patch_layout.takeAt(0)
+            widget = item.widget()
+            if widget:
+                widget.setParent(None)
+                widget.deleteLater()
+        self.cards.clear()
+        for patch in game.patches:
+            card = PatchCard(patch, self.patch_host)
+            card.installClicked.connect(self._install_one)
+            card.netdiskClicked.connect(self._handle_netdisk_patch)
+            card.rollbackClicked.connect(self._rollback)
+            latest = list_backups(self.backups_root, game.appid, patch.id)
+            card.set_backup(latest[0] if latest else None)
+            self.patch_layout.addWidget(card)
+            self.cards[patch.id] = card
+        self._on_filter_changed()
+
+    def _on_filter_changed(self, *_) -> None:
+        value = self.cat_filter.currentData()
+        self._filter_cat = value or "all"
+        game = self._current_game()
+        game_allowed = game is None or self._game_allowed(game)
+        visible = 0
+        total = 0
+        for patch_id, card in self.cards.items():
+            allowed = game_allowed and self._patch_allowed(card.patch)
+            total += int(allowed)
+            show = allowed and (
+                self._filter_cat == "all" or card.patch.category.value == self._filter_cat
+            )
+            card.setVisible(show)
+            visible += int(show)
+        self.patch_count.setText(
+            f"筛选出 {visible} 项" if self._filter_cat != "all" else f"共 {total} 项"
+        )
+
+    def _show_empty_state(self) -> None:
+        if not self.games:
+            self.detail_title.setText("配置目录里还没有游戏")
+            self.detail_sub.setText(
+                "在 config 文件夹里新建 <APPID>.json 后，点设置 →「重新扫描游戏库」或游戏库旁的刷新按钮"
+            )
+        elif self._content_mode == MODE_GENERAL and all(self._is_r18_game(g) for g in self.games):
+            self.detail_title.setText("一般向档下没有可显示的游戏")
+            self.detail_sub.setText(
+                "游戏库里全部是 R18 内容。点击「游戏库」右侧开关的黄色「全部」档或红色「R18 Only」档即可查看。"
+            )
+        elif self._content_mode == MODE_R18 and not any(self._is_r18_game(g) for g in self.games):
+            self.detail_title.setText("R18 Only 档下没有可显示的游戏")
+            self.detail_sub.setText(
+                "游戏库里还没有 R18 内容。点击「游戏库」右侧开关的黄色「全部」档或绿色「一般向」档即可查看。"
+            )
+        else:
+            self.detail_title.setText("没有匹配的游戏")
+            self.detail_sub.setText("试试清空搜索词，或切换「游戏库」右侧的内容模式开关。")
+        self.path_label.setText("示例：config/730.json")
+        self.path_status.setText("● 当前无选中游戏")
+        self.header_label.set_placeholder()
+        self.btn_install_all.setEnabled(False)
+        self.btn_open_game.setEnabled(False)
+        self.patch_count.setText("共 0 项")
+        while self.patch_layout.count():
+            item = self.patch_layout.takeAt(0)
+            if item.widget():
+                item.widget().setParent(None)
+                item.widget().deleteLater()
+        self.cards.clear()
+
+    # ------------------------------------------------------------- 安装队列
+    def _install_all(self) -> None:
+        game = self._current_game()
+        if not game or not self._game_allowed(game):
+            return
+        patches = [
+            p for p in game.enabled_patches
+            if self._patch_allowed(p)
+            and (self._filter_cat == "all" or p.category.value == self._filter_cat)
+        ]
+        if not patches:
+            QMessageBox.information(self, "没有补丁", "当前筛选条件下没有可用补丁。")
+            return
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "已有任务在执行，请等待完成或先取消。")
+            return
+        # 非直链来源：先让用户逐个选中已下载的包，归档后再与其它补丁一起进队列
+        for patch in (p for p in patches if p.is_netdisk):
+            if self._choose_local_package(patch, game) is None:
+                return
+        self._start_queue(patches)
+
+    def _install_one(self, patch_id: str) -> None:
+        game = self._current_game()
+        if not game or not self._game_allowed(game):
+            return
+        patch = next((p for p in game.patches if p.id == patch_id), None)
+        if not patch:
+            return
+        # 防御：一般向档下不允许通过任何路径安装 R18 分类补丁
+        if not self._patch_allowed(patch):
+            return
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "已有任务在执行，请等待完成或先取消。")
+            return
+        # 非直链来源：先选文件并归档到 downloads/<APPID>/，再走统一的解压 / 安装队列
+        if patch.is_netdisk and self._choose_local_package(patch, game) is None:
+            return
+        self._start_queue([patch])
+
+    # 手动下载源补丁允许选择的常见包格式
+    LOCAL_PACKAGE_FILTER = (
+        "补丁包 (*.zip *.7z *.rar *.exe *.msi);;压缩包 (*.zip *.7z *.rar);;所有文件 (*.*)"
+    )
+
+    def _choose_local_package(self, patch: PatchEntry, game: GameConfig) -> Path | None:
+        """让用户选中已下载的补丁包，移动到 downloads/<APPID>/ 后返回新路径。
+
+        归档用「移动」以保持单一副本；跨盘 / 权限导致移动失败时退化为复制并
+        保留源文件，避免丢包。用户取消选择返回 None，调用方应终止本次安装。
+        """
+        drop_dir = self.downloads_root / game.appid
+        drop_dir.mkdir(parents=True, exist_ok=True)
+
+        # 归档目录里已有文件时优先打开它（重复安装同一包），否则打开系统下载目录
+        home_downloads = Path.home() / "Downloads"
+        if any(drop_dir.iterdir()):
+            start_dir = str(drop_dir)
+        elif home_downloads.is_dir():
+            start_dir = str(home_downloads)
+        else:
+            start_dir = str(Path.home())
+
+        chosen, _ = QFileDialog.getOpenFileName(
+            self, f"选择已下载的补丁包 · {patch.name}", start_dir, self.LOCAL_PACKAGE_FILTER
+        )
+        if not chosen:
+            self.log(f"[取消] 未选择补丁包，已跳过「{patch.name}」。")
+            return None
+        src = Path(chosen)
+        if not src.is_file() or src.stat().st_size == 0:
+            QMessageBox.warning(self, "文件无效", f"选择的文件不存在或为空：\n{src}")
+            return None
+
+        dest = drop_dir / src.name
+        if src.resolve() != dest.resolve() and dest.exists():
+            # 已有同名包（重复安装，或同一游戏多个手动补丁）：另取名字，
+            # 避免后选的文件覆盖前一个补丁还没来得及安装的包
+            index = 2
+            while True:
+                candidate = drop_dir / f"{src.stem}_{index}{src.suffix}"
+                if not candidate.exists():
+                    dest = candidate
+                    break
+                index += 1
+        try:
+            if src.resolve() == dest.resolve():
+                self.log(f"补丁包已在归档目录：{dest}")
+            else:
+                if dest.exists():
+                    dest.unlink()  # 归档目录由程序管理，同名旧副本直接替换
+                shutil.move(str(src), str(dest))
+                self.log(f"已把补丁包移动到归档目录：{dest}")
+        except OSError as exc:
+            # 跨盘或权限问题：改为复制，源文件保留
+            try:
+                shutil.copy2(str(src), str(dest))
+                self.log(f"[提醒] 移动失败（{exc}），已改为复制并保留原文件：{dest}")
+            except OSError as exc2:
+                QMessageBox.warning(self, "归档失败", f"无法把补丁包放到归档目录：\n{exc2}")
+                return None
+
+        patch.local_file = str(dest)
+        return dest
+
+    def _handle_netdisk_patch(self, patch_id: str) -> None:
+        """非直链来源：复制链接到剪贴板并打开网盘客户端 / 官网下载页（不触发下载）。"""
+        game = self._current_game()
+        if not game or not self._game_allowed(game):
+            return
+        patch = next((p for p in game.patches if p.id == patch_id), None)
+        if not patch:
+            return
+        if not patch.url:
+            QMessageBox.warning(self, "缺少下载链接", "该补丁没有配置 url，无法打开下载来源。")
+            return
+        from ..netdisk import handle_netdisk
+        result = handle_netdisk(patch.url, log_cb=self.log)
+        drop_dir = self.downloads_root / game.appid
+        tip = (
+            f"「{result['provider']}」下载链接已复制到剪贴板，并已打开下载来源。\n\n"
+            f"链接：{patch.url}\n\n"
+            "请按页面提示把补丁包下载到本地，然后点卡片上的「选择文件并安装」，"
+            "选中刚下载的压缩包。\n"
+            f"程序会自动把它移动到归档目录：\n{drop_dir}\n"
+            "再继续解压 / 备份 / 安装。\n"
+            "若来源是 Archive.org，通常无需手动下载：直接点「安装补丁」，"
+            "程序会自动从条目文件清单解析出直链。"
+        )
+        if patch.post_note:
+            tip += f"\n\n安装完成后的下一步：{patch.post_note}"
+        QMessageBox.information(self, "已复制下载链接", tip)
+
+    def _start_queue(self, patches: list[PatchEntry]) -> None:
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "已有任务在执行，请等待完成或先取消。")
+            return
+        result = steam.locate_game(
+            patches[0].game.appid if patches[0].game else self.current_appid,
+            self.steam_info,
+            patches[0].game.install_dir if patches[0].game else "",
+        )
+        if not result.found:
+            QMessageBox.warning(
+                self, "找不到游戏目录",
+                f"{result.reason}\n\n可以在该游戏的 JSON 配置里用 installDir 手动指定绝对路径。",
+            )
+            return
+        self._game_dir = result.path
+        self._reuse = self.chk_cache.isChecked()
+        self._queue = list(patches)
+        self._queue_total = len(patches)
+        self._busy = True
+        self.progress_bar.setValue(0)
+        self.log(
+            f">>> 开始批量任务，共 {self._queue_total} 个补丁；"
+            f"复用={'开' if self._reuse else '关'}；归档目录：{self.downloads_root}"
+        )
+        self._update_controls(True)
+        self._start_next()
+
+    def _start_next(self) -> None:
+        if not self._queue:
+            self._busy = False
+            self._update_controls(False)
+            self.progress_label.setText(f"全部任务结束（共 {self._queue_total} 项）")
+            self.log(">>> 队列执行完毕")
+            return
+        patch = self._queue.pop(0)
+        worker = PatchWorker(
+            patch,
+            self._game_dir,
+            self.cache_root,
+            self.downloads_root,
+            reuse=getattr(self, "_reuse", True),
+            root=self.root,
+            parent=self,
+        )
+        worker.log.connect(self.log)
+        worker.progress.connect(self._on_progress)
+        worker.state.connect(self._on_state)
+        worker.installer_ready.connect(self._on_installer_ready)
+        worker.finished.connect(self._on_worker_finished)
+        self._worker = worker
+        self._update_controls(True)
+        worker.start()
+
+    def _on_progress(self, percent: int, text: str) -> None:
+        self.progress_bar.setValue(percent)
+        self.progress_label.setText(text)
+
+    def _on_state(self, patch_id: str, state: str, message: str) -> None:
+        patch = next((p for g in self.games for p in g.patches if p.id == patch_id), None)
+        if patch:
+            try:
+                patch.state = PatchState(state)
+            except ValueError:
+                patch.state = PatchState.IDLE
+            patch.message = message
+        card = self.cards.get(patch_id)
+        if card:
+            card.refresh()
+
+    def _on_worker_finished(self, success: bool, summary: str) -> None:
+        patch = self._worker.patch if self._worker else None
+        if patch:
+            latest = list_backups(self.backups_root,
+                                  patch.game.appid if patch.game else self.current_appid,
+                                  patch.id)
+            card = self.cards.get(patch.id)
+            if card:
+                card.set_backup(latest[0] if latest else None)
+        if not success:
+            self.log(f"[任务失败] {summary}（继续处理队列中的下一个补丁）")
+        self._worker = None
+        self._start_next()
+
+    def _on_installer_ready(self, patch_id: str, exe_path: str) -> None:
+        """安装包类型：必须经用户确认后才执行，程序不代替用户点安装向导。
+
+        后台线程正阻塞在 user_decision 上等待这里的结果，队列因此严格串行。
+        """
+        worker = self._worker
+        patch = next((p for g in self.games for p in g.patches if p.id == patch_id), None)
+        name = patch.name if patch else patch_id
+        game_dir = getattr(self, "_game_dir", Path(""))
+        try:
+            answer = QMessageBox.question(
+                self,
+                "安装包已就绪",
+                f"补丁「{name}」是可执行安装包，需要你在安装向导里手动完成安装。\n\n"
+                f"文件：{exe_path}\n"
+                f"建议安装到：{game_dir}\n\n现在运行安装程序吗？",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.Yes,
+            )
+            if answer != QMessageBox.Yes:
+                self.log(f"[跳过] 用户选择不运行 {name} 的安装程序，文件保留在缓存中。")
+            else:
+                message = launch_installer(patch, game_dir, Path(exe_path), self.log)
+                self.log(f"[提示] {message}")
+        except InstallError as exc:
+            self.log(f"[错误] {exc}")
+            QMessageBox.warning(self, "启动失败", str(exc))
+        finally:
+            if worker is not None and worker.user_decision is not None:
+                worker.user_decision.set()
+
+    def _cancel_current(self) -> None:
+        if self._worker:
+            self._worker.cancel()
+        self._queue.clear()
+        self.progress_label.setText("正在取消 …")
+
+    def _update_controls(self, busy: bool) -> None:
+        self.btn_install_all.setEnabled(not busy and bool(self._current_enabled()))
+        self.btn_cancel.setEnabled(busy)
+        self.btn_library_refresh.setEnabled(not busy)   # 安装中不允许重建游戏库
+        for card in self.cards.values():
+            card.refresh()
+
+    # ------------------------------------------------------------- 其他操作
+    def _rollback(self, patch_id: str) -> None:
+        game = self._current_game()
+        if not game:
+            return
+        backups = list_backups(self.backups_root, game.appid, patch_id)
+        if not backups:
+            QMessageBox.information(self, "没有备份", "这个补丁还没有可回滚的备份。")
+            return
+        backup = backups[0]
+        answer = QMessageBox.question(
+            self, "回滚补丁",
+            f"将把 {backup.name} 这次安装前的原文件还原回游戏目录。\n"
+            "（本次新写入、原本不存在的文件不会被自动删除）\n\n确定继续吗？",
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
+        )
+        if answer != QMessageBox.Yes:
+            return
+        try:
+            count = restore_backup(backup, self.log)
+            QMessageBox.information(self, "回滚完成", f"已还原 {count} 个文件。")
+        except (InstallError, OSError) as exc:
+            QMessageBox.warning(self, "回滚失败", str(exc))
+
+    def _show_config_help(self) -> None:
+        dialog = QDialog(self)
+        dialog.setWindowTitle("配置文件说明 · config/<APPID>.json")
+        dialog.resize(780, 660)
+        layout = QVBoxLayout(dialog)
+        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setSpacing(10)
+
+        view = QTextEdit(dialog)
+        view.setReadOnly(True)
+        view.setPlainText(CONFIG_HELP)
+        view.setStyleSheet(
+            "background-color:#101822; color:#c7d5e0; border:1px solid #2a3d50;"
+            " border-radius:3px; font-family:Consolas,'Microsoft YaHei',monospace; font-size:11px;"
+        )
+        layout.addWidget(view, 1)
+
+        row = QHBoxLayout()
+        row.addStretch(1)
+        btn_open = QPushButton("打开配置目录", dialog)
+        btn_open.setObjectName("secondaryButton")
+        btn_open.clicked.connect(
+            lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.config_dir)))
+        )
+        row.addWidget(btn_open)
+        btn_close = QPushButton("关闭", dialog)
+        btn_close.setObjectName("secondaryButton")
+        btn_close.clicked.connect(dialog.accept)
+        row.addWidget(btn_close)
+        layout.addLayout(row)
+        dialog.exec()
+
+    def _show_about(self) -> None:
+        dialog = AboutDialog(self)
+        dialog.exec()
+
+    def _show_settings(self) -> None:
+        dialog = SettingsDialog(self.root, self, tools={
+            "help": self._show_config_help,
+            "add_local": self._show_add_local,
+            "open_config": lambda: QDesktopServices.openUrl(
+                QUrl.fromLocalFile(str(self.config_dir))
+            ),
+            "open_downloads": lambda: QDesktopServices.openUrl(
+                QUrl.fromLocalFile(str(self.downloads_root))
+            ),
+            # 与游戏库标题旁的小刷新按钮走同一条流程（含忙时提示与日志）
+            "reload": self._refresh_library,
+        })
+        if dialog.exec() == SettingsDialog.Accepted:
+            if dialog._settings.is_proxy_configured():
+                self.log(
+                    f"已更新代理设置：{dialog._settings.proxy_url()}（下次下载 / 拉取头图时生效）"
+                )
+            else:
+                self.log("代理已关闭，将使用系统网络设置。")
+
+    def _show_add_local(self) -> None:
+        """「本地添加」向导结束后：写日志、重载配置并选中新生成的条目。"""
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再添加本地条目。")
+            return
+        dialog = AddLocalDialog(self.root, self.steam_info, self)
+        if dialog.exec() != QDialog.Accepted or dialog.result is None:
+            return
+        result = dialog.result
+        for line in result.logs:
+            self.log(line)
+        self.log(f"[本地添加] {dialog.final_summary}")
+
+        # 三档：新条目只在归属档 / 全部档可见；当前档看不到就自动切过去。
+        # 「全部」档下两种条目都可见，无需切换。
+        if self._content_mode != MODE_ALL:
+            if result.hidden_in_all_age and self._content_mode != MODE_R18:
+                self.mode_switch.btn_r18.click()
+                self.log("[本地添加] 新条目属 R18 内容，已切换到 R18 Only 档（红色）以便显示。")
+            elif not result.hidden_in_all_age and self._content_mode == MODE_R18:
+                self.mode_switch.btn_all.click()
+                self.log("[本地添加] 新条目属一般向内容，已切换到一般向档（绿色）以便显示。")
+
+        # 清掉搜索词，别让新条目被当前筛选条件挡住
+        if self.search_box.text():
+            self.search_box.blockSignals(True)
+            self.search_box.clear()
+            self.search_box.blockSignals(False)
+        self.reload_configurations()
+        if result.appid in self.items:
+            self.select_game(result.appid)
+            item = self.items.get(result.appid)
+            if item is not None:
+                self.game_scroll.ensureWidgetVisible(item)
+            self.log(f"[本地添加] 已在游戏库中选中 APPID {result.appid}。")
+        else:
+            self.log("[本地添加] 配置已写入，切换内容模式或清空筛选即可看到新条目。")
+
+    def _open_game_dir(self) -> None:
+        game = self._current_game()
+        if not game:
+            return
+        result = steam.locate_game(game.appid, self.steam_info, game.install_dir)
+        if result.found:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(str(result.path)))
+        else:
+            QMessageBox.information(self, "目录不可用", result.reason)
+
+    def _current_game(self) -> GameConfig | None:
+        return next((g for g in self.games if g.appid == self.current_appid), None)
+
+    def _current_enabled(self) -> list[PatchEntry]:
+        game = self._current_game()
+        if not game or not self._game_allowed(game):
+            return []
+        return [p for p in game.enabled_patches if self._patch_allowed(p)]
+
+    def log(self, message: str) -> None:
+        stamp = datetime.now().strftime("%H:%M:%S")
+        self.log_view.append(f"[{stamp}] {message}")
+        self.log_view.verticalScrollBar().setValue(self.log_view.verticalScrollBar().maximum())
+
+    def closeEvent(self, event) -> None:  # noqa: N802
+        if self._busy:
+            answer = QMessageBox.question(
+                self, "任务进行中", "还有补丁任务正在执行，确定要退出吗？",
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
+            )
+            if answer != QMessageBox.Yes:
+                event.ignore()
+                return
+            self._cancel_current()
+            if self._worker and self._worker.isRunning():
+                self._worker.wait(3000)
+        if self._header_loader and self._header_loader.isRunning():
+            self._header_loader.stop()
+            self._header_loader.wait(9000)
+        event.accept()

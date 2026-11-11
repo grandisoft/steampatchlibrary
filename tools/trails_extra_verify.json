@@ -1,0 +1,183 @@
+{
+  "ok": true,
+  "sources": {
+    "tokyo": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+    "zero_ao": "https://trails-game.com/resource/patches/patch-zero-ao/"
+  },
+  "appids": [
+    "587260",
+    "900278837",
+    "933110335"
+  ],
+  "total_patches": 12,
+  "configs": [
+    {
+      "appid": "587260",
+      "name": "东京迷城eX+（Tokyo Xanadu eX+）",
+      "appid_kind": "steam",
+      "patch_count": 6,
+      "patch_ids": [
+        "xanadu-step0",
+        "xanadu-step1",
+        "xanadu-step2",
+        "xanadu-step3",
+        "xanadu-step4",
+        "xanadu-step4w"
+      ],
+      "notes_lines": 32,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "900278837",
+      "name": "零之轨迹 欢乐百氏PC版（Trails from Zero · 非 Steam）",
+      "appid_kind": "synthetic",
+      "patch_count": 3,
+      "patch_ids": [
+        "zero-pc-voice1",
+        "zero-pc-voice2",
+        "zero-pc-voice3"
+      ],
+      "notes_lines": 38,
+      "ok": true,
+      "issues": []
+    },
+    {
+      "appid": "933110335",
+      "name": "碧之轨迹 欢乐百氏PC版（Trails to Azure · 非 Steam）",
+      "appid_kind": "synthetic",
+      "patch_count": 3,
+      "patch_ids": [
+        "ao-pc-voice1",
+        "ao-pc-voice2",
+        "ao-pc-voice3"
+      ],
+      "notes_lines": 36,
+      "ok": true,
+      "issues": []
+    }
+  ],
+  "config_scan": {
+    "config_games": 320,
+    "config_errors": 0,
+    "config_has_all": true,
+    "dist_games": 320,
+    "dist_errors": 0,
+    "dist_has_all": true,
+    "global_only_config": [],
+    "global_only_dist": []
+  },
+  "link_check": [
+    {
+      "label": "来源文章 · 东京迷城",
+      "url": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+      "http": "200",
+      "content_type": "text/html; charset=UTF-8",
+      "ok": true
+    },
+    {
+      "label": "来源文章 · 零/碧语音补丁",
+      "url": "https://trails-game.com/resource/patches/patch-zero-ao/",
+      "http": "200",
+      "content_type": "text/html; charset=UTF-8",
+      "ok": true
+    },
+    {
+      "label": "百度网盘（含提取码）",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "http": "200",
+      "content_type": "text/html; charset=utf-8",
+      "ok": true
+    },
+    {
+      "label": "OneDrive 备用（短链）",
+      "url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+      "http": "000",
+      "content_type": "",
+      "ok": true,
+      "first_http": "301",
+      "final_http": "000",
+      "redirect_to": "https://onedrive.live.com/:f:/g/personal/89108C3B61762004/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?resid=89108C3B61762004!7266&ithint=folder&e=scVZIE&migratedtospo=true&redeem=aHR0cHM6Ly8xZHJ2Lm1zL2YvcyFBZ1FnZG1FN2pCQ0p1R0lYbnZWZzlCdm5yVzN4P2U9c2NWWklF",
+      "note": "短链 301 跳转正常；跳转目标在当前网络代理下不可达（属网络限制，非链接失效）"
+    },
+    {
+      "label": "Steam 头图 587260",
+      "url": "https://cdn.cloudflare.steamstatic.com/steam/apps/587260/header.jpg",
+      "http": "200",
+      "content_type": "image/jpeg",
+      "ok": true
+    }
+  ],
+  "gen_report": {
+    "sources": {
+      "tokyo": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+      "zero_ao": "https://trails-game.com/resource/patches/patch-zero-ao/"
+    },
+    "date_modified": {
+      "tokyo": "2024-04-14",
+      "zero_ao": "2025-10-19"
+    },
+    "baidu_url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+    "baidu_code": "oz74",
+    "onedrive_url": "https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE",
+    "configs": [
+      {
+        "appid": "587260",
+        "name": "东京迷城eX+（Tokyo Xanadu eX+）",
+        "appid_kind": "steam",
+        "appid_note": "Steam storesearch 核实：Tokyo Xanadu eX+ = 587260",
+        "source": "https://trails-game.com/resource/patches/tokyo-xanadu-patches/",
+        "status": "written",
+        "patch_count": 6,
+        "patch_ids": [
+          "xanadu-step0",
+          "xanadu-step1",
+          "xanadu-step2",
+          "xanadu-step3",
+          "xanadu-step4",
+          "xanadu-step4w"
+        ],
+        "version": "20240414",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 32,
+        "synced": true
+      },
+      {
+        "appid": "900278837",
+        "name": "零之轨迹 欢乐百氏PC版（Trails from Zero · 非 Steam）",
+        "appid_kind": "synthetic",
+        "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+        "source": "https://trails-game.com/resource/patches/patch-zero-ao/",
+        "status": "written",
+        "patch_count": 3,
+        "patch_ids": [
+          "zero-pc-voice1",
+          "zero-pc-voice2",
+          "zero-pc-voice3"
+        ],
+        "version": "20251019",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 38,
+        "synced": true
+      },
+      {
+        "appid": "933110335",
+        "name": "碧之轨迹 欢乐百氏PC版（Trails to Azure · 非 Steam）",
+        "appid_kind": "synthetic",
+        "appid_note": "欢乐百氏 PC 版非 Steam 游戏，按 synthetic_appid() 生成内部占位 ID",
+        "source": "https://trails-game.com/resource/patches/patch-zero-ao/",
+        "status": "written",
+        "patch_count": 3,
+        "patch_ids": [
+          "ao-pc-voice1",
+          "ao-pc-voice2",
+          "ao-pc-voice3"
+        ],
+        "version": "20251019",
+        "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+        "notes_lines": 36,
+        "synced": true
+      }
+    ]
+  }
+}

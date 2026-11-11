@@ -1,0 +1,278 @@
+{
+  "source": "https://www.akaerocore.com/zh-cn/patches",
+  "config_rule": "一个 APPID 一份配置；简繁作为两个互斥补丁条目收录在同一份配置里",
+  "created": [
+    {
+      "appid": "4176000",
+      "name": "False Myth 2",
+      "title_tw": "False Myth 2",
+      "title_en": "False Myth 2",
+      "developer": "不志陀羅亭",
+      "file": "config/4176000.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-11-05）",
+          "type": "installer",
+          "version": "20261105",
+          "url": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_sc_20261105_2.zip",
+          "altUrls": [
+            "https://pan.baidu.com/s/1TD6NQ65h61JmBuqrh7Zokw?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-11-05）",
+          "type": "installer",
+          "version": "20261105",
+          "url": "https://download.akaerocore.com/FalseMyth2/FalseMyth2_Patch_tc_20261105_2.zip",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "wizard",
+      "same_package": false
+    },
+    {
+      "appid": "4583960",
+      "name": "妹系罗盘～在无人岛的悠闲慢活～",
+      "title_tw": "妹系羅盤～在無人島的悠閒慢活～",
+      "title_en": "Sister Compass: Slow Life Loving with My Sisters on a Deserted Island",
+      "developer": "Twinkle STARs",
+      "file": "config/4583960.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-10-27）",
+          "type": "installer",
+          "version": "20261027",
+          "url": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_sc.rar",
+          "altUrls": [
+            "https://pan.baidu.com/s/13OFBQaB74NaWAMVty32ePg?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-10-27）",
+          "type": "installer",
+          "version": "20261027",
+          "url": "https://download.akaerocore.com/sister_compass/20261027_SisterCompassPatches_tc.rar",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "wizard",
+      "same_package": false
+    },
+    {
+      "appid": "3099780",
+      "name": "我与空狐的日常",
+      "title_tw": "我與空狐的日常",
+      "title_en": "My Sweet Waifu Konko",
+      "developer": "Megami Soft",
+      "file": "config/3099780.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-10-07）",
+          "type": "installer",
+          "version": "20261007",
+          "url": "https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe",
+          "altUrls": [
+            "https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-10-07）",
+          "type": "installer",
+          "version": "20261007",
+          "url": "https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "wizard",
+      "same_package": false
+    },
+    {
+      "appid": "3991720",
+      "name": "想要诉说的心意",
+      "title_tw": "想要訴説的心意",
+      "title_en": "Sisters Connect",
+      "developer": "光雪茶会",
+      "file": "config/3991720.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-01-06）",
+          "type": "archive",
+          "version": "20260106",
+          "url": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+          "altUrls": [
+            "https://pan.baidu.com/s/1thgLL1fjjeYRBDn_qSnRwA?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-01-06）",
+          "type": "archive",
+          "version": "20260106",
+          "url": "https://download.akaerocore.com/SistersConnect/20260106_Patch.rar",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "overwrite",
+      "same_package": true
+    },
+    {
+      "appid": "4321510",
+      "name": "与魔性的她…",
+      "title_tw": "與魔性的她…",
+      "title_en": "With the Devilish Her…",
+      "developer": "まろん☆まろん",
+      "file": "config/4321510.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-08-21）",
+          "type": "archive",
+          "version": "20260821",
+          "url": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_sc_20260821.zip",
+          "altUrls": [
+            "https://pan.baidu.com/s/1qEuDQUWVWU5DJfhQAJ6bLA?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-08-21）",
+          "type": "archive",
+          "version": "20260821",
+          "url": "https://download.akaerocore.com/With_the_Devilish_Her/PlayerPatch_tc_20260821.zip",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "overwrite",
+      "same_package": false
+    },
+    {
+      "appid": "4142300",
+      "name": "MELFIAS－苍红界域－",
+      "title_tw": "MELFIAS－蒼紅界域－",
+      "title_en": "MELFIAS －Azure and Crimson Verge－",
+      "developer": "dorgel",
+      "file": "config/4142300.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（0420）",
+          "type": "archive",
+          "version": "0420",
+          "url": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_CN.7z",
+          "altUrls": [
+            "https://pan.baidu.com/s/11_ntNNTc1wJq0qN3zCyD_Q?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（0420）",
+          "type": "archive",
+          "version": "0420",
+          "url": "https://download.akaerocore.com/MELFIAS/0420_MELFIAS_SteamPatch_TC.7z",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "overwrite",
+      "same_package": false
+    },
+    {
+      "appid": "3991640",
+      "name": "爱与和平的魔法少女 Roseleaf",
+      "title_tw": "愛與和平的魔法少女 Roseleaf",
+      "title_en": "Love, Peace, and Roseleaf",
+      "developer": "ひど作",
+      "file": "config/3991640.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（2026-01-12）",
+          "type": "archive",
+          "version": "20260112",
+          "url": "https://download.akaerocore.com/Roseleaf/20260112_Patch_CN.zip",
+          "altUrls": [
+            "https://pan.baidu.com/s/1Gsi_-pNob16CVFa5Is7k6w?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（2026-01-12）",
+          "type": "archive",
+          "version": "20260112",
+          "url": "https://download.akaerocore.com/Roseleaf/20260112_Patch_TC.zip",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "overwrite",
+      "same_package": false
+    },
+    {
+      "appid": "4321500",
+      "name": "幸福家里蹲的养成方法",
+      "title_tw": "幸福家裡蹲的養成方法",
+      "title_en": "Raising a Happy NEET",
+      "developer": "るりりソフト",
+      "file": "config/4321500.json",
+      "patches": [
+        {
+          "id": "akaero-sc-patch",
+          "name": "简体中文补丁（0519）",
+          "type": "installer",
+          "version": "0519",
+          "url": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_CN.7z",
+          "altUrls": [
+            "https://pan.baidu.com/s/1DNbDiE5ENtDdAo8FkuU6tQ?pwd=Core"
+          ]
+        },
+        {
+          "id": "akaero-tc-patch",
+          "name": "繁體中文補丁（0519）",
+          "type": "installer",
+          "version": "0519",
+          "url": "https://download.akaerocore.com/NEET/0519_Raising_a_Happy_NEET_Patch_TC.7z",
+          "altUrls": []
+        }
+      ],
+      "install_mode": "wizard",
+      "same_package": false
+    }
+  ],
+  "skipped": [],
+  "warnings": [
+    {
+      "appid": "4176000",
+      "title": "False Myth 2",
+      "reason": "补丁为压缩包但内含安装向导，已标为 installer，需用户手动解压运行"
+    },
+    {
+      "appid": "4583960",
+      "title": "妹系罗盘～在无人岛的悠闲慢活～",
+      "reason": "补丁为压缩包但内含安装向导，已标为 installer，需用户手动解压运行"
+    },
+    {
+      "appid": "4321500",
+      "title": "幸福家里蹲的养成方法",
+      "reason": "补丁为压缩包但内含安装向导，已标为 installer，需用户手动解压运行"
+    }
+  ],
+  "types": {
+    "wizard": [
+      "4176000",
+      "4583960",
+      "3099780",
+      "4321500"
+    ],
+    "overwrite": [
+      "3991720",
+      "4321510",
+      "4142300",
+      "3991640"
+    ]
+  }
+}

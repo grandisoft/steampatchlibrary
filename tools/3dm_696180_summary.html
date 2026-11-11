@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3DM 灵弹魔女 · 配置生成汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#0e1116;color:#e6e9ef;
+ font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px;color:#fff}
+.sub{color:#8b96a8;margin-bottom:24px}
+a{color:#66c0f4;text-decoration:none;word-break:break-all}
+a:hover{text-decoration:underline}
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.card{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px 20px;min-width:132px}
+.card b{display:block;font-size:23px;color:#66c0f4;line-height:1.25}
+.card span{color:#8b96a8;font-size:12px}
+h2{font-size:16px;margin:28px 0 12px;color:#dce3ef}
+table{width:100%;border-collapse:collapse;background:#171c26;border:1px solid #262d3b;
+ border-radius:10px;overflow:hidden}
+th{background:#1d2430;color:#a9b4c6;text-align:left;font-size:12px;
+ padding:11px 12px;border-bottom:1px solid #2a3242;white-space:nowrap}
+td{padding:11px 12px;border-bottom:1px solid #232a37;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#1b2230}
+.id,.mono{font-family:Consolas,monospace;color:#a8c7e8;font-size:12px;word-break:break-all}
+.meta{color:#7f8b9e;font-size:12px;margin-top:3px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;
+ margin-right:6px;border:1px solid;white-space:nowrap}
+.tag.ok{color:#7ee0a8;border-color:#2b6045;background:#14291f}
+.tag.warn{color:#f0c674;border-color:#685526;background:#2a2416}
+.tag.info{color:#9ecbff;border-color:#345274;background:#162534}
+.note{background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:16px 22px;margin-top:14px}
+.note h2{margin-top:0}
+.note li{margin:6px 0;color:#b4bfd0}
+code{background:#222a38;padding:1px 5px;border-radius:4px;color:#c9d6e8;font-size:12px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.step{flex:1 1 220px;background:#171c26;border:1px solid #262d3b;border-radius:10px;padding:14px}
+.step b{display:block;color:#dce3ef;font-size:13px;margin-bottom:6px}
+.step span{color:#8b96a8;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>3DM《灵弹魔女》中文免安装版 · 配置生成汇总</h1>
+<div class="sub">来源 <a href="https://dl.3dmgame.com/pc/124081.html" target="_blank">dl.3dmgame.com/pc/124081.html</a>
+ · Steam APPID 696180（Bullet Witch） · 2026-11-09</div>
+<div class="cards">
+<div class="card"><b>1</b><span>新增配置文件</span></div>
+<div class="card"><b>1</b><span>补丁条目（简体）</span></div>
+<div class="card"><b>3.53 GB</b><span>补丁包大小</span></div>
+<div class="card"><b>5/5</b><span>链接探测通过</span></div>
+<div class="card"><b>0</b><span>配置加载错误</span></div>
+<div class="card"><b>已修复</b><span>RAR 自动解压</span></div>
+</div>
+
+<h2>解析链路：从页面到可自动下载的直链</h2>
+<div class="flow">
+<div class="step"><b>① 3DM 游戏下载页</b><span>页面隐藏字段 <code>xzhzdownurl</code> 给出中转地址；页面标注「3DM汉化」，更新时间 2023-11-17，大小 3.53GB。</span></div>
+<div class="step"><b>② so.wsyhn.com 中转页</b><span>由 <code>xiazai.js</code> 拼接成 iframe，指向资源落地页 <code>box.wsyhn.com/down/124081-2.html</code>。</span></div>
+<div class="step"><b>③ 资源落地页</b><span>「迅雷下载」按钮是 <code>thunder://</code> 专用链；页面同时给出迅雷网盘备用与提取码。</span></div>
+<div class="step"><b>④ 解出 HTTP 直链</b><span>base64 解码 <code>AA…ZZ</code> 包裹内容，得到 RAR 直链，HEAD 返回 200 / <code>application/x-rar-compressed</code> / 支持断点续传。</span></div>
+</div>
+
+<h2>新增配置</h2>
+<table><thead><tr><th>字段</th><th>值</th><th>说明</th></tr></thead><tbody>
+<tr><td>文件</td><td class="mono">config/696180.json</td><td>已同步到 exe 实际读取的 <code>dist/config/696180.json</code>，两份内容一致</td></tr>
+<tr><td>游戏名</td><td>Bullet Witch（灵弹魔女）</td><td>Steam 商店检索确认 APPID 696180；头图用 Steam CDN</td></tr>
+<tr><td>补丁条目</td><td>3DM 简体中文汉化整合包 v1.0.3（CHS Green v2.0）</td><td><span class="tag info">language</span><span class="tag info">archive</span> 仅简体，页面无繁體中文资源</td></tr>
+<tr><td>主下载地址</td><td class="mono">https://dl19.wsyhn.com/3DMGAME_Bullet_Witch.v1.0.3.CHS.Green.v2.0.rar</td><td>HTTP 直链，程序可自动下载、断点续传；<code>archiveFormat: rar</code></td></tr>
+<tr><td>网盘备用</td><td class="mono">https://pan.xunlei.com/s/VNi4TPbvMKfl0MAhA07PP_DVA1?pwd=nxn5</td><td>提取码 <code>nxn5</code>；不是直链，只写进 notes，未放进 <code>altUrls</code>，需手动下载后填 <code>localFile</code></td></tr>
+<tr><td>认证</td><td>无</td><td>第三方非官方汉化，<code>verified: false</code>，不显示认证标识</td></tr>
+</tbody></table>
+
+<h2>校验结果</h2>
+<table><thead><tr><th>项目</th><th>结果</th><th>明细</th></tr></thead><tbody>
+<tr><td>ConfigStore 全量加载</td><td><span class="tag ok">通过</span></td><td><code>config/</code> 256 份、<code>dist/config/</code> 256 份，均 0 错误</td></tr>
+<tr><td>新配置字段 / 模型加载</td><td><span class="tag ok">通过</span></td><td>type=archive、category=language、archiveFormat=rar、非网盘、无认证、postNote 生效</td></tr>
+<tr><td>补丁直链</td><td><span class="tag ok">200</span></td><td>application/x-rar-compressed · 3,790,591,198 字节 · Accept-Ranges: bytes</td></tr>
+<tr><td>迅雷网盘备用 / 3DM 来源页 / 资源落地页 / Steam 头图</td><td><span class="tag ok">200 ×4</span></td><td>均为正常可达页面</td></tr>
+<tr><td>RAR 解压能力</td><td><span class="tag ok">已修复</span></td><td>安装引擎的 rar 分支改为优先调用随程序打包的 7-Zip（26.03，支持 Rar / Rar5），<code>rarfile</code> 仅作兜底；样本解压验证通过</td></tr>
+</tbody></table>
+
+<div class="note"><h2>使用与风险提示（已写入配置的 notes）</h2><ul>
+<li>这是 <b>完整简体中文免安装版整合包（约 3.53 GB）</b>，不是增量汉化补丁；安装等于把 Steam 版游戏本体整体替换为 3DM 汉化版。</li>
+<li>基于 2018 年 v1.0.3，与当前 Steam 版文件结构或版本可能不一致；程序覆盖前会自动备份，请预留 8 GB 以上磁盘空间，异常时用「回滚」还原，Steam「验证游戏文件完整性」也会还原成原版。</li>
+<li>程序只剥离压缩包里「唯一」的顶层目录。若安装后游戏目录出现的是子文件夹而非文件被直接替换，需手动把该文件夹内容复制到游戏根目录。</li>
+<li>页面上的「高速下载」是 3DM 客户端推广，不是补丁文件；迅雷网盘不是直链，程序不会自动下载。</li>
+<li>该页面只有简体资源，因此没有像 akaeroCore 那批一样生成简繁双条目。</li>
+</ul></div>
+
+<div class="note"><h2>产物</h2><ul>
+<li><code>config/696180.json</code> / <code>dist/config/696180.json</code> — 新增配置</li>
+<li><code>tools/3dm_696180_report.json</code> — 页面解析与生成报告；<code>tools/3dm_696180_verify.json</code> — 完整校验报告</li>
+<li><code>tools/3dm_gen_696180.py</code> / <code>tools/3dm_verify_696180.py</code> — 可复跑的生成与校验脚本</li>
+<li><code>src/installer.py</code> — RAR 解压分支修复（也让此前 3 条 akaeroCore 的 .rar 补丁可以正常安装）</li>
+</ul></div>
+</div></body></html>
