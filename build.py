@@ -13,12 +13,14 @@ import sys
 from pathlib import Path
 
 import sign
+from src.version import read_version
 
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 ASSETS = ROOT / "assets"
 CONFIG = ROOT / "config"
 NAME = "SteamPatchLibrary"
+VERSION_FILE = "version.env"
 
 
 def build(onedir: bool) -> Path:
@@ -28,6 +30,10 @@ def build(onedir: bool) -> Path:
     if not icon.exists():
         subprocess.check_call([sys.executable, str(ROOT / "tools" / "make_icon.py")])
 
+    if not (ROOT / VERSION_FILE).is_file():
+        raise SystemExit(f"缺少版本号配置文件 {ROOT / VERSION_FILE}（一行 APP_VERSION=x.y.z）")
+    print(f"版本号：{read_version()}（来自 {VERSION_FILE}）", flush=True)
+
     cmd = [
         sys.executable, "-m", "PyInstaller",
         "--noconfirm", "--clean",
@@ -36,6 +42,8 @@ def build(onedir: bool) -> Path:
         "--icon", str(icon),
         "--add-data", f"{ASSETS}{os.pathsep}assets",
         "--add-data", f"{ASSETS / 'bin'}{os.pathsep}bin",
+        # 版本号唯一来源，打进包根目录（src/version.py 从 _MEIPASS 读）
+        "--add-data", f"{ROOT / VERSION_FILE}{os.pathsep}.",
         "--collect-submodules", "py7zr",
         "--collect-data", "certifi",
         "--hidden-import", "socks",

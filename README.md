@@ -11,7 +11,7 @@
 到 [Releases](https://github.com/wknet1988/SteamPatchLibrary/releases/latest) 下载 `SteamPatchLibrary_v1.1.1.7z`（约 56 MB），
 解压到任意目录即可运行，免安装。
 
-包里是**主程序 + 全部 438 份游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
+包里是**主程序 + 全部 680 份游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
 开箱就是完整补丁库，离线也能直接用；程序启动时照样会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
 
 ## 功能
@@ -29,7 +29,7 @@
 
 ## 配置库
 
-仓库自带一份已收录维护的补丁库：**663 款 Steam 游戏、901 条补丁条目**（477 条汉化 / 424 条 R18 补全，同一补丁可跨分类），全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+仓库自带一份已收录维护的补丁库：**680 款 Steam 游戏、918 条补丁条目**（494 条汉化 / 424 条 R18 补全，同一补丁可跨分类），全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、金山文档等），配置里逐条写明来源、网盘链接与提取码。
 
 > 从 [moyu.moe](https://www.moyu.moe/galgame) 收录的条目用 VNDB 发行版的 Steam 外链反查 APPID：只在 VNDB 明确挂了 Steam 版、且 APPID 通过商店接口复核后才收；映射不到的（纯日文原版 PC 游戏）一律跳过。
 
@@ -67,6 +67,10 @@ python build.py --onedir   # 目录形式，启动更快
 ```
 
 `config/` 与 exe 同级，是**用户数据**，位于打包产物之外，可直接编辑。
+
+版本号只有一处来源：仓库根的 [`version.env`](version.env)（`APP_VERSION=x.y.z`）。打包时自动嵌进程序，
+界面「关于」、更新器、`tools/release.py` 全部读它——**代码里不再写死版本号**。
+改版本用 `python tools/bump_version.py --patch`（或 `--minor` / `--major` / 直接给 `1.2.0`）。
 
 ## 配置格式
 
@@ -117,6 +121,7 @@ src/            核心逻辑（download/install/备份回滚/头图/配置解析
 src/ui/         PySide6 界面（主窗口、卡片、对话框、简繁 i18n）
 tools/          冒烟测试、端到端测试、打包核验与各来源的收录脚本
 config/         补丁库配置（每个 APPID 一份 json，`_template.json` 为字段模板）
+version.env     版本号唯一来源（`APP_VERSION=x.y.z`，代码与打包脚本都读它）
 version.json    最新版本信息（自动更新查版本时的兜底来源，由 tools/release.py 生成）
 assets/         图标、7z 二进制、界面截图
 sign.py         打包后代码签名（可选）

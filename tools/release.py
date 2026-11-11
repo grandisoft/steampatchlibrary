@@ -23,7 +23,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -35,14 +34,19 @@ OWNER, REPO = "wknet1988", "SteamPatchLibrary"
 API = "https://api.github.com"
 DEFAULT_ASSET = ROOT / "dist" / "SteamPatchLibrary.exe"
 VERSION_FILE = ROOT / "version.json"
+APP_VERSION_FILE = ROOT / "version.env"
 
 
 def source_version() -> str:
-    text = (ROOT / "src" / "__init__.py").read_text(encoding="utf-8")
-    match = re.search(r'__version__\s*=\s*"([^"]+)"', text)
-    if not match:
-        raise SystemExit("读不到 src/__init__.py 里的 __version__")
-    return match.group(1)
+    """版本号唯一来源：仓库根 ``version.env``（代码里不再硬编码）。"""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from src.version import FALLBACK_VERSION, read_version
+
+    version = read_version()
+    if not version or version == FALLBACK_VERSION:
+        raise SystemExit(f"读不到 {APP_VERSION_FILE} 里的版本号")
+    return version
 
 
 def github_token() -> str:
