@@ -51,7 +51,15 @@ def main() -> int:
 
     # 窗口启动会按 settings.json 进入某一档，先留档原始字节，测试结束原样还原
     settings_path = ROOT / "settings.json"
+    backup_path = ROOT / ".workbuddy" / "_settings_backup.bin"
+    # 上一轮要是中途崩了会把「冒烟专用设置」留在盘上，这里先按备份还原，
+    # 免得一轮失败就永久改掉本机的自动同步 / 自动检查更新开关
+    if backup_path.exists():
+        settings_path.write_bytes(backup_path.read_bytes())
     original_settings = settings_path.read_bytes() if settings_path.exists() else None
+    backup_path.parent.mkdir(parents=True, exist_ok=True)
+    if original_settings is not None:
+        backup_path.write_bytes(original_settings)
     # 固定从简体启动：上一轮若停在繁体，下面的文案断言会认不出按钮
     _boot = Settings.load(ROOT)
     _boot.language = "zh-Hans"
@@ -1179,6 +1187,7 @@ def main() -> int:
         settings_path.unlink(missing_ok=True)
     else:
         settings_path.write_bytes(original_settings)
+    backup_path.unlink(missing_ok=True)
 
     window.grab().save(str(out), "PNG")
     window.close()
