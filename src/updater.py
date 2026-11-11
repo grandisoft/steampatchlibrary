@@ -462,19 +462,20 @@ Remove-Item -LiteralPath (Split-Path -LiteralPath $PSCommandPath) -Force
 def launch_update_script(script: Path) -> None:
     """用隐藏窗口的 PowerShell 跑替换脚本，脚本会等本进程退出后再动手。"""
     # CREATE_NO_WINDOW 足够挡住控制台窗口；再叠加 DETACHED_PROCESS 两者语义冲突。
-    # 拉起来的是独立进程，父进程退出后它继续把替换跑完。
-    creation = getattr(subprocess, "CREATE_NO_WINDOW", 0) | \
+    # CREATE_BREAKAWAY_FROM_JOB 是为了脱离父进程所在的 Job：某些壳/启动器把程序放进
+    # kill-on-close 的 Job 里，父进程一退子进程会被连带干掉，替换脚本就跑不完。
+    # 有些 Job 不允许 breakaway，CreateProcess 会失败，此时退回普通方式。
+    base = getattr(subprocess, "CREATE_NO_WINDOW", 0) | \
         getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-    subprocess.Popen(
-        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
-         "-WindowStyle", "Hidden", "-File", str(script)],
-        creationflags=creation,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        close_fds=True,
-        cwd=str(script.parent),
-    )
+    breakaway = getattr(subprocess, "CREATE_BREAKAWAY_FROM_JOB", 0x01000000)
+    args = ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+            "-WindowStyle", "Hidden", "-File", str(script)]
+    kwargs = dict(stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                  stderr=subprocess.DEVNULL, close_fds=True, cwd=str(script.parent))
+    try:
+        subprocess.Popen(args, creationflags=base | breakaway, **kwargs)
+    except OSError:
+        subprocess.Popen(args, creationflags=base, **kwargs)
 
 
 def apply_update(new_exe: Path, root: Path, version: str, exe: Path | None = None) -> Path:
