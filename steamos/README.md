@@ -41,12 +41,23 @@
 | 显示协议 | `XDG_SESSION_TYPE` / `WAYLAND_DISPLAY` / `DISPLAY` | Wayland 让 Qt 自选插件并补 `XDG_RUNTIME_DIR`；纯 X11 显式 `xcb` |
 | 桌面环境 | `XDG_CURRENT_DESKTOP` | KDE / GNOME / XFCE 的菜单间距与 QSS 细节；gamescope 加宽分隔条 |
 | 分发形态 | `FLATPAK_ID` / `APPIMAGE` / `sys.frozen` / `SNAP` | 沙箱不改宿主系统；冻结版优先用随包 7-Zip |
-| 屏幕与缩放 | Qt `primaryScreen().availableGeometry()` | 1280×800 掌机放大点击目标/字号并启用惯性滚动；1080p/高分屏保持紧凑 |
+| 屏幕与缩放 | Qt `primaryScreen().availableGeometry()` | 窗口按可用区域取 96%/92%（不再写死 1240×730）；掌机放大点击目标并启用惯性滚动，字号统一 9/10pt |
 | 只读根 | `/proc/mounts` 中 `/` 的 `ro` 标志 | 标注状态；安装系统包时临时 `steamos-readonly disable`，装完恢复 |
 
 `detect_linux_profile(app)` 检测，`preconfigure_qt()` 在创建 `QApplication` **之前**设置 Qt 环境变量，
 `apply_linux_profile(window, profile)` 只改外观（尺寸、最小尺寸、全屏、字号、触控滚动），
 `deck_theme.profile_qss(profile)` 生成随画像变化的 QSS 覆盖规则。业务控件结构完全不动。
+
+`apply_linux_layout(window, profile)` 再按真实窗口尺寸重排内部几何，解决「窗口能开、但布局挤爆」：
+
+* 侧栏标题行需要 398px 而侧栏只有 320px 时，把三档开关（一般向 / 全部 / R18 Only）
+  拆到独立一行，避免被压成 13px 后文字全截断；
+* 详情头图原来写死 460×215，视口变窄后调 `resize_to()` 等比缩小，不会横向溢出；
+* 运行日志高度改由 QSS 按屏幕高度锁定（84–150px）——QSS 的 `min-height` 会覆盖
+  `setFixedHeight`，只在代码里设高度会被布局压到 44px；
+* 内容边距随窗口在 26/22 与 16/14 之间切换；窗口变窄时让出顶栏的「PATCH LIBRARY」，
+  保住 Steam 徽标与右侧按钮；
+* `SteamDeckWindow.resizeEvent` 每次尺寸变化都重算上述几何，拉窗口不会错位。
 
 手动覆盖（排查显示问题时用）：
 
@@ -184,7 +195,7 @@ steamos/dist/SteamPatchLibrary/
 | UI | 单独一套 | 继承共享主窗口骨架 + Linux 画像适配层 |
 | Steam 目录 | 注册表 + `libraryfolders.vdf` | `~/.local/share/Steam`、Flatpak、microSD + VDF |
 | 浏览器 / 剪贴板 | `os.startfile` / PowerShell | `QDesktopServices` / `xdg-open`、`wl-copy` / `xclip` |
-| 字体 | Segoe UI / 微软雅黑 | Noto Sans CJK（画像决定字号 9/10/12pt） |
+| 字体 | Segoe UI / 微软雅黑 | Noto Sans CJK（画像决定字号 9/10pt，触控只放大点击目标） |
 | 7-Zip | 内置 `bin/7z.exe` | 系统 `7zzs/7z`（构建时随包带一份，运行时可自动装静态版） |
 | `.exe` 安装包 | 直接运行 | 有 Wine 则经 Wine 运行，否则明确提示改用 zip/7z 补丁 |
 | 自动更新 | 下载 7z 完整包 + PowerShell 替换 | **禁用**，提示到发布页手动下载 Linux 包 |

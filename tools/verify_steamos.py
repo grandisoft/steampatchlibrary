@@ -218,9 +218,32 @@ def check_ui_structure() -> None:
         "_qss 覆盖保留": "def _qss(self)" in source,
         "画像适配已接入": "apply_linux_profile" in source and "detect_linux_profile" in source,
         "未复制业务代码": "ConfigStore" not in source and "from src.ui.widgets" not in source,
+        "布局自适应已接入": "apply_linux_layout" in source and "relayout" in source,
+        "resize 时重排": "def resizeEvent" in source,
     }
     failed = [k for k, ok in checks.items() if not ok]
     record("UI 结构不动（仅适配层）", not failed,
+           "、".join(checks) if not failed else f"失败：{failed}")
+
+
+def check_layout_fit() -> None:
+    """分辨率适配：确认没有写死的窗口上限、字号或头图宽度会把布局挤爆。"""
+    profile_src = (STEAMOS / "ui" / "linux_profile.py").read_text(encoding="utf-8")
+    theme_src = (STEAMOS / "ui" / "deck_theme.py").read_text(encoding="utf-8")
+    layout_path = STEAMOS / "ui" / "linux_layout.py"
+    layout_src = layout_path.read_text(encoding="utf-8") if layout_path.is_file() else ""
+
+    checks = {
+        "布局模块存在": bool(layout_src),
+        "标题行可拆两行": "_split_title_row" in layout_src,
+        "头图按视口缩放": "resize_to" in layout_src,
+        "窗口尺寸不写死上限": "min(1240" not in profile_src and "min(730" not in profile_src,
+        "触控不放大字号": "return 12\n" not in profile_src,
+        "日志高度由 QSS 定": "QTextEdit#logView" in theme_src,
+        "三档开关不吃通用按钮规则": "QFrame#modeSwitch QPushButton" in theme_src,
+    }
+    failed = [k for k, ok in checks.items() if not ok]
+    record("分辨率自适应（不写死尺寸）", not failed,
            "、".join(checks) if not failed else f"失败：{failed}")
 
 
@@ -747,7 +770,7 @@ Windows 版 UI 是单独一套，因此本层<b>不兼容 Windows、也不判断
 <tr><td>显示协议</td><td><code>XDG_SESSION_TYPE</code> / <code>WAYLAND_DISPLAY</code> / <code>DISPLAY</code></td><td>Wayland 让 Qt 自选插件并补 <code>XDG_RUNTIME_DIR</code>；纯 X11 显式 <code>xcb</code></td></tr>
 <tr><td>桌面环境</td><td><code>XDG_CURRENT_DESKTOP</code></td><td>KDE / GNOME / XFCE 菜单间距与 QSS 细节；gamescope 加宽分隔条</td></tr>
 <tr><td>分发形态</td><td><code>FLATPAK_ID</code> / <code>APPIMAGE</code> / <code>sys.frozen</code></td><td>Flatpak/AppImage 沙箱不改宿主系统；冻结版优先用随包 7-Zip</td></tr>
-<tr><td>屏幕与缩放</td><td>Qt <code>primaryScreen().availableGeometry()</code></td><td>1280×800 掌机放大点击目标与字号；1080p/高分屏保持紧凑；触控区域启用惯性滚动</td></tr>
+<tr><td>屏幕与缩放</td><td>Qt <code>primaryScreen().availableGeometry()</code></td><td>窗口按可用区域取 96%/92%（不写死 1240×730）；掌机放大点击目标、字号统一 9/10pt；标题行/头图/日志区随窗口重排</td></tr>
 <tr><td>只读根</td><td><code>/proc/mounts</code></td><td>标注状态；安装系统包时临时 <code>steamos-readonly disable</code>，装完恢复</td></tr>
 </tbody></table>
 <p style="font-size:12px;color:#8f98a0;margin:10px 0 0">
@@ -822,6 +845,7 @@ def main() -> int:
     check_syntax()
     check_platform_layer()
     check_ui_structure()
+    check_layout_fit()
     check_linux_profile()
     check_auto_deps()
     check_entry_wiring()

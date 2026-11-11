@@ -135,6 +135,17 @@ def main() -> int:
         f"已适配 {len(replaced)} 处系统交互差异。")
     log(f"[画像] {lp.profile_summary(profile)}")
 
+    def report_geometry() -> None:
+        """把真实窗口尺寸与布局适配结果写进日志，方便分辨率问题排查。"""
+        applied = getattr(window, "_layout_applied", None) or {}
+        log(f"[窗口] 实际 {window.width()}×{window.height()}｜侧栏 "
+            f"{applied.get('sidebar_width', '-')}px｜标题行 "
+            f"{applied.get('title_rows', '-')} 行｜头图 "
+            f"{window.header_label.width()}×{window.header_label.height()}｜"
+            f"日志区高 {window.log_view.height()}px")
+
+    QTimer.singleShot(600, report_geometry)
+
     # 4) 系统依赖（7-Zip / 字体 / xdg-open / 剪贴板 / Qt xcb 库）后台自动补齐，
     #    不阻塞启动；结果通过主线程 QTimer 轮询后写日志，避免跨线程操作 Qt 控件。
     job = deps.start_background_bootstrap()

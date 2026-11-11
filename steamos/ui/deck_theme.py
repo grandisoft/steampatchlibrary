@@ -25,6 +25,18 @@ QPushButton {
     min-height: 36px;
     padding: 7px 14px;
 }
+/* 侧栏三档开关是 QFrame#modeSwitch 里的小按钮，不能吃上面那条 36px 规则，
+   否则 24px 高的开关内部会被撑开、文字被裁掉 */
+QFrame#modeSwitch QPushButton {
+    min-height: 20px;
+    padding: 2px 6px;
+}
+/* 游戏库计数（「342 / 680 款」）比标题长得多，去掉字距免得把标题行撑爆 */
+QLabel#libraryCount {
+    color: #8f9aa5;
+    font-size: 11px;
+    font-weight: 600;
+}
 QPushButton:focus, QComboBox:focus, QCheckBox:focus, QLineEdit:focus {
     border: 2px solid #66c0f4;
     outline: none;
@@ -62,17 +74,20 @@ def profile_qss(profile: Any) -> str:
     touch_first = bool(getattr(profile, "touch_first", False))
     compact = bool(getattr(profile, "compact", False))
     if touch_first:
-        btn_h, combo_h, sb, handle, tooltip = 44, 42, 24, 48, 15
+        btn_h, combo_h, sb, handle, tooltip = 42, 40, 22, 44, 15
         focus = 3
-        pad = 10
+        pad = 9
     elif compact:
-        btn_h, combo_h, sb, handle, tooltip = 38, 36, 18, 36, 13
+        btn_h, combo_h, sb, handle, tooltip = 36, 34, 18, 36, 13
         focus = 2
         pad = 7
     else:
         btn_h, combo_h, sb, handle, tooltip = 36, 34, 16, 36, 13
         focus = 2
         pad = 7
+
+    # 日志区高度：按屏幕高度取一段，夹在 84~150，避免在小屏把补丁列表挤没
+    log_h = max(84, min(150, int(getattr(profile, "height", 800) * 0.16)))
 
     label = getattr(profile, "label", lambda: "Linux")()
     rules = [
@@ -88,6 +103,11 @@ def profile_qss(profile: Any) -> str:
         "QPushButton:focus, QComboBox:focus, QCheckBox:focus, QLineEdit:focus {",
         f"    border: {focus}px solid #66c0f4;",
         "    outline: none;",
+        "}",
+        # 运行日志的高度必须由 QSS 定：QSS 的 min-height 会覆盖 setFixedHeight，
+        # 只靠代码设高度会被布局压到 44px（只剩两行字）
+        "QTextEdit#logView {",
+        f"    min-height: {log_h}px; max-height: {log_h}px;",
         "}",
     ]
 

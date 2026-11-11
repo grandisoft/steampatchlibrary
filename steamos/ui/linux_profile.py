@@ -221,9 +221,11 @@ class LinuxProfile:
 
     @property
     def font_point_size(self) -> int:
-        if self.touch_first:
-            return 12
-        return 10 if self.width <= 1366 else 9
+        # 触控**不再放大字号**：在 1280 宽下 12pt 会把侧栏标题行撑出 78px，
+        # 三档开关的文字直接被截断。点击目标由 QSS 的 min-height 保证，与字号无关。
+        if self.width <= 1100:
+            return 9
+        return 10
 
     @property
     def compact(self) -> bool:
@@ -342,8 +344,10 @@ def apply_linux_profile(window: Any, profile: LinuxProfile) -> dict[str, Any]:
         except Exception:  # noqa: BLE001
             applied["fullscreen"] = False
     else:
-        width = min(1240, max(min_w, profile.width - 40))
-        height = min(730, max(min_h, profile.height - 70))
+        # 以前把窗口上限写死成 1240×730，外接 1080p / 2K 屏也开不大，像是「分辨率不兼容」。
+        # 改成按可用区域取比例，只保留一个宽松上限。
+        width = min(1680, max(min_w, int(profile.width * 0.96)))
+        height = min(1050, max(min_h, int(profile.height * 0.92)))
         try:
             window.resize(width, height)
             applied["size"] = f"{width}x{height}"
