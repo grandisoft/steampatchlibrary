@@ -1,0 +1,27 @@
+{
+  "appid": "2612660",
+  "name": "镰鼬之夜",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2612660/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8454；APPID 由 VNDB 发行版外链确认（v1241 → Kamaitachi no Yoru Triple）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5613",
+      "name": "【魔幻学院×萌你妹汉化组】かまいたちの夜 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4483/43eae7287bd4927eef8a3eec7f5d8ac49fd867942a312f440b32217982702b6f/5pb20180223かまいたちの夜v1241Windows魔幻学院萌你妹汉化组20200401CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8454 的资源「【魔幻学院×萌你妹汉化组】かまいたちの夜 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：5pb. - かまいたちの夜 中文化补丁 由 魔幻学院×萌你妹汉化组 开坑于 18-02-23, 完成于 20-04-01 本补丁由 VN视觉小说汉化补丁遗产归档 归档 5pb20180223かまいたちの夜v1241Windows魔幻学院萌你妹汉化组20200401CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

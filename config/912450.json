@@ -1,0 +1,61 @@
+{
+  "appid": "912450",
+  "name": "在世界尽头咏唱恋曲的少女YU-NO",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/912450/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/357；APPID 由 VNDB 发行版外链确认（v1377 → Kono Yo no Hate de Koi o Utau Shoujo YU-NO）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-8428",
+      "name": "steam重制版汉化",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4774/8d91d3e9dad8f0f96e7b86b0b5cb16e525e13496053fc69904c65307e919acb3/yuno.zip",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260313",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/357 的资源「steam重制版汉化」。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：1.先將遊戲轉成日語版並執行一次\\ 2.退出遊戲\\ 3.將漢化的東西全部複製到該遊戲的資料夾裡\\ 4.執行 Gamechs.exe 即可",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6385",
+      "name": "【HIllya51个人移植】この世の果てで恋を唄う少女YU-NO - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4774/e5a4c052f51bbc539713997861288800f2a0c6f50d4fcf19a0c9ca215e8d9c2a/MAGES19961226この世の果てで恋を唄う少女YU-NOv1377WindowsHIllya51个人移植20231127CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/357 的资源「【HIllya51个人移植】この世の果てで恋を唄う少女YU-NO - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MAGES. - この世の果てで恋を唄う少女YU-NO 中文化补丁 由 HIllya51个人移植 开坑于 96-12-26, 完成于 23-11-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MAGES19961226この世の果てで恋を唄う少女YU-NOv1377WindowsHIllya51个人移植20231127CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6021",
+      "name": "【樱花飞舞的季节...&V0.98】この世の果てで恋を唄う少女YU-NO - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4774/c947d40bd991c803f4e2e2b0e7f6adbf67b11cf14f5faace1fcdf28971bb7b25/elf20001222この世の果てで恋を唄う少女YU-NOv1377Windows樱花飞舞的季节V09820160719CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/357 的资源「【樱花飞舞的季节...&V0.98】この世の果てで恋を唄う少女YU-NO - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：elf - この世の果てで恋を唄う少女YU-NO 中文化补丁 由 樱花飞舞的季节...&V0.98 开坑于 00-12-22, 完成于 16-07-19 本补丁由 VN视觉小说汉化补丁遗产归档 归档 elf20001222この世の果てで恋を唄う少女YU-NOv1377Windows樱花飞舞的季节V09820160719CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

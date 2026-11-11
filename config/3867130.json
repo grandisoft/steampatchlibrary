@@ -1,0 +1,44 @@
+{
+  "appid": "3867130",
+  "name": "兰斯01 寻找小光",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3867130/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/557；APPID 由 VNDB 发行版外链确认（v14022 → Rance 01 + 02 - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-11324",
+      "name": "ランス01 光をもとめて 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/557",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261013",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/557 的资源「ランス01 光をもとめて 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：由 forge 从同一发布中拆出的周边文件（manual）。 - 文件：`[141223][ALICESOFT] ランス01 光をもとめて 汉化补丁 Ver0.91 (files).rar` - BLAKE3-256：`cde02261e4396367d0dd54f89936423cc72a47849bf70e8a4ef0f57216aaf85d` - zip 为 STORE（不压缩）存储 - 请用 7-Zip 或 Bandizip 解压：文件名以 UTF-8 存储，部分系统自带的解压工具（如 Windows 7）",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-5682",
+      "name": "【爱丽丝汉化组&V1.1.1】ランス02改 反逆の少女たち - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1091/77c1b10a4baa37a528f567c2b21b02f2d278e1cf4d6e56de11a5dfa962c9b155/AliceSoftアリスソフト20091218ランス02改反逆の少女たちv18970Windows爱丽丝汉化组V11120130518CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/558 的资源「【爱丽丝汉化组&V1.1.1】ランス02改 反逆の少女たち - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Alice Soft（アリスソフト） - ランス02改 反逆の少女たち 中文化补丁 由 爱丽丝汉化组&V1.1.1 开坑于 09-12-18, 完成于 13-05-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 AliceSoftアリスソフト20091218ランス02改反逆の少女たちv18970Windows爱丽丝汉化组V11120130518CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "980830",
+  "name": "死印",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/980830/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/23442；APPID 由 VNDB 发行版外链确认（v21976 → Shiin）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9842",
+      "name": "【东东&V1.0.0】死印 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/23442",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/23442 的资源「【东东&V1.0.0】死印 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：エクスペリエンス - 死印 中文化补丁 由 东东&V1.0.0 开坑于 17-05-17, 完成于 25-12-03 本补丁由 VN视觉小说汉化补丁遗产归档 归档 エクスペリエンス20170517死印v21976Windows东东V10020251203CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

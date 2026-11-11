@@ -1,0 +1,44 @@
+{
+  "appid": "3294690",
+  "name": "神嫁～我的甜心女神！",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3294690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/725；APPID 由 VNDB 发行版外链确认（v19686 → Yomegami: My Sweet Goddess! - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5668",
+      "name": "【心愿屋汉化组】よめがみ My Sweet Goddess! - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1672/3254364b99424469a2ef70d1af0b10fcf4fbd788016a0fc173f8779acdcd7ffc/ALcot20161125よめがみMySweetGoddessv19686Windows心愿屋汉化组20180222CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/725 的资源「【心愿屋汉化组】よめがみ My Sweet Goddess! - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ALcot - よめがみ My Sweet Goddess! 中文化补丁 由 心愿屋汉化组 开坑于 16-11-25, 完成于 18-02-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ALcot20161125よめがみMySweetGoddessv19686Windows心愿屋汉化组20180222CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-1826",
+      "name": "神嫁～我的甜心女神！ 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1672/3254364b99424469a2ef70d1af0b10fcf4fbd788016a0fc173f8779acdcd7ffc/甜心女神.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250213",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/725 的资源「神嫁～我的甜心女神！ 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：安装到对应游戏文件下启动即可 （可能需要全英文路径） 有啥问题评论区评论即可~~ _(:з」∠)_",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

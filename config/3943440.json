@@ -1,0 +1,27 @@
+{
+  "appid": "3943440",
+  "name": "任性HighSpec OC",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3943440/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/91；APPID 由 VNDB 发行版外链确认（v20524 → WAGAMAMA HIGH SPEC OC - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6976",
+      "name": "【黄色相簿个人汉化×星の在り処彡转换&V1.02】ワガママハイスペックOC - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5422/03c3a14ee68757af139e41c9b7e6dcc68c1e318f36183a556183165c5c7bade7/まどそふと20170825ワガママハイスペックOCv20524Windows黄色相簿个人汉化星の在り処彡转换V10220241202CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/91 的资源「【黄色相簿个人汉化×星の在り処彡转换&V1.02】ワガママハイスペックOC - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：まどそふと - ワガママハイスペックOC 中文化补丁 由 黄色相簿个人汉化×星の在り処彡转换&V1.02 开坑于 17-08-25, 完成于 24-12-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 まどそふと20170825ワガママハイスペックOCv20524Windows黄色相簿个人汉化星の在り処彡转换V10220241202CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

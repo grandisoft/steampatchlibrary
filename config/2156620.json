@@ -1,0 +1,27 @@
+{
+  "appid": "2156620",
+  "name": "未来广播与人工鸽",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2156620/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1116；APPID 由 VNDB 发行版外链确认（v22603 → Mirai Radio to Jinkou-bato - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6298",
+      "name": "【黙示游戏中文化兴趣小组】未来ラジオと人工鳩 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4281/046a2a92cddb3ba86370b72b756b2480e383b093ea59bea426b2a78a7454b230/Laplacian20180623未来ラジオと人工鳩v22603Windows黙示游戏中文化兴趣小组20220628CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1116 的资源「【黙示游戏中文化兴趣小组】未来ラジオと人工鳩 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Laplacian - 未来ラジオと人工鳩 中文化补丁 由 黙示游戏中文化兴趣小组 开坑于 18-06-23, 完成于 22-06-28 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Laplacian20180623未来ラジオと人工鳩v22603Windows黙示游戏中文化兴趣小组20220628CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

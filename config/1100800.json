@@ -1,0 +1,44 @@
+{
+  "appid": "1100800",
+  "name": "末世孤雄 Vol. 2",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1100800/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1088；APPID 由 VNDB 发行版外链确认（v22774 → I Walk Among Zombies Vol. 2）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6679",
+      "name": "【末日求生小队】ゾンビのあふれた世界で俺だけが襲われない vol.2 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5218/4345e81759e841cb25d8f1a0bd3b8c0b4589c9bc39f60473a3cf571198302465/SEACOXX20180330ゾンビのあふれた世界で俺だけが襲われないvol2v22774Windows末日求生小队20180426CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1088 的资源「【末日求生小队】ゾンビのあふれた世界で俺だけが襲われない vol.2 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：SEACOXX - ゾンビのあふれた世界で俺だけが襲われない vol.2 中文化补丁 由 末日求生小队 开坑于 18-03-30, 完成于 18-04-26 本补丁由 VN视觉小说汉化补丁遗产归档 归档 SEACOXX20180330ゾンビのあふれた世界で俺だけが襲われないvol2v22774Windows末日求生小队20180426CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6678",
+      "name": "【御之萌漫屋&V1.0】ゾンビのあふれた世界で俺だけが襲われない vol.2 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5218/538e657c69f111fbcdf3aefd2caa3b32a2f22b90160ac5ae678ba3e5ecc807e6/SEACOXX20180330ゾンビのあふれた世界で俺だけが襲われないvol2v22774Windows御之萌漫屋V1020180502CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1088 的资源「【御之萌漫屋&V1.0】ゾンビのあふれた世界で俺だけが襲われない vol.2 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：SEACOXX - ゾンビのあふれた世界で俺だけが襲われない vol.2 中文化补丁 由 御之萌漫屋&V1.0 开坑于 18-03-30, 完成于 18-05-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 SEACOXX20180330ゾンビのあふれた世界で俺だけが襲われないvol2v22774Windows御之萌漫屋V1020180502CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

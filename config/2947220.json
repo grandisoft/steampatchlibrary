@@ -1,0 +1,61 @@
+{
+  "appid": "2947220",
+  "name": "纯爱咖啡厅～帕露菲",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2947220/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/760；APPID 由 VNDB 发行版外链确认（v683 → Chun'ai Kafeiting ～ Parfait Remake ～）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7040",
+      "name": "【CK-GAL中文化小组×帕露菲移植小分队&V210613】パルフェ～ショコラ second brew～ Standard Edition - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/505/a90b48b6f646c1ba2cfe9f2098ebfbb0e2670c7485046da13de4f536e187d4b5/戯画20070629パルフェショコラsecondbrewStandardEditionv683WindowsCK-GAL中文化小组帕露菲移植小分队V21061320210613CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/760 的资源「【CK-GAL中文化小组×帕露菲移植小分队&V210613】パルフェ～ショコラ second brew～ Standard Edition - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：戯画 - パルフェ～ショコラ second brew～ Standard Edition 中文化补丁 由 CK-GAL中文化小组×帕露菲移植小分队&V210613 开坑于 07-06-29, 完成于 21-06-13 本补丁由 VN视觉小说汉化补丁遗产归档 归档 戯画20070629パルフェショコラsecondbrewStandardEditionv683WindowsCK-GAL中文化小组帕露菲移植小分队V21061320210",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-7039",
+      "name": "【famille汉化组】パルフェリメイク Standard Edition - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/505/18ba804544929a046c5c8dba64fde6322efecb0dd60dea6424fd7f1875d297cc/戯画20070629パルフェリメイクStandardEditionv683Windowsfamille汉化组20140610CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/760 的资源「【famille汉化组】パルフェリメイク Standard Edition - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：戯画 - パルフェリメイク Standard Edition 中文化补丁 由 famille汉化组 开坑于 07-06-29, 完成于 14-06-10 本补丁由 VN视觉小说汉化补丁遗产归档 归档 戯画20070629パルフェリメイクStandardEditionv683Windowsfamille汉化组20140610CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-7036",
+      "name": "【CK-GAL中文化小组&V1.1】パルフェ～ショコラ second brew～“Re-order” - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/505/c0bc4353f6b2637387a8f26c1116f770bc5abef3fc9d7b2a6653fcf51039e22a/戯画20050225パルフェショコラsecondbrewRe-orderv683WindowsCK-GAL中文化小组V1120071028CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/760 的资源「【CK-GAL中文化小组&V1.1】パルフェ～ショコラ second brew～“Re-order” - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：戯画 - パルフェ～ショコラ second brew～“Re-order” 中文化补丁 由 CK-GAL中文化小组&V1.1 开坑于 05-02-25, 完成于 07-10-28 本补丁由 VN视觉小说汉化补丁遗产归档 归档 戯画20050225パルフェショコラsecondbrewRe-orderv683WindowsCK-GAL中文化小组V1120071028CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

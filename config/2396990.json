@@ -1,0 +1,27 @@
+{
+  "appid": "2396990",
+  "name": "Fate/hollow ataraxia",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2396990/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/573；APPID 由 VNDB 发行版外链确认（v50 → Fate/hollow ataraxia REMASTERED）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6847",
+      "name": "【月译社】Fate／hollow ataraxia - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5337/ac702e726366c447c7ca14089a4ed007f8ec20c30dfc1f065d5c9248e7a3e1c6/TYPE-MOON20051028Fatehollowataraxiav50Windows月译社20150401CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/573 的资源「【月译社】Fate／hollow ataraxia - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：TYPE-MOON - Fate／hollow ataraxia 中文化补丁 由 月译社 开坑于 05-10-28, 完成于 15-04-01 本补丁由 VN视觉小说汉化补丁遗产归档 归档 TYPE-MOON20051028Fatehollowataraxiav50Windows月译社20150401CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

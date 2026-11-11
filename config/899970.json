@@ -1,0 +1,27 @@
+{
+  "appid": "899970",
+  "name": "猫娘乐园Extra 小猫之日的约定",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/899970/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/98；APPID 由 VNDB 发行版外链确认（v22020 → NEKOPARA Extra）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6498",
+      "name": "【NO DATA】ネコぱらExtra  仔ネコの日の約束 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5092/dd7d8612f489c7744a801bc647f9b5948404643b37f533ba72b338c798442b2d/NEKOWORKs20180727ネコぱらExtra仔ネコの日の約束v22020WindowsNODATA20250504CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/98 的资源「【NO DATA】ネコぱらExtra 仔ネコの日の約束 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：NEKO WORKs - ネコぱらExtra 仔ネコの日の約束 中文化补丁 由 NO DATA 开坑于 18-07-27, 完成于 25-05-04 本补丁由 VN视觉小说汉化补丁遗产归档 归档 NEKOWORKs20180727ネコぱらExtra仔ネコの日の約束v22020WindowsNODATA20250504CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

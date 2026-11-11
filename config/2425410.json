@@ -1,0 +1,27 @@
+{
+  "appid": "2425410",
+  "name": "爱丽娅的明日盛典！Flowering Sky",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2425410/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/295；APPID 由 VNDB 发行版外链确认（v16483 → ALIA's CARNIVAL! Flowering Sky）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6476",
+      "name": "【白井木学园汉化组&V1.2】ALIA's CARNIVAL! Flowering Sky - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5074/9fdb67d2ecfb85e666114bf20324836dee2dace1b5060e893d744ed4df7a3f76/NanaWindナナウィンド20150522ALIAsCARNIVALFloweringSkyv16483Windows白井木学园汉化组V1220200730CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/295 的资源「【白井木学园汉化组&V1.2】ALIA's CARNIVAL! Flowering Sky - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：NanaWind（ナナウィンド） - ALIA's CARNIVAL! Flowering Sky 中文化补丁 由 白井木学园汉化组&V1.2 开坑于 15-05-22, 完成于 20-07-30 本补丁由 VN视觉小说汉化补丁遗产归档 归档 NanaWindナナウィンド20150522ALIAsCARNIVALFloweringSkyv16483Windows白井木学园汉化组V1220200730CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

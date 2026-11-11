@@ -1,0 +1,44 @@
+{
+  "appid": "2947240",
+  "name": "你的眼眸命中我心头",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2947240/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/685；APPID 由 VNDB 发行版外链确认（v20002 → Nide Yanmou Mingzhong Wo Xintou）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7045",
+      "name": "【HRR汉化委员会×漓汐汉化组&V1.1】キミの瞳にヒットミー - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/504/b9feee120c1efa33c0299b8b6fcfa01aa728c4eec082d8fd05972c159950f47b/戯画20161216キミの瞳にヒットミーv20002WindowsHRR汉化委员会漓汐汉化组V1120250818CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/685 的资源「【HRR汉化委员会×漓汐汉化组&V1.1】キミの瞳にヒットミー - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：戯画 - キミの瞳にヒットミー 中文化补丁 由 HRR汉化委员会×漓汐汉化组&V1.1 开坑于 16-12-16, 完成于 25-08-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 戯画20161216キミの瞳にヒットミーv20002WindowsHRR汉化委员会漓汐汉化组V1120250818CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-4498",
+      "name": "你的眼眸命中我心头 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://pan.baidu.com/s/1jGgbmsLbx2-pZrOy4HcSXQ?pwd=O721",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250818",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/685 的资源「你的眼眸命中我心头 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。网盘分发、无直链：请先「复制链接并打开网盘」在浏览器或客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。提取码：O721原作者说明：被你的眼神打动1.1正式版——全线汉化发布（转载，原帖地址：<https://tieba.baidu.com/p/9964024603>） 【漓汐×神罗汉化组】 本组翻译作品完全免费，且从未参与组织过任何形式的收费活动。 本补丁仅供试用, 请支持游戏正版。 本补丁仅供日语学习参考使用，请于24小时内删除。 严禁任何个人及组织拆解、二次修改、移植应用于任何平台。 严禁将本补丁用于任何形式的商业用途，请勿直播或者录播本补丁内容。 若补丁内容与您所在地的法律、宗教、风俗相冲突，请立即停止使用并卸载本补丁。 【STAFF】",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

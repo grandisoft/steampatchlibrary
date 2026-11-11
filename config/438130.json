@@ -1,0 +1,27 @@
+{
+  "appid": "438130",
+  "name": "Root Double -Before Crime * After Days-",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/438130/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/4219；APPID 由 VNDB 发行版外链确认（v5000 → Root Double -Before Crime * After Days- Xtend Edition - Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6636",
+      "name": "【p大汉化组X葵海计划】ルートダブル Before Crime After＊Days - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5184/4bcff24394cb48b744b3e96be0b366c8f3112c587cb1f09e1874619f64ffd741/Registaレジスタ20120928ルートダブルBeforeCrimeAfterDaysv5000Windowsp大汉化组X葵海计划20240217CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/4219 的资源「【p大汉化组X葵海计划】ルートダブル Before Crime After＊Days - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Regista（レジスタ） - ルートダブル Before Crime After＊Days 中文化补丁 由 p大汉化组X葵海计划 开坑于 12-09-28, 完成于 24-02-17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Registaレジスタ20120928ルートダブルBeforeCrimeAfterDaysv5000Windowsp大汉化组X葵海计划20240217CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

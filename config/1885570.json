@@ -1,0 +1,27 @@
+{
+  "appid": "1885570",
+  "name": "Happy Live, Show Up！",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1885570/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/774；APPID 由 VNDB 发行版外链确认（v29884 → Happy Live, Show Up!）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7107",
+      "name": "【官中移植日版】ハッピーライヴ ショウアップ！ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4822/e5c2c784d3df1b79056139292e20ad262f38ccba158294e8b38f1214fa1818db/FAVORITE20210428ハッピーライヴショウアップv29884Windows官中移植日版20230325CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251112",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/774 的资源「【官中移植日版】ハッピーライヴ ショウアップ！ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：FAVORITE - ハッピーライヴ ショウアップ！ 中文化补丁 由 官中移植日版 开坑于 21-04-28, 完成于 23-03-25 本补丁由 VN视觉小说汉化补丁遗产归档 归档 FAVORITE20210428ハッピーライヴショウアップv29884Windows官中移植日版20230325CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

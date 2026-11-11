@@ -22,6 +22,23 @@
       "stripRoot": true,
       "backup": true,
       "verified": false
+    },
+    {
+      "id": "moyu-5996",
+      "name": "【心愿屋汉化组&V2.5调整版】VenusBlood -FRONTIER- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4751/f0ce446d5ea428105aeeebb1e508a00fede6ed54390af6a3f5232112144a773f/dualtail20120210VenusBlood-FRONTIER-v9409Windows心愿屋汉化组V25调整版20120929CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/6523 的资源「【心愿屋汉化组&V2.5调整版】VenusBlood -FRONTIER- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：dualtail - VenusBlood -FRONTIER- 中文化补丁 由 心愿屋汉化组&V2.5调整版 开坑于 12-02-10, 完成于 12-09-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 dualtail20120210VenusBlood-FRONTIER-v9409Windows心愿屋汉化组V25调整版20120929CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
     }
   ]
 }

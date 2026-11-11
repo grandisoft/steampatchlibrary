@@ -1,0 +1,27 @@
+{
+  "appid": "1121910",
+  "name": "我爱你山德士上校",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1121910/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8558；APPID 由 VNDB 发行版外链确认（v26500 → I Love You, Colonel Sanders! A Finger Lickin' Good Dating Simulator）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6596",
+      "name": "【游侠LMAO汉化组V2.0】I Love You, Colonel Sanders! A Finger Lickin' Good Dating Simulator - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5161/1329cce2afa6ce00053721f7ccec461245b7baf9b7f78c69aa6c8d7d3f0c10b6/Psyop20190924ILoveYouColonelSandersAFingerLickinGoodDatingSimulatorv26500Windows游侠LMAO汉化组V2020190927.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8558 的资源「【游侠LMAO汉化组V2.0】I Love You, Colonel Sanders! A Finger Lickin' Good Dating Simulator - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Psyop - I Love You, Colonel Sanders! A Finger Lickin' Good Dating Simulator 中文化补丁 由 游侠LMAO汉化组V2.0 开坑于 19-09-24, 完成于 19-09-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Psyop20190924ILoveYouColonelSandersAFingerLickinGoodDatingSimulatorv2",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

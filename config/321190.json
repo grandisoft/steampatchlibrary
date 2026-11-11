@@ -1,0 +1,27 @@
+{
+  "appid": "321190",
+  "name": "超电激冲锋卫士",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/321190/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/4352；APPID 由 VNDB 发行版外链确认（v2375 → Cho Dengeki Stryker - All Ages Version）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7114",
+      "name": "【r514783个人汉化】超電激ストライカー - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5131/de86b5ae618ed197438cd118fbcc33c3e42edbc412fc31c0505d9258fff240b3/OVERDRIVE20110502超電激ストライカーv2375Windowsr514783个人汉化20160402CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251112",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/4352 的资源「【r514783个人汉化】超電激ストライカー - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：OVERDRIVE - 超電激ストライカー 中文化补丁 由 r514783个人汉化 开坑于 11-05-02, 完成于 16-04-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 OVERDRIVE20110502超電激ストライカーv2375Windowsr514783个人汉化20160402CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

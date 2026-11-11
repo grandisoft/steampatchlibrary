@@ -1,0 +1,27 @@
+{
+  "appid": "1023690",
+  "name": "白衣性恋愛症候群 复诊",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1023690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3022；APPID 由 VNDB 发行版外链确认（v7301 → Hakuisei Ren'ai Shoukougun RE:Therapy - Remaster Version）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7032",
+      "name": "【白衣汉化组】白衣性恋愛症候群 RE：Therapy - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5466/896c9059522d2d76bab481272ab59fdd325f38344fd6a4c81c28dc41ed66e8fb/工画堂スタジオ20120628白衣性恋愛症候群RETherapyv7301Windows白衣汉化组20160929CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3022 的资源「【白衣汉化组】白衣性恋愛症候群 RE：Therapy - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：工画堂スタジオ - 白衣性恋愛症候群 RE：Therapy 中文化补丁 由 白衣汉化组 开坑于 12-06-28, 完成于 16-09-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 工画堂スタジオ20120628白衣性恋愛症候群RETherapyv7301Windows白衣汉化组20160929CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

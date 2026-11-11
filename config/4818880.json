@@ -1,0 +1,61 @@
+{
+  "appid": "4818880",
+  "name": "樱之诗－在樱花之森上飞舞－",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4818880/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/133；APPID 由 VNDB 发行版外链确认（v562 → Sakura no Uta -To Dance Over the Cherry Blossoms- - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-35157",
+      "name": "サクラノ詩 -櫻の森の上を舞う-_汉化补丁【绿茶填坑小队】",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/133",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/133 的资源「サクラノ詩 -櫻の森の上を舞う-_汉化补丁【绿茶填坑小队】」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：原名：サクラノ詩 -櫻の森の上を舞う- 译名：樱之诗 -起舞于樱花之森上- 【绿茶填坑小队】サクラノ詩 -櫻の森の上を舞う-_汉化补丁 发布日期：2026.11.10 发布地址： <https://www.kfpromax.com/read.php?tid=1087072&sf=bce> <https://b.schale.moe/read/97963> 原贴内容： 【绿茶填坑小队】樱之诗 -起舞于樱花之森上- 汉化发布 ![](https://nico.ikdays.com/data_202611/186_204",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-7057",
+      "name": "【lukibluewell个人汉化&V1.0】サクラノ詩－櫻の森の上を舞う－ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/896/6216545644bf6eb8bc96ea6f3cd72538ffe0ee4e8b946e49f230a20ad24dc918/枕20150715サクラノ詩櫻の森の上を舞うv562Windowslukibluewell个人汉化V1020200603CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/133 的资源「【lukibluewell个人汉化&V1.0】サクラノ詩－櫻の森の上を舞う－ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：枕 - サクラノ詩－櫻の森の上を舞う－ 中文化补丁 由 lukibluewell个人汉化&V1.0 开坑于 15-07-15, 完成于 20-06-03 本补丁由 VN视觉小说汉化补丁遗产归档 归档 枕20150715サクラノ詩櫻の森の上を舞うv562Windowslukibluewell个人汉化V1020200603CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-1026",
+      "name": "樱之诗－在樱花之森上飞舞－ 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/896/adb9aabffd8b9701e5ef6b309302abc3386703f389213b5a24cf52c2a026085c/yzs_chs.zip",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250201",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/133 的资源「樱之诗－在樱花之森上飞舞－ 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：本补丁基于lukibluewell佬翻译的文本进行制作，已获得授权 仅作为对原版汉化补丁乱码问题的修复补丁，本人水平有限，可能存在若干问题 只进行了文本的汉化，其他部分未作修改，汉化部分与原补丁相同，h未翻译",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

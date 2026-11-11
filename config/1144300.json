@@ -1,0 +1,44 @@
+{
+  "appid": "1144300",
+  "name": "悠久之翼",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1144300/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/312；APPID 由 VNDB 发行版外链确认（v88 → ef - the first tale.）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7110",
+      "name": "【Galstars&V3.5】ef - the latter tale. - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5044/7fbbb6611ff0435f3f4244d00dcfceb7cf95b6284200051d4d5a890ffa7e6c64/minori20080530ef-thelattertalev88WindowsGalstarsV3520080918CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251112",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/312 的资源「【Galstars&V3.5】ef - the latter tale. - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：minori - ef - the latter tale. 中文化补丁 由 Galstars&V3.5 开坑于 08-05-30, 完成于 08-09-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 minori20080530ef-thelattertalev88WindowsGalstarsV3520080918CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6434",
+      "name": "【Galstars】ef - the first tale. - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5044/459e4ff66e1974d3c17acfaaa4ec58f98e80c7c05915041da99e1480efea3be7/minori20061111ef-thefirsttalev88WindowsGalstars20070326CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/312 的资源「【Galstars】ef - the first tale. - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：minori - ef - the first tale. 中文化补丁 由 Galstars 开坑于 06-11-11, 完成于 07-03-26 本补丁由 VN视觉小说汉化补丁遗产归档 归档 minori20061111ef-thefirsttalev88WindowsGalstars20070326CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

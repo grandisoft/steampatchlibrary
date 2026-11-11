@@ -1,0 +1,44 @@
+{
+  "appid": "858940",
+  "name": "FLOWERS 夏篇",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/858940/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1558；APPID 由 VNDB 发行版外链确认（v15395 → Flowers -Le volume sur été- Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6228",
+      "name": "【圣彗星兰学院】FLOWERS -Le volume sur été- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4904/57f1f075ba4dbcf180991c984871c60b9080b032deb9d875e08572309906180b/InnocentGrey20150417FLOWERS-Levolumesurété-v15395Windows圣彗星兰学院20160914CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1558 的资源「【圣彗星兰学院】FLOWERS -Le volume sur été- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Innocent Grey - FLOWERS -Le volume sur été- 中文化补丁 由 圣彗星兰学院 开坑于 15-04-17, 完成于 16-09-14 本补丁由 VN视觉小说汉化补丁遗产归档 归档 InnocentGrey20150417FLOWERS-Levolumesurété-v15395Windows圣彗星兰学院20160914CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6227",
+      "name": "【DevSeeD个人移植】FLOWERS -Le volume sur été- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4904/e767ac7e458512101f530c1546545a556d7c1e6f504bf88d6a87572ab3e9c771/InnocentGrey20150417FLOWERS-Levolumesurété-v15395PlayStationVitaDevSeeD个人移植20211001CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1558 的资源「【DevSeeD个人移植】FLOWERS -Le volume sur été- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Innocent Grey - FLOWERS -Le volume sur été- 中文化补丁 由 DevSeeD个人移植 开坑于 15-04-17, 完成于 21-10-01 本补丁由 VN视觉小说汉化补丁遗产归档 归档 InnocentGrey20150417FLOWERS-Levolumesurété-v15395PlayStationVitaDevSeeD个人移植20211001CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

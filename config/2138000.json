@@ -1,0 +1,27 @@
+{
+  "appid": "2138000",
+  "name": "星空的记忆 Eternal Heart",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2138000/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/174；APPID 由 VNDB 发行版外链确认（v2959 → Hoshizora no Memoria -Eternal Heart- HD Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6097",
+      "name": "【CK-GAL中文化小组&V1.1】星空のメモリア Eternal Heart - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4817/be8717d8705c94af57790137c3005715f1832bbcaf0a3bdb511fa41d91b93055/FAVORITE20100129星空のメモリアEternalHeartv2959WindowsCK-GAL中文化小组V1120100807CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/174 的资源「【CK-GAL中文化小组&V1.1】星空のメモリア Eternal Heart - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：FAVORITE - 星空のメモリア Eternal Heart 中文化补丁 由 CK-GAL中文化小组&V1.1 开坑于 10-01-29, 完成于 10-08-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 FAVORITE20100129星空のメモリアEternalHeartv2959WindowsCK-GAL中文化小组V1120100807CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

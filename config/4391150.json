@@ -1,0 +1,27 @@
+{
+  "appid": "4391150",
+  "name": "AMBITIOUS MISSION After Episode 2 弥荣&虹梦&夏",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4391150/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/262；APPID 由 VNDB 发行版外链确认（v46789 → AMBITIOUS MISSION After Episode 2）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6668",
+      "name": "【英俊】AMBITIOUS MISSION アフターエピソード2 弥栄＆虹夢＆シャル - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5210/152185cb7098a51dd0037f7fceefa5b2cefca3325e6d9c08ead8c406b919fba5/SAGAPLANETS20230630AMBITIOUSMISSIONアフターエピソード2弥栄虹夢シャルv46789Windows英俊20240502CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/262 的资源「【英俊】AMBITIOUS MISSION アフターエピソード2 弥栄＆虹夢＆シャル - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：SAGA PLANETS - AMBITIOUS MISSION アフターエピソード2 弥栄＆虹夢＆シャル 中文化补丁 由 英俊 开坑于 23-06-30, 完成于 24-05-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 SAGAPLANETS20230630AMBITIOUSMISSIONアフターエピソード2弥栄虹夢シャルv46789Windows英俊20240502CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

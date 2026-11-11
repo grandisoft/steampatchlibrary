@@ -1,0 +1,27 @@
+{
+  "appid": "1677510",
+  "name": "恋书",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1677510/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1771；APPID 由 VNDB 发行版外链确认（v24586 → Knot Fiction!）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6961",
+      "name": "【心愿屋汉化组】ノットフィクション！ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5410/1f21d5a4af66d05c80a891ed4e8f3e8f2925eae79780d6f5ec7612a10209270b/はちみつそふと20181228ノットフィクションv24586Windows心愿屋汉化组20210130CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1771 的资源「【心愿屋汉化组】ノットフィクション！ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：はちみつそふと - ノットフィクション！ 中文化补丁 由 心愿屋汉化组 开坑于 18-12-28, 完成于 21-01-30 本补丁由 VN视觉小说汉化补丁遗产归档 归档 はちみつそふと20181228ノットフィクションv24586Windows心愿屋汉化组20210130CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

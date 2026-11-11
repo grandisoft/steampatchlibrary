@@ -1,0 +1,44 @@
+{
+  "appid": "2430690",
+  "name": "幸运草的约定 | 四叶草的约定 | Clover Day's",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2430690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/105；APPID 由 VNDB 发行版外链确认（v13325 → Clover Day's Plus - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5667",
+      "name": "【tone MAX汉化联合会】Clover Day's Plus - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/489/42957b02f87968c42b000d3610232478b95622cc6117a96715712135b2e4ef62/ALcot20160624CloverDaysPlusv13325WindowstoneMAX汉化联合会20160701CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/105 的资源「【tone MAX汉化联合会】Clover Day's Plus - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ALcot - Clover Day's Plus 中文化补丁 由 tone MAX汉化联合会 开坑于 16-06-24, 完成于 16-07-01 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ALcot20160624CloverDaysPlusv13325WindowstoneMAX汉化联合会20160701CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-5665",
+      "name": "【tone MAX汉化联合会】Clover Day's - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/489/023ef0d75789c843de7fdf447d804429149bef733453bd660829e238f91c40b3/ALcot20140221CloverDaysv13325WindowstoneMAX汉化联合会20160414CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/105 的资源「【tone MAX汉化联合会】Clover Day's - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ALcot - Clover Day's 中文化补丁 由 tone MAX汉化联合会 开坑于 14-02-21, 完成于 16-04-14 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ALcot20140221CloverDaysv13325WindowstoneMAX汉化联合会20160414CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

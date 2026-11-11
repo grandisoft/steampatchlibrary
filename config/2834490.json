@@ -1,0 +1,27 @@
+{
+  "appid": "2834490",
+  "name": "不香之花",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2834490/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3200；APPID 由 VNDB 发行版外链确认（v40625 → Fukyou no Hana - Snow Flower）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9858",
+      "name": "【无奇不有之大的世界个人汉化】不香の花 - Snow Flower - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/3200",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3200 的资源「【无奇不有之大的世界个人汉化】不香の花 - Snow Flower - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：斜塔ソンブレロ - 不香の花 - Snow Flower 中文化补丁 由 无奇不有之大的世界个人汉化 开坑于 22-12-03, 完成于 25-07-25 本补丁由 VN视觉小说汉化补丁遗产归档 归档 斜塔ソンブレロ20221203不香の花-SnowFlowerv40625Windows无奇不有之大的世界个人汉化20250725CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

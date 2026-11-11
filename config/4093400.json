@@ -1,0 +1,27 @@
+{
+  "appid": "4093400",
+  "name": "双生百合要对妈妈保密哦",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4093400/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/862；APPID 由 VNDB 发行版外链确认（v13107 → Sisterly Bliss ~Don't Let Mom Find Out~ - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6093",
+      "name": "【白衣汉化组】つい・ゆり ～おかあさんにはナイショだよ～ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4812/fa548ff78fcd12418d9b96e1c6590b8ac2974f932b46d630f64c887326f793ea/eyephon20160325ついゆりおかあさんにはナイショだよv13107Windows白衣汉化组20170428CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/862 的资源「【白衣汉化组】つい・ゆり ～おかあさんにはナイショだよ～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：eye★phon - つい・ゆり ～おかあさんにはナイショだよ～ 中文化补丁 由 白衣汉化组 开坑于 16-03-25, 完成于 17-04-28 本补丁由 VN视觉小说汉化补丁遗产归档 归档 eyephon20160325ついゆりおかあさんにはナイショだよv13107Windows白衣汉化组20170428CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

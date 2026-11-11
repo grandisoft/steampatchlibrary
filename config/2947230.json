@@ -1,0 +1,27 @@
+{
+  "appid": "2947230",
+  "name": "献给蔚蓝之海的新娘",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2947230/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/740；APPID 由 VNDB 发行版外链确认（v44173 → Xiangei Weilan Zhihai De Xinniang）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6377",
+      "name": "【人+机开源汉化组&V1】遥か碧の花嫁に - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5003/1c5f653cd2d01e0f15f1b63bcc697b613fa605a5474ac93243555f6089dda1e6/LumpofSugar20230616遥か碧の花嫁にv44173Windows人机开源汉化组V120230827CHSCHT.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/740 的资源「【人+机开源汉化组&V1】遥か碧の花嫁に - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Lump of Sugar - 遥か碧の花嫁に 中文化补丁 由 人+机开源汉化组&V1 开坑于 23-06-16, 完成于 23-08-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 LumpofSugar20230616遥か碧の花嫁にv44173Windows人机开源汉化组V120230827CHSCHT.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

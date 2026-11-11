@@ -1,0 +1,27 @@
+{
+  "appid": "420100",
+  "name": "CLANNAD - 被光守望着的坡道",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/420100/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8526；APPID 由 VNDB 发行版外链确认（v4060 → CLANNAD Side Stories - Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6266",
+      "name": "【超巨星汉化组】CLANNAD -クラナド- 光見守る坂道で - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4925/e19d06d92ba020ad0d0367afda5cf7e352ed8895debb93a5b4e59a8c27a33822/Key20080828CLANNAD-クラナド-光見守る坂道でv4060Windows超巨星汉化组20230122CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8526 的资源「【超巨星汉化组】CLANNAD -クラナド- 光見守る坂道で - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Key - CLANNAD -クラナド- 光見守る坂道で 中文化补丁 由 超巨星汉化组 开坑于 08-08-28, 完成于 23-01-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Key20080828CLANNAD-クラナド-光見守る坂道でv4060Windows超巨星汉化组20230122CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

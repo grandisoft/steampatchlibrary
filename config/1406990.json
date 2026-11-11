@@ -1,0 +1,27 @@
+{
+  "appid": "1406990",
+  "name": "猫娘乐园 Vol.4",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1406990/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/97；APPID 由 VNDB 发行版外链确认（v26052 → NEKOPARA Vol. 4 - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6499",
+      "name": "【NO DATA】ネコぱら vol.4～ネコとパティシエのノエル～ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/480/554f6486c9307b94c5212020e7ba85b0b7f98b133b3d87b32a65216a01ba93a9/NEKOWORKs20201126ネコぱらvol4ネコとパティシエのノエルv26052WindowsNODATA20250424CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/97 的资源「【NO DATA】ネコぱら vol.4～ネコとパティシエのノエル～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：NEKO WORKs - ネコぱら vol.4～ネコとパティシエのノエル～ 中文化补丁 由 NO DATA 开坑于 20-11-26, 完成于 25-04-24 本补丁由 VN视觉小说汉化补丁遗产归档 归档 NEKOWORKs20201126ネコぱらvol4ネコとパティシエのノエルv26052WindowsNODATA20250424CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

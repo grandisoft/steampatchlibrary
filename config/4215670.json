@@ -1,0 +1,44 @@
+{
+  "appid": "4215670",
+  "name": "夏之终熄",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4215670/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/638；APPID 由 VNDB 发行版外链确认（v35899 → END OF SUMMER）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5978",
+      "name": "【虚窅】夏ノ終熄 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4732/a56492ffc623fd841aa44ce41c26509ee46e6b93d4710af654e1b42847703acb/CUBE20220722夏ノ終熄v35899Windows虚窅20230318CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/638 的资源「【虚窅】夏ノ終熄 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：CUBE - 夏ノ終熄 中文化补丁 由 虚窅 开坑于 22-07-22, 完成于 23-03-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 CUBE20220722夏ノ終熄v35899Windows虚窅20230318CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-5977",
+      "name": "【绿茶汉化组】夏ノ終熄 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4732/c1957cd264393749b291f499a2cce6535700b4da1caa2118d1fea110a3ae5bd9/CUBE20220722夏ノ終熄v35899Windows绿茶汉化组20240817CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/638 的资源「【绿茶汉化组】夏ノ終熄 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：CUBE - 夏ノ終熄 中文化补丁 由 绿茶汉化组 开坑于 22-07-22, 完成于 24-08-17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 CUBE20220722夏ノ終熄v35899Windows绿茶汉化组20240817CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

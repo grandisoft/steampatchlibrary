@@ -1,0 +1,44 @@
+{
+  "appid": "3068300",
+  "name": "片轮少女",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3068300/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1857；APPID 由 VNDB 发行版外链确认（v945 → Katawa Shoujo - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6130",
+      "name": "【片轮少女吧&V1.3】かたわ少女 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3822/982f4a3c0b109ef116240366b2117645de85f7f69b5ac54596d1eb53dffd769e/FourLeafStudios20090429かたわ少女v945WindowsLinuxMacOS片轮少女吧V1320160708CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1857 的资源「【片轮少女吧&V1.3】かたわ少女 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Four Leaf Studios - かたわ少女 中文化补丁 由 片轮少女吧&V1.3 开坑于 09-04-29, 完成于 16-07-08 本补丁由 VN视觉小说汉化补丁遗产归档 归档 FourLeafStudios20090429かたわ少女v945WindowsLinuxMacOS片轮少女吧V1320160708CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-4757",
+      "name": "片轮少女 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3822/7c603d7907e722603783af94f532ee7df31aa6534636908e00bf18248e7f1708/katawa_shoujo_patch.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250909",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1857 的资源「片轮少女 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "970560",
+  "name": "命运石之门：比翼恋理的爱人",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/970560/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/62；APPID 由 VNDB 发行版外链确认（v6618 → STEINS;GATE Hiyoku Renri no Darling）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6399",
+      "name": "【拉面研究所×sq6smf个人移植×防卫军政委润色】STEINS;GATE 比翼恋理のだーりん - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5017/306ef6e487b374e24d61f8df069d86051d28887579a49af40df894fef2b67950/MAGESNitroplusニトロプラス20191210STEINSGATE比翼恋理のだーりんv6618Windows拉面研究所sq6smf个人移植防卫军政委润色20240312CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/62 的资源「【拉面研究所×sq6smf个人移植×防卫军政委润色】STEINS;GATE 比翼恋理のだーりん - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MAGES.×Nitroplus（ニトロプラス） - STEINS;GATE 比翼恋理のだーりん 中文化补丁 由 拉面研究所×sq6smf个人移植×防卫军政委润色 开坑于 19-12-10, 完成于 24-03-12 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MAGESNitroplusニトロプラス20191210STEINSGATE比翼恋理のだーりんv6618Windows拉面研究所sq6smf个人移植防卫军政委润色2024",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

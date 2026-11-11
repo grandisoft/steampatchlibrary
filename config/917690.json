@@ -1,0 +1,27 @@
+{
+  "appid": "917690",
+  "name": "香子兰·审判之庭",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/917690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8481；APPID 由 VNDB 发行版外链确认（v24127 → Vanilla Shinpan no Sono）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5903",
+      "name": "【花鳥風月个人汉化】バニラ 審判の園 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4678/1cecadd20f07f718014e02349a04a3ccb565d707c7c7fbe9164cf07e64d3a2f2/CHARON20180810バニラ審判の園v24127Windows花鳥風月个人汉化20210729CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8481 的资源「【花鳥風月个人汉化】バニラ 審判の園 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：CHARON - バニラ 審判の園 中文化补丁 由 花鳥風月个人汉化 开坑于 18-08-10, 完成于 21-07-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 CHARON20180810バニラ審判の園v24127Windows花鳥風月个人汉化20210729CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

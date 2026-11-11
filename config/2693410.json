@@ -1,0 +1,27 @@
+{
+  "appid": "2693410",
+  "name": "你微笑的理由",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2693410/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3532；APPID 由 VNDB 发行版外链确认（v19320 → Egao no Riyuu - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7002",
+      "name": "【神域追风】エガオノリユウ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4416/017533bb2e91822f608eaac791a8146b0980c545ddb0dad2da0220b76c24da10/人生通行止め20200313エガオノリユウv19320Windows神域追风20230117CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3532 的资源「【神域追风】エガオノリユウ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：人生通行止め - エガオノリユウ 中文化补丁 由 神域追风 开坑于 20-03-13, 完成于 23-01-17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 人生通行止め20200313エガオノリユウv19320Windows神域追风20230117CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

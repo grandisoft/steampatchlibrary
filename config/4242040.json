@@ -1,0 +1,27 @@
+{
+  "appid": "4242040",
+  "name": "恋慕之心的交织方式",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4242040/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1385；APPID 由 VNDB 发行版外链确认（v17632 → Koikata: How Our Love Grows - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6040",
+      "name": "【黙示游戏中文化兴趣小组】恋する気持ちのかさねかた - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/716/48e74c776d2c66927961c47345b72686a5e75605e42654102cfe1770ec3efb0f/ensemble20151009恋する気持ちのかさねかたv17632Windows黙示游戏中文化兴趣小组20170622CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1385 的资源「【黙示游戏中文化兴趣小组】恋する気持ちのかさねかた - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ensemble - 恋する気持ちのかさねかた 中文化补丁 由 黙示游戏中文化兴趣小组 开坑于 15-10-09, 完成于 17-06-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ensemble20151009恋する気持ちのかさねかたv17632Windows黙示游戏中文化兴趣小组20170622CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "2259690",
+  "name": "爱之钥～甜园夏日～",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2259690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/281；APPID 由 VNDB 发行版外链确认（v22037 → AIKAGI After Days - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5802",
+      "name": "【白井木学园汉化组&V0.99】アイカギ ～アフターデイズ～ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/2030/a4bd217d3bd91c449b312780d769ea38e321ed6a4f92435b63d096649981b545/AzarashiSoftあざらしそふと20180126アイカギアフターデイズv22037Windows白井木学园汉化组V09920180617CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/281 的资源「【白井木学园汉化组&V0.99】アイカギ ～アフターデイズ～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Azarashi Soft（あざらしそふと） - アイカギ ～アフターデイズ～ 中文化补丁 由 白井木学园汉化组&V0.99 开坑于 18-01-26, 完成于 18-06-17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 AzarashiSoftあざらしそふと20180126アイカギアフターデイズv22037Windows白井木学园汉化组V09920180617CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

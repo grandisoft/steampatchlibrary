@@ -1,0 +1,44 @@
+{
+  "appid": "1025140",
+  "name": "LAMUNATION!",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1025140/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/927；APPID 由 VNDB 发行版外链确认（v18344 → LAMUNATION! -international-）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-4187",
+      "name": "Steam版汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3436/6a22076a47bce9099deb70e01b1fa1957ec61711cfd28d6d52a5d4e429f3fffa/大书库汉化组Lamunation汉化补丁.zip",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251009",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/927 的资源「Steam版汉化补丁」。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：【大书库汉化组】Lamunation汉化补丁",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6885",
+      "name": "【大书库汉化组】LAMUNATION! - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3436/4974995f577594f5c614165d253c80df0db4911ea2b73349b7a1d8c5cd1448b0/WhitePowder20160519LAMUNATIONv18344Windows大书库汉化组20180831CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/927 的资源「【大书库汉化组】LAMUNATION! - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：WhitePowder - LAMUNATION! 中文化补丁 由 大书库汉化组 开坑于 16-05-19, 完成于 18-08-31 本补丁由 VN视觉小说汉化补丁遗产归档 归档 WhitePowder20160519LAMUNATIONv18344Windows大书库汉化组20180831CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

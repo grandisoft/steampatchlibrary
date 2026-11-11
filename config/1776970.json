@@ -1,0 +1,27 @@
+{
+  "appid": "1776970",
+  "name": "近月少女的礼仪",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1776970/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/39；APPID 由 VNDB 发行版外链确认（v10680 → Tsuki ni Yorisou Otome no Sahou - Steam Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6488",
+      "name": "【KID Fans Club&V1.21】月に寄りそう乙女の作法 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5084/b69dcc9156a780d817fef74aa107b72cc8617c0f54e194bf0a28d1a31e5542b8/Navel20121005月に寄りそう乙女の作法v10680WindowsKIDFansClubV12120150217CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/39 的资源「【KID Fans Club&V1.21】月に寄りそう乙女の作法 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Navel - 月に寄りそう乙女の作法 中文化补丁 由 KID Fans Club&V1.21 开坑于 12-10-05, 完成于 15-02-17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Navel20121005月に寄りそう乙女の作法v10680WindowsKIDFansClubV12120150217CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

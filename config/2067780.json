@@ -1,0 +1,27 @@
+{
+  "appid": "2067780",
+  "name": "你去死吧——多数表决死亡游戏",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2067780/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/5118；APPID 由 VNDB 发行版外链确认（v25931 → Kimi ga Shine -Tasuuketsu Death Game-）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6483",
+      "name": "【菌丝汉化组&V2.4】キミガシネ ―多数決デスゲーム― - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5079/eab1251039c3286c78617db5c5533ae5c0b961f5148f8a0d5acb218852d31c3f/Nankidaiナンキダイ20210530キミガシネ多数決デスゲームv25931Windows菌丝汉化组V2420240721CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/5118 的资源「【菌丝汉化组&V2.4】キミガシネ ―多数決デスゲーム― - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Nankidai（ナンキダイ） - キミガシネ ―多数決デスゲーム― 中文化补丁 由 菌丝汉化组&V2.4 开坑于 21-05-30, 完成于 24-07-21 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Nankidaiナンキダイ20210530キミガシネ多数決デスゲームv25931Windows菌丝汉化组V2420240721CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

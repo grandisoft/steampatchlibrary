@@ -1,0 +1,27 @@
+{
+  "appid": "1998340",
+  "name": "加雷利亚地下迷宫与魔女的旅团",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1998340/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/32131；APPID 由 VNDB 发行版外链确认（v33504 → Galleria no Chika Meikyuu to Majo no Ryodan）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9967",
+      "name": "【Majockred×银子yzyz&V1.3】ガレリアの地下迷宮と魔女ノ旅団 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/32131",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/32131 的资源「【Majockred×银子yzyz&V1.3】ガレリアの地下迷宮と魔女ノ旅団 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：株式会社日本一ソフトウェア - ガレリアの地下迷宮と魔女ノ旅団 中文化补丁 由 20260503 开坑于 23-02-14, 完成于 Majockred×银子yzyz&V1.3 本补丁由 VN视觉小说汉化补丁遗产归档 归档 株式会社日本一ソフトウェア20230214ガレリアの地下迷宮と魔女ノ旅団v33504Windows20260503Majockred银子yzyzV13CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "1346770",
+  "name": "醋意乱流",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1346770/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3028；APPID 由 VNDB 发行版外链确认（v14888 → Cuyi Luanliu - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6973",
+      "name": "【心愿屋汉化组】ヤキモチストリーム - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5420/23841a8ecc9fd3de5ccfa55e4542f484606d79de7e30497eb6a5905688737631/まどそふと20140730ヤキモチストリームv14888Windows心愿屋汉化组20161218CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3028 的资源「【心愿屋汉化组】ヤキモチストリーム - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：まどそふと - ヤキモチストリーム 中文化补丁 由 心愿屋汉化组 开坑于 14-07-30, 完成于 16-12-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 まどそふと20140730ヤキモチストリームv14888Windows心愿屋汉化组20161218CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

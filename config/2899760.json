@@ -1,0 +1,61 @@
+{
+  "appid": "2899760",
+  "name": "樱花萌放-as the Night's, Reincarnation-",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2899760/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/11；APPID 由 VNDB 发行版外链确认（v22313 → Yinghua, Mengfang. -as the Night's, Reincarnation-）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9884",
+      "name": "【萌译×F廚の米線×ricecake个人制作】さくら、もゆ。-as the Night's, Reincarnation- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/11",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/11 的资源「【萌译×F廚の米線×ricecake个人制作】さくら、もゆ。-as the Night's, Reincarnation- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：FAVORITE - さくら、もゆ。-as the Night's, Reincarnation- 中文化补丁 由 萌译×F廚の米線×ricecake个人制作 开坑于 23-02-22, 完成于 26-02-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 FAVORITE20230222さくらもゆ-astheNightsReincarnation-v22313NintendoSwitch萌译F廚の米線ricecake个人制作2",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6106",
+      "name": "【萌译×F廚の米線】さくら、もゆ。-as the Night's, Reincarnation- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1673/d95d44c65e8b41381d4cf742b28c58df72883fb4b888967bcf1c51e63d82cdc9/FAVORITE20181219さくらもゆ-astheNightsReincarnation-v22313Windows萌译F廚の米線20230327CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/11 的资源「【萌译×F廚の米線】さくら、もゆ。-as the Night's, Reincarnation- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：FAVORITE - さくら、もゆ。-as the Night's, Reincarnation- 中文化补丁 由 萌译×F廚の米線 开坑于 18-12-19, 完成于 23-03-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 FAVORITE20181219さくらもゆ-astheNightsReincarnation-v22313Windows萌译F廚の米線20230327CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-1827",
+      "name": "樱花萌放-as the Night's, Reincarnation- 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1673/e190e20bdeb599ee80577a9325add96146d4c189b266fb51e22ed97c34cdf900/樱花萌放.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250213",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/11 的资源「樱花萌放-as the Night's, Reincarnation- 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：本补丁是基于萌译组汉化补丁V0.1.8制作 补完H翻译 原帖：https://bbs.kfpromax.com/read.php?tid=984498&sf=a01 本補丁最初發表於香港、台灣、馬來西亞等地的華人華僑社群。 本補丁為個人製作，製作者駐地為馬來西亞地區，所進行的工作皆遵守當地的法律規範。 本中文化補丁僅供日文交流學習使用。 本補丁完全免費，禁止從事任何直播、錄播、影片投稿等活動。 本補丁是基於萌譯開源的《櫻花，萌放。》中文化補丁0.1.8製作而成，與萌譯以及其他任何個人、團體、組織無關。 若補丁內容與",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -23,6 +23,23 @@
       "stripRoot": true,
       "backup": true,
       "verified": false
+    },
+    {
+      "id": "moyu-35053",
+      "name": "狙われた女神天使エンゼルティアー ～守った人間達に裏切られて～FHD版 Steam官中移植补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/1756",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261103",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1756 的资源「狙われた女神天使エンゼルティアー ～守った人間達に裏切られて～FHD版 Steam官中移植补丁」。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：Steam官方720P版中文移植FHD版，修复了画面变小的BUG。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
     }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "appid": "3113990",
+  "name": "恋爱成双",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3113990/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/130；APPID 由 VNDB 发行版外链确认（v32811 → Futamata Ren'ai - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5747",
+      "name": "【靴下汉化组】フタマタ恋愛 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3543/023c178f6c0ec647c5350c8aae37fd33ed2ed4ab13c67cea615b9c00535f4fc3/ASaProject20220318フタマタ恋愛v32811Windows靴下汉化组20221025CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/130 的资源「【靴下汉化组】フタマタ恋愛 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ASa Project - フタマタ恋愛 中文化补丁 由 靴下汉化组 开坑于 22-03-18, 完成于 22-10-25 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ASaProject20220318フタマタ恋愛v32811Windows靴下汉化组20221025CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-5746",
+      "name": "【英俊】フタマタ恋愛 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3543/ed95811bb4a0970c0d60446d9424d33b30b759ffc2913e4d22aa41abf7e59eec/ASaProject20220318フタマタ恋愛v32811Windows英俊20220613CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/130 的资源「【英俊】フタマタ恋愛 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ASa Project - フタマタ恋愛 中文化补丁 由 英俊 开坑于 22-03-18, 完成于 22-06-13 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ASaProject20220318フタマタ恋愛v32811Windows英俊20220613CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-4672",
+      "name": "恋爱成双 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://drive.google.com/file/d/1lFSWfBUG-mV949mSHscp7VLNo031CXWh/view?usp=drive_link",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20250901",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/130 的资源「恋爱成双 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。网盘分发、无直链：请先「复制链接并打开网盘」在浏览器或客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。原作者说明：由中文发行商神乐游戏Kagura Games官方在<https://kagurafan.com/category/%e8%a1%a5%e4%b8%81/%e6%81%8b%e7%88%b1%e6%88%90%e5%8f%8c/> 提供的高速下载分流。提供了3个发行商自建下载分流+1个谷歌网盘下载分流。四个链接均是相同内容，任意挑一个速度快的使用即可。以下是网页原文： > 中文无码补丁包 v1.00也就是下载会得到的Futamata Ren’ai: Two Times the Trouble CN Patch v1.",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

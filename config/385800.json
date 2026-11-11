@@ -1,0 +1,27 @@
+{
+  "appid": "385800",
+  "name": "巧克力与香子兰 Vol.0",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/385800/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/93；APPID 由 VNDB 发行版外链确认（v17763 → Neko Para Vol.0 Minazuki Neko-tachi no Nichijou! - Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6496",
+      "name": "【NO DATA】ネコぱら vol.0 水無月ネコたちの日常！ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5091/504ff971bf55ea5be2e513d3715839d8c2f65cb9b323e21c303190eec0ece90b/NEKOWORKs20150816ネコぱらvol0水無月ネコたちの日常v17763WindowsNODATA20250507CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/93 的资源「【NO DATA】ネコぱら vol.0 水無月ネコたちの日常！ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：NEKO WORKs - ネコぱら vol.0 水無月ネコたちの日常！ 中文化补丁 由 NO DATA 开坑于 15-08-16, 完成于 25-05-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 NEKOWORKs20150816ネコぱらvol0水無月ネコたちの日常v17763WindowsNODATA20250507CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

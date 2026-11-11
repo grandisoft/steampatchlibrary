@@ -1,0 +1,44 @@
+{
+  "appid": "3171460",
+  "name": "初雪樱",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3171460/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/124；APPID 由 VNDB 发行版外链确认（v7302 → Hatsuyuki Sakura - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6658",
+      "name": "【Pro2汉化组&V1】はつゆきさくら - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/513/8532639b5f84c892c36d59ad75f094c6ed3614e6d5d52fe60c8b51b90842f7e4/SAGAPLANETS20120101はつゆきさくらv7302WindowsPro2汉化组V120131223CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/124 的资源「【Pro2汉化组&V1】はつゆきさくら - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：SAGA PLANETS - はつゆきさくら 中文化补丁 由 Pro2汉化组&V1 开坑于 12-01-01, 完成于 13-12-23 本补丁由 VN视觉小说汉化补丁遗产归档 归档 SAGAPLANETS20120101はつゆきさくらv7302WindowsPro2汉化组V120131223CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-520",
+      "name": "初雪樱 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/513/8532639b5f84c892c36d59ad75f094c6ed3614e6d5d52fe60c8b51b90842f7e4/120224SAGAPLANETSPRO2はつゆきさくら汉化补丁.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20241216",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/124 的资源「初雪樱 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：汉化声明： 本中文补丁由Pro2制作，仅供日语及日文游戏交流学习之用。禁止将汉化补丁用于任何商业用途，禁止将汉化文本移植到其他平台。 Staff： 主催：PRO2 程序：dwing 文本：白石；cpewrx；echo；ezel；芳乃直人；ふうぜつ鸑鷟；kakaloo；冷笑话子；两仪shik；流浪的鸡；もみじ；袜香鲸；天羽みう；微光；血影锋刃；yyy9740；自由风（按照拼音字母排序） 改图：也许、寂寞；虚空、假面 补丁来源：https://bbs.sumisora.net/read.php?tid=11055865",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

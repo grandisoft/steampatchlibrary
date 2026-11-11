@@ -1,0 +1,27 @@
+{
+  "appid": "990090",
+  "name": "蒲公英女孩",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/990090/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1229；APPID 由 VNDB 发行版外链确认（v3249 → The Dandelion Girl: Don't You Remember Me?）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6547",
+      "name": "【御坂桜个人汉化】The Dandelion Girl Don't You Remember Me？ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5128/dbd8e4f3c53f223aa5a9fd19904047c751a892a2fe0249bcd0c067369b764cce/OutisMedia20160828TheDandelionGirlDontYouRememberMev3249Windows御坂桜个人汉化20230412CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1229 的资源「【御坂桜个人汉化】The Dandelion Girl Don't You Remember Me？ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Outis Media - The Dandelion Girl Don't You Remember Me？ 中文化补丁 由 御坂桜个人汉化 开坑于 16-08-28, 完成于 23-04-12 本补丁由 VN视觉小说汉化补丁遗产归档 归档 OutisMedia20160828TheDandelionGirlDontYouRememberMev3249Windows御坂桜个人汉化20230412CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

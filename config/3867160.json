@@ -1,0 +1,27 @@
+{
+  "appid": "3867160",
+  "name": "兰斯8  Rance quest",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3867160/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/567；APPID 由 VNDB 发行版外链确认（v6985 → Rance Quest Magnum - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5684",
+      "name": "【哈尼喵汉化组&V1.02】ランス・クエスト - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1095/9491db5e50c73dfaea5adaca2924368a9a45de216bed12a88bd346575beaf85b/AliceSoftアリスソフト20110528ランスクエストv6985Windows哈尼喵汉化组V10220141005CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/567 的资源「【哈尼喵汉化组&V1.02】ランス・クエスト - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Alice Soft（アリスソフト） - ランス・クエスト 中文化补丁 由 哈尼喵汉化组&V1.02 开坑于 11-05-28, 完成于 14-10-05 本补丁由 VN视觉小说汉化补丁遗产归档 归档 AliceSoftアリスソフト20110528ランスクエストv6985Windows哈尼喵汉化组V10220141005CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

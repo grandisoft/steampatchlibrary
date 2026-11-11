@@ -1,0 +1,44 @@
+{
+  "appid": "2097750",
+  "name": "青城",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2097750/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8582；APPID 由 VNDB 发行版外链确认（v710 → Aoishiro HD REMASTER）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6796",
+      "name": "【kanon个人汉化】アオイシロHD REMASTER - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5297/8f92a18e6910c968d0d0e18d32abf9a36cd1c06a64175f92e8f51de6539c1593/successサクセス20230525アオイシロHDREMASTERv710Windowskanon个人汉化20230602CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8582 的资源「【kanon个人汉化】アオイシロHD REMASTER - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：success（サクセス） - アオイシロHD REMASTER 中文化补丁 由 kanon个人汉化 开坑于 23-05-25, 完成于 23-06-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 successサクセス20230525アオイシロHDREMASTERv710Windowskanon个人汉化20230602CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6795",
+      "name": "【kanon个人汉化】アオイシロ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5297/be6942b40597ba7acc2ebb706b9fc0a3aa0fd6a28397b4b2a417e41d0b6aedff/successサクセス20080515アオイシロv710Windowskanon个人汉化20230525CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8582 的资源「【kanon个人汉化】アオイシロ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：success（サクセス） - アオイシロ 中文化补丁 由 kanon个人汉化 开坑于 08-05-15, 完成于 23-05-25 本补丁由 VN视觉小说汉化补丁遗产归档 归档 successサクセス20080515アオイシロv710Windowskanon个人汉化20230525CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "appid": "965810",
+  "name": "壳之少女",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/965810/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1084；APPID 由 VNDB 发行版外链确认（v810 → Kara no Shojo - Voiced Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6222",
+      "name": "【大师♂罗莊×山田病院】殻ノ少女 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3243/7a537cc8cf212272ef875a98a9cdfbcb2f0cb0e7cbb49be8207b849f9baf7ee4/InnocentGrey20080503殻ノ少女v810Windows大师罗莊山田病院20181024CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1084 的资源「【大师♂罗莊×山田病院】殻ノ少女 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Innocent Grey - 殻ノ少女 中文化补丁 由 大师♂罗莊×山田病院 开坑于 08-05-03, 完成于 18-10-24 本补丁由 VN视觉小说汉化补丁遗产归档 归档 InnocentGrey20080503殻ノ少女v810Windows大师罗莊山田病院20181024CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6221",
+      "name": "【virgin in shell×妹乃萌汉化组&V1.01】殻ノ少女 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3243/7b0dd4a95cc9bb1a99256ab95952dcee8e68630292b44b9be56bb8dfa2d8ba52/InnocentGrey20080503殻ノ少女v810Windowsvirgininshell妹乃萌汉化组V10120110118CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1084 的资源「【virgin in shell×妹乃萌汉化组&V1.01】殻ノ少女 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Innocent Grey - 殻ノ少女 中文化补丁 由 virgin in shell×妹乃萌汉化组&V1.01 开坑于 08-05-03, 完成于 11-01-18 本补丁由 VN视觉小说汉化补丁遗产归档 归档 InnocentGrey20080503殻ノ少女v810Windowsvirgininshell妹乃萌汉化组V10120110118CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

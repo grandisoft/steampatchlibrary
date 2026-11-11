@@ -1,0 +1,44 @@
+{
+  "appid": "2291020",
+  "name": "匿名代码",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2291020/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3257；APPID 由 VNDB 发行版外链确认（v17101 → ANONYMOUS;CODE）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6390",
+      "name": "【匿名者汉化组】ANONYMOUS;CODE - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5011/9a72381e116e038952323759513bff5f4e38cc2a4ab6c1b998689f89f5a0a90b/MAGES20220628ANONYMOUSCODEv17101Windows匿名者汉化组20231007CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3257 的资源「【匿名者汉化组】ANONYMOUS;CODE - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MAGES. - ANONYMOUS;CODE 中文化补丁 由 匿名者汉化组 开坑于 22-06-28, 完成于 23-10-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MAGES20220628ANONYMOUSCODEv17101Windows匿名者汉化组20231007CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6389",
+      "name": "【匿名者汉化组】ANONYMOUS;CODE - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5011/f29ded90ab97eb57053052a79192e0f20df2608362dfb8337c944b37b6a200a7/MAGES20220628ANONYMOUSCODEv17101NintendoSwitch匿名者汉化组20231007CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3257 的资源「【匿名者汉化组】ANONYMOUS;CODE - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MAGES. - ANONYMOUS;CODE 中文化补丁 由 匿名者汉化组 开坑于 22-06-28, 完成于 23-10-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MAGES20220628ANONYMOUSCODEv17101NintendoSwitch匿名者汉化组20231007CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

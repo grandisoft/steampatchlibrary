@@ -1,19 +1,19 @@
 """发布 Release：上传安装包，并刷新仓库里的 version.json。
 
-两种资产可以一起发（推荐都发）：
+默认只发完整包：
 
-  - `SteamPatchLibrary_v<版本>.7z` —— 完整包，主程序 + 全部配置，7z 极限压缩，体积更小；
-  - `SteamPatchLibrary.exe`        —— 裸单文件，给只认 .exe 的旧客户端与想直接换 exe 的人。
+  - `SteamPatchLibrary_v<版本>.7z` —— 主程序 + 全部配置，7z 极限压缩，体积比裸 exe 还小一点。
 
-新版客户端优先下 7z 完整包（`parse_release` 挑 .7z，`version.json` 里读 `package` 字段），
-旧版只认 `asset` 字段，所以 `version.json` 里两套字段都写。
+裸 `SteamPatchLibrary.exe` 只在 `--with-exe` 时额外挂一份（给只认 .exe 的老客户端救急，
+v1.1.1 起不再发）。客户端优先下 7z 完整包（`parse_release` 挑 .7z，`version.json` 里读 `package`），
+没有 .7z 才退回 `asset`。
 
 维护者脚本（不参与打包）。用法：
 
-    python tools/release.py                                   # 只发 exe
-    python tools/release.py --package dist/x_v1.1.1.7z         # 完整包 + 裸 exe 一起发
-    python tools/release.py --package ... --no-exe             # 只发完整包
-    python tools/release.py --notes 更新说明.txt --proxy http://127.0.0.1:61080
+    python tools/release.py --package dist/x_v1.1.1.7z         # 只发完整包（默认）
+    python tools/release.py --package ... --with-exe           # 完整包 + 裸 exe 一起发
+    python tools/release.py --asset dist/SteamPatchLibrary.exe # 只发裸 exe
+    python tools/release.py --package ... --notes 更新说明.txt --proxy http://127.0.0.1:61080
     python tools/release.py --delete v1.2.0                    # 删掉某个标签的 Release
 
 令牌取自 Windows 凭据管理器（git credential fill），不落盘。
@@ -161,7 +161,8 @@ def main() -> None:
     parser.add_argument("--version", default="", help="默认取 src/__init__.py")
     parser.add_argument("--asset", default=str(DEFAULT_ASSET), help="裸 exe 路径")
     parser.add_argument("--package", default="", help="完整包（7z：主程序 + 配置）路径")
-    parser.add_argument("--no-exe", action="store_true", help="只发完整包，不上传裸 exe")
+    parser.add_argument("--with-exe", action="store_true",
+                        help="完整包之外再挂一份裸 exe（v1.1.1 起默认不发）")
     parser.add_argument("--notes", default="", help="更新说明文件路径；不填用默认模板")
     parser.add_argument("--proxy", default="", help="如 http://127.0.0.1:61080")
     parser.add_argument("--delete", default="", help="删除指定 tag 的 Release 后退出")
@@ -176,7 +177,9 @@ def main() -> None:
 
     version = (args.version or source_version()).lstrip("vV")
     tag = f"v{version}"
-    asset_path = None if args.no_exe else Path(args.asset)
+    # 给了完整包就只发包；只发裸 exe 时才用 --asset
+    include_exe = args.with_exe or not args.package
+    asset_path = Path(args.asset) if include_exe else None
     package_path = Path(args.package) if args.package else None
     for label, path in (("裸 exe", asset_path), ("完整包", package_path)):
         if path is not None and not path.exists():

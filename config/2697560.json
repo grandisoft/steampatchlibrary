@@ -1,0 +1,27 @@
+{
+  "appid": "2697560",
+  "name": "丑小鸭与文字祸",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2697560/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/973；APPID 由 VNDB 发行版外链确认（v21667 → Mojika: Truth Rears Its Ugly Head - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6526",
+      "name": "【萌你妹汉化组&V1.00】みにくいモジカの子 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/2572/0ac0f51cc3041aa92f1253e84376485b8cc210fc932c33a8b3ec0b38259ea7eb/Nitroplusニトロプラス20180427みにくいモジカの子v21667Windows萌你妹汉化组V10020220303CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/973 的资源「【萌你妹汉化组&V1.00】みにくいモジカの子 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Nitroplus（ニトロプラス） - みにくいモジカの子 中文化补丁 由 萌你妹汉化组&V1.00 开坑于 18-04-27, 完成于 22-03-03 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Nitroplusニトロプラス20180427みにくいモジカの子v21667Windows萌你妹汉化组V10020220303CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

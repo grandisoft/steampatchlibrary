@@ -1,0 +1,27 @@
+{
+  "appid": "3151240",
+  "name": "献给神明般的你",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3151240/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/621；APPID 由 VNDB 发行版外链确认（v26639 → Kami-sama no You na Kimi e - Extended Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5974",
+      "name": "【绿茶汉化组】神様のような君へ Extended Edition - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4729/4c47859f24ef8e64e8a3dfa3e1310faac35556f895e33d985759d72a59dee5b6/CUBE20200221神様のような君へExtendedEditionv26639Windows绿茶汉化组20221219CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/621 的资源「【绿茶汉化组】神様のような君へ Extended Edition - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：CUBE - 神様のような君へ Extended Edition 中文化补丁 由 绿茶汉化组 开坑于 20-02-21, 完成于 22-12-19 本补丁由 VN视觉小说汉化补丁遗产归档 归档 CUBE20200221神様のような君へExtendedEditionv26639Windows绿茶汉化组20221219CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

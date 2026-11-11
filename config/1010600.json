@@ -1,0 +1,61 @@
+{
+  "appid": "1010600",
+  "name": "野良与皇女与流浪猫之心",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1010600/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/387；APPID 由 VNDB 发行版外链确认（v18148 → The Princess, the Stray Cat, and Matters of the Heart）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6156",
+      "name": "【萌木同好会】ノラと皇女と野良猫ハート - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4857/bf59c1ef64707e8224f0e13f3dcad0e8b1c7ef1d8e950aeede7060808118cf33/HARUKAZE20160121ノラと皇女と野良猫ハートv18148Windows萌木同好会20180713CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/387 的资源「【萌木同好会】ノラと皇女と野良猫ハート - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：HARUKAZE - ノラと皇女と野良猫ハート 中文化补丁 由 萌木同好会 开坑于 16-01-21, 完成于 18-07-13 本补丁由 VN视觉小说汉化补丁遗产归档 归档 HARUKAZE20160121ノラと皇女と野良猫ハートv18148Windows萌木同好会20180713CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6155",
+      "name": "【心愿屋汉化组】ノラと皇女と野良猫ハート - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4857/b8f1593504b7826dc72ba3675f698f693c79301cafc4732a2abb593039c5d1ba/HARUKAZE20160121ノラと皇女と野良猫ハートv18148Windows心愿屋汉化组2017XXXXCHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/387 的资源「【心愿屋汉化组】ノラと皇女と野良猫ハート - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：HARUKAZE - ノラと皇女と野良猫ハート 中文化补丁 由 心愿屋汉化组 开坑于 16-01-21, 完成于 17 本补丁由 VN视觉小说汉化补丁遗产归档 归档 HARUKAZE20160121ノラと皇女と野良猫ハートv18148Windows心愿屋汉化组2017XXXXCHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6154",
+      "name": "【绿茶汉化组】ノラと皇女と野良猫ハート VFBオリジナル版 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4857/a9585a733aa677231980f38f8840ac85063e57e0cd8230286b5e1da5bb4026c8/HARUKAZE20160121ノラと皇女と野良猫ハートVFBオリジナル版v18148Windows绿茶汉化组20180615CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/387 的资源「【绿茶汉化组】ノラと皇女と野良猫ハート VFBオリジナル版 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：HARUKAZE - ノラと皇女と野良猫ハート VFBオリジナル版 中文化补丁 由 绿茶汉化组 开坑于 16-01-21, 完成于 18-06-15 本补丁由 VN视觉小说汉化补丁遗产归档 归档 HARUKAZE20160121ノラと皇女と野良猫ハートVFBオリジナル版v18148Windows绿茶汉化组20180615CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

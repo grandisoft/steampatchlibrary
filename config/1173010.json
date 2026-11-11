@@ -1,0 +1,44 @@
+{
+  "appid": "1173010",
+  "name": "于夏末盛开的花",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1173010/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/739；APPID 由 VNDB 发行版外链确认（v30340 → Flowers Blooming at the End of Summer - Steam Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6416",
+      "name": "【Inmcitce Aaron个人汉化&V2.0 reboot】여름의 끝에 피는 꽃 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5028/ccc722dfba228a99e3c5607ce524589e21a97a5a757b98999027409d9df89a2a/MidnightWorks미드나잇웍스20210225여름의끝에피는꽃v30340WindowsMacLinuxInmcitceAaron个人汉化V20reboot20220814CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/739 的资源「【Inmcitce Aaron个人汉化&V2.0 reboot】여름의 끝에 피는 꽃 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MidnightWorks（미드나잇웍스） - 여름의 끝에 피는 꽃 中文化补丁 由 Inmcitce Aaron个人汉化&V2.0 reboot 开坑于 21-02-25, 完成于 22-08-14 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MidnightWorks미드나잇웍스20210225여름의끝에피는꽃v30340WindowsMacLinuxInmcitceAaron个人汉化V20reboot20220814CH",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6415",
+      "name": "【NO DATA】여름의 끝에 피는 꽃 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5028/4e0475a54827f79c9be4cfb3c08d43dcf0d6ae96ba52c88abed6b9f361ce8c3d/MidnightWorks미드나잇웍스20210225여름의끝에피는꽃v30340WindowsLinuxMacOSNODATA20240227CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/739 的资源「【NO DATA】여름의 끝에 피는 꽃 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：MidnightWorks（미드나잇웍스） - 여름의 끝에 피는 꽃 中文化补丁 由 NO DATA 开坑于 21-02-25, 完成于 24-02-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MidnightWorks미드나잇웍스20210225여름의끝에피는꽃v30340WindowsLinuxMacOSNODATA20240227CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

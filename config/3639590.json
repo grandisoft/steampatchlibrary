@@ -1,0 +1,44 @@
+{
+  "appid": "3639590",
+  "name": "幻灵 -彷徨于无限地狱-",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3639590/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3735；APPID 由 VNDB 发行版外链确认（v45 → Phantom PHANTOM OF INFERNO NITRO ARCHIVE）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6513",
+      "name": "【NO DATA】Phantom INTEGRATION - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5098/8bbf05b18eab77bf5865566838009c419bcee3aef1e4b6f9291ab3240c003645/Nitroplusニトロプラス20040723PhantomINTEGRATIONv45WindowsNODATA20220329CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3735 的资源「【NO DATA】Phantom INTEGRATION - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Nitroplus（ニトロプラス） - Phantom INTEGRATION 中文化补丁 由 NO DATA 开坑于 04-07-23, 完成于 22-03-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Nitroplusニトロプラス20040723PhantomINTEGRATIONv45WindowsNODATA20220329CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6510",
+      "name": "【1qw1qw1qw×萌你妹汉化组&V1.0】Phantom -PHANTOM OF INFERNO- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5098/1dcc35882000224b2faf72f8fa35d0ee7928d6bbb962ab66a5493c70ab7f7e7f/Nitroplusニトロプラス20000225Phantom-PHANTOMOFINFERNO-v45Windows1qw1qw1qw萌你妹汉化组V1020140111CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3735 的资源「【1qw1qw1qw×萌你妹汉化组&V1.0】Phantom -PHANTOM OF INFERNO- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Nitroplus（ニトロプラス） - Phantom -PHANTOM OF INFERNO- 中文化补丁 由 1qw1qw1qw×萌你妹汉化组&V1.0 开坑于 00-02-25, 完成于 14-01-11 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Nitroplusニトロプラス20000225Phantom-PHANTOMOFINFERNO-v45Windows1qw1qw1qw萌你妹汉化组V1020140111CHS.",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

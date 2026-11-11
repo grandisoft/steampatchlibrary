@@ -1,0 +1,27 @@
+{
+  "appid": "3294700",
+  "name": "伊人天使妹侧畔",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3294700/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/269；APPID 由 VNDB 发行版外链确认（v21495 → My Little Sister Is an Angel - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5656",
+      "name": "【黙示游戏中文化兴趣小组】彼女は天使で妹で - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4513/d394c392ba27118ddba7cb95b2c6776bb67bf1e924bef169cff7a61bcc13c03f/ALcotHoneyCombハニカム20171006彼女は天使で妹でv21495Windows黙示游戏中文化兴趣小组20181127CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/269 的资源「【黙示游戏中文化兴趣小组】彼女は天使で妹で - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ALcot Honey Comb（ハニカム） - 彼女は天使で妹で 中文化补丁 由 黙示游戏中文化兴趣小组 开坑于 17-10-06, 完成于 18-11-27 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ALcotHoneyCombハニカム20171006彼女は天使で妹でv21495Windows黙示游戏中文化兴趣小组20181127CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

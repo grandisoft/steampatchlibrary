@@ -1,0 +1,27 @@
+{
+  "appid": "428060",
+  "name": "Millia -Đoạn kết-",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/428060/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8542；APPID 由 VNDB 发行版外链确认（v17661 → Millia -The ending-）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6426",
+      "name": "【超巨星汉化组&V3.0】Millia -The ending- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5036/ee18c977e1b3e109c823a6a583f37a24d3966167269aca8d9b0a0b84fc225c25/MilliaSoft20141220Millia-Theending-v17661Windows超巨星汉化组V3020210804CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8542 的资源「【超巨星汉化组&V3.0】Millia -The ending- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Millia Soft - Millia -The ending- 中文化补丁 由 超巨星汉化组&V3.0 开坑于 14-12-20, 完成于 21-08-04 本补丁由 VN视觉小说汉化补丁遗产归档 归档 MilliaSoft20141220Millia-Theending-v17661Windows超巨星汉化组V3020210804CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

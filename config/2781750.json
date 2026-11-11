@@ -1,0 +1,61 @@
+{
+  "appid": "2781750",
+  "name": "sister 夏日的最后一天",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2781750/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/872；APPID 由 VNDB 发行版外链确认（v3896 → Sisters: Last Day of Summer - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6242",
+      "name": "【HAMASAKI汉化组&V1.0】sisters～夏の最後の日～ Ultra Edition - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/646/6579bccd29ce935741032fc3461aa29bb13a69896048e4ab569409e2b7e94388/Jellyfish20130222sisters夏の最後の日UltraEditionv3896WindowsHAMASAKI汉化组V1020130224CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/872 的资源「【HAMASAKI汉化组&V1.0】sisters～夏の最後の日～ Ultra Edition - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Jellyfish - sisters～夏の最後の日～ Ultra Edition 中文化补丁 由 HAMASAKI汉化组&V1.0 开坑于 13-02-22, 完成于 13-02-24 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Jellyfish20130222sisters夏の最後の日UltraEditionv3896WindowsHAMASAKI汉化组V1020130224CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6241",
+      "name": "【HAMASAKI汉化组&V1.0】sisters～夏の最後の日～ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/646/95ee8dbd822b2acd251a48e76f9e25ea995e889d51500f6dad1b00983d53f40c/Jellyfish20110125sisters夏の最後の日v3896WindowsHAMASAKI汉化组V1020110602CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/872 的资源「【HAMASAKI汉化组&V1.0】sisters～夏の最後の日～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Jellyfish - sisters～夏の最後の日～ 中文化补丁 由 HAMASAKI汉化组&V1.0 开坑于 11-01-25, 完成于 11-06-02 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Jellyfish20110125sisters夏の最後の日v3896WindowsHAMASAKI汉化组V1020110602CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-686",
+      "name": "sister 夏日的最后一天 汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/872",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20241228",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/872 的资源「sister 夏日的最后一天 汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：狠狠地享受",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

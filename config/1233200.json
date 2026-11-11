@@ -1,0 +1,27 @@
+{
+  "appid": "1233200",
+  "name": "小狗新娘～欢迎光临尾巴摇摇～",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1233200/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/2567；APPID 由 VNDB 发行版外链确认（v22788 → Wanko of Marriage ~Welcome to The Dog's Tail!~ - Steam Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6929",
+      "name": "【虚空叛逆帝龙】わんこの嫁入り ～ようこそ！いぬのしっぽへ～ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5386/9e7b75b10741bc8ade443c61cd8576f2620f2c602f293ae99284f5b1bd138e13/あるみそふと20180727わんこの嫁入りようこそいぬのしっぽへv22788Windows虚空叛逆帝龙20210222CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/2567 的资源「【虚空叛逆帝龙】わんこの嫁入り ～ようこそ！いぬのしっぽへ～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：あるみそふと - わんこの嫁入り ～ようこそ！いぬのしっぽへ～ 中文化补丁 由 虚空叛逆帝龙 开坑于 18-07-27, 完成于 21-02-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 あるみそふと20180727わんこの嫁入りようこそいぬのしっぽへv22788Windows虚空叛逆帝龙20210222CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

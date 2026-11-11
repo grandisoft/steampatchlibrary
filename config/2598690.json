@@ -1,0 +1,27 @@
+{
+  "appid": "2598690",
+  "name": "10:16",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2598690/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/40100；APPID 由 VNDB 发行版外链确认（v42395 → 10:16 - Steam Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9920",
+      "name": "【超炳个人汉化】10：16 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/40100",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/40100 的资源「【超炳个人汉化】10：16 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：catsket - 10：16 中文化补丁 由 超炳个人汉化 开坑于 23-02-02, 完成于 25-12-20 本补丁由 VN视觉小说汉化补丁遗产归档 归档 catsket202302021016v42395WindowsLinuxMacOS超炳个人汉化20251220CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

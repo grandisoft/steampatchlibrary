@@ -1,0 +1,27 @@
+{
+  "appid": "1708110",
+  "name": "Misericorde卷一",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1708110/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8590；APPID 由 VNDB 发行版外链确认（v31805 → Misericorde: Volume One）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6891",
+      "name": "【心肝丕个人汉化&V0.51】Misericorde：Volume One - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5367/17933a6a183a31464cde6fa18e33444569a2abf534d668c279efc2c684e39b31/XEECEE20210813MisericordeVolumeOnev31805Windows心肝丕个人汉化V05120231228CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8590 的资源「【心肝丕个人汉化&V0.51】Misericorde：Volume One - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：XEECEE - Misericorde：Volume One 中文化补丁 由 心肝丕个人汉化&V0.51 开坑于 21-08-13, 完成于 23-12-28 本补丁由 VN视觉小说汉化补丁遗产归档 归档 XEECEE20210813MisericordeVolumeOnev31805Windows心肝丕个人汉化V05120231228CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

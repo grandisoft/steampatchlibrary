@@ -1,0 +1,27 @@
+{
+  "appid": "1540220",
+  "name": "Sugar * Style",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1540220/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/185；APPID 由 VNDB 发行版外链确认（v24320 → Sugar*Style - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6717",
+      "name": "【他＆她❀心渐近汉化组】Sugar ＊ Style - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4278/4f60d421be466f4e255c9ee041146517deae5d752913eb08348b5275af6ee9f0/SMEE20180927SugarStylev24320Windows他她心渐近汉化组20200625CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/185 的资源「【他＆她❀心渐近汉化组】Sugar ＊ Style - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：SMEE - Sugar ＊ Style 中文化补丁 由 他＆她❀心渐近汉化组 开坑于 18-09-27, 完成于 20-06-25 本补丁由 VN视觉小说汉化补丁遗产归档 归档 SMEE20180927SugarStylev24320Windows他她心渐近汉化组20200625CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

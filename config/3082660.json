@@ -1,0 +1,27 @@
+{
+  "appid": "3082660",
+  "name": "染红的街道",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3082660/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/885；APPID 由 VNDB 发行版外链确认（v547 → Akaneiro ni Somaru Saka）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6111",
+      "name": "【KDays汉化组&V20120807】あかね色に染まる坂 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4824/0a3fc536e85374ed057cfdee38f0c9cba84f2b166e160156b799902f5e67680c/feng20070723あかね色に染まる坂v547WindowsKDays汉化组V2012080720120807CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/885 的资源「【KDays汉化组&V20120807】あかね色に染まる坂 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：feng - あかね色に染まる坂 中文化补丁 由 KDays汉化组&V20120807 开坑于 07-07-23, 完成于 12-08-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 feng20070723あかね色に染まる坂v547WindowsKDays汉化组V2012080720120807CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

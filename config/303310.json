@@ -1,0 +1,27 @@
+{
+  "appid": "303310",
+  "name": "海市蜃楼之馆",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/303310/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/2399；APPID 由 VNDB 发行版外链确认（v12402 → Fata Morgana no Yakata - Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6540",
+      "name": "【XXGAME汉化组】ファタモルガーナの館 - COLLECTED EDITION - - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5122/167786ac150cf6b5834d66e7e1029fe578a6e6c81816fd7bdd9a275a62bf43fa/NOVECT20170316ファタモルガーナの館-COLLECTEDEDITION-v12402PlayStationVitaXXGAME汉化组20230629CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/2399 的资源「【XXGAME汉化组】ファタモルガーナの館 - COLLECTED EDITION - - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：NOVECT - ファタモルガーナの館 - COLLECTED EDITION - 中文化补丁 由 XXGAME汉化组 开坑于 17-03-16, 完成于 23-06-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 NOVECT20170316ファタモルガーナの館-COLLECTEDEDITION-v12402PlayStationVitaXXGAME汉化组20230629CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

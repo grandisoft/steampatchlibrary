@@ -1,0 +1,44 @@
+{
+  "appid": "2983260",
+  "name": "LUNARiA 恋月物语",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2983260/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/195；APPID 由 VNDB 发行版外链确认（v29444 → LUNARiA -Virtualized Moonchild-）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6284",
+      "name": "【绿茶汉化组】LUNARiA - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4932/ebfa7b328aa8e4775dab1473e8296d2ee74dbf52829ba29d698eae93874ccb67/Key20211210LUNARiAv29444Windows绿茶汉化组20220322CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/195 的资源「【绿茶汉化组】LUNARiA - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Key - LUNARiA 中文化补丁 由 绿茶汉化组​ 开坑于 21-12-10, 完成于 22-03-22 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Key20211210LUNARiAv29444Windows绿茶汉化组20220322CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6283",
+      "name": "【夏日纯臻汉化组】LUNARiA -Virtualized Moonchild- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4932/0a5b0f4ffef6baed6795b9377039b9136ef871647ed3c7d2a241a95ebb483b4c/Key20211210LUNARiA-VirtualizedMoonchild-v29444Windows夏日纯臻汉化组20220312CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/195 的资源「【夏日纯臻汉化组】LUNARiA -Virtualized Moonchild- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Key - LUNARiA -Virtualized Moonchild- 中文化补丁 由 夏日纯臻汉化组 开坑于 21-12-10, 完成于 22-03-12 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Key20211210LUNARiA-VirtualizedMoonchild-v29444Windows夏日纯臻汉化组20220312CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "appid": "2947250",
+  "name": "天选庶民的真命之选",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2947250/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/723；APPID 由 VNDB 发行版外链确认（v47175 → Select Oblige - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6982",
+      "name": "【黄本×英俊联合汉化】セレクトオブリージュ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/492/71725ba2b8fd69434d168e72e58885267a69182849f437269ec6b99923650aed/まどそふと20240613セレクトオブリージュv47175Windows黄本英俊联合汉化20240910CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/723 的资源「【黄本×英俊联合汉化】セレクトオブリージュ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：まどそふと - セレクトオブリージュ 中文化补丁 由 黄本×英俊联合汉化 开坑于 24-06-13, 完成于 24-09-10 本补丁由 VN视觉小说汉化补丁遗产归档 归档 まどそふと20240613セレクトオブリージュv47175Windows黄本英俊联合汉化20240910CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "moyu-6981",
+      "name": "【月乃美滨汉化组&V20241107】セレクトオブリージュ - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/492/12e518cb3bf3697c95ee8d03b06cba4f09f8d321bc6c43bea4d03d0793ac2f6d/まどそふと20240613セレクトオブリージュv47175Windows月乃美滨汉化组V2024110720241107CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/723 的资源「【月乃美滨汉化组&V20241107】セレクトオブリージュ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：まどそふと - セレクトオブリージュ 中文化补丁 由 月乃美滨汉化组&V20241107 开坑于 24-06-13, 完成于 24-11-07 本补丁由 VN视觉小说汉化补丁遗产归档 归档 まどそふと20240613セレクトオブリージュv47175Windows月乃美滨汉化组V2024110720241107CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "3027600",
+  "name": "恋爱与选举与巧克力",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3027600/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/831；APPID 由 VNDB 发行版外链确认（v4028 → Koi to Senkyo to Chocolate - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6760",
+      "name": "【恋爱选举巧克力应援团】恋と選挙とチョコレート - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/2551/0b8dcab1ddcf53b53a1da740edf525d54942e7bb32f5fee802222f794bd5ffe5/sprite20101029恋と選挙とチョコレートv4028Windows恋爱选举巧克力应援团20141224CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/831 的资源「【恋爱选举巧克力应援团】恋と選挙とチョコレート - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：sprite - 恋と選挙とチョコレート 中文化补丁 由 恋爱选举巧克力应援团 开坑于 10-10-29, 完成于 14-12-24 本补丁由 VN视觉小说汉化补丁遗产归档 归档 sprite20101029恋と選挙とチョコレートv4028Windows恋爱选举巧克力应援团20141224CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "965010",
+  "name": "特里诺兰",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/965010/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1067；APPID 由 VNDB 发行版外链确认（v19644 → Trinoline - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6444",
+      "name": "【神风小队汉化组&V2.0】トリノライン - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/3189/f6af1f4fb781c34cf43d70e13eeaa61b27001b93092761b3830a63acefd0a240/minori20170127トリノラインv19644Windows神风小队汉化组V2020180903CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1067 的资源「【神风小队汉化组&V2.0】トリノライン - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：minori - トリノライン 中文化补丁 由 神风小队汉化组&V2.0 开坑于 17-01-27, 完成于 18-09-03 本补丁由 VN视觉小说汉化补丁遗产归档 归档 minori20170127トリノラインv19644Windows神风小队汉化组V2020180903CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

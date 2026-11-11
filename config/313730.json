@@ -1,0 +1,27 @@
+{
+  "appid": "313730",
+  "name": "太阳骑士：阿卡迪乌斯的面具",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/313730/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/18106；APPID 由 VNDB 发行版外链确认（v14112 → Sunrider: Mask of Arcadius - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9808",
+      "name": "【Pastolle汉化】Sunrider：Mask of Arcadius - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/18106",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/18106 的资源「【Pastolle汉化】Sunrider：Mask of Arcadius - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：Love in Space - Sunrider：Mask of Arcadius 中文化补丁 由 Pastolle汉化 开坑于 13-09-16, 完成于 15-07-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 LoveinSpace20130916SunriderMaskofArcadiusv14112WindowsLinuxMacOSPastolle汉化20150729CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

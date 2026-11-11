@@ -1,0 +1,27 @@
+{
+  "appid": "2138010",
+  "name": "时钟机关的Ley-line -朝雾中飘零之花-",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2138010/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/3382；APPID 由 VNDB 发行版外链确认（v16212 → A Clockwork Ley-Line: Flowers Falling in the Morning Mist - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6864",
+      "name": "【A.T.Field汉化组&V1.00】時計仕掛けのレイライン -朝霧に散る花- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/5349/0af78711e55815324d83772f21b038831ba1d73514d9dad51ed09f0e67925dd8/UnisonShiftBlossomユニゾンシフトブロッサム20150109時計仕掛けのレイライン-朝霧に散る花-v16212WindowsATField汉化组V10020161014CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/3382 的资源「【A.T.Field汉化组&V1.00】時計仕掛けのレイライン -朝霧に散る花- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Unison Shift：Blossom（ユニゾンシフト：ブロッサム） - 時計仕掛けのレイライン -朝霧に散る花- 中文化补丁 由 A.T.Field汉化组&V1.00 开坑于 15-01-09, 完成于 16-10-14 本补丁由 VN视觉小说汉化补丁遗产归档 归档 UnisonShiftBlossomユニゾンシフトブロッサム20150109時計仕掛けのレイライン-朝霧に散る花-v16212WindowsATField汉化组V",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

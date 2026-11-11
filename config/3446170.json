@@ -1,0 +1,27 @@
+{
+  "appid": "3446170",
+  "name": "青空下的约定―Refine",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3446170/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1266；APPID 由 VNDB 发行版外链确认（v182 → Qingkongxia de Yueding― Refine）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-7037",
+      "name": "【CK-GAL中文化小组&V1.1】この青空に約束を― - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/1472/9a4472fb6f53ac6d9b1229f4033e0dda66918989c99653d48ab4458a5144eb54/戯画20051222この青空に約束をv182WindowsCK-GAL中文化小组V1120080805CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1266 的资源「【CK-GAL中文化小组&V1.1】この青空に約束を― - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：戯画 - この青空に約束を― 中文化补丁 由 CK-GAL中文化小组&V1.1 开坑于 05-12-22, 完成于 08-08-05 本补丁由 VN视觉小说汉化补丁遗产归档 归档 戯画20051222この青空に約束をv182WindowsCK-GAL中文化小组V1120080805CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

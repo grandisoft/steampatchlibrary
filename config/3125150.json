@@ -1,0 +1,27 @@
+{
+  "appid": "3125150",
+  "name": "娇小少女的小夜曲",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/3125150/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/2123；APPID 由 VNDB 发行版外链确认（v11072 → A Maiden's Serenade - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6114",
+      "name": "【梦恋星空汉化组&修复立绘版】ちいさな彼女の小夜曲 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/334/5ec51c69c2e6512247182d4ac688b4749ff9de43d6a6a871cb2ea89775dcb2c7/feng20131017ちいさな彼女の小夜曲v11072Windows梦恋星空汉化组修复立绘版20170729CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/2123 的资源「【梦恋星空汉化组&修复立绘版】ちいさな彼女の小夜曲 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：feng - ちいさな彼女の小夜曲 中文化补丁 由 梦恋星空汉化组&修复立绘版 开坑于 13-10-17, 完成于 17-07-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 feng20131017ちいさな彼女の小夜曲v11072Windows梦恋星空汉化组修复立绘版20170729CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

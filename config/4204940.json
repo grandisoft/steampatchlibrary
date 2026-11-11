@@ -1,0 +1,27 @@
+{
+  "appid": "4204940",
+  "name": "寄宿之恋",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4204940/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/682；APPID 由 VNDB 发行版外链确认（v22045 → Karigurashi Renai: Living on Borrowed Love - Censored Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5734",
+      "name": "【靴下汉化组&V1.02】かりぐらし恋愛 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4556/8d2a59d11b3285063d93bfaf56b2d2313dc77c127d7d6ab3cd75b468037b1c4f/ASaProject20180223かりぐらし恋愛v22045Windows靴下汉化组V10220190612CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251110",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/682 的资源「【靴下汉化组&V1.02】かりぐらし恋愛 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：ASa Project - かりぐらし恋愛 中文化补丁 由 靴下汉化组&V1.02 开坑于 18-02-23, 完成于 19-06-12 本补丁由 VN视觉小说汉化补丁遗产归档 归档 ASaProject20180223かりぐらし恋愛v22045Windows靴下汉化组V10220190612CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

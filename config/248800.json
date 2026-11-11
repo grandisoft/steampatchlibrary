@@ -1,0 +1,27 @@
+{
+  "appid": "248800",
+  "name": "崩坏世界：混乱管理入门",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/248800/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8494；APPID 由 VNDB 发行版外链确认（v11944 → Dysfunctional Systems Episode 1: Learning to Manage Chaos）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-5992",
+      "name": "【蒹葭汉化组】Dysfunctional Systems Episode 1：Learning to Manage Chaos - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4747/80e35aaf790e4d42c35f3e151f9f7977b4a32d02447091f32520e0668488eab3/DischanMedia20130404DysfunctionalSystemsEpisode1LearningtoManageChaosv11944Windows蒹葭汉化组20140121CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8494 的资源「【蒹葭汉化组】Dysfunctional Systems Episode 1：Learning to Manage Chaos - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Dischan Media - Dysfunctional Systems Episode 1：Learning to Manage Chaos 中文化补丁 由 蒹葭汉化组 开坑于 13-04-04, 完成于 14-01-21 本补丁由 VN视觉小说汉化补丁遗产归档 归档 DischanMedia20130404DysfunctionalSystemsEpisode1LearningtoManageChaosv11944Windo",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

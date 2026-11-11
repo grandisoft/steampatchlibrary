@@ -1,0 +1,27 @@
+{
+  "appid": "464500",
+  "name": "灰色的旋律",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/464500/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1193；APPID 由 VNDB 发行版外链确认（v19072 → Grisaia no Senritsu）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6141",
+      "name": "【1薄雾×布法罗上单】グリザイアの旋律 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4846/e7264d72a7d96965084f2f03bde31615ff54e241c0556383a92d27308cf7fef8/Frontwing20160304グリザイアの旋律v19072Windows1薄雾布法罗上单20221104CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1193 的资源「【1薄雾×布法罗上单】グリザイアの旋律 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Frontwing - グリザイアの旋律 中文化补丁 由 1薄雾×布法罗上单 开坑于 16-03-04, 完成于 22-11-04 本补丁由 VN视觉小说汉化补丁遗产归档 归档 Frontwing20160304グリザイアの旋律v19072Windows1薄雾布法罗上单20221104CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

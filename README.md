@@ -8,14 +8,11 @@
 
 ## 下载
 
-到 [Releases](https://github.com/wknet1988/SteamPatchLibrary/releases/latest) 挑一个，都是解压即用、免安装：
+到 [Releases](https://github.com/wknet1988/SteamPatchLibrary/releases/latest) 下载 `SteamPatchLibrary_v1.1.1.7z`（约 56 MB），
+解压到任意目录即可运行，免安装。
 
-| 文件 | 说明 |
-| --- | --- |
-| `SteamPatchLibrary_v1.1.1.7z` | **推荐**。主程序 + 全部 438 份游戏配置 + README 一起打包，7z 极限压缩（LZMA2 + BCJ，固实块），解压到任意目录就能跑，离线也是完整库。 |
-| `SteamPatchLibrary.exe` | 只有一个 exe（约 58 MB）。首次启动会联网把缺的配置补齐，适合只想拿单文件、或者让自动更新去换程序的人。 |
-
-两种包功能完全一致：程序启动时都会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
+包里是**主程序 + 全部 438 份游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
+开箱就是完整补丁库，离线也能直接用；程序启动时照样会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
 
 ## 功能
 
@@ -32,7 +29,9 @@
 
 ## 配置库
 
-仓库自带一份已收录维护的补丁库：**437 款 Steam 游戏、520 条补丁条目**（424 条 R18 补全 / 96 条汉化，同一补丁可跨分类），全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（CodeBay、其乐、3DM、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+仓库自带一份已收录维护的补丁库：**663 款 Steam 游戏、901 条补丁条目**（477 条汉化 / 424 条 R18 补全，同一补丁可跨分类），全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+
+> 从 [moyu.moe](https://www.moyu.moe/galgame) 收录的条目用 VNDB 发行版的 Steam 外链反查 APPID：只在 VNDB 明确挂了 Steam 版、且 APPID 通过商店接口复核后才收；映射不到的（纯日文原版 PC 游戏）一律跳过。
 
 - 直链优先：能直接 HTTP 下载的走下载队列；网盘 / 论坛帖走「复制链接并打开下载页 + 选择文件并安装」。
 - 想只看正常向内容，切到「一般向」档即可整款隐藏成人游戏；「全部」档不做任何过滤。
@@ -129,3 +128,32 @@ sign.py         打包后代码签名（可选）
 - 请自行确认所使用补丁的合法性与授权范围，尊重游戏厂商与汉化作者的版权；下载与安装行为由使用者自行决定并承担后果。
 - 含成人内容的条目仅面向成年用户，请遵守所在地法律法规；不想看到这些内容，把内容模式切到「一般向」即可整款隐藏。
 - 配置来自公开渠道的人工整理，可能随来源失效而失效；失效条目欢迎提 issue 或 PR。
+
+## SteamOS / Linux 版
+
+Windows 版保持原样，SteamOS 版是**另外一份构建**：主要业务代码仍共用 `src/`，
+`steamos/ui/deck_window.py` 继续继承共享主窗口（结构不动），差异只在：
+
+- `steamos/ui/linux_profile.py` —— Linux **体系内**跨平台画像：游戏/桌面模式、KDE/GNOME、
+  Wayland/X11、Flatpak/AppImage、分辨率与只读根；**不做 Windows 兼容**，因为 Windows UI 是单独一套。
+- `steamos/ui/deck_theme.py` / `deck_window.py` —— 字体、QSS、尺寸与触控外观。
+- `steamos/platform_shim.py` —— 运行时替换 7 个 Windows 专属的系统交互函数。
+- `steamos/deps.py` —— 缺依赖时**自动安装**：Python 包建 venv 并重启，7-Zip / 中文字体 /
+  `xdg-open` / 剪贴板 / Qt xcb 库按发行版自动补齐，失败给提示且不阻塞启动。
+- `steamos/install_appimage.sh` + `steamos/packaging/` —— **AppImage 安装时自动编译**：
+  一条命令完成依赖安装 → PyInstaller 编译 ELF → 组装 AppDir → 打出单文件 AppImage → 安装桌面启动器。
+
+`src/` 与 `main.py` / `build.py` 一行未改（自检会校验 `git diff` 为空）。
+
+PyInstaller 不支持跨平台编译，Windows 上编不出 Linux ELF，请用以下任一方式产出：
+
+```bash
+bash steamos/install_appimage.sh           # 一键：自动编译 + AppImage + 启动器（推荐）
+bash steamos/build_linux.sh --package      # 只要原生 ELF + tar.gz
+python -m steamos.deps --check             # 只读检查依赖与当前 Linux 画像（不安装）
+python tools/verify_steamos.py             # 构建链自检（Windows/Linux 都能跑，35 项）
+```
+
+也可以推送 `steamos/` 或 `src/` 的改动触发 `.github/workflows/build-steamos.yml`，
+或在 Actions 页面手动运行，从 Artifacts 下载 `SteamPatchLibrary_SteamOS_x86_64.tar.gz`。
+详见 [`steamos/README.md`](steamos/README.md)。

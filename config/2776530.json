@@ -1,0 +1,27 @@
+{
+  "appid": "2776530",
+  "name": "小坂同学。",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2776530/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/7090；APPID 由 VNDB 发行版外链确认（v24634 → Kosaka-san. - Remaster）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-9856",
+      "name": "【无奇不有之大的世界个人汉化】小坂さん。 - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://www.moyu.moe/galgame/7090",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260709",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/7090 的资源「【无奇不有之大的世界个人汉化】小坂さん。 - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。该资源没有暴露直链，需打开资源页按站点说明下载，再用「选择文件并安装」导入。原作者说明：斜塔ソンブレロ - 小坂さん。 中文化补丁 由 无奇不有之大的世界个人汉化 开坑于 21-02-06, 完成于 25-06-28 本补丁由 VN视觉小说汉化补丁遗产归档 归档 斜塔ソンブレロ20210206小坂さんv24634Windows无奇不有之大的世界个人汉化20250628CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

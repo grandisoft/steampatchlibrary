@@ -1,0 +1,27 @@
+{
+  "appid": "1921560",
+  "name": "FLOWERS 冬篇",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1921560/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/1560；APPID 由 VNDB 发行版外链确认（v19545 → Flowers -Le Volume sur Hiver- Download Edition）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "moyu-6231",
+      "name": "【DevSeeD个人移植】FLOWERS -Le volume sur hiver- - 人工汉化补丁",
+      "type": "archive",
+      "category": "language",
+      "url": "https://oss.moyu.moe/patch/4906/6464f0a14d461fbaeb659d25ba721635a7a8193b7389e11a3d2c39837481fcbc/InnocentGrey20170915FLOWERS-Levolumesurhiver-v19545PlayStationVitaDevSeeD个人移植20230509CHS.rar",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20251111",
+      "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/1560 的资源「【DevSeeD个人移植】FLOWERS -Le volume sur hiver- - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Innocent Grey - FLOWERS -Le volume sur hiver- 中文化补丁 由 DevSeeD个人移植 开坑于 17-09-15, 完成于 23-05-09 本补丁由 VN视觉小说汉化补丁遗产归档 归档 InnocentGrey20170915FLOWERS-Levolumesurhiver-v19545PlayStationVitaDevSeeD个人移植20230509CHS.rar",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}
