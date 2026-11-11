@@ -197,11 +197,28 @@ PyInstaller 不能跨平台编译，所以程序在目标机器上装好依赖�
    （Wayland 桌面选 wayland，X11 选 xcb）
  · 想强制画像（排查显示问题）：
        STEAMPATCH_SESSION=game|desktop   STEAMPATCH_TOUCH=1|0   STEAMPATCH_FULLSCREEN=1|0
+ · 界面能起来但控件挤在一起 / 窗口开不大：
+   先看「运行日志」面板开头的两行：
+       [画像] SteamOS · 桌面模式 · Wayland · 1280×800 @ 1x，字号 10pt
+       [窗口] 实际 1228×736｜侧栏 340px｜标题行 2 行｜头图 460×215｜日志区高 130px
+   把这两行发出去就能定位；若是高 DPI 缩放导致，可用
+       STEAMPATCH_FULLSCREEN=1 bash run.sh   先占满屏幕排除窗口尺寸因素。
  · 依赖装不上、想自己看过程：
        steamos/.venv/bin/pip install -r steamos/requirements.txt
  · 7-Zip 没生效（RAR 补丁报错）：
        bin/7zzs --help 看能不能跑；不行就在桌面模式装 p7zip（pacman）。
  · 卸载： bash install.sh --remove （只删 venv 与桌面入口，不碰 config/downloads）
+
+────────────────────────────────────────
+三·五、换成新版本的包（不用重装依赖）
+────────────────────────────────────────
+ 新包解压到别处后，只覆盖代码，保留已装好的 venv（否则要重新下 100~200 MB）：
+
+     tar -xzf SteamPatchLibrary-linux-v新版本.tar.gz -C /tmp
+     cp -r /tmp/SteamPatchLibrary-linux-v新版本/src \\
+           /tmp/SteamPatchLibrary-linux-v新版本/steamos ~/SteamPatchLibrary-linux-v旧版本/
+
+ cp -r 是合并覆盖，不会删掉旧目录里的 steamos/.venv，直接 run.sh 即可。
 
 ────────────────────────────────────────
 四、版本与来源
