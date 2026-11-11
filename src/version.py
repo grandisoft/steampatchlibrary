@@ -21,6 +21,15 @@ VERSION_FILE_NAME = "version.env"
 #: 三处都读不到时的兜底值（界面上会明显看出异常，不会静默沿用旧版本号）
 FALLBACK_VERSION = "0.0.0"
 
+#: 程序名（进程名、包内可执行文件名、桌面启动器都用它，不带版本号）
+APP_NAME = "SteamPatchLibrary"
+
+#: 产物文件名里的平台段：`SteamPatchLibrary-<平台>-v<版本>.<后缀>`
+PLATFORM_TAGS = {
+    "windows": "windows-x64",
+    "linux": "linux-x64",
+}
+
 _KEY = re.compile(r"^\s*(?:APP_VERSION|VERSION)\s*[=:]\s*(.+)$", re.IGNORECASE)
 _VALID = re.compile(r"^[0-9A-Za-z][0-9A-Za-z.+_-]*$")
 
@@ -97,3 +106,20 @@ def read_version() -> str:
         if value:
             return value
     return FALLBACK_VERSION
+
+
+def artifact_stem(platform: str) -> str:
+    """产物文件名主干：``SteamPatchLibrary-windows-x64-v1.1.2``。
+
+    ``platform`` 既可用短名（windows / linux），也可直接给 PLATFORM_TAGS 里的
+    完整标签（windows-x64 / linux-x64）；给别的值就原样当标签用。
+    """
+    key = str(platform or "").strip().lower()
+    tag = PLATFORM_TAGS.get(key, key or "unknown")
+    return f"{APP_NAME}-{tag}-v{read_version()}"
+
+
+def artifact_name(platform: str, suffix: str) -> str:
+    """完整产物名，``suffix`` 带点：``.exe`` / ``.7z`` / ``.tar.gz`` / ``.AppImage``。"""
+    tail = suffix if suffix.startswith(".") else f".{suffix}"
+    return artifact_stem(platform) + tail

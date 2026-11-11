@@ -41,7 +41,7 @@ REQUIRED = [
     "ui/__init__.py", "ui/deck_theme.py", "ui/deck_window.py",
     "ui/linux_profile.py",
     "packaging/SteamPatchLibrary.desktop", "packaging/build_appimage.sh",
-    "packaging/AppRun", "assets/icon.png",
+    "packaging/version.sh", "packaging/AppRun", "assets/icon.png",
 ]
 
 SHIM_TARGETS = [
@@ -401,6 +401,7 @@ def check_appimage_chain() -> None:
     scripts = {
         "AppRun": STEAMOS / "packaging" / "AppRun",
         "build_appimage.sh": STEAMOS / "packaging" / "build_appimage.sh",
+        "version.sh": STEAMOS / "packaging" / "version.sh",
         "install_appimage.sh": STEAMOS / "install_appimage.sh",
     }
     bash = shutil.which("bash")
@@ -429,6 +430,8 @@ def check_appimage_chain() -> None:
         "静态 runtime（免 libfuse2）": "type2-runtime" in build and "--runtime-file" in build,
         "手工拼接兜底": "mksquashfs" in build,
         "AppDir 完整性校验": "AppDir 缺少" in build,
+        # 产物名必须带平台与版本，版本号只从 version.env 取
+        "产物名带平台与版本": "packaging/version.sh" in build and "linux-x64-v$VERSION" in build,
     }
     bad = [k for k, ok in build_checks.items() if not ok]
     record("AppImage 自动编译链路", not bad,
@@ -451,6 +454,7 @@ def check_appimage_chain() -> None:
         "安装 AppImage": "SteamPatchLibrary.AppImage" in install,
         "桌面启动器": "SteamPatchLibrary.desktop" in install,
         "Linux 门槛": "uname -s" in install,
+        "产物名带平台与版本": "packaging/version.sh" in install and "linux-x64-v$VERSION" in install,
     }
     bad = [k for k, ok in install_checks.items() if not ok]
     record("一键安装脚本", not bad,
@@ -736,7 +740,7 @@ python -m steamos.deps --check                      # E. 只读检查依赖与�
 <tr><td>1 · 依赖安装</td><td><code>build_linux.sh</code></td><td><code>steamos/.venv</code> + <code>requirements.txt</code>（PySide6 / PyInstaller / requests / py7zr …）</td></tr>
 <tr><td>2 · 编译</td><td><code>build_steamos.py --package</code></td><td><code>dist/SteamPatchLibrary/SteamPatchLibrary</code>（Linux ELF）+ 配置库 + tar.gz</td></tr>
 <tr><td>3 · 组装 AppDir</td><td><code>packaging/build_appimage.sh</code></td><td>ELF、<code>_internal/</code>、<code>AppRun</code>、.desktop、图标；<code>config/</code> 与 <code>assets/</code> 作为只读种子放到 <code>usr/share/steampatchlibrary/</code></td></tr>
-<tr><td>4 · 打包</td><td><code>appimagetool</code>（首次自动下载）</td><td><code>dist/SteamPatchLibrary-SteamOS-x86_64.AppImage</code>，无 <code>/dev/fuse</code> 时自动 <code>--appimage-extract-and-run</code></td></tr>
+<tr><td>4 · 打包</td><td><code>appimagetool</code>（首次自动下载）</td><td><code>dist/SteamPatchLibrary-linux-x64-v&lt;版本&gt;.AppImage</code>，无 <code>/dev/fuse</code> 时自动 <code>--appimage-extract-and-run</code></td></tr>
 <tr><td>5 · 安装</td><td><code>install_appimage.sh</code></td><td><code>~/Applications/SteamPatchLibrary.AppImage</code> + <code>~/.local/share/applications/SteamPatchLibrary.desktop</code> + 图标</td></tr>
 </tbody></table>
 <p style="font-size:13px;color:#c7d5e0;margin:12px 0 6px"><b>关键坑：squashfs 只读</b></p>

@@ -50,6 +50,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r steamos/requirements.txt
 
+      - name: 读取版本号（产物名要用）
+        id: ver
+        run: |
+          version=$(sed -n 's/^APP_VERSION[[:space:]]*[=:][[:space:]]*//p' version.env | head -1 | tr -d '\r' | sed 's/[" ]//g')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "版本：$version"
+
       - name: 依赖与 Linux 画像只读检查（不安装任何东西）
         run: python -m steamos.deps --check
 
@@ -110,7 +117,7 @@ jobs:
       - name: 上传构建产物
         uses: actions/upload-artifact@v4
         with:
-          name: SteamPatchLibrary-SteamOS-x86_64
+          name: SteamPatchLibrary-linux-x64-v${{ steps.ver.outputs.version }}
           path: |
             steamos/dist/*.tar.gz
             steamos/dist/*.AppImage

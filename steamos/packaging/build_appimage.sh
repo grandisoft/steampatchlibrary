@@ -15,7 +15,13 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DIST="$HERE/dist"
 SOURCE="$DIST/SteamPatchLibrary"
 APPDIR="$DIST/AppDir"
-OUT="$DIST/SteamPatchLibrary-SteamOS-x86_64.AppImage"
+# 产物名带平台与版本（版本号唯一来源是仓库根 version.env）
+. "$HERE/packaging/version.sh"
+if ! VERSION="$(sp_version)"; then
+    echo "读不到版本号：$HERE/../version.env（需要一行 APP_VERSION=x.y.z）" >&2
+    exit 1
+fi
+OUT="$DIST/SteamPatchLibrary-linux-x64-v$VERSION.AppImage"
 TOOL="${APPIMAGETOOL:-$HERE/packaging/appimagetool-x86_64.AppImage}"
 TOOL_URL="https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
 TOOL_URL_FALLBACK="https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"

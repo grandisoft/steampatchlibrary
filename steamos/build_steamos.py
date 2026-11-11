@@ -30,6 +30,10 @@ DIST = HERE / "dist"
 NAME = "SteamPatchLibrary"
 VERSION_FILE = "version.env"
 
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.version import artifact_name  # noqa: E402  —— 产物名统一带平台与版本
+
 INSTALL_DESKTOP = r'''#!/usr/bin/env bash
 # 把 SteamPatchLibrary 加进 SteamOS 桌面模式的应用菜单 / 游戏库（非 Steam 游戏）
 set -euo pipefail
@@ -170,7 +174,8 @@ def build(onedir: bool, package: bool, appimage: bool = False) -> Path:
     print(f"配置目录：{target_config}")
 
     if package:
-        archive = DIST / f"{NAME}_SteamOS_x86_64.tar.gz"
+        # 产物名带平台与版本：SteamPatchLibrary-linux-x64-v1.1.2.tar.gz
+        archive = DIST / artifact_name("linux", ".tar.gz")
         with tarfile.open(archive, "w:gz") as tar:
             tar.add(out_dir, arcname=NAME)
         print(f"发布包：{archive}（{archive.stat().st_size / 1048576:.1f} MB）")
@@ -188,7 +193,7 @@ if __name__ == "__main__":
     parser.add_argument("--onefile", action="store_true",
                         help="产出单文件 ELF（默认目录形式，启动更快）")
     parser.add_argument("--package", action="store_true",
-                        help="额外打出 SteamOS_x86_64.tar.gz 发布包")
+                        help="额外打出 SteamPatchLibrary-linux-x64-v<版本>.tar.gz 发布包")
     parser.add_argument("--appimage", action="store_true",
                         help="编译完成后自动打成单文件 AppImage（复用本次产物，不重复编译）")
     args = parser.parse_args()

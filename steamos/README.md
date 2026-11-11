@@ -126,7 +126,7 @@ SteamOS 是只读文件系统，把仓库放在 `/home/deck/` 下即可正常建
 | 1 · 依赖安装 | `build_linux.sh` | `steamos/.venv` + `requirements.txt` |
 | 2 · 编译 | `build_steamos.py --package` | `dist/SteamPatchLibrary/SteamPatchLibrary`（Linux ELF）+ 配置库 + tar.gz |
 | 3 · 组装 AppDir | `packaging/build_appimage.sh` | ELF + `_internal/` + `AppRun` + .desktop + 图标；`config/`、`assets/` 作为只读种子放进 `usr/share/steampatchlibrary/` |
-| 4 · 打包 | `appimagetool` + 静态 runtime（首次自动下载） | `dist/SteamPatchLibrary-SteamOS-x86_64.AppImage` |
+| 4 · 打包 | `appimagetool` + 静态 runtime（首次自动下载） | `dist/SteamPatchLibrary-linux-x64-v<版本>.AppImage` |
 | 5 · 安装 | `install_appimage.sh` | `~/Applications/SteamPatchLibrary.AppImage` + `~/.local/share/applications/SteamPatchLibrary.desktop` + 图标 |
 
 `packaging/build_appimage.sh` 也能单独运行：发现 ELF 不存在就**自动调用编译链**，
@@ -153,7 +153,7 @@ AppImage 运行时 `APPDIR`/`APPIMAGE` 环境变量会被设置，因此 `deps.p
 runtime —— 后者动态链接 `libfuse2`，而 SteamOS 3 默认没装这个库，双击会直接报错退出。
 静态 runtime 把 FUSE 客户端静态编进去，Deck 上 `chmod +x` 后双击即可运行，无需装任何系统包。
 若运行环境连 `/dev/fuse` 设备都没有（部分容器/精简系统），用
-`./SteamPatchLibrary-SteamOS-x86_64.AppImage --appimage-extract-and-run` 解包运行。
+`./SteamPatchLibrary-linux-x64-v<版本>.AppImage --appimage-extract-and-run` 解包运行。
 自检可用 `./xxx.AppImage --appimage-offset` 确认挂载点偏移是否正常。
 
 ## 产物
@@ -169,15 +169,15 @@ steamos/dist/SteamPatchLibrary/
 └── install-desktop.sh         # 装到 ~/.local/share/applications/
 ```
 
-`build_steamos.py --package` 另外产出 `SteamPatchLibrary_SteamOS_x86_64.tar.gz`；
+`build_steamos.py --package` 另外产出 `SteamPatchLibrary-linux-x64-v<版本>.tar.gz`；
 加 `--appimage`（或运行 `install_appimage.sh` / `packaging/build_appimage.sh`）
-再产出单文件 `SteamPatchLibrary-SteamOS-x86_64.AppImage` —— 它本身就是 Linux 可执行程序，
+再产出单文件 `SteamPatchLibrary-linux-x64-v<版本>.AppImage` —— 它本身就是 Linux 可执行程序，
 `chmod +x` 后直接运行，无需安装依赖。
 
 ## 在 Steam Deck 上运行
 
 1. **推荐**：桌面模式执行 `bash steamos/install_appimage.sh`，脚本自动编译并装好 AppImage 启动器；
-   或把下载好的 `SteamPatchLibrary-SteamOS-x86_64.AppImage` 加可执行位后直接运行。
+   或把下载好的 `SteamPatchLibrary-linux-x64-v<版本>.AppImage` 加可执行位后直接运行。
 2. 若用目录版：解压到 `/home/deck/SteamPatchLibrary/`，运行 `./install-desktop.sh`。
 3. 应用菜单里搜 **SteamPatchLibrary**；也可以把它（AppImage 或 ELF）作为「非 Steam 游戏」加入 Steam，在游戏模式里启动。
 4. 游戏模式会自动识别 gamescope 并全屏；也可用 `STEAMPATCH_FULLSCREEN=1` 强制。

@@ -2,7 +2,7 @@
 
 PyInstaller 不能跨平台编译，所以这里不打 ELF，而是打一份**可直接运行的源码包**：
 
-    SteamPatchLibrary-linux-v<ver>/
+    SteamPatchLibrary-linux-x64-v<ver>-src/
         run.sh / install.sh      启动与安装（建 venv、装依赖、写桌面启动器）
         version.env              版本号（src/version.py 读它）
         src/ steamos/ config/    业务代码、平台胶水、补丁库配置
@@ -14,7 +14,7 @@ PyInstaller 不能跨平台编译，所以这里不打 ELF，而是打一份**�
 
 用法：
 
-    python tools/make_linux_bundle.py                     # 产出 dist/SteamPatchLibrary-linux-v<ver>.tar.gz
+    python tools/make_linux_bundle.py                     # 产出 dist/SteamPatchLibrary-linux-x64-v<ver>-src.tar.gz
     python tools/make_linux_bundle.py --with-7zzs 路径    # 换一份 7zzs
     python tools/make_linux_bundle.py --no-7zzs           # 不随包带静态 7-Zip
 
@@ -30,11 +30,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-NAME = "SteamPatchLibrary-linux"
 
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from src.version import read_version  # noqa: E402
+from src.version import artifact_stem, read_version  # noqa: E402
 
 #: 7-Zip 官方 Linux 静态版（免 root，SteamOS 上能直接解 RAR）
 SEVENZIP_DIR = ROOT / "assets" / "bin-linux"
@@ -172,9 +171,9 @@ PyInstaller 不能跨平台编译，所以程序在目标机器上装好依赖�
 ────────────────────────────────────────
  1. 在 Steam Deck 上切到「桌面模式」，把本压缩包放到主目录（/home/deck）。
  2. 右键解压（Ark 里选「解压到此处」），得到一个目录：
-        SteamPatchLibrary-linux-v{version}
+        {stem}
  3. 打开 Konsole 终端，执行：
-        cd ~/SteamPatchLibrary-linux-v{version}
+        cd ~/{stem}
         bash install.sh
 
    首次会创建虚拟环境并下载 PySide6 等依赖，约 100~200 MB，几分钟。
@@ -214,9 +213,9 @@ PyInstaller 不能跨平台编译，所以程序在目标机器上装好依赖�
 ────────────────────────────────────────
  新包解压到别处后，只覆盖代码，保留已装好的 venv（否则要重新下 100~200 MB）：
 
-     tar -xzf SteamPatchLibrary-linux-v新版本.tar.gz -C /tmp
-     cp -r /tmp/SteamPatchLibrary-linux-v新版本/src \\
-           /tmp/SteamPatchLibrary-linux-v新版本/steamos ~/SteamPatchLibrary-linux-v旧版本/
+     tar -xzf SteamPatchLibrary-linux-x64-v新版本-src.tar.gz -C /tmp
+     cp -r /tmp/SteamPatchLibrary-linux-x64-v新版本-src/src \\
+           /tmp/SteamPatchLibrary-linux-x64-v新版本-src/steamos ~/SteamPatchLibrary-linux-x64-v旧版本-src/
 
  cp -r 是合并覆盖，不会删掉旧目录里的 steamos/.venv，直接 run.sh 即可。
 
@@ -254,7 +253,8 @@ def _add(tar: tarfile.TarFile, source: Path, arcname: str, mode: int) -> None:
 def build(with_7zzs: Path | None) -> Path:
     version = read_version()
     games = len([p for p in (ROOT / "config").glob("*.json") if not p.name.startswith("_")])
-    top = f"{NAME}-v{version}"
+    # 目录名与包名都带平台与版本，再加 -src 与官方 ELF 目录版（...-linux-x64-v1.1.2.tar.gz）区分
+    top = f"{artifact_stem('linux')}-src"
     DIST.mkdir(parents=True, exist_ok=True)
     target = DIST / f"{top}.tar.gz"
 
@@ -270,7 +270,7 @@ def build(with_7zzs: Path | None) -> Path:
             entries.append((SEVENZIP_LICENSE, f"{top}/bin/7-Zip-License.txt", 0o644))
 
     scripts = {"run.sh": RUN_SH, "install.sh": INSTALL_SH}
-    readme = README_TXT.format(version=version, games=games)
+    readme = README_TXT.format(version=version, games=games, stem=top)
 
     with tarfile.open(target, "w:gz", compresslevel=9) as tar:
         for path, arcname, mode in entries:

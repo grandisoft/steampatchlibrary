@@ -252,14 +252,14 @@ def main() -> int:
         "tag_name": "v9.9.9", "assets": [
             {"name": "SteamPatchLibrary.exe", "size": 100,
              "browser_download_url": "https://example.com/a.exe", "digest": "sha256:aa"},
-            {"name": "SteamPatchLibrary_v9.9.9.7z", "size": 90,
+            {"name": "SteamPatchLibrary-windows-x64-v9.9.9.7z", "size": 90,
              "browser_download_url": "https://example.com/a.7z", "digest": "sha256:bb"},
         ],
     })
     assert both and both.asset_name.endswith(".7z") and both.asset_sha256 == "bb", both
     only_pkg = updater.parse_release({
         "tag_name": "v9.9.9",
-        "assets": [{"name": "SteamPatchLibrary_v9.9.9.7z", "size": 90,
+        "assets": [{"name": "SteamPatchLibrary-windows-x64-v9.9.9.7z", "size": 90,
                     "browser_download_url": "https://example.com/a.7z"}],
     })
     assert only_pkg and only_pkg.has_asset, "只有完整包的版本也应可更新"
@@ -270,7 +270,7 @@ def main() -> int:
     assert from_file.asset_name.endswith(".exe"), "没有 package 字段时用裸 exe"
     pkg_file = updater.parse_version_file(
         {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1,
-         "package": "https://example.com/a.7z", "package_name": "SteamPatchLibrary_v9.9.9.7z",
+         "package": "https://example.com/a.7z", "package_name": "SteamPatchLibrary-windows-x64-v9.9.9.7z",
          "package_size": 90, "package_sha256": "bb"}
     )
     assert pkg_file and pkg_file.asset_name.endswith(".7z") and pkg_file.asset_size == 90, pkg_file
@@ -413,7 +413,7 @@ def main() -> int:
         payload = b"MZ" + os.urandom(2 * 1024 * 1024)      # 不可压缩，才撑得起体积校验
         (stage / "SteamPatchLibrary.exe").write_bytes(payload)
         (stage / "config" / "1234560.json").write_text('{"appid": 1234560}', encoding="utf-8")
-        pkg = Path(td) / "SteamPatchLibrary_v9.9.9.7z"
+        pkg = Path(td) / "SteamPatchLibrary-windows-x64-v9.9.9.7z"
         with py7zr.SevenZipFile(pkg, "w") as archive:
             archive.writeall(str(stage), arcname="")
         pkg_bytes = pkg.read_bytes()

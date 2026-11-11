@@ -1,4 +1,8 @@
-"""验证 dist/SteamPatchLibrary.exe 可实际启动（离屏模式）且目录结构正确。"""
+"""验证 dist 里的 Windows 产物可实际启动（离屏模式）且目录结构正确。
+
+产物名带平台与版本（`SteamPatchLibrary-windows-x64-v<版本>.exe`），
+找不到时就退回裸名，兼容手工改名的情况。
+"""
 from __future__ import annotations
 
 import os
@@ -9,7 +13,22 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-EXE = DIST / "SteamPatchLibrary.exe"
+
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src.version import artifact_name  # noqa: E402
+
+
+def find_exe() -> Path:
+    exact = DIST / artifact_name("windows", ".exe")
+    if exact.is_file():
+        return exact
+    candidates = sorted(DIST.glob("SteamPatchLibrary-windows-x64-v*.exe"),
+                        key=lambda p: p.stat().st_mtime, reverse=True)
+    return candidates[0] if candidates else DIST / "SteamPatchLibrary.exe"
+
+
+EXE = find_exe()
 
 
 def main() -> int:

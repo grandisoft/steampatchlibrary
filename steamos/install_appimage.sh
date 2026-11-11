@@ -18,7 +18,14 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIST="$HERE/dist"
-OUT="$DIST/SteamPatchLibrary-SteamOS-x86_64.AppImage"
+# 产物名带平台与版本，版本号唯一来源是仓库根 version.env
+. "$HERE/packaging/version.sh"
+if ! VERSION="$(sp_version)"; then
+    echo "读不到版本号：$HERE/../version.env（需要一行 APP_VERSION=x.y.z）" >&2
+    exit 1
+fi
+OUT="$DIST/SteamPatchLibrary-linux-x64-v$VERSION.AppImage"
+PKG="$DIST/SteamPatchLibrary-linux-x64-v$VERSION.tar.gz"
 ELF="$DIST/SteamPatchLibrary/SteamPatchLibrary"
 INSTALL_DIR="${STEAMPATCH_INSTALL_DIR:-$HOME/Applications}"
 DESKTOP_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
@@ -58,8 +65,8 @@ echo "==> 构建产物"
 # 注意：不能写成 `[ -x X ] && echo`，set -e 下条件为假会让整个脚本退出
 if [ -x "$ELF" ]; then echo "  Linux 可执行程序 (ELF)：$ELF"; fi
 if [ -f "$OUT" ]; then echo "  单文件 AppImage：        $OUT"; fi
-if [ -f "$DIST/SteamPatchLibrary_SteamOS_x86_64.tar.gz" ]; then
-    echo "  目录版发布包：           $DIST/SteamPatchLibrary_SteamOS_x86_64.tar.gz"
+if [ -f "$PKG" ]; then
+    echo "  目录版发布包：           $PKG"
 fi
 
 # ---------------------------------------------------------------------- 安装
