@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import threading
+import time
 import traceback
 from pathlib import Path
 
@@ -21,7 +22,7 @@ from ..downloader import (
 from ..archiveorg import resolve_direct_urls
 from ..header_sources import HeaderCandidate
 from ..installer import InstallError, install_archive
-from .. import local_add, repo_sync
+from .. import local_add, repo_sync, updater
 from ..models import PatchEntry, PatchState
 from ..settings import Settings
 
@@ -508,3 +509,65 @@ class RepoSyncWorker(QThread):
             return
         self.result = result
         self.done.emit(result.ok, result.message, list(result.fetched))
+
+
+class UpdateCheckWorker(QThread):
+    """查 Release 频道有没有新版本。启动时跑一次，用户手动点「检查更新」也走这里。"""
+
+    log = Signal(str)
+    done = Signal(bool, object, str, str)   # ok, ReleaseInfo|None, 来源, 提示
+
+    def __init__(self, proxies: dict | None = None, parent=None):
+        super().__init__(parent)
+        self.proxies = proxies or {}
+
+    def run(self) -> None:
+        try:
+            result = updater.fetch_latest(self.proxies)
+        except Exception as exc:  # noqa: BLE001 - 线程里兜底
+            self.log.emit(f"[更新] 检查失败：{exc}")
+            self.done.emit(False, None, "", f"检查更新失败：{exc}")
+            return
+        if not result.ok:
+            self.log.emit(f"[更新] {result.message}")
+        self.done.emit(result.ok, result.info, result.source, result.message)
+
+
+class UpdateDownloadWorker(QThread):
+    """下载新版本安装包，边下边报进度；取消就删掉半截文件。"""
+
+    progress = Signal(int, int)
+    done = Signal(bool, str, str)           # ok, 提示, 本地文件路径
+
+    def __init__(self, info, target: Path, proxies: dict | None = None, parent=None):
+        super().__init__(parent)
+        self.info = info
+        self.target = Path(target)
+        self.proxies = proxies or {}
+        self._cancel = threading.Event()
+        self._last_emit = 0.0
+
+    def cancel(self) -> None:
+        self._cancel.set()
+
+    def _emit_progress(self, done: int, total: int) -> None:
+        # 限流：最多 12 次/秒，免得信号把 UI 线程灌满
+        now = time.monotonic()
+        if now - self._last_emit < 0.08 and done != total:
+            return
+        self._last_emit = now
+        self.progress.emit(done, total)
+
+    def run(self) -> None:
+        try:
+            path = updater.download_asset(
+                self.info, self.target, self.proxies,
+                progress=self._emit_progress, cancel=self._cancel.is_set,
+            )
+        except updater.UpdateError as exc:
+            self.done.emit(False, str(exc), "")
+            return
+        except Exception as exc:  # noqa: BLE001
+            self.done.emit(False, f"更新包下载失败：{exc}", "")
+            return
+        self.done.emit(True, "安装包已下载并通过校验。", str(path))

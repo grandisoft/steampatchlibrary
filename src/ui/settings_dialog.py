@@ -167,6 +167,11 @@ class SettingsDialog(QDialog):
         # 启动时自动补齐配置：与下面的「立即同步配置」是同一套逻辑
         self.chk_auto_sync = QCheckBox("启动时自动从仓库同步缺失的配置", tools_group)
         t_layout.addWidget(self.chk_auto_sync)
+        self.chk_auto_update = QCheckBox("启动时检查新版本（Release 频道）", tools_group)
+        self.chk_auto_update.setToolTip(
+            "发现新版本会弹窗提示，确认后自动下载、校验、替换并重启"
+        )
+        t_layout.addWidget(self.chk_auto_update)
 
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
@@ -177,6 +182,7 @@ class SettingsDialog(QDialog):
             ("open_config", "打开配置目录", "打开 config 文件夹，每个 APPID 一个 JSON 文件", 1, 0),
             ("open_downloads", "打开下载目录", "打开 downloads/<APPID>/，补丁包归档位置", 1, 1),
             ("sync_repo", "立即同步配置", "现在就检查仓库，补下载本地缺失的配置文件", 2, 0),
+            ("check_update", "检查更新", "查询 Release 频道是否有新版本", 2, 1),
             ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 0),
         ]
         self.tool_buttons: dict[str, QPushButton] = {}
@@ -187,7 +193,7 @@ class SettingsDialog(QDialog):
             btn.setCursor(Qt.PointingHandCursor)
             btn.clicked.connect(lambda _=False, k=key: self._run_tool(k))
             self.tool_buttons[key] = btn
-            if key in ("sync_repo", "reload"):
+            if key == "reload":
                 grid.addWidget(btn, row, col, 1, 2)
             else:
                 grid.addWidget(btn, row, col)
@@ -195,7 +201,8 @@ class SettingsDialog(QDialog):
 
         tools_hint = QLabel(
             "同步只补本地没有的配置（来源 GitHub 仓库 wknet1988/SteamPatchLibrary），"
-            "已有文件不会被覆盖；「配置说明」「本地添加」会先关掉设置窗口再打开。",
+            "已有文件不会被覆盖；更新会下载并校验 Release 里的安装包再自动替换重启；"
+            "「配置说明」「本地添加」会先关掉设置窗口再打开。",
             tools_group,
         )
         tools_hint.setObjectName("helpText")
@@ -226,6 +233,7 @@ class SettingsDialog(QDialog):
         self.edit_port.setText(str(s.proxy_port) if s.proxy_port else "")
         self._on_enabled_toggled(s.proxy_enabled)
         self.chk_auto_sync.setChecked(s.auto_sync_configs)
+        self.chk_auto_update.setChecked(s.auto_check_update)
 
     def _on_enabled_toggled(self, checked: bool) -> None:
         self.combo_type.setEnabled(checked)
@@ -277,6 +285,9 @@ class SettingsDialog(QDialog):
             language=self._settings.language,
             # 启动同步开关由本对话框勾选框决定
             auto_sync_configs=self.chk_auto_sync.isChecked(),
+            auto_check_update=self.chk_auto_update.isChecked(),
+            # 「跳过此版本」是用户点过的一次性选择，别因为保存代理设置被清空
+            skipped_version=self._settings.skipped_version,
             proxy_enabled=enabled,
             proxy_type=proxy_type,
             proxy_host=host,

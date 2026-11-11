@@ -1,0 +1,444 @@
+"""版本检查与自我更新。
+
+检查（三源回退，任一可用即可）
+  1. GitHub Releases API：拿到 tag、更新说明、安装包直链、体积与 sha256；
+  2. 仓库里的 version.json（raw.githubusercontent.com）：API 被限流时的兜底；
+  3. 同一份 version.json 走 jsDelivr：国内常能直连。
+
+更新（Windows 单文件 exe）
+  程序自己占着 exe，没法就地覆盖，所以下载到临时目录后交给一个 PowerShell 脚本：
+  等当前进程退出 → 覆盖 exe（带重试，防杀软/索引服务临时占用）→ 启动新版本。
+  脚本用 UTF-8 BOM 写盘，路径含中文也不会乱码。
+
+安全检查
+  - 体积必须与 Release 里声明的一致；
+  - 有 sha256 就校验，不一致直接丢弃；
+  - 落地前确认文件头是 MZ（真的是 PE 可执行文件）。
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Callable
+
+import requests
+
+from . import __version__
+from .repo_sync import OWNER, REPO, REPO_URL, make_session
+
+_API_LATEST = f"https://api.github.com/repos/{OWNER}/{REPO}/releases/latest"
+_RAW_VERSION = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main/version.json"
+_CDN_VERSION = f"https://cdn.jsdelivr.net/gh/{OWNER}/{REPO}@main/version.json"
+
+PAGE_URL = f"{REPO_URL}/releases/latest"
+CHECK_TIMEOUT = (6, 15)
+DOWNLOAD_TIMEOUT = (10, 90)
+CHUNK = 128 * 1024
+
+ProgressFn = Callable[[int, int], None]
+CancelFn = Callable[[], bool]
+LogFn = Callable[[str], None]
+
+
+class UpdateError(Exception):
+    """无法完成更新（下载失败、校验不过、环境不支持等）。"""
+
+
+@dataclass
+class ReleaseInfo:
+    version: str
+    tag: str = ""
+    title: str = ""
+    notes: str = ""
+    published_at: str = ""
+    page_url: str = PAGE_URL
+    asset_name: str = "SteamPatchLibrary.exe"
+    asset_url: str = ""
+    asset_size: int = 0
+    asset_sha256: str = ""
+
+    @property
+    def has_asset(self) -> bool:
+        return bool(self.asset_url)
+
+
+@dataclass
+class CheckResult:
+    ok: bool = False
+    info: ReleaseInfo | None = None
+    source: str = ""
+    message: str = ""
+
+    @property
+    def has_update(self) -> bool:
+        return bool(self.ok and self.info and is_newer(self.info.version))
+
+
+# ------------------------------------------------------------------ 版本比较
+def parse_version(text: str) -> tuple[int, ...]:
+    """'v1.2.0' / '1.2' / '1.2.0-beta' -> (1, 2, 0)；无法解析返回空元组。"""
+    raw = str(text or "").strip().lstrip("vV")
+    if not raw:
+        return ()
+    core = re.split(r"[-+_]", raw, maxsplit=1)[0]
+    parts = re.findall(r"\d+", core)
+    return tuple(int(p) for p in parts[:4]) if parts else ()
+
+
+def is_newer(remote: str, local: str = __version__) -> bool:
+    """远端版本是否比本地新。任一侧解析不出来就当作「不是更新」。"""
+    newer, current = parse_version(remote), parse_version(local)
+    if not newer or not current:
+        return False
+    width = max(len(newer), len(current))
+    newer += (0,) * (width - len(newer))
+    current += (0,) * (width - len(current))
+    return newer > current
+
+
+# ------------------------------------------------------------------ 解析
+def parse_release(payload: dict) -> ReleaseInfo | None:
+    """解析 GitHub Release JSON。优先挑名字像本程序的 .exe 资产。"""
+    if not isinstance(payload, dict):
+        return None
+    tag = str(payload.get("tag_name") or "").strip()
+    version = tag.lstrip("vV") or str(payload.get("name") or "").strip()
+    if not parse_version(version):
+        return None
+
+    best: dict | None = None
+    for asset in payload.get("assets") or []:
+        if not isinstance(asset, dict):
+            continue
+        name = str(asset.get("name") or "")
+        if not name.lower().endswith(".exe"):
+            continue
+        if best is None:
+            best = asset
+            continue
+        # 命中程序名的优先，别把别的工具当成安装包
+        if REPO.lower() in name.lower() and REPO.lower() not in str(best.get("name", "")).lower():
+            best = asset
+    if best is None:
+        return None
+
+    digest = str(best.get("digest") or "")
+    sha256 = digest.split(":", 1)[1] if digest.lower().startswith("sha256:") else ""
+    return ReleaseInfo(
+        version=version,
+        tag=tag,
+        title=str(payload.get("name") or tag),
+        notes=str(payload.get("body") or ""),
+        published_at=str(payload.get("published_at") or ""),
+        page_url=str(payload.get("html_url") or PAGE_URL),
+        asset_name=str(best.get("name") or "SteamPatchLibrary.exe"),
+        asset_url=str(best.get("browser_download_url") or ""),
+        asset_size=int(best.get("size") or 0),
+        asset_sha256=sha256,
+    )
+
+
+def parse_version_file(payload: dict) -> ReleaseInfo | None:
+    """解析仓库根目录的 version.json（API 限流时的兜底来源）。"""
+    if not isinstance(payload, dict):
+        return None
+    version = str(payload.get("version") or "").strip().lstrip("vV")
+    if not parse_version(version):
+        return None
+    return ReleaseInfo(
+        version=version,
+        tag=str(payload.get("tag") or f"v{version}"),
+        title=str(payload.get("title") or f"v{version}"),
+        notes=str(payload.get("notes") or ""),
+        published_at=str(payload.get("date") or ""),
+        page_url=str(payload.get("release") or PAGE_URL),
+        asset_name=str(payload.get("asset_name") or "SteamPatchLibrary.exe"),
+        asset_url=str(payload.get("asset") or ""),
+        asset_size=int(payload.get("size") or 0),
+        asset_sha256=str(payload.get("sha256") or ""),
+    )
+
+
+# ------------------------------------------------------------------ 检查
+def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> CheckResult:
+    """查最新版本：API → 仓库 version.json → jsDelivr，全部失败才算失败。"""
+    say = log or (lambda _m: None)
+    session = make_session(proxies)
+    problems: list[str] = []
+    try:
+        try:
+            resp = session.get(
+                _API_LATEST, timeout=CHECK_TIMEOUT,
+                headers={"Accept": "application/vnd.github+json"},
+            )
+            if resp.status_code == 404:
+                # 仓库还没有任何 Release：不是错误，就是没得更新
+                return CheckResult(ok=True, info=None, source="GitHub API",
+                                   message="仓库尚未发布任何版本。")
+            if resp.status_code in (403, 429):
+                problems.append(f"GitHub API 限流（HTTP {resp.status_code}）")
+            else:
+                resp.raise_for_status()
+                info = parse_release(resp.json())
+                if info is not None:
+                    return CheckResult(ok=True, info=info, source="GitHub API")
+                problems.append("Release 里没有 .exe 安装包")
+        except requests.RequestException as exc:
+            problems.append(f"GitHub API：{type(exc).__name__}")
+        except ValueError:
+            problems.append("GitHub API 返回的不是 JSON")
+
+        for url, label in ((_RAW_VERSION, "version.json"), (_CDN_VERSION, "jsDelivr")):
+            try:
+                resp = session.get(url, timeout=CHECK_TIMEOUT)
+                if resp.status_code != 200:
+                    problems.append(f"{label}：HTTP {resp.status_code}")
+                    continue
+                info = parse_version_file(resp.json())
+                if info is not None:
+                    return CheckResult(ok=True, info=info, source=label)
+                problems.append(f"{label}：内容无效")
+            except (requests.RequestException, ValueError) as exc:
+                problems.append(f"{label}：{type(exc).__name__}")
+    finally:
+        session.close()
+
+    say("[更新] " + "；".join(problems))
+    return CheckResult(ok=False, message="；".join(problems) or "检查更新失败")
+
+
+# ------------------------------------------------------------------ 下载
+def make_update_dir() -> Path:
+    """临时工作目录：安装包 + 替换脚本都放这里，更新完整体删除。"""
+    path = Path(tempfile.gettempdir()) / f"SteamPatchLibrary-update-{int(time.time())}"
+    path.mkdir(parents=True, exist_ok=True)
+    return path
+
+
+def download_asset(
+    info: ReleaseInfo,
+    target: Path,
+    proxies: dict | None = None,
+    progress: ProgressFn | None = None,
+    cancel: CancelFn | None = None,
+) -> Path:
+    """下载安装包到 target，边下边算 sha256，校验通过才落到最终文件名。"""
+    if not info.has_asset:
+        raise UpdateError("该版本没有可下载的安装包")
+    target = Path(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    part = target.with_name(target.name + ".part")
+    digest = hashlib.sha256()
+    got = 0
+    session = make_session(proxies)
+    session.headers.pop("Accept", None)  # 这里要二进制，别带 application/json
+    try:
+        with session.get(info.asset_url, stream=True, timeout=DOWNLOAD_TIMEOUT,
+                         allow_redirects=True) as resp:
+            resp.raise_for_status()
+            total = int(resp.headers.get("Content-Length") or info.asset_size or 0)
+            with open(part, "wb") as fh:
+                for chunk in resp.iter_content(CHUNK):
+                    if cancel and cancel():
+                        raise UpdateError("已取消下载")
+                    if not chunk:
+                        continue
+                    fh.write(chunk)
+                    digest.update(chunk)
+                    got += len(chunk)
+                    if progress:
+                        progress(got, total)
+    except requests.RequestException as exc:
+        part.unlink(missing_ok=True)
+        raise UpdateError(f"下载失败：{type(exc).__name__}: {exc}") from exc
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
+
+    if info.asset_size and got != info.asset_size:
+        part.unlink(missing_ok=True)
+        raise UpdateError(f"安装包体积不符：下载 {got} 字节，应为 {info.asset_size} 字节")
+    if got < 1024 * 1024:
+        part.unlink(missing_ok=True)
+        raise UpdateError("安装包体积异常（可能是错误页面），已丢弃")
+    actual = digest.hexdigest()
+    if info.asset_sha256 and actual.lower() != info.asset_sha256.lower():
+        part.unlink(missing_ok=True)
+        raise UpdateError("安装包校验失败（SHA256 不一致），已丢弃")
+    with open(part, "rb") as fh:
+        if fh.read(2) != b"MZ":
+            part.unlink(missing_ok=True)
+            raise UpdateError("下载到的文件不是 Windows 可执行文件，已丢弃")
+    part.replace(target)
+    return target
+
+
+# ------------------------------------------------------------------ 自我更新
+def is_frozen() -> bool:
+    return bool(getattr(sys, "frozen", False))
+
+
+def current_exe() -> Path | None:
+    if not is_frozen():
+        return None
+    try:
+        return Path(sys.executable).resolve()
+    except OSError:
+        return None
+
+
+def can_self_update() -> tuple[bool, str]:
+    """只有「打包后的单文件 exe」能自我更新；源码运行 / 目录形态只给发布页。"""
+    if not is_frozen():
+        return False, "当前是源码运行，无法自我更新。"
+    exe = current_exe()
+    if exe is None or exe.suffix.lower() != ".exe":
+        return False, "找不到当前运行的程序文件。"
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        try:
+            Path(meipass).resolve().relative_to(exe.parent)
+            return False, "当前是目录形态（--onedir），请到发布页手动替换整个文件夹。"
+        except ValueError:
+            pass  # 单文件：解包目录在 %TEMP%，不在 exe 同级
+    return True, ""
+
+
+def write_marker(root: Path, version: str) -> None:
+    """更新前留个记号，新版启动时打一行日志，让用户知道确实更新成功了。"""
+    path = Path(root) / "cache" / "update_applied.json"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"version": version, "at": time.strftime("%Y-%m-%d %H:%M:%S")},
+                       ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
+
+
+def consume_marker(root: Path) -> dict | None:
+    path = Path(root) / "cache" / "update_applied.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    path.unlink(missing_ok=True)
+    return data if isinstance(data, dict) else {}
+
+
+def build_update_script(target: Path, source: Path, pid: int, workdir: Path) -> str:
+    """生成替换脚本（PowerShell）。路径全部用单引号字面量，避免 $ / 空格被解释。"""
+
+    def lit(p: Path) -> str:
+        return "'" + str(p).replace("'", "''") + "'"
+
+    log = workdir / "update.log"
+    return f"""$ErrorActionPreference = 'SilentlyContinue'
+$waitPid = {pid}
+$target  = {lit(target)}
+$source  = {lit(source)}
+$log     = {lit(log)}
+
+function Write-Log($text) {{
+    "$(Get-Date -Format 'HH:mm:ss') $text" | Out-File -LiteralPath $log -Encoding utf8 -Append
+}}
+
+Write-Log "等待进程 $waitPid 退出"
+$deadline = (Get-Date).AddSeconds(120)
+while ((Get-Date) -lt $deadline) {{
+    if (-not (Get-Process -Id $waitPid -ErrorAction SilentlyContinue)) {{ break }}
+    Start-Sleep -Milliseconds 400
+}}
+Start-Sleep -Milliseconds 600
+
+$ok = $false
+for ($i = 0; $i -lt 80; $i++) {{
+    try {{
+        Copy-Item -LiteralPath $source -Destination $target -Force -ErrorAction Stop
+        $ok = $true
+        break
+    }} catch {{
+        Start-Sleep -Milliseconds 500
+    }}
+}}
+
+$size = 0
+if ($ok) {{ $size = (Get-Item -LiteralPath $target -ErrorAction SilentlyContinue).Length }}
+Write-Log "覆盖结果 ok=$ok size=$size"
+
+if ($ok -and $size -gt 1048576) {{
+    Start-Sleep -Milliseconds 300
+    Start-Process -FilePath $target -WorkingDirectory (Split-Path -LiteralPath $target)
+    Write-Log "已启动新版本"
+}}
+
+Start-Sleep -Milliseconds 900
+Remove-Item -LiteralPath $source -Force
+Remove-Item -LiteralPath $PSCommandPath -Force
+# 失败时留着 $log 方便排查；成功就一并清掉，再试着删掉自己所在的临时目录
+if ($ok) {{ Remove-Item -LiteralPath $log -Force }}
+Remove-Item -LiteralPath (Split-Path -LiteralPath $PSCommandPath) -Force
+"""
+
+
+def launch_update_script(script: Path) -> None:
+    """用隐藏窗口的 PowerShell 跑替换脚本，脚本会等本进程退出后再动手。"""
+    # CREATE_NO_WINDOW 足够挡住控制台窗口；再叠加 DETACHED_PROCESS 两者语义冲突。
+    # 拉起来的是独立进程，父进程退出后它继续把替换跑完。
+    creation = getattr(subprocess, "CREATE_NO_WINDOW", 0) | \
+        getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    subprocess.Popen(
+        ["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass",
+         "-WindowStyle", "Hidden", "-File", str(script)],
+        creationflags=creation,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        close_fds=True,
+        cwd=str(script.parent),
+    )
+
+
+def apply_update(new_exe: Path, root: Path, version: str, exe: Path | None = None) -> Path:
+    """把下载好的 exe 移到临时目录、写好脚本并拉起，返回脚本路径。
+
+    调用方随后应立即退出程序（脚本在等这个进程结束）。
+    """
+    ok, reason = can_self_update()
+    if not ok:
+        raise UpdateError(reason)
+    target = exe or current_exe()
+    if target is None:
+        raise UpdateError("找不到当前运行的程序文件")
+    source = Path(new_exe)
+    if not source.exists():
+        raise UpdateError("安装包不见了，请重新下载")
+    if source.stat().st_size < 1024 * 1024:
+        raise UpdateError("安装包体积异常，请重新下载")
+
+    workdir = source.parent if source.parent.name.startswith("SteamPatchLibrary-update-") \
+        else make_update_dir()
+    if source.parent != workdir:
+        moved = workdir / target.name
+        shutil.move(str(source), str(moved))
+        source = moved
+
+    script = workdir / "apply_update.ps1"
+    script.write_text(build_update_script(target, source, os.getpid(), workdir),
+                      encoding="utf-8-sig")
+    write_marker(root, version)
+    launch_update_script(script)
+    return script

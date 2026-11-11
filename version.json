@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0",
+  "tag": "v1.1.0",
+  "title": "v1.1.0",
+  "date": "2026-11-11",
+  "notes": "## SteamPatchLibrary v1.1.0\n\n### 新增：启动自动检查更新 + 一键自我更新\n- 启动时查询 Release 频道，发现新版本弹窗提示，对话框里能看到本次的更新说明。\n- 确认后自动下载安装包 → 校验体积 / SHA256 / PE 文件头 → 替换当前程序 → 自动重启，全程不用手动找文件。\n- 可以选「跳过此版本」（同一个版本不再弹窗，出更高版本时照常提示）、「稍后提醒」，或「打开发布页」手动下载。\n- 设置 → 工具与目录里新增「启动时检查新版本」开关和「检查更新」按钮。\n- 只对单文件 exe 生效；源码运行与 `--onedir` 形态会提示去发布页手动下载。配置文件、`downloads/`、`backups/` 都不受影响。\n\n### 上个版本已有\n- 启动时自动从本仓库补齐缺失的游戏配置（只补缺，不覆盖你自己改过的文件）。\n- 437 款游戏 / 520 条补丁条目的配置库（汉化 + R18 补全）。\n- 内容模式三档、界面简繁切换、本地添加向导、手动下载源归档安装。\n\n> 本程序不提供任何补丁文件，只按配置下载、解压、备份与安装。",
+  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.0",
+  "asset_name": "SteamPatchLibrary.exe",
+  "asset": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.0/SteamPatchLibrary.exe",
+  "size": 60643480,
+  "sha256": "f62b5863ca13733947abff8daacff0863cd3ef396169a75842d8d1ba1dd486fe"
+}

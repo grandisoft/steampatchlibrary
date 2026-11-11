@@ -10,6 +10,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices, QIcon
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QDialog,
@@ -39,18 +40,21 @@ from ..settings import (
     LANG_HANS, LANG_HANT, MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
     VALID_LANGUAGES, Settings,
 )
-from .. import steam
+from .. import __version__, steam, updater
 from .help_text import CONFIG_HELP
 from .theme import ACCENT, CARD, TEXT_MUTED
 from .about import AboutDialog
 from .add_local_dialog import AddLocalDialog
 from .i18n import install as install_i18n, set_language as set_ui_language
 from .settings_dialog import SettingsDialog
+from .update_dialog import UpdateDialog, UpdateProgressDialog
 from .widgets import (
     ContentModeSwitch, GameItemWidget, HeaderLabel, LangSwitch, PatchCard,
     make_library_refresh_button, make_steam_logo_label,
 )
-from .workers import HeaderLoader, PatchWorker, RepoSyncWorker
+from .workers import (
+    HeaderLoader, PatchWorker, RepoSyncWorker, UpdateCheckWorker, UpdateDownloadWorker,
+)
 
 HEADER_W, HEADER_H = 460, 215
 HEADER_ROW_H = 62            # GameItemWidget 的固定行高，用于估算可视区域
@@ -79,6 +83,9 @@ class SteamPatchWindow(QMainWindow):
         self._worker: PatchWorker | None = None
         self._header_loader: HeaderLoader | None = None
         self._repo_sync: RepoSyncWorker | None = None   # 启动时的配置库同步线程
+        self._update_checker: UpdateCheckWorker | None = None    # 版本检查线程
+        self._update_dl: UpdateDownloadWorker | None = None      # 更新包下载线程
+        self._exiting_for_update = False                         # 为更新而退出，跳过确认框
         self._header_sources: dict[str, str] = {}   # appid -> 实际生效的头图来源级别
         self._header_log_snapshot = ""              # 懒加载每轮空闲都会汇总，去重后再写日志
         self._queue: list[PatchEntry] = []
@@ -110,7 +117,10 @@ class SteamPatchWindow(QMainWindow):
         # 开了自动同步就不再塞示例配置：仓库里有真实配置，示例只会占着 APPID
         self._auto_sync_enabled = _saved.auto_sync_configs
         self.reload_configurations(initial=True, allow_samples=not self._auto_sync_enabled)
+        self._auto_update_enabled = _saved.auto_check_update
+        self._announce_applied_update()
         self._schedule_auto_sync()
+        self._schedule_update_check()
 
     def _migrate_legacy_downloads(self) -> int:
         """把旧版 cache/downloads/<APPID>/<补丁ID>/ 迁移到 downloads/<APPID>/。"""
@@ -500,6 +510,147 @@ class SteamPatchWindow(QMainWindow):
                     "可稍后在设置里点「立即同步配置」重试。"
                 )
                 self.reload_configurations()
+
+    # ------------------------------------------------------------ 版本更新
+    def _announce_applied_update(self) -> None:
+        """自我更新重启后打一行日志，让用户确认确实换到新版本了。"""
+        applied = updater.consume_marker(self.root)
+        if applied:
+            self.log(f"[更新] 已更新到 v{applied.get('version') or '?'}（当前版本 v{__version__}）。")
+
+    def _schedule_update_check(self) -> None:
+        """启动后错开配置同步：先让界面和头图跑起来，再查版本。"""
+        if not self._auto_update_enabled:
+            self.log("[更新] 设置里已关闭「启动时检查更新」，跳过。")
+            return
+        QTimer.singleShot(2600, lambda: self._check_updates(manual=False))
+
+    def _check_updates(self, manual: bool = False) -> None:
+        worker = self._update_checker
+        if worker is not None and worker.isRunning():
+            if manual:
+                self.log("[更新] 正在检查中，请稍候 …")
+            return
+        if worker is not None:
+            worker.deleteLater()
+        new_worker = UpdateCheckWorker(Settings.load(self.root).proxies(), parent=self)
+        new_worker.log.connect(self.log)
+        new_worker.done.connect(
+            lambda ok, info, source, msg: self._on_update_check_done(ok, info, source, msg, manual)
+        )
+        self._update_checker = new_worker
+        if manual:
+            self.log("[更新] 正在检查 Release 频道 …")
+        new_worker.start()
+
+    def _on_update_check_done(self, ok: bool, info, source: str, message: str,
+                              manual: bool) -> None:
+        if not ok:
+            self.log(f"[更新] 检查失败：{message}")
+            if manual:
+                QMessageBox.warning(
+                    self, "检查更新",
+                    f"无法获取版本信息：{message}\n\n"
+                    f"可稍后再试，或直接访问发布页：\n{updater.PAGE_URL}",
+                )
+            return
+        if info is None:
+            self.log("[更新] 仓库还没有发布任何版本。")
+            if manual:
+                QMessageBox.information(self, "检查更新", "仓库还没有发布任何版本。")
+            return
+        self.log(f"[更新] 最新版本 v{info.version}（来源 {source}），当前 v{__version__}。")
+        if not updater.is_newer(info.version):
+            if manual:
+                QMessageBox.information(self, "检查更新", f"已是最新版本 v{__version__}。")
+            return
+        if not manual:
+            skipped = Settings.load(self.root).skipped_version
+            if skipped and skipped == info.version:
+                self.log(f"[更新] v{info.version} 已被跳过，等更高版本再提示。")
+                return
+        self._prompt_update(info)
+
+    def _prompt_update(self, info) -> None:
+        """弹更新提示：立即更新 / 稍后提醒 / 跳过此版本 / 打开发布页。"""
+        dialog = UpdateDialog(info, self)
+        dialog.exec()
+        if dialog.choice == "skip":
+            current = Settings.load(self.root)
+            current.skipped_version = info.version
+            current.save(self.root)
+            self.log(f"[更新] 已跳过 v{info.version}，出现更高版本时再提示。")
+            return
+        if dialog.choice != "update":
+            self.log(f"[更新] 已推迟提示（v{info.version}），下次启动会再检查。")
+            return
+        self._start_update_download(info)
+
+    def _start_update_download(self, info) -> None:
+        ok, reason = updater.can_self_update()
+        if not ok:
+            self.log(f"[更新] {reason}")
+            QMessageBox.information(
+                self, "无法自动更新",
+                f"{reason}\n\n请在发布页手动下载 v{info.version}。",
+            )
+            QDesktopServices.openUrl(QUrl(info.page_url or updater.PAGE_URL))
+            return
+        if self._busy:
+            QMessageBox.information(self, "正在安装补丁", "请等当前补丁任务结束后再更新程序。")
+            return
+        exe = updater.current_exe()
+        workdir = updater.make_update_dir()
+        target = workdir / (exe.name if exe else "SteamPatchLibrary.exe")
+        worker = UpdateDownloadWorker(
+            info, target, proxies=Settings.load(self.root).proxies(), parent=self
+        )
+        progress = UpdateProgressDialog(info, self)
+        worker.progress.connect(progress.set_progress)
+        worker.done.connect(
+            lambda ok_, msg, path: self._on_update_downloaded(ok_, msg, path, info, progress)
+        )
+        progress.btn_cancel.clicked.connect(worker.cancel)
+        self._update_dl = worker
+        self.log(f"[更新] 开始下载 v{info.version} 安装包 …")
+        worker.start()
+        progress.exec()
+
+    def _on_update_downloaded(self, ok: bool, message: str, path: str, info, progress) -> None:
+        progress.accept()
+        if not ok:
+            self.log(f"[更新] {message}")
+            QMessageBox.warning(
+                self, "更新失败",
+                f"{message}\n\n可稍后重试，或到发布页手动下载：\n{info.page_url}",
+            )
+            return
+        self.log(f"[更新] {message}")
+        answer = QMessageBox.question(
+            self, "重启并安装更新",
+            f"v{info.version} 已下载完成并通过校验。\n\n"
+            "程序会立即关闭、替换为当前目录下的新版本，然后自动重新启动。\n"
+            "配置文件与已下载的补丁包不会被改动。\n\n现在就开始吗？",
+            QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes,
+        )
+        if answer != QMessageBox.Yes:
+            self.log("[更新] 已取消安装，下次可在设置里点「检查更新」重来。")
+            return
+        try:
+            updater.apply_update(Path(path), self.root, info.version, exe=updater.current_exe())
+        except updater.UpdateError as exc:
+            self.log(f"[更新] {exc}")
+            QMessageBox.warning(self, "无法自动更新", f"{exc}\n\n可到发布页手动下载。")
+            return
+        self.log("[更新] 正在退出并替换程序，几秒后会自动启动新版本 …")
+        QTimer.singleShot(500, self._quit_for_update)
+
+    def _quit_for_update(self) -> None:
+        self._exiting_for_update = True
+        self.close()
+        app = QApplication.instance()
+        if app is not None:
+            app.quit()
 
     def reload_configurations(self, initial: bool = False, allow_samples: bool = True) -> None:
         if self._busy:
@@ -1271,9 +1422,11 @@ class SteamPatchWindow(QMainWindow):
             "reload": self._refresh_library,
             # 立即同步：后台线程，对话框可以继续开着
             "sync_repo": lambda: self._start_repo_sync(manual=True),
+            "check_update": lambda: self._check_updates(manual=True),
         })
         if dialog.exec() == SettingsDialog.Accepted:
             self._auto_sync_enabled = dialog._settings.auto_sync_configs
+            self._auto_update_enabled = dialog._settings.auto_check_update
             if dialog._settings.is_proxy_configured():
                 self.log(
                     f"已更新代理设置：{dialog._settings.proxy_url()}（下次下载 / 拉取头图时生效）"
@@ -1344,7 +1497,7 @@ class SteamPatchWindow(QMainWindow):
         self.log_view.verticalScrollBar().setValue(self.log_view.verticalScrollBar().maximum())
 
     def closeEvent(self, event) -> None:  # noqa: N802
-        if self._busy:
+        if self._busy and not self._exiting_for_update:
             answer = QMessageBox.question(
                 self, "任务进行中", "还有补丁任务正在执行，确定要退出吗？",
                 QMessageBox.Yes | QMessageBox.No, QMessageBox.No,
@@ -1361,4 +1514,8 @@ class SteamPatchWindow(QMainWindow):
         if self._repo_sync and self._repo_sync.isRunning():
             self._repo_sync.cancel()
             self._repo_sync.wait(4000)
+        if self._update_checker and self._update_checker.isRunning():
+            self._update_checker.wait(3000)
+        if self._update_dl and self._update_dl.isRunning():
+            self._update_dl.wait(3000)
         event.accept()

@@ -57,6 +57,7 @@ def main() -> int:
     _boot.language = "zh-Hans"
     # 冒烟全程不联网：关掉启动时的配置库同步（联网逻辑由下方 repo_sync 单元断言覆盖）
     _boot.auto_sync_configs = False
+    _boot.auto_check_update = False
     _boot.save(ROOT)
 
     with mock.patch.object(mw_module, "HeaderLoader", LocalOnlyHeaderLoader):
@@ -80,6 +81,8 @@ def main() -> int:
         assert button.isVisible(), "安装按钮不可见"
     assert window._auto_sync_enabled is False, "关闭自动同步后窗口仍按开启处理"
     assert "[配置同步]" in window.log_view.toPlainText(), "关闭自动同步时应写一行日志说明"
+    assert window._auto_update_enabled is False, "关闭自动检查更新后窗口仍按开启处理"
+    assert "[更新] 设置里已关闭" in window.log_view.toPlainText(), "关闭检查更新时应写一行日志"
     print("Steam:", window.steam_info.message)
     print("配置目录文件:", [p.name for p in (ROOT / "config").glob("*.json")])
     print("日志:")
@@ -125,12 +128,16 @@ def main() -> int:
     tool_texts = [b.text() for b in settings_dlg.tool_buttons.values()]
     print("设置里的工具:", tool_texts)
     assert set(settings_dlg.tool_buttons) == {
-        "help", "add_local", "open_config", "open_downloads", "sync_repo", "reload"
+        "help", "add_local", "open_config", "open_downloads", "sync_repo",
+        "check_update", "reload"
     }, f"设置工具入口缺失：{sorted(settings_dlg.tool_buttons)}"
     assert not any(t in top_texts for t in tool_texts), "工具按钮不应再出现在顶栏"
     assert hasattr(settings_dlg, "chk_auto_sync"), "设置里缺少「启动时自动同步」勾选框"
     assert settings_dlg.chk_auto_sync.isChecked() is False, "冒烟关闭自动同步后勾选框应未选中"
     assert settings_dlg.chk_auto_sync.height() > 12, "勾选框被压缩（对话框高度不足）"
+    assert hasattr(settings_dlg, "chk_auto_update"), "设置里缺少「启动时检查更新」勾选框"
+    assert settings_dlg.chk_auto_update.isChecked() is False, "冒烟关掉自动检查后勾选框应未选中"
+    assert settings_dlg.chk_auto_update.height() > 12, "更新勾选框被压缩（对话框高度不足）"
     settings_dlg_tools = set(settings_dlg.tool_buttons)
     settings_dlg.deleteLater()
 
@@ -201,6 +208,130 @@ def main() -> int:
     assert started, "手动同步未创建后台线程"
     assert "已从仓库补充 2 份配置" in window.log_view.toPlainText(), "同步结果未写入日志"
     print("配置库同步：手动入口接线与日志验证通过")
+
+    # ---- 版本更新：版本比较 / Release 解析 / 弹窗决策 / 非打包环境拒绝自我更新（全程离线）----
+    from src import updater  # noqa: E402
+
+    assert updater.parse_version("v1.2.0") == (1, 2, 0)
+    assert updater.parse_version("1.2") == (1, 2)
+    assert updater.parse_version("1.2.0-beta.3") == (1, 2, 0)
+    assert updater.parse_version("") == ()
+    assert updater.is_newer("1.1.0", "1.0.0")
+    assert updater.is_newer("1.0.1", "1.0")
+    assert updater.is_newer("1.10.0", "1.9.9")
+    assert not updater.is_newer("1.0.0", "1.0.0")
+    assert not updater.is_newer("1.0", "1.0.0")
+    assert not updater.is_newer("garbage", "1.0.0"), "无法解析的版本不应被当成新版本"
+
+    release_payload = {
+        "tag_name": "v9.9.9", "name": "v9.9.9", "body": "测试更新说明",
+        "html_url": "https://example.com/releases/tag/v9.9.9",
+        "published_at": "2026-11-11T00:00:00Z",
+        "assets": [
+            {"name": "说明.txt", "size": 10},
+            {"name": "SteamPatchLibrary.exe", "size": 12345678, "id": 7,
+             "browser_download_url": "https://example.com/a.exe",
+             "digest": "sha256:deadbeef"},
+        ],
+    }
+    new_info = updater.parse_release(release_payload)
+    assert new_info and new_info.version == "9.9.9", new_info
+    assert new_info.asset_sha256 == "deadbeef" and new_info.has_asset
+    assert updater.parse_release({"tag_name": "v1.0.1", "assets": []}) is None, \
+        "没有 exe 资产的版本应被跳过"
+    from_file = updater.parse_version_file(
+        {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1, "sha256": "x"}
+    )
+    assert from_file and from_file.version == "9.9.9" and from_file.asset_url
+    assert updater.parse_version_file({"version": "不是版本号"}) is None
+
+    self_ok, self_reason = updater.can_self_update()
+    assert self_ok is False and self_reason, "源码运行时不应允许自我更新"
+
+    # 弹窗决策：稍后 / 跳过 / 立即更新 三条岔路
+    class FakeUpdateDialog:
+        next_choice = "later"
+
+        def __init__(self, info, parent=None):
+            self.info = info
+            self.choice = FakeUpdateDialog.next_choice
+
+        def exec(self) -> int:
+            return 0
+
+    FakeUpdateDialog.next_choice = "later"
+    with mock.patch.object(mw_module, "UpdateDialog", FakeUpdateDialog):
+        window._prompt_update(new_info)
+    assert "已推迟提示" in window.log_view.toPlainText(), "选「稍后」应只记一行日志"
+
+    FakeUpdateDialog.next_choice = "skip"
+    with mock.patch.object(mw_module, "UpdateDialog", FakeUpdateDialog):
+        window._prompt_update(new_info)
+    assert Settings.load(window.root).skipped_version == "9.9.9", "「跳过此版本」未写入设置"
+    assert "已跳过 v9.9.9" in window.log_view.toPlainText()
+
+    FakeUpdateDialog.next_choice = "update"
+    with mock.patch.object(mw_module, "UpdateDialog", FakeUpdateDialog):
+        with mock.patch.object(window, "_start_update_download") as start_dl:
+            window._prompt_update(new_info)
+            assert start_dl.call_count == 1, "确认更新后应进入下载流程"
+
+    # 非打包环境：拒绝自动更新，给出原因并打开浏览器
+    with mock.patch.object(mw_module, "QMessageBox") as box:
+        with mock.patch.object(mw_module, "QDesktopServices") as services:
+            window._start_update_download(new_info)
+    assert box.information.called, "源码运行时应弹窗说明无法自动更新"
+    assert services.openUrl.called, "应打开 Release 页面兜底"
+    assert "无法自我更新" in window.log_view.toPlainText()
+
+    # 启动检查：假 worker 返回新版本 → 触发提示；被跳过则不提示；同版本走「已是最新」
+    check_kicks: list = []
+    pending_info: list = [new_info]
+
+    class FakeCheckWorker(QObject):
+        log = Signal(str)
+        done = Signal(bool, object, str, str)
+
+        def __init__(self, proxies=None, parent=None):
+            super().__init__(parent)
+            check_kicks.append(self)
+
+        def isRunning(self) -> bool:
+            return False
+
+        def start(self) -> None:
+            self.done.emit(True, pending_info[0], "测试", "")
+
+    prompted: list = []
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == [], "设置里跳过的版本不应再弹窗"
+    assert "已被跳过" in window.log_view.toPlainText(), "跳过逻辑未记日志"
+
+    saved_settings.skipped_version = ""
+    saved_settings.save(window.root)
+    prompted.clear()
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == ["9.9.9"], f"发现新版本未提示：{prompted}"
+    assert check_kicks, "检查更新未创建后台线程"
+
+    pending_info[0] = updater.parse_release({**release_payload, "tag_name": "v0.0.1"})
+    prompted.clear()
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == [], "旧版本号不应触发提示"
+    print("版本更新：解析 / 比较 / 弹窗决策 / 非打包环境降级 验证通过")
+
     print("补丁包归档目录:", window.downloads_root, "存在:", window.downloads_root.exists())
     assert window.downloads_root.exists(), "downloads/<APPID>/ 未创建"
     assert not (ROOT / "cache" / "downloads").exists(), "旧版 cache/downloads 未迁移"

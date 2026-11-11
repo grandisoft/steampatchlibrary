@@ -12,6 +12,8 @@
    不启用则沿用系统网络设置。配置库同步也走同一套代理设置。
 3. 配置库同步：启动时是否从 GitHub 仓库补齐本地缺失的 config/<APPID>.json
    （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
+4. 版本更新：启动时是否检查 Release 频道是否有新版本（auto_check_update，默认开启）；
+   skipped_version 记录用户点过「跳过此版本」的版本号，同一个版本不再弹窗，直到出新的。
 
 代理类型：
 - http   ：HTTP 代理  http://host:port
@@ -53,6 +55,9 @@ class Settings:
     language: str = DEFAULT_LANGUAGE
     # 启动时自动从 GitHub 仓库补齐本地缺失的配置（只补缺，不覆盖已有文件）
     auto_sync_configs: bool = True
+    # 启动时检查 Release 频道新版本；skipped_version 是用户明确跳过的版本
+    auto_check_update: bool = True
+    skipped_version: str = ""
     proxy_enabled: bool = False
     proxy_type: str = "http"
     proxy_host: str = ""
@@ -128,6 +133,8 @@ class Settings:
             r18_mode=bool(data.get("r18_mode", False)),
             language=raw_lang,
             auto_sync_configs=bool(data.get("auto_sync_configs", True)),
+            auto_check_update=bool(data.get("auto_check_update", True)),
+            skipped_version=str(data.get("skipped_version", "")).strip(),
             proxy_enabled=bool(data.get("proxy_enabled", False)),
             proxy_type=raw_type if raw_type in VALID_PROXY_TYPES else "http",
             proxy_host=str(data.get("proxy_host", "")).strip(),
