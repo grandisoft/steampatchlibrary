@@ -136,6 +136,16 @@ sign.py         打包后代码签名（可选）
 
 ## SteamOS / Linux 版
 
+SteamOS 版目前由 CI 在真正的 Linux 上构建（PyInstaller 不支持交叉编译）：
+
+- **AppImage**：`SteamPatchLibrary-SteamOS-x86_64.AppImage`（约 78 MB）——
+  单文件，`chmod +x` 后双击即可，**不需要装 libfuse2**（打包时用的静态 runtime），
+  也不需要 Python / PySide6。用户数据放在 `~/.local/share/SteamPatchLibrary/`。
+- **目录版**：`SteamPatchLibrary_SteamOS_x86_64.tar.gz`，解压后跑 `./install-desktop.sh`。
+
+产物在 Actions 的 **Build SteamOS** workflow → Artifacts 下载；打 `v*` tag 时会自动挂到 Release。
+想自己编译：`bash steamos/install_appimage.sh`（Linux / Deck 桌面模式，一条命令出 AppImage 并装好启动器）。
+
 Windows 版保持原样，SteamOS 版是**另外一份构建**：主要业务代码仍共用 `src/`，
 `steamos/ui/deck_window.py` 继续继承共享主窗口（结构不动），差异只在：
 
