@@ -4,7 +4,7 @@
 
 一个 Windows 桌面工具：按 **APPID** 读取独立配置目录里的补丁地址，自动下载、解压、备份并安装到 Steam 游戏目录。界面仿 Steam 客户端深色风格，左侧游戏列表、右侧头图与安装区。
 
-![界面预览](assets/preview_all_modes.png)
+![界面预览（一般向模式）](assets/preview_general.png)
 
 ## 功能
 
