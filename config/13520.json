@@ -1,0 +1,24 @@
+{
+  "appid": "13520",
+  "name": "Far Cry（孤岛惊魂1）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054386-1-1《FarCry孤岛惊魂1汉化（全字幕汉化版）》。\n下载：百度网盘 https://pan.baidu.com/s/1ODFLx_pDR4GZk5llj-bxfw?pwd=5ph9（提取码 5ph9）。\n覆盖安装；佣兵对话字幕可在游戏根目录 SystemCfgOverride.Cfg 最后一行 cn_sub_conv 设 0/1 开关。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054386",
+      "name": "全字幕简体中文汉化补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054386-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "全字幕简体中文汉化补丁。覆盖安装；佣兵对话字幕可在游戏根目录 SystemCfgOverride.Cfg 最后一行 cn_sub_conv 设 0/1 开关。从帖子内下载补丁包后点「选择文件并安装」，程序会解压覆盖到游戏目录（安装前自动备份，支持一键回滚）。",
+      "archiveFormat": "auto",
+      "verified": false,
+      "enabled": true,
+      "stripRoot": true,
+      "backup": true
+    }
+  ]
+}

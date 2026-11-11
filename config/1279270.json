@@ -1,0 +1,26 @@
+{
+  "appid": "1279270",
+  "name": "七女战争：女英雄们的堕落",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 17 页）。\n英文名：7 Girls War。\nSteam 商店名：7 Girls War。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e4%b8%83%e5%a5%b3%e6%88%98%e4%ba%89%ef%bc%9a%e5%a5%b3%e8%8b%b1%e9%9b%84%e4%bb%ac%e7%9a%84%e5%a0%95%e8%90%bd-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/7%20Girls%20War/7%20Girls%20War%20CN%20Patch%20v1.01.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/7%20Girls%20War/7%20Girls%20War%20CN%20Patch%20v1.01.exe",
+        "https://drive.google.com/file/d/1t9MO05bHQdE6ydz7jPS6Qx6Nsqs8STkV/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "7 Girls War 的简体中文无码补丁 v1.01。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

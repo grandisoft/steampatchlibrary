@@ -1,0 +1,27 @@
+{
+  "appid": "1724320",
+  "name": "诺艾尔会努力的！",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 15 页）。\n英文名：Noelle Does Her Best。\nSteam 商店名：Noelle Does Her Best!。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e8%af%ba%e8%89%be%e5%b0%94%e4%bc%9a%e5%8a%aa%e5%8a%9b%e7%9a%84%ef%bc%81-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.02",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Noelle%20Does%20Her%20Best/Noelle%20Does%20Her%20Best%20CN%20Patch%20v1.02%20with%20Cosplay.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Noelle%20Does%20Her%20Best/Noelle%20Does%20Her%20Best%20CN%20Patch%20v1.02%20with%20Cosplay.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Noelle%20Does%20Her%20Best/Noelle%20Does%20Her%20Best%20CN%20Patch%20v1.02%20with%20Cosplay.exe",
+        "https://drive.google.com/file/d/1jYAz7Uy6brk_7H8afJCileDj9ssEcSBa/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.02",
+      "description": "Noelle Does Her Best 的简体中文无码补丁 v1.02。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "appid": "3884860",
+  "name": "The Wolf Among Us Remastered（与狼同行 重制版）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054272-1-1《与狼同行重制版 The Wolf Among Us Remastered 汉化》。\n下载：百度网盘 https://pan.baidu.com/s/13vqX9KXieOeFextVfCM6xw?pwd=dhcd （提取码 dhcd）；夸克网盘 https://pan.quark.cn/s/dfb03fe9fb47 ；文件名「The Wolf Among Us Remastered 汉化补丁安装包(修复寓言之书，语句优化).exe」。\n更新记录：2026.11.2 术语统一与用词准确性；2026.11.3 术语优化、字体美化；2026.11.7 修复寓言之书不显示。\n这是独立的单文件安装器：请只下载这个 exe，点「选择文件并安装」选中它，程序归档到 downloads/3884860/ 后弹窗询问，确认后启动安装向导，请在向导里把目标目录选成游戏根目录。安装器写入的文件不受本程序备份 / 回滚接管，还原请用安装器自带功能或 Steam「验证游戏文件完整性」。第三方玩家非官方汉化，无认证徽标。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载安装器 exe 后点「选择文件并安装」选中它；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054272",
+      "name": "简体中文汉化补丁安装包（修复寓言之书，语句优化）",
+      "category": "language",
+      "type": "installer",
+      "url": "https://keylol.com/t1054272-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《The Wolf Among Us Remastered》简体中文汉化安装器 exe（百度网盘提取码 dhcd / 夸克网盘），2026.11.7 版修复了寓言之书不显示的问题，并做过术语统一与字体美化。无公开直链：从帖子内下载安装器 exe 后点「选择文件并安装」选中它，程序把 exe 归档到 downloads/3884860/ 后弹窗询问，确认后启动安装向导，请在向导里把目标目录选成游戏根目录。程序不会代替你点击向导，也不备份 / 回滚安装器写入的文件；还原请用安装器自带功能或 Steam「验证游戏文件完整性」。只选 exe 安装包，不要选分卷包或其它资源文件。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

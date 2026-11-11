@@ -1,0 +1,26 @@
+{
+  "appid": "680320",
+  "name": "The Heiress",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/680320/header.jpg",
+  "installDir": "",
+  "r18": true,
+  "notes": "ONEONE1 的 RPG（没落千金 / 女继承人），Steam 版带圣光与和谐；官方曾以 DLsite 免费 R-18 DLC（RJ205644）形式为 Steam 版追加成人内容，社区也有体积更小的去圣光补丁。\n本配置收录 Internet Archive 上的去码 / 反和谐补丁：https://archive.org/details/the-heiress-uncensored-patch。\n安装方式：解压后把包内文件（常见为 Game.rgss3a，或官方 DLC 的「The Heiress X-rated DATA」文件夹内容）覆盖到 Steam 游戏安装目录。官方 DLC 曾提示「一旦应用无法恢复」，因此本补丁务必保留自动备份，必要时用卡片上的「回滚」还原。\n程序会自动读取该 Archive.org 条目的文件清单并挑选补丁包直链下载；若自动选中的不是你要的文件，可在页面 DOWNLOAD OPTIONS → SHOW ALL 里查看真实文件名，把本补丁的 url 改成 https://archive.org/download/the-heiress-uncensored-patch/<文件名> 即可。也可点「复制链接并打开下载页」手动下载后放到 downloads/680320/ 再安装。\n注意：不同版本的补丁体积差异很大（约 1.2 MB 的去圣光小补丁到约 1.7 GB 的官方 R18 数据包），请在下载前看一眼实际文件大小。",
+  "patches": [
+    {
+      "id": "the-heiress-uncensored",
+      "name": "R18 去圣光 / 反和谐补丁",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://archive.org/details/the-heiress-uncensored-patch",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "为 Steam 版《The Heiress》恢复成人内容的补丁，解压后覆盖 Game.rgss3a 等文件到游戏目录；务必保留备份以便回滚。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": true
+    }
+  ]
+}

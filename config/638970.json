@@ -1,0 +1,26 @@
+{
+  "appid": "638970",
+  "name": "人中之龙0 誓约的场所（如龙0 / Yakuza 0）",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/638970/header.jpg",
+  "installDir": "",
+  "notes": "百度网盘下载：https://pan.baidu.com/s/1Q-fg2QHFQ95PU5TqVRdH3A?pwd=t4w8 （提取码 t4w8 已带在链接里）。只需下载 3DM 汉化安装器 exe 这一个文件，不需要下载 media 纯覆盖版或分卷包。游民星空 v3.0 页面（1087323.shtml）与 Steam 创意工坊指南 id=2701898785 仅作汉化说明参考，都不是下载源，其 FTP / 旧网盘 / 城通 / Google Drive / MEGA 入口一律不用。\nSteam APPID 638970（Yakuza 0），官方语言只有英 / 日、不支持简体中文，本补丁是第三方简繁汉化（游戏内 Ctrl+Alt+F2 切换），游戏已停售但已购用户仍可游玩。\n点「复制链接并打开下载页」复制完整链接并拉起百度网盘客户端；只下载 3DM 安装器 exe 后点「选择文件并安装」选中它，程序归档到 downloads/638970/，弹窗询问后再启动安装向导，请在向导里把目标目录选成游戏根目录。安装器写入的文件不受本程序备份 / 回滚接管，还原请用 3DM 安装器自带功能或 Steam「验证游戏文件完整性」。第三方非官方补丁，不显示认证徽标。",
+  "patches": [
+    {
+      "id": "yakuza0-3dm-chs-installer",
+      "name": "3DM 简繁中文汉化补丁（安装器版）",
+      "category": "language",
+      "type": "installer",
+      "url": "https://pan.baidu.com/s/1Q-fg2QHFQ95PU5TqVRdH3A?pwd=t4w8",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《如龙0》3DM 汉化组简繁中文补丁（安装器 exe，百度网盘分享，提取码 t4w8）。基于英文正式版制作，文本取自主机版官方中文，支持正版与升级档，游戏内 Ctrl+Alt+F2 切换简繁，字体在 \\media\\3dmgame\\3dm.ttf 可替换；汉化前请先把 Steam 游戏语言设为英文。只需下载 3DM 安装器 exe（如 3DMGAME-Yakuza0.CHS.Patch.*-3DM.exe，以网盘实际文件名为准）这一个文件，不要下载 media 纯覆盖版 / 分卷包。无公开直链：在百度网盘取得 exe 后点「选择文件并安装」选中它；程序把 exe 归档到 downloads/638970/ 后弹窗询问，确认后启动安装向导，请在向导里把目标目录选成游戏根目录。程序不会代替你点击向导，也不会备份 / 回滚安装器写入的文件，还原请用安装器自带功能或 Steam「验证游戏文件完整性」。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

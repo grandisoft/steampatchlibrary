@@ -1,0 +1,26 @@
+{
+  "appid": "251150",
+  "name": "空之轨迹FC（Trails in the Sky FC）",
+  "installDir": "",
+  "notes": "空之轨迹FC Steam 版简体中文汉化 + 日文战斗语音 / 剧情语音整合补丁（作者 Ouroboros + ZhenjianYang，整合于 trails-game.com 空之轨迹补丁大全集）。\n来源文章：https://trails-game.com/resource/patches/patch-sora/\n百度网盘（请优先使用）：https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74  提取码：oz74\nOneDrive 备用（可能更新不及时）：https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE\n在网盘文件夹内进入「【最新】空零碧之轨迹PC版游戏或补丁安装+整合EVO全剧情语音测试」→「FC蒸汽版补丁——日文战斗语音、汉化及剧情语音整合 By Ouroboros+ZhenjianYang」子文件夹，含「FC-Steam正版补丁」（语音文件+可切换进化版BGM）与「FC-Steam正版补丁2」（汉化+语音补丁+语音脚本）。\n下载后点「选择文件并安装」，程序会解压覆盖到游戏目录（安装前自动备份，支持回滚）；完成后还需进入游戏目录运行「安装配置文件和继承存档.exe」完成最终安装。详细步骤以文章为准。",
+  "patches": [
+    {
+      "id": "sora-fc-chs-voice",
+      "name": "空之轨迹FC Steam 汉化+语音整合补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20230409",
+      "description": "空之轨迹FC 北美 Steam 正版用简体中文汉化 + 日文战斗语音 / 剧情语音整合补丁（含可切换进化版BGM）。百度网盘分发，无直链，需手动下载后「选择文件并安装」。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "解压覆盖到游戏目录后，进入游戏目录运行「安装配置文件和继承存档.exe」完成最终安装（安装后弹出的配置界面可直接关闭）。进入游戏后请在 Option 里将战斗语音改为日语。",
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

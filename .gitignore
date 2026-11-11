@@ -14,9 +14,9 @@ backups/
 downloads/
 config/headers/
 
-# 用户配置：只保留模板，真实补丁地址不入库
-config/*.json
-!config/_template.json
+# 用户配置：config/*.json 是补丁库数据，随仓库一起维护；
+# 只排除本机头图缓存与本地私有设置
+config/headers/
 
 # 本地设置与签名证书（私钥绝不入库）
 settings.json

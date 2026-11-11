@@ -1,0 +1,62 @@
+{
+  "appid": "991270",
+  "name": "闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）",
+  "installDir": "",
+  "notes": "闪之轨迹III（The Legend of Heroes: Trails of Cold Steel III）Steam 英文版简体/繁体中文汉化补丁，来自 trails-game.com「闪之轨迹I/II/III/IV/创之轨迹 – 汉化补丁」合集页。\n来源文章：https://trails-game.com/resource/patches/patch-sen/（发布 2020-08-22，最后更新 2026-05-28，原作者 科洛蒂娅公主）。\n\n【适用版本】\n此补丁只适用于NISA/XSeed公司发行的英文版, 云豹公司发行的繁体中文版游戏请前往《闪之轨迹I/II/III/IV繁转简补丁》页面。\n具体为 Xseed 发行的闪I/II、NISA 发行的闪III/IV 与创之轨迹（Steam 英文版，商店支持语言仅英/日/法）。闪I–IV 官方中文版已发售，Steam 搜索「闪之轨迹」或 Clouded Leopard 即可，建议优先购买中文版。\n\n【资源地址】\n百度网盘：https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74　提取码：oz74\nOneDrive 备用（可能更新不及时）：https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE\n网盘内本作目录：闪之轨迹3蒸汽版（或Steam版）\nSteam 安装目录（页面示例）：Steam\\steamapps\\common\\The Legend of Heroes Trails of Cold Steel III\n\n【安装方式】\n补丁以网盘文件夹分发，没有单文件直链，程序无法自动下载。点卡片上的「复制链接并打开网盘」，在网盘里进入上面的本作目录，按简体/繁体与电脑配置需求下载对应的 STEP 压缩包；然后按 STEP 编号顺序，依次点各卡片的「选择文件并安装」选中刚下载的压缩包，程序会解压覆盖到游戏目录（安装前自动备份，支持回滚）。\nSTEP 顺序不能颠倒，每个包都要解压到游戏根目录并覆盖；标为「可选」的包按页面条件跳过即可。\n游戏更新后：在 Steam 里右键游戏 → 属性 → 本地文件 → 验证游戏文件完整性还原原版，等补丁适配后重新按顺序打一遍（STEP-1 未变化时通常从 STEP-2 开始重打）。\n\n【运行设置】\n页面标注为「汉化体验版」。运行游戏前请确保 Steam 客户端处于打开状态；配置工具里文本语言请选日语 / Japanese（本补丁基于日文版汉化，选其他语言无法用中文字库运行）。游戏每次更新后需重新按顺序安装 STEP-2 与 STEP-3。\n\n【已知问题】\n1. 游戏无法启动：请确认正版、版本正确（闪I/II 为 Xseed，闪III/IV 为 NISA，云豹版无法使用），并安装完整的最新版游戏与运行库；可运行设置工具尝试降低分辨率启动。\n2. 翻译仍有不少待修正的文字表达问题，反馈邮箱见来源页面。\n3. 无法启动时请确认正版与版本正确（闪III 需 NISA 版），并安装完整的最新版游戏与运行库；可运行设置工具尝试降低分辨率。\n\n本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本。",
+  "patches": [
+    {
+      "id": "sen3-step1",
+      "name": "STEP-1 中文视频补丁（繁体）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260528",
+      "description": "来源 https://trails-game.com/resource/patches/patch-sen/ 的网盘目录「闪之轨迹3蒸汽版（或Steam版）」。先在 Steam 把游戏更新到最新版（页面 STEP-0 要求，无补丁文件；否则 DLC 可能无效）。再下载【STEP-1-繁体】闪之轨迹3蒸汽PC版中文视频测试补丁，复制到游戏目录解压覆盖。 网盘分发、无直链：请先「复制链接并打开网盘」在网盘客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "完成后继续安装 STEP-2（文本汉化补丁体验版）；以后每次游戏更新后都要重打 STEP-2 与 STEP-3。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "sen3-step2",
+      "name": "STEP-2 文本汉化补丁（体验版）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260528",
+      "description": "来源 https://trails-game.com/resource/patches/patch-sen/ 的网盘目录「闪之轨迹3蒸汽版（或Steam版）」。下载【STEP-2】闪之轨迹3蒸汽PC版文本汉化补丁体验版并覆盖。两个版本：基于繁体原版文本及字库修正（几乎不修正、可能有小瑕疵）；基于简体的修正文本+技能译名优化+仿 PS4 繁转简高清字库（简体玩家推荐）。 网盘分发、无直链：请先「复制链接并打开网盘」在网盘客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "完成后继续安装 STEP-3（图片汉化补丁体验版）。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "sen3-step3",
+      "name": "STEP-3 图片汉化补丁（体验版）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260528",
+      "description": "来源 https://trails-game.com/resource/patches/patch-sen/ 的网盘目录「闪之轨迹3蒸汽版（或Steam版）」。下载【STEP-3】闪之轨迹3蒸汽PC版图片汉化补丁体验版并覆盖。图片分 PS4 原版繁中版与简体化重 P 版；简体化进度较慢，混搭包里除基本界面和卡牌教程外多数仍是繁体原版，帮助手册图片也尚未按 PC 版格式重做。 网盘分发、无直链：请先「复制链接并打开网盘」在网盘客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "全部 STEP 装完后请注意运行设置：\n页面标注为「汉化体验版」。运行游戏前请确保 Steam 客户端处于打开状态；配置工具里文本语言请选日语 / Japanese（本补丁基于日文版汉化，选其他语言无法用中文字库运行）。游戏每次更新后需重新按顺序安装 STEP-2 与 STEP-3。",
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "appid": "1668540",
+  "name": "创之轨迹（The Legend of Heroes: Trails into Reverie）",
+  "installDir": "",
+  "notes": "创之轨迹（The Legend of Heroes: Trails into Reverie）Steam 英文版简体/繁体中文汉化补丁，来自 trails-game.com「闪之轨迹I/II/III/IV/创之轨迹 – 汉化补丁」合集页。\n来源文章：https://trails-game.com/resource/patches/patch-sen/（发布 2020-08-22，最后更新 2026-05-28，原作者 科洛蒂娅公主）。\n\n【适用版本】\n此补丁只适用于NISA/XSeed公司发行的英文版, 云豹公司发行的繁体中文版游戏请前往《闪之轨迹I/II/III/IV繁转简补丁》页面。\n具体为 Xseed 发行的闪I/II、NISA 发行的闪III/IV 与创之轨迹（Steam 英文版，商店支持语言仅英/日/法）。闪I–IV 官方中文版已发售，Steam 搜索「闪之轨迹」或 Clouded Leopard 即可，建议优先购买中文版。\n\n【资源地址】\n百度网盘：https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74　提取码：oz74\nOneDrive：本补丁仅提供百度网盘下载，暂无 OneDrive 版本。\n网盘内本作目录：创之轨迹北美版蒸汽补丁（内测）\n\n【安装方式】\n补丁以网盘文件夹分发，没有单文件直链，程序无法自动下载。点卡片上的「复制链接并打开网盘」，在网盘里进入上面的本作目录，按简体/繁体与电脑配置需求下载对应的 STEP 压缩包；然后按 STEP 编号顺序，依次点各卡片的「选择文件并安装」选中刚下载的压缩包，程序会解压覆盖到游戏目录（安装前自动备份，支持回滚）。\nSTEP 顺序不能颠倒，每个包都要解压到游戏根目录并覆盖；标为「可选」的包按页面条件跳过即可。\n游戏更新后：在 Steam 里右键游戏 → 属性 → 本地文件 → 验证游戏文件完整性还原原版，等补丁适配后重新按顺序打一遍（STEP-1 未变化时通常从 STEP-2 开始重打）。\n\n【运行设置】\n本补丁只支持 NISA 版 Steam 创之轨迹，请勿打在云豹版本上。继承前作存档请放在 %UserProfile%\\Saved Games\\FALCOM 下，开局可继承 NISA 零/碧/闪3/闪4 存档饰品与闪4 通关奖励。\n\n【本作注意事项】\n· 页面明确说明：本补丁仅提供百度网盘下载，暂无 OneDrive 版本。\n\n【已知问题】\n1. 游戏无法启动：请确认正版、版本正确（闪I/II 为 Xseed，闪III/IV 为 NISA，云豹版无法使用），并安装完整的最新版游戏与运行库；可运行设置工具尝试降低分辨率启动。\n2. 翻译仍有不少待修正的文字表达问题，反馈邮箱见来源页面。\n\n本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本。",
+  "patches": [
+    {
+      "id": "reverie-step0",
+      "name": "STEP-0 升级补丁（可选：版本不确定时先装）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260528",
+      "description": "来源 https://trails-game.com/resource/patches/patch-sen/ 的网盘目录「创之轨迹北美版蒸汽补丁（内测）」。不清楚手里的游戏是否最新版本时，先安装 STEP-0 升级补丁再装 STEP-1；Steam 正版 NISA 创之轨迹只要装 STEP-1 即可变中文版。 网盘分发、无直链：请先「复制链接并打开网盘」在网盘客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "完成后继续安装 STEP-1 汉化补丁。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "reverie-step1",
+      "name": "STEP-1 汉化补丁（NISA 正版装这一个即可）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260528",
+      "description": "来源 https://trails-game.com/resource/patches/patch-sen/ 的网盘目录「创之轨迹北美版蒸汽补丁（内测）」。下载【STEP-1】创之轨迹北美版蒸汽补丁（内测）里的汉化整合包，复制到游戏目录解压到当前位置并覆盖。页面 2022-08-13 起把汉化补丁与 MOD 整合成完整傻瓜包。 网盘分发、无直链：请先「复制链接并打开网盘」在网盘客户端下载对应压缩包，再点本卡片的「选择文件并安装」选中它。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "全部 STEP 装完后请注意运行设置：\n本补丁只支持 NISA 版 Steam 创之轨迹，请勿打在云豹版本上。继承前作存档请放在 %UserProfile%\\Saved Games\\FALCOM 下，开局可继承 NISA 零/碧/闪3/闪4 存档饰品与闪4 通关奖励。",
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

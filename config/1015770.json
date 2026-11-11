@@ -1,0 +1,26 @@
+{
+  "appid": "1015770",
+  "name": "深红之狱的女剑士蒂娜",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 22 页）。\n英文名：Tina Swordswoman of the Scarlet Prison。\nSteam 商店名：Tina: Swordswoman of the Scarlet Prison。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/深红之狱的女剑士蒂娜-补丁安装说明/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v3",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Tina%20Swordswoman%20of%20the%20Scarlet%20Prison/Tina%20CN%20Patch%20v3.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Tina%20Swordswoman%20of%20the%20Scarlet%20Prison/Tina%20CN%20Patch%20v3.exe",
+        "https://drive.google.com/file/d/1FYis9r3zXW5vciLgZVMUpghtRpU2W8Od/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "3",
+      "description": "Tina Swordswoman of the Scarlet Prison 的简体中文无码补丁 v3。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

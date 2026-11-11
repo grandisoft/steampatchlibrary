@@ -1,0 +1,23 @@
+{
+  "appid": "1961950",
+  "name": "CHAOS;HEAD NOAH",
+  "installDir": "",
+  "notes": "简体中文汉化补丁（覆盖即用）。解压后把包内内容覆盖到游戏根目录即可生效。补丁包约 1.9 GB，下载较久，建议在高速网络下执行。",
+  "patches": [
+    {
+      "id": "chsonoah-chs",
+      "name": "简体中文汉化补丁 v1.0.3",
+      "category": "language",
+      "type": "archive",
+      "url": "https://github.com/kurikomoe/ChaosHeadNoahCHS_Helper/releases/download/v1.0.3/CHN-CHS-Patch-1.0.3.7z",
+      "localFile": "",
+      "version": "1.0.3",
+      "description": "简体中文汉化（覆盖即用），解压到游戏根目录即可生效。补丁包约 1.9 GB。",
+      "sha256": "bf97f8daca8bcd1ac4754556795ef5f5955310b9a0894ecd2348d21bda56e200",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true
+    }
+  ]
+}

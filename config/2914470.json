@@ -1,0 +1,49 @@
+{
+  "appid": "2914470",
+  "name": "战甲机索尔冈特",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 9 页）。\n英文名：Armored Suit Solgante。\nSteam 商店名：Armored Suit Solgante。\n补丁体积约 770MB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e6%88%98%e7%94%b2%e6%9c%ba%e7%b4%a2%e5%b0%94%e5%86%88%e7%89%b9-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/1NUKIDafw29P0p0ftfNWSZQ?pwd=v200\n  · https://pan.baidu.com/s/1fmmZ7RitbeOX3gtCBWGyhQ?pwd=v100\n本站为本体与 DLC/追加内容分别提供了补丁，本配置内含 2 个补丁条目。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v2",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v2.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v2.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v2.exe",
+        "https://drive.google.com/file/d/1kyycgh4e1PmAIFX6JKfBi1BOFv3vwD1J/view?usp=drive_link",
+        "https://pan.baidu.com/s/1NUKIDafw29P0p0ftfNWSZQ?pwd=v200"
+      ],
+      "localFile": "",
+      "version": "2",
+      "description": "Armored Suit Solgante 的简体中文无码补丁 v2。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    },
+    {
+      "id": "r18-cn-patch-2",
+      "name": "中文无码补丁包 v1.00",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v1.00.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v1.00.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Armored%20Suit%20Solgante/Armored%20Suit%20Solgante%20CN%20Patch%20v1.00.exe",
+        "https://drive.google.com/file/d/1cF3WOjAKfv9liB3B5VYm-scQNTIUJ8VN/view?usp=drive_link",
+        "https://pan.baidu.com/s/1fmmZ7RitbeOX3gtCBWGyhQ?pwd=v100"
+      ],
+      "localFile": "",
+      "version": "1.00",
+      "description": "Armored Suit Solgante 的简体中文无码补丁 v1.00（约 770MB）。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

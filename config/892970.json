@@ -1,0 +1,27 @@
+{
+  "appid": "892970",
+  "name": "英灵界（Valheim）",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/892970/header.jpg",
+  "installDir": "",
+  "notes": "第三方 CodeBay 正體中文模组（非官方，一字一句全文重译，非简体转换）。手动下载源：CodeBay 帖子里的真正下载在 MEGA / pCloud。普通版为压缩包，解压后把 resources.assets 覆盖到游戏目录 .\\Valheim\\valheim_Data 下；豪華版为安装器（改字型）。下载后点「选择文件并安装」选中补丁包。第三方非官方汉化，不显示认证徽标。",
+  "patches": [
+    {
+      "id": "codebay-chinese",
+      "name": "CodeBay 正體中文模组",
+      "category": "language",
+      "type": "archive",
+      "url": "https://www.codebay.in/2021/03/valheim-cht-mod.html",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "CodeBay 的 Valheim 正體中文模组。无公开直链：在 CodeBay 帖子取得压缩包 / 安装器后点「选择文件并安装」选中它，程序归档到 downloads/892970/ 后继续。普通版覆盖 valheim_Data/resources.assets，豪華版用安装向导；具体以 CodeBay 帖子说明为准。第三方汉化，无认证徽标。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    }
+  ]
+}

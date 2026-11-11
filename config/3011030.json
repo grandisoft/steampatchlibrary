@@ -1,0 +1,25 @@
+{
+  "appid": "3011030",
+  "name": "NO-SKIN（无皮）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054312-1-1《【汉化】NO-SKIN（无皮）简体中文补丁 v1.0.0，适用 1.2.4.0》。\n下载：GitHub https://github.com/ariestal506/NO-SKIN-CN-Patch/releases （主楼写明网盘待补充）；问题反馈 https://github.com/ariestal506/NO-SKIN-CN-Patch/issues 。\n首选安装：退出游戏后双击 NO-SKIN_CN_Setup_v1.exe，安装器会自动寻找游戏目录，找不到就手动选；进游戏后语言选「简体中文」。帖内另给 zip 方案：解压到游戏根目录后双击「安装.bat」——这种请自行手动处理，不要把它选进本程序的安装按钮。\n升级直接运行新版安装包覆盖，无需先卸载；卸载运行游戏目录里的「还原中文补丁.bat」或 Steam 验证文件完整性。适用 Steam v1.2.4.0（Windows）；游戏更新后 data.win 被覆盖会使补丁失效，重新装一次即可。安装包无签名，SmartScreen 提示请点「更多信息 → 仍要运行」。汉化菜单、设置、对话、道具、教程、结局约 5,400 条，AI 辅助翻译。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载安装器 exe 后点「选择文件并安装」选中它；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-3011030",
+      "name": "简体中文补丁 v1.0.0（NO-SKIN_CN_Setup_v1.exe）",
+      "category": "language",
+      "type": "installer",
+      "url": "https://keylol.com/t1054312-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《NO-SKIN》简体中文补丁 v1.0.0，适用 Steam v1.2.4.0，约 5,400 条文本。请从 GitHub Releases 下载独立的 NO-SKIN_CN_Setup_v1.exe 后点「选择文件并安装」选中它，程序把 exe 归档到 downloads/3011030/ 后弹窗询问，确认后启动安装向导；安装器会自动找游戏目录，找不到请手动选，进游戏后语言选「简体中文」。只选 exe 安装包：若你下载的是 zip 版，请自行解压到游戏根目录并双击「安装.bat」，不要交给本程序。程序不代点安装向导，也不备份 / 回滚安装器写入的文件；卸载用游戏目录里的「还原中文补丁.bat」或 Steam 验证完整性。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

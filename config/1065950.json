@@ -1,0 +1,28 @@
+{
+  "appid": "1065950",
+  "name": "魅魔的囚笼",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 21 页）。\n英文名：Cage of the Succubi。\nSteam 商店名：Cage of the Succubi。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e9%ad%85%e9%ad%94%e7%9a%84%e5%9b%9a%e7%ac%bc-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v3",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Cage%20of%20the%20Succubi/Cage-of-the-Succubi-CN-(Simplified)-Patch-v3.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Cage%20of%20the%20Succubi/Cage-of-the-Succubi-CN-(Simplified)-Patch-v3.exe",
+        "https://kaguraserver.com/KaguraGames/CN/patch/Cage%20of%20the%20Succubi/Cage-of-the-Succubi-CN-(Traditional)-Patch-v3.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Cage%20of%20the%20Succubi/Cage-of-the-Succubi-CN-(Traditional)-Patch-v3.exe",
+        "https://drive.google.com/file/d/14cDFXBqmvKLjYiVftKSObh-ULLi7qYOV/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "3",
+      "description": "Cage of the Succubi 的简体中文无码补丁 v3。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

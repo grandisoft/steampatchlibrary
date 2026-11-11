@@ -1,0 +1,26 @@
+{
+  "appid": "1342060",
+  "name": "死亡终末：被诅咒的迷宫与少女们",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 15 页）。\n英文名：The Dead End。\nSteam 商店名：The Dead End。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e6%ad%bb%e4%ba%a1%e7%bb%88%e6%9c%ab%ef%bc%9a%e8%a2%ab%e8%af%85%e5%92%92%e7%9a%84%e8%bf%b7%e5%ae%ab%e4%b8%8e%e5%b0%91%e5%a5%b3%e4%bb%ac-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/The%20Dead%20End/The%20Dead%20End%20CN%20Patch%20v1.01.zip",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/The%20Dead%20End/The%20Dead%20End%20CN%20Patch%20v1.01.zip",
+        "https://drive.google.com/file/d/1qBP5ZnWolYmTX2LqFhjQvG0XvzkRlHDH/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "The Dead End 的简体中文无码补丁 v1.01。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

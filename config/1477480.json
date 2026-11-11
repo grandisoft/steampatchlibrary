@@ -1,0 +1,24 @@
+{
+  "appid": "1477480",
+  "name": "Ciel Nosurge ～献给失落之星的诗篇～ DX",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1049806-1-1《《Ciel nosurge～献给失落之星的诗篇～DX》汉化补丁测试发布》。\n下载：GitHub https://github.com/vanillartwork/ciel_zh-Hans/releases/ ；百度网盘 https://pan.baidu.com/s/1UopVUv8susqfp-W1KZrh2g?pwd=4wp5（提取码 4wp5）。\nAI 翻译剧情文本，绝大多数文本已完成；游戏仅日文、日区锁，建议用手柄，反馈可提 GitHub issue。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1049806",
+      "name": "简体中文汉化补丁（测试版）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1049806-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "简体中文汉化补丁（测试版）。AI 翻译剧情文本，绝大多数文本已完成；游戏仅日文、日区锁，建议用手柄，反馈可提 GitHub issue。从帖子内下载补丁包后点「选择文件并安装」，程序会解压覆盖到游戏目录（安装前自动备份，支持一键回滚）。",
+      "archiveFormat": "auto",
+      "verified": false,
+      "enabled": true,
+      "stripRoot": true,
+      "backup": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "appid": "1342090",
+  "name": "源初之心",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 13 页）。\n英文名：PRIMITIVE HEARTS。\nSteam 商店名：PRIMITIVE HEARTS。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e6%ba%90%e5%88%9d%e4%b9%8b%e5%bf%83-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.02",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/PRIMITIVE%20HEARTS/PRIMITIVE%20HEARTS%20CN%20Patch%20v1.02.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/PRIMITIVE%20HEARTS/PRIMITIVE%20HEARTS%20CN%20Patch%20v1.02.exe",
+        "https://drive.google.com/file/d/1wOHACbgWdW0_NQyCSQUODSQXy5krRqUQ/view?usp=share_link"
+      ],
+      "localFile": "",
+      "version": "1.02",
+      "description": "PRIMITIVE HEARTS 的简体中文无码补丁 v1.02。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

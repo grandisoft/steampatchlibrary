@@ -1,0 +1,28 @@
+{
+  "appid": "2350310",
+  "name": "买房新妻莫妮卡",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 8 页）。\n英文名：Monicas Newlywed Life。\nSteam 商店名：Monica's Newlywed Life。\n补丁体积约 2.5GB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e4%b9%b0%e6%88%bf%e6%96%b0%e5%a6%bb%e8%8e%ab%e5%a6%ae%e5%8d%a1-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/1kvpEbEuFqOsbCtl5mxyxwA?pwd=v103",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.03",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Monicas%20Newlywed%20Life/Monicas%20Newlywed%20Life%20CN%20Patch%20v1.03.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Monicas%20Newlywed%20Life/Monicas%20Newlywed%20Life%20CN%20Patch%20v1.03.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Monicas%20Newlywed%20Life/Monicas%20Newlywed%20Life%20CN%20Patch%20v1.03.exe",
+        "https://drive.google.com/file/d/1DMugN2iLW5vu6xjtZFqoi1B48srev7Do/view?usp=drive_link",
+        "https://pan.baidu.com/s/1kvpEbEuFqOsbCtl5mxyxwA?pwd=v103"
+      ],
+      "localFile": "",
+      "version": "1.03",
+      "description": "Monicas Newlywed Life 的简体中文无码补丁 v1.03（约 2.5GB）。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

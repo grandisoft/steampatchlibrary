@@ -1,0 +1,44 @@
+{
+  "appid": "1668520",
+  "name": "碧之轨迹（Trails to Azure）",
+  "installDir": "",
+  "notes": "NISA 版《碧之轨迹》（Steam 国际版 Trails to Azure）简体中文汉化补丁，作者 B 站 UP 主 Jelly吃吃吃（详见 B 站专栏 https://www.bilibili.com/opus/1168084543108808745 ）。\n来源文章：https://trails-game.com/resource/patches/nisa%e7%89%88%e9%9b%b6-%e7%a2%a7%e4%b9%8b%e8%bd%a8%e8%bf%b9-%e6%b1%89%e5%8c%96%e8%a1%a5%e4%b8%81/\n百度网盘：https://pan.baidu.com/s/1PlC0dYKd6b6EbBuUY5HRQw?pwd=6666  提取码：6666\n安装方法：① 将「碧轨汉化补丁.zip」解压至游戏目录（即 ao.exe 所在目录）；② 将「碧轨汉化补丁资源包.zip」解压至游戏目录下。本程序一张卡片对应一个压缩包，两个包都要装，装完即简体中文。\n兼容补丁（可选）：汉化失败或 Steam Deck 用户可用高兼容模式——正常装完汉化后备份 ao.exe，把「兼容补丁」目录内的文件复制覆盖到游戏目录，再删除游戏目录下的 dxgi.dll（主程序版本 v1.1.19）。\n可选安装：更换字体需把对应字体包里的 font.itf 替换到 游戏\\data_cn\\system\\fontdat 目录；「更多头像Azure」MOD 解压覆盖游戏目录即可。\n卸载：删除游戏目录下的 data_cn 文件夹和 dxgi.dll 文件。\n本补丁文本版权归索尼互动娱乐与云豹所有，仅供学习使用，请支持购买云豹发行的官方繁体中文版。",
+  "patches": [
+    {
+      "id": "ao-nisa-chs-patch",
+      "name": "碧之轨迹 汉化补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1PlC0dYKd6b6EbBuUY5HRQw?pwd=6666",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260213",
+      "description": "NISA 版（Steam 国际版）简体中文汉化补丁主包「碧轨汉化补丁.zip」，解压到 ao.exe 所在游戏目录。百度网盘分发，无直链，需手动下载后「选择文件并安装」。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "还必须再装资源包：下载「碧轨汉化补丁资源包.zip」后点本站卡片「选择文件并安装」再装一次，两步都完成后进入游戏才是简体中文。若汉化失败或使用 Steam Deck，请按配置说明安装兼容补丁（覆盖主程序 v1.1.19）并删除游戏目录下的 dxgi.dll。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "ao-nisa-chs-assets",
+      "name": "碧之轨迹 汉化补丁资源包",
+      "category": "language",
+      "type": "archive",
+      "url": "https://pan.baidu.com/s/1PlC0dYKd6b6EbBuUY5HRQw?pwd=6666",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20260213",
+      "description": "汉化补丁配套资源包「碧轨汉化补丁资源包.zip」，需在汉化补丁主包之后解压到同一游戏目录。百度网盘分发，无直链，需手动下载后「选择文件并安装」。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "postNote": "资源包必须在汉化补丁主包装完之后解压到同一游戏目录。两步都完成后启动游戏即为简体中文；如需更换字体，把字体包中的 font.itf 覆盖到 游戏\\data_cn\\system\\fontdat。",
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

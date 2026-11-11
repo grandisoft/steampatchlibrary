@@ -1,0 +1,27 @@
+{
+  "appid": "2552430",
+  "name": "KINGDOM HEARTS -HD 1.5+2.5 ReMIX-（王国之心 HD 1.5+2.5 重混）",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2552430/header.jpg",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 转载帖 https://keylol.com/t1055017-1-1 （原作者 SteinsGateON，2026-11-08 正式版，经授权转发）。适用于 Steam APPID 2552430《KINGDOM HEARTS -HD 1.5+2.5 ReMIX-》合集里的《王国之心2 FINAL MIX》PC 日文版，仅汉化补丁、不含游戏本体。\n下载：百度网盘 https://pan.baidu.com/s/17hmv8std6OLJ59drBWSCfw?pwd=jve5 （提取码 jve5 已带在链接里），文件名 KH2FM_四合一汉化包_正式版_20261108.zip。\n「四合一」指同一个包内含 Windows Steam / Windows Epic / SteamOS Steam / SteamOS Epic 四条安装路线，不是四款游戏的汉化合集。\n这是安装器型补丁：请完整解压后运行「Windows安装.exe」，在向导里选 Windows Steam 和游戏目录；不要直接在压缩包内双击，也不要把安装包散文件直接覆盖到游戏目录。本程序会把 zip 解压到游戏目录下的独立子文件夹 KH2FM_CHS_Installer/（不覆盖游戏文件），你进去运行安装 exe 即可；若想严格照作者建议，也可自行解压到游戏目录之外再运行，不必用本程序的安装按钮。\n安装前完全退出游戏；安装器自带原版恢复备份，安装 / 更新 / 切换区域贴图 / 卸载一律用包内入口，避免混装不同版本资源。安装器写入的文件不受本程序备份 / 回滚接管，还原请用安装器入口或 Steam「验证游戏文件完整性」。\n区域地名标题贴图可选装，不影响正文 / 菜单 / 字体 / 教程汉化。第三方玩家非官方汉化，无认证徽标。",
+  "patches": [
+    {
+      "id": "kh2fm-chs-20261108",
+      "name": "王国之心2 FINAL MIX 简体中文汉化补丁（四合一安装版）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1055017-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261108",
+      "description": "《王国之心2 FINAL MIX》PC 日文版简体中文汉化（2026-11-08 正式版），涵盖剧情对话、菜单说明、角色与故事资料、道具与能力文本、教程图片及界面贴图。四合一安装包：Windows 运行「Windows安装.exe」、SteamOS 运行「SteamOS安装.sh」，按提示选择平台与游戏目录。无公开直链：点「复制链接并打开下载页」打开其乐帖子，从帖内百度网盘（提取码 jve5）下载 KH2FM_四合一汉化包_正式版_20261108.zip，再点「选择文件并安装」选中它；程序把 zip 归档到 downloads/2552430/，并完整解压到游戏目录下的独立子文件夹 KH2FM_CHS_Installer/。之后需你手动进入该文件夹运行「Windows安装.exe」，在向导里选 Windows Steam 与游戏根目录。程序不会代跑安装器，也不接管它写入的文件与自带备份；还原请用包内入口或 Steam「验证游戏文件完整性」。安装前完全退出游戏，区域地名标题贴图可选装；安装 / 更新 / 卸载均请使用包内入口，避免混装不同版本补丁资源。",
+      "postNote": "请打开游戏目录下的 KH2FM_CHS_Installer 文件夹，完整解压后双击「Windows安装.exe」，在向导里选 Windows Steam 平台和游戏根目录；安装前完全退出游戏，并保留安装器生成的原版恢复备份。程序不代跑安装器，也不接管其写入与卸载。",
+      "target": "KH2FM_CHS_Installer",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

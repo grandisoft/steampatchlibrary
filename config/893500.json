@@ -1,0 +1,26 @@
+{
+  "appid": "893500",
+  "name": "魅魔栖息的小岛",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 23 页）。\n英文名：Reign of the Succubus。\nSteam 商店名：Reign of the Succubus。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/魅魔栖息的小岛-补丁安装说明/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v5",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Reign%20of%20the%20Succubus/Reign%20of%20the%20Succubus%20CN%20Patch%20v5.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Reign%20of%20the%20Succubus/Reign%20of%20the%20Succubus%20CN%20Patch%20v5.exe",
+        "https://drive.google.com/file/d/1tVMgzKSymQ3is48gYITc3YKj1kY9tt5r/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "5",
+      "description": "Reign of the Succubus 的简体中文无码补丁 v5。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "appid": "4353600",
+  "name": "歼光的伊科丝",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 2 页）。\n英文名：Radiance of Annihilation Disorder Eclipse。\nSteam 商店名：Radiance of Annihilation -Disorder Eclipse-。\n补丁体积约 2.1GB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e6%ad%bc%e5%85%89%e7%9a%84%e4%bc%8a%e7%a7%91%e4%b8%9d-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.00",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Radiance%20of%20Annihilation%20Disorder%20Eclipse/Radiance%20of%20Annihilation%20-Disorder%20Eclipse-%20CN%20Patch%20v1.00.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Radiance%20of%20Annihilation%20Disorder%20Eclipse/Radiance%20of%20Annihilation%20-Disorder%20Eclipse-%20CN%20Patch%20v1.00.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Radiance%20of%20Annihilation%20Disorder%20Eclipse/Radiance%20of%20Annihilation%20-Disorder%20Eclipse-%20CN%20Patch%20v1.00.exe",
+        "https://drive.google.com/file/d/1si9PwrUKYMoDJlCdBzqLf-bQghCtSWzL/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.00",
+      "description": "Radiance of Annihilation Disorder Eclipse 的简体中文无码补丁 v1.00（约 2.1GB）。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

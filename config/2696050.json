@@ -1,0 +1,26 @@
+{
+  "appid": "2696050",
+  "name": "YARISUTEMESUBUTA ~ 一次性交易大师 ~",
+  "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2696050/header_schinese.jpg",
+  "installDir": "",
+  "r18": true,
+  "notes": "072 Project 官方免费追加补丁「一次性交易大师 DLC2 Patch」（商品编号 RP25066118）。\nSteam 本体 APPID 2696050；对应 DLC2 商店页 APPID 3593650。\n下载方式：需在 072project 官网登录账号后免费领取（加入购物车 → 收藏库下载），约 3GB，没有公开直链，程序无法自动下载。点卡片上的「复制链接并打开下载页」会复制链接并用浏览器打开官网。\n手动下载后，点卡片上的「选择文件并安装」选中压缩包；程序会先把它移动到 downloads/2696050/ 归档，再继续安装。\n安装方式：解压后把 data 文件夹整个复制到 Steam 游戏安装目录并覆盖同名文件（配置里 stripRoot: false，请勿改为 true，否则 data 文件夹会被剥掉）。\n已购买 Steam 版 DLC2 的用户只需安装本补丁，无需再装本体或 DLC1 补丁；本补丁无法脱离游戏本体与 DLC2 独立运行。\n版本 v4.0（2026-01-13 更新），2026-02-02 修复成就 BUG。",
+  "patches": [
+    {
+      "id": "dlc2-official-patch",
+      "name": "DLC2 官方追加补丁 v4.0",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://072project.com/r18/cn/shop/RP25066118",
+      "altUrls": [],
+      "localFile": "",
+      "version": "4.0",
+      "description": "072 Project 官方免费 DLC2 追加补丁（约 3GB）。需登录官网领取后手动下载；解压后把 data 文件夹覆盖到游戏安装目录。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": true,
+      "cert": "vendor"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+ "appid": "1856480",
+ "name": "太依赖咒术的我未来堪忧。",
+ "notes": "Shiravune 官方 R18 补丁（来源 patch.moe，厂商自营补丁站）。\n英文名：KamiYaba: Destiny on a Dicey Deadline；繁体名：太依賴咒術的我未來堪憂。；简体名：太依赖咒术的我未来堪忧。。\nSteam 上架的是全年龄版，装此补丁后恢复成人内容；请自行确认已满 18 岁。\n补丁语言：简体 / 繁体 / 英文共用同一文件。\n安装：下载后由本程序解压到游戏根目录并覆盖同名文件，覆盖前自动备份，可在「回滚」里还原。\n补丁版本日期：2022/1/28（站点标注的发布日）。\n下载源为 Cloudflare 承载的海外站点，速度慢或失败时可在设置里开启代理后重试。",
+ "patches": [
+  {
+   "id": "r18-patch",
+   "name": "R18 补丁",
+   "category": "r18",
+   "type": "archive",
+   "url": "https://download.patch.moe/kamiyaba_SteamPatch_20231218.zip",
+   "localFile": "",
+   "version": "2023-12-18",
+   "description": "Shiravune 官方 R18 补丁。同一份文件同时用于简体 / 繁体 / 英文三种版本（官网三语页面均指向该文件）。解压后覆盖到游戏根目录即可。",
+   "target": "",
+   "archiveFormat": "auto",
+   "stripRoot": true,
+   "backup": true,
+   "verified": false
+  }
+ ]
+}

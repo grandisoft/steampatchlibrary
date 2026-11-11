@@ -1,0 +1,46 @@
+{
+  "appid": "1269810",
+  "name": "库贝尔的枷锁",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 20 页）。\n英文名：The Curse of Kubel DLC / The Curse of Kubel。\nSteam 商店名：The Curse of Kubel。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e5%ba%93%e8%b4%9d%e5%b0%94%e7%9a%84%e6%9e%b7%e9%94%81dllc-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/ / https://kagurafan.com/%e5%ba%93%e8%b4%9d%e5%b0%94%e7%9a%84%e6%9e%b7%e9%94%81-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/19NG9z2_yIuDOVuG3D3I4IQ\n本站为本体与 DLC/追加内容分别提供了补丁，本配置内含 2 个补丁条目。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v5",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/The%20Curse%20of%20Kubel%20DLC/The%20Curse%20of%20Kubel%20and%20DLC%20CN%20Patch%20v5.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/The%20Curse%20of%20Kubel%20DLC/The%20Curse%20of%20Kubel%20and%20DLC%20CN%20Patch%20v5.exe",
+        "https://drive.google.com/file/d/1ytTbiWZf_pTKD_dTVoQcMeas99En_a7J/view?usp=share_link"
+      ],
+      "localFile": "",
+      "version": "5",
+      "description": "The Curse of Kubel DLC 的简体中文无码补丁 v5。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    },
+    {
+      "id": "r18-cn-patch-2",
+      "name": "中文无码补丁包 v2",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/The%20Curse%20of%20Kubel/The-Curse-of-Kubel-CN-Patch-v2.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/The%20Curse%20of%20Kubel/The-Curse-of-Kubel-CN-Patch-v2.exe",
+        "https://drive.google.com/file/d/1SU_Z66o8AyV-SKRhFSNAOGhTJdSi6Txd/view?usp=sharing",
+        "https://pan.baidu.com/s/19NG9z2_yIuDOVuG3D3I4IQ"
+      ],
+      "localFile": "",
+      "version": "2",
+      "description": "The Curse of Kubel 的简体中文无码补丁 v2。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

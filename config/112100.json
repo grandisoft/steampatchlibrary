@@ -1,0 +1,26 @@
+{
+  "appid": "112100",
+  "name": "Avadon: The Black Fortress（阿瓦登：黑色要塞）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054109-1-1《[子非鱼Ai汉化]《阿瓦登：黑色要塞》/《Avadon: The Black Fortress》》。\n下载：GitHub https://github.com/zfyu222/avadon-the-black-fortress-hanhua/releases/ ；百度网盘 https://pan.baidu.com/s/5XgK3Q5cw-ZBPgviMxETdXg ；问题反馈（腾讯文档）https://docs.qq.com/sheet/DTkNXdm54YVFOSmJ0?tab=BB08J2 。\n安装：解压到 Avadon.exe 所在文件夹，双击「安装汉化.cmd」；升级时把新版解压到同一文件夹再运行一次；卸载运行「卸载汉化.cmd」。适用 Steam Build 4252712 / Avadon v1.0s2（Windows 11 x64，游戏与补丁均为 x86）。汉化游戏正文、菜单、提示及地图文字，AI 辅助翻译，请适当降低预期。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054109",
+      "name": "子非鱼 AI 简体中文汉化补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054109-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《阿瓦登：黑色要塞》子非鱼 AI 简体中文汉化，覆盖游戏正文、菜单、提示与地图文字。这是脚本安装型补丁：从帖子内下载补丁包后点「选择文件并安装」，程序会把 zip 完整解压到游戏目录下的独立子文件夹 KeylolPatch_1054109/（不覆盖游戏文件），之后需要你进入该文件夹手动运行「安装汉化.cmd」；程序不代跑脚本，也不接管脚本写入的文件与自带卸载流程。",
+      "postNote": "请打开游戏目录下的 KeylolPatch_1054109 文件夹，双击「安装汉化.cmd」完成汉化；升级时覆盖新版后重新运行，卸载请运行「卸载汉化.cmd」。若脚本提示找不到游戏文件，请把文件夹内的文件复制到 Avadon.exe 所在目录后再运行。程序不代跑脚本，也不接管其写入与回滚。",
+      "target": "KeylolPatch_1054109",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "appid": "1794780",
+  "name": "SiNiSistar Lite Version",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1794780/header.jpg",
+  "installDir": "",
+  "r18": true,
+  "notes": "Steam 上架的是 2021 年的全年龄 Lite Version，DLsite 原版（2019）的成人内容需另装补丁。\n本配置收录 Internet Archive 上的 Steam 版 R18 补丁：https://archive.org/details/si-ni-sistar-patch-steam。\n安装方式：解压后把包内文件覆盖到 Steam 游戏安装目录（Unity 游戏，通常是 SiNiSistar_Data/ 下的资源文件）；覆盖前程序会自动备份，可用「回滚」还原。Steam 更新游戏后可能需要重装。\n程序会自动读取该 Archive.org 条目的文件清单并挑选补丁包直链下载；若自动选中的不是你要的文件，可在页面 DOWNLOAD OPTIONS → SHOW ALL 里查看真实文件名，把本补丁的 url 改成 https://archive.org/download/si-ni-sistar-patch-steam/<文件名> 即可。也可点「复制链接并打开下载页」手动下载后放到 downloads/1794780/ 再安装。\n注意：这是初代 SiNiSistar 的补丁，与 SiNiSistar 2（APPID 4466620）的补丁不通用。",
+  "patches": [
+    {
+      "id": "sinisistar1-steam-r18-patch",
+      "name": "Steam 版 R18 内容解锁补丁",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://archive.org/details/si-ni-sistar-patch-steam",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "为 Steam 全年龄 Lite 版恢复 DLsite 原版成人内容的补丁，解压后覆盖到游戏目录。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": true
+    }
+  ]
+}

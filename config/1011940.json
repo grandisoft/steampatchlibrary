@@ -1,0 +1,27 @@
+{
+  "appid": "1011940",
+  "name": "冲突的意志",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 22 页）。\n英文名：Ideology in Friction。\nSteam 商店名：Ideology in Friction。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/1COeckisMTieR-vVXQpTAFA?pwd=v300",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v3",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Ideology%20in%20Friction/Ideology%20in%20Friction%20CN%20Patch%20v3.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Ideology%20in%20Friction/Ideology%20in%20Friction%20CN%20Patch%20v3.exe",
+        "https://drive.google.com/file/d/1A80G9e-oLr4DGioH3FxYgL3ruw6VEwTP/view?usp=sharing",
+        "https://pan.baidu.com/s/1COeckisMTieR-vVXQpTAFA?pwd=v300"
+      ],
+      "localFile": "",
+      "version": "3",
+      "description": "Ideology in Friction 的简体中文无码补丁 v3。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

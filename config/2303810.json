@@ -1,0 +1,26 @@
+{
+  "appid": "2303810",
+  "name": "OBSCURITE MAGIE ～ 强欲冒险家与王室之血",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 12 页）。\n英文名：Obscurite Magie The Blood of Kings。\nSteam 商店名：Obscurite Magie: The Blood of Kings。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/obscurite-magie-%ef%bd%9e-%e5%bc%ba%e6%ac%b2%e5%86%92%e9%99%a9%e5%ae%b6%e4%b8%8e%e7%8e%8b%e5%ae%a4%e4%b9%8b%e8%a1%80-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Obscurite%20Magie%20The%20Blood%20of%20Kings/Obscurite%20Magie%20The%20Blood%20of%20Kings%20CN%20Patch%20v1.01.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Obscurite%20Magie%20The%20Blood%20of%20Kings/Obscurite%20Magie%20The%20Blood%20of%20Kings%20CN%20Patch%20v1.01.exe",
+        "https://drive.google.com/file/d/1DtzatSZ6Aq_zn5u8sgZGM5NsmRQgVR0_/view?usp=share_link"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "Obscurite Magie The Blood of Kings 的简体中文无码补丁 v1.01。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

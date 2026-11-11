@@ -1,0 +1,26 @@
+{
+  "appid": "1015720",
+  "name": "异次元屋敷怪异录",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 22 页）。\n英文名：Alternate DiMansion Diary。\nSteam 商店名：Alternate DiMansion Diary。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/异次元屋敷怪异录-补丁安装说明/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v4",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Alternate%20DiMansion%20Diary/Alternate%20DiMansion%20Diary%20CN%20Patch%20v4.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Alternate%20DiMansion%20Diary/Alternate%20DiMansion%20Diary%20CN%20Patch%20v4.exe",
+        "https://drive.google.com/file/d/14YKci-icr1Z-xBhXUC1QzP9bSlgwcdFN/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "4",
+      "description": "Alternate DiMansion Diary 的简体中文无码补丁 v4。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

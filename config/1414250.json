@@ -1,0 +1,23 @@
+{
+  "appid": "1414250",
+  "name": "CORPSE FACTORY",
+  "installDir": "",
+  "notes": "简体中文汉化补丁（覆盖即用）。解压后把包内内容覆盖到游戏根目录即可生效。",
+  "patches": [
+    {
+      "id": "corpse-factory-cn",
+      "name": "简体中文汉化补丁 v1.0.0",
+      "category": "language",
+      "type": "archive",
+      "url": "https://github.com/wknet1988/CORPSE-FACTORY-CN-lang-pack/releases/download/v1.0.0/CORPSE-FACTORY-CN-patch-v1.0.0.7z",
+      "localFile": "",
+      "version": "1.0.0",
+      "description": "简体中文汉化（覆盖即用），解压到游戏根目录即可生效。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": true
+    }
+  ]
+}

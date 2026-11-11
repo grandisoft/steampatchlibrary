@@ -1,0 +1,26 @@
+{
+  "appid": "645730",
+  "name": "永恒终焉 4K/HD 版",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/645730/header.jpg",
+  "installDir": "",
+  "notes": "游戏全名：RESONANCE OF FATE / END OF ETERNITY 4K/HD EDITION（Steam APPID 645730）。\n来源：B 站动态 https://www.bilibili.com/opus/1257204328516550659（作者 DrewTZ，2026-10-09）；下载页 https://www.kdocs.cn/l/cmUOpQrgltuz（金山文档 / WPS 云文档，约 332 MB，可能需要登录 WPS 账号）。\n适用于 Windows 版，需要启用高清 DLC 并把游戏语言设置为日文。\n本补丁是脚本安装型：程序只负责把压缩包里的补丁文件夹解压到游戏目录（与 0000.bin / 0001.bin 同级），真正的安装需你手动运行 INSTALL.cmd，程序不会代跑。\n下载完成后点卡片上的「选择文件并安装」选中该压缩包；程序会先把它移动到 downloads/645730/ 归档，再把补丁文件夹解压到游戏目录。\n安装前置：完全退出游戏、使用干净的原版资源；装过其它汉化或资源修改请先还原。至少预留 10 GB 空闲空间用于备份和生成待写资源，校验会读取约 82 GB 游戏资源，请耐心等待。\n安装步骤：完整解压（不要直接在压缩包内运行）-> 程序把补丁文件夹放到游戏目录后，进入该文件夹双击 INSTALL.cmd -> 等窗口出现 Installation completed and verified -> 再启动游戏。\n补丁不修改游戏存档、EXE 或 DLL；还原请保留自动生成的备份文件夹，退出游戏后运行 RESTORE.cmd；包内另有 VERIFY.cmd 与完整中文说明，无需 Python 或开发工具。\n这是汉化测试版，全作每个章节、场景与分支尚未全部实测；遇到漏译、翻译不合适或显示异常，反馈请附当前章节、具体位置、触发步骤和截图。",
+  "patches": [
+    {
+      "id": "rof-chs-font32-r1",
+      "name": "简体中文汉化补丁 ROF-CN 20261009-font32-r1",
+      "category": "language",
+      "type": "archive",
+      "url": "https://www.kdocs.cn/l/cmUOpQrgltuz",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261009-font32-r1",
+      "description": "DrewTZ 制作的简体中文汉化测试版（约 332 MB）：22844 条译文，涵盖对话、NPC 姓名、菜单、任务、物品与教学说明；改用 32 像素字体方案改善清晰度，并修复三人住处左侧房门导致游戏退出的问题。程序只解压补丁文件夹到游戏目录，之后需手动运行 INSTALL.cmd。",
+      "postNote": "请到游戏目录打开解压出来的补丁文件夹，双击 INSTALL.cmd，等窗口出现 Installation completed and verified 后再启动游戏（需先启用高清 DLC、把游戏语言设为日文，并预留至少 10 GB 空间）。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": true,
+      "enabled": true
+    }
+  ]
+}

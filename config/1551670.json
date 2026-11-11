@@ -1,0 +1,27 @@
+{
+  "appid": "1551670",
+  "name": "叛道武士",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 11 页）。\n英文名：Samurai Vandalism。\nSteam 商店名：Samurai Vandalism。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e5%8f%9b%e9%81%93%e6%ad%a6%e5%a3%ab-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v2.0",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Samurai%20Vandalism/Samurai%20Vandalism%20CN%20Patch%20v2.0.2.zip",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Samurai%20Vandalism/Samurai%20Vandalism%20CN%20Patch%20v2.0.2.zip",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Samurai%20Vandalism/Samurai%20Vandalism%20CN%20Patch%20v2.0.2.zip",
+        "https://drive.google.com/file/d/186i3hZL8lKtTscOgab6IT06S2FyKNPnU/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "2.0",
+      "description": "Samurai Vandalism 的简体中文无码补丁 v2.0。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

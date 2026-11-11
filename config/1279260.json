@@ -1,0 +1,26 @@
+{
+  "appid": "1279260",
+  "name": "烂漫向导蕾莉",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 17 页）。\n英文名：Lelie Navigation。\nSteam 商店名：Lelie Navigation!。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e7%83%82%e6%bc%ab%e5%90%91%e5%af%bc%e8%95%be%e8%8e%89-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.04",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Lelie%20Navigation/Lelie%20Navigation%20CN%20Patch%20v1.04.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Lelie%20Navigation/Lelie%20Navigation%20CN%20Patch%20v1.04.exe",
+        "https://drive.google.com/file/d/1K249rifK7Q5_KNo6y1ms8m9VKSkHUfZs/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "1.04",
+      "description": "Lelie Navigation 的简体中文无码补丁 v1.04。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "appid": "1177380",
+  "name": "Memoirs of a Battle Brothel",
+  "installDir": "",
+  "notes": "RPG Maker MV (NW.js) 版游戏的简体中文补丁。本仓库没有提供预编译 Release，这里直接用整库压缩包作为下载源：解压后把 www/ 等覆盖到游戏目录即可（仓库根目录的 l10n/、l10n_tools/ 是翻译工程文件，可忽略）。游戏含成人内容，需年满 18 岁。",
+  "r18": true,
+  "patches": [
+    {
+      "id": "mobb-cn",
+      "name": "简体中文汉化补丁（整库源码包）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://github.com/wknet1988/Memoirs-of-a-Battle-Brothel-CN-lang-pack/archive/refs/heads/main.zip",
+      "localFile": "",
+      "version": "source",
+      "description": "仓库即补丁本体。下载整库压缩包并解压，把 www/ 覆盖到 <游戏目录>/www/，并覆盖 www/js/rpg_windows.js、www/js/plugins.js、www/index.html、www/fonts/gamefont.css、www/fonts/DanyaMingA.ttf 共 5 类文件（缺一不可）。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": true
+    }
+  ]
+}

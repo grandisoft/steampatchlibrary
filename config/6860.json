@@ -1,0 +1,24 @@
+{
+  "appid": "6860",
+  "name": "Hitman: Blood Money（杀手4：血钱）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1051033-1-1《【转载】杀手4：血钱 台湾友人所制作的新版补丁》。\n下载：蓝奏云 https://wwboe.lanzouv.com/iK0TY4ag8cde ；巴哈姆特原帖 https://forum.gamer.com.tw/C.php?bsn=02260&snA=2022。\n解压到游戏根目录；进入存档选择菜单后按 F11 切换中文；包内字体需先安装。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1051033",
+      "name": "繁体中文新版补丁（3DM 文本 + 新字体）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1051033-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "繁体中文新版补丁（3DM 文本 + 新字体）。解压到游戏根目录；进入存档选择菜单后按 F11 切换中文；包内字体需先安装。从帖子内下载补丁包后点「选择文件并安装」，程序会解压覆盖到游戏目录（安装前自动备份，支持一键回滚）。",
+      "archiveFormat": "auto",
+      "verified": false,
+      "enabled": true,
+      "stripRoot": true,
+      "backup": true
+    }
+  ]
+}

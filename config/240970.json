@@ -1,0 +1,26 @@
+{
+  "appid": "240970",
+  "name": "Half Minute Hero: The Second Coming（勇者30：再次降临）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054362-1-1《勇者30：再次降临（Half Minute Hero: The Second Coming）简体中文补丁 v1.0》。\n下载：GitHub 项目 https://github.com/nuke996/Half-Minute-Hero-Two-CN ；百度网盘 https://pan.baidu.com/s/1J3Lyqn11t-IC1u4bE_logQ?pwd=emao （提取码 emao）。\n安装：解压后双击「安装.bat」，脚本会自动定位游戏目录、校验版本、备份、写入并自校验；还原双击「还原.bat」或用 Steam「验证游戏文件完整性」。适用 HMH2.exe 1,985,536 字节 / MD5 867308FCD87A561BAA0D195E4BCBD953；差分补丁约 2 MB，不含游戏文件，必须拥有 Steam 正版。\n授权：转载 + 二次修改，汉化主体来自 GitHub 项目 nuke996/Half-Minute-Hero-Two-CN（MIT / CC BY-SA 4.0），早期译文底本来自 3DM；补齐英文侧遗留名字类文本（81% → 97.5%）并把宋体字模换成 12px 像素字体。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054362",
+      "name": "简体中文补丁 v1.0（差分补丁 + 安装.bat）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054362-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《勇者30：再次降临》PC 版简体中文差分补丁 v1.0，约 2 MB，不含游戏文件；补齐名字类文本并改用 12px 像素字体。这是脚本安装型补丁：从帖子内下载补丁包后点「选择文件并安装」，程序会把 zip 完整解压到游戏目录下的独立子文件夹 KeylolPatch_1054362/（不覆盖游戏文件），之后需要你进入该文件夹手动运行「安装.bat」；脚本会自行定位游戏目录、校验版本、备份、写入并自校验。程序不代跑脚本，也不接管其写入与回滚。",
+      "postNote": "请打开游戏目录下的 KeylolPatch_1054362 文件夹，双击「安装.bat」完成安装（脚本会自动定位游戏目录并校验 HMH2.exe 版本）；还原请运行同目录的「还原.bat」或用 Steam「验证游戏文件完整性」。程序不代跑脚本，也不接管脚本自带的备份 / 还原。",
+      "target": "KeylolPatch_1054362",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

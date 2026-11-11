@@ -1,0 +1,27 @@
+{
+  "appid": "987462520",
+  "name": "冲突的意志Append",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 20 页）。\n英文名：Ideology in Friction Append。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e5%86%b2%e7%aa%81%e7%9a%84%e6%84%8f%e5%bf%97append-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://share.weiyun.com/f6yTMT2z\n注意：未能确认该游戏的真实 Steam APPID（Steam 未检索到该游戏），本文件使用内部占位 ID。补丁下载与安装不受影响；如需自动定位游戏目录，请在配置里填写 installDir，或把文件名与 appid 一起改成真实 APPID。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v6",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Ideology%20in%20Friction%20Append/Ideology%20in%20Friction%20Append%20CN%20Patch%20v6.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Ideology%20in%20Friction%20Append/Ideology%20in%20Friction%20Append%20CN%20Patch%20v6.exe",
+        "https://drive.google.com/file/d/1LgOsitDcqeiHG2e_DM3INSNRH9R9PEbD/view?usp=sharing",
+        "https://share.weiyun.com/f6yTMT2z"
+      ],
+      "localFile": "",
+      "version": "6",
+      "description": "Ideology in Friction Append 的简体中文无码补丁 v6。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

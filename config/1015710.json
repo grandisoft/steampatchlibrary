@@ -1,0 +1,26 @@
+{
+  "appid": "1015710",
+  "name": "少女之路",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 23 页）。\n英文名：Holy Road。\nSteam 商店名：Holy Road。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/少女之路-补丁安装说明/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v2",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Holy%20Road/Holy%20Road%20CN%20Patch%20v2.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Holy%20Road/Holy%20Road%20CN%20Patch%20v2.exe",
+        "https://drive.google.com/file/d/1DGo9VKgwqhEWS6Se3l-A_4HQvet2KFLO/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "2",
+      "description": "Holy Road 的简体中文无码补丁 v2。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

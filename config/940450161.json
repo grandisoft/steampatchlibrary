@@ -1,0 +1,26 @@
+{
+  "appid": "940450161",
+  "name": "玛蕾与黑海迷宫",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 23 页）。\n英文名：Marle。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/玛蕾与黑海迷宫-补丁安装说明/\n注意：未能确认该游戏的真实 Steam APPID（Steam 未检索到该游戏），本文件使用内部占位 ID。补丁下载与安装不受影响；如需自动定位游戏目录，请在配置里填写 installDir，或把文件名与 appid 一起改成真实 APPID。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v6",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Marle/Marle%20CN%20Patch%20v6.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Marle/Marle%20CN%20Patch%20v6.exe",
+        "https://drive.google.com/file/d/1g7ljWR463kcVhdxlt6QUakhAao-pi0LB/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "6",
+      "description": "Marle 的简体中文无码补丁 v6。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

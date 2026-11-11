@@ -1,0 +1,26 @@
+{
+  "appid": "1413980",
+  "name": "魔王的冒险者小镇",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 16 页）。\n英文名：The Demon Lord is New in Town。\nSteam 商店名：The Demon Lord Is New in Town!。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e9%ad%94%e7%8e%8b%e7%9a%84%e5%86%92%e9%99%a9%e8%80%85%e5%b0%8f%e9%95%87-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.03",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/The%20Demon%20Lord%20is%20New%20in%20Town/Demon%20Lord%20CN%20Patch%20v1.03.exe",
+      "altUrls": [
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/The%20Demon%20Lord%20is%20New%20in%20Town/Demon%20Lord%20CN%20Patch%20v1.03.exe",
+        "https://drive.google.com/file/d/12465Nxhbjv8id2BOcMDvyumM0dfEtfPV/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "1.03",
+      "description": "The Demon Lord is New in Town 的简体中文无码补丁 v1.03。已内置 3 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

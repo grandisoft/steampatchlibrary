@@ -1,0 +1,26 @@
+{
+  "appid": "2461990",
+  "name": "Tales of Maana: Lucy（玛娜传说：露西）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054995-1-1《玛娜传说：露西（Tales of Maana: Lucy）官方简中文本修正补丁》。\n下载：蓝奏云 https://wwbqq.lanzoue.com/iHKQQ4fczx1g（提取码 34s4）。\n安装器会校验游戏版本（0.7-beta），版本不符默认拒绝；Steam 更新后补丁可能被覆盖，需重新安装。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054995",
+      "name": "官方简中文本修正补丁（带安装器）",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054995-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "官方简中文本修正补丁（带安装器）。安装器会校验游戏版本（0.7-beta），版本不符默认拒绝；Steam 更新后补丁可能被覆盖，需重新安装。程序只把压缩包完整解压到游戏目录下的独立子文件夹 KeylolPatch_1054995/（不覆盖游戏文件、不备份），之后需你手动进入该文件夹运行安装器；安装器写入的文件不受本程序备份 / 回滚接管。",
+      "archiveFormat": "auto",
+      "verified": false,
+      "enabled": true,
+      "postNote": "请打开游戏目录下的 KeylolPatch_1054995 文件夹，运行「安装汉化.exe」，按其乐帖子说明选择游戏目录；若安装器要求在游戏主程序所在目录运行，请把文件夹内容复制到游戏根目录后再运行。程序不代跑安装器，也不接管其写入与卸载；还原请用安装器自带功能或 Steam「验证游戏文件完整性」。",
+      "target": "KeylolPatch_1054995",
+      "stripRoot": false,
+      "backup": false
+    }
+  ]
+}

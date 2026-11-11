@@ -1,0 +1,27 @@
+{
+  "appid": "3990320",
+  "name": "魔女双徒～纯真爱徒与冲师逆徒～",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 2 页）。\n英文名：The Witchs Disciples。\nSteam 商店名：The Witch's Disciples。\n补丁体积约 446MB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e9%ad%94%e5%a5%b3%e5%8f%8c%e5%be%92%ef%bd%9e%e7%ba%af%e7%9c%9f%e7%88%b1%e5%be%92%e4%b8%8e%e5%86%b2%e5%b8%88%e9%80%86%e5%be%92%ef%bd%9e-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.00",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/The%20Witchs%20Disciples/The%20Witch's%20Disciples%20CN%20Patch%20v1.00.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/The%20Witchs%20Disciples/The%20Witch's%20Disciples%20CN%20Patch%20v1.00.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/The%20Witchs%20Disciples/The%20Witch's%20Disciples%20CN%20Patch%20v1.00.exe",
+        "https://drive.google.com/file/d/1BLGGCxyl3ByX5GxZ9f7ZKBxxU8szpfZV/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.00",
+      "description": "The Witchs Disciples 的简体中文无码补丁 v1.00（约 446MB）。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

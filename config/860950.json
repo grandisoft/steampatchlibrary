@@ -1,0 +1,27 @@
+{
+  "appid": "860950",
+  "name": "忍者印记：重制版（Mark of the Ninja Remastered）",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/860950/header.jpg",
+  "installDir": "",
+  "notes": "第三方 CodeBay 正體中文模组（非官方）。手动下载源：CodeBay 帖子里的真正下载在 MEGA / pCloud，下载后点「选择文件并安装」选中补丁包。安装方式见 CodeBay 帖子。第三方非官方汉化，不显示认证徽标。",
+  "patches": [
+    {
+      "id": "codebay-chinese",
+      "name": "CodeBay 正體中文模组",
+      "category": "language",
+      "type": "archive",
+      "url": "https://www.codebay.in/2020/12/mark-of-the-ninja-remastered-cht-mod.html",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "CodeBay 的 Mark of the Ninja Remastered 正體中文模组。无公开直链：在 CodeBay 帖子取得补丁包后点「选择文件并安装」选中它，程序归档到 downloads/860950/ 后继续。安装细节以 CodeBay 帖子说明为准。第三方汉化，无认证徽标。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    }
+  ]
+}

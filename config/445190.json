@@ -1,0 +1,26 @@
+{
+  "appid": "445190",
+  "name": "Expeditions: Viking（远征军：维京）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054372-1-1《[子非鱼Ai汉化]《远征军：维京》/《Expeditions: Viking》》。\n下载：GitHub https://github.com/zfyu222/expeditions-viking-hanhua/releases/ ；百度网盘 https://pan.baidu.com/s/55WCb0S9w_YxQB09pHQli_Q ；问题反馈（腾讯文档）https://docs.qq.com/sheet/DTkRSWXVvRVZVV1Zn?tab=BB08J2 。\n安装：解压到游戏根目录，运行 ZFY_Translation_Patch 文件夹里的「应用汉化补丁.bat」，游戏内语言保持 English。升级或卸载都用 Steam「验证游戏文件完整性」恢复原版，再解压新版运行脚本。适用 Steam 当前版本（Unity 5.6.4f1，原始 resources.assets 344,539,620 字节）。汉化对白、选项、常用界面、技能、物品、教程、家园、场景与角色名称，AI 辅助翻译。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054372",
+      "name": "子非鱼 AI 简体中文汉化补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054372-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "《远征军：维京》子非鱼 AI 简体中文汉化，覆盖对白、选项、界面、技能、物品、教程与角色名称。这是脚本安装型补丁：从帖子内下载补丁包后点「选择文件并安装」，程序会把 zip 完整解压到游戏目录下的独立子文件夹 KeylolPatch_1054372/（不覆盖游戏文件），之后需要你进入其中的 ZFY_Translation_Patch 文件夹手动运行「应用汉化补丁.bat」；程序不代跑脚本，也不接管脚本写入的文件。",
+      "postNote": "请打开游戏目录下的 KeylolPatch_1054372/ZFY_Translation_Patch 文件夹，双击「应用汉化补丁.bat」完成汉化，并把游戏内语言保持 English；升级或卸载请用 Steam「验证游戏文件完整性」恢复原版后重新运行脚本。程序不代跑脚本，也不接管其写入与回滚。",
+      "target": "KeylolPatch_1054372",
+      "archiveFormat": "auto",
+      "stripRoot": false,
+      "backup": false,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

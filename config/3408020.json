@@ -1,0 +1,28 @@
+{
+  "appid": "3408020",
+  "name": "魅魔之森~我被魔物娘包围了",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 6 页）。\n英文名：Succubus Forest。\nSteam 商店名：Succubus Forest。\n补丁体积约 209MB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e9%ad%85%e9%ad%94%e4%b9%8b%e6%a3%ae%e6%88%91%e8%a2%ab%e9%ad%94%e7%89%a9%e5%a8%98%e5%8c%85%e5%9b%b4%e4%ba%86-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/19KWHWEzY8_CQBWsrjQ9mfw?pwd=v103",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.03",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Succubus%20Forest/Succubus%20Forest%20CN%20Patch%20v1.03.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Succubus%20Forest/Succubus%20Forest%20CN%20Patch%20v1.03.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Succubus%20Forest/Succubus%20Forest%20CN%20Patch%20v1.03.exe",
+        "https://drive.google.com/file/d/1RVe6YGusNy475tBsobVKDyGZdSVC-R83/view?usp=drive_link",
+        "https://pan.baidu.com/s/19KWHWEzY8_CQBWsrjQ9mfw?pwd=v103"
+      ],
+      "localFile": "",
+      "version": "1.03",
+      "description": "Succubus Forest 的简体中文无码补丁 v1.03（约 209MB）。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

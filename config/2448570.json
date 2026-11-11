@@ -1,0 +1,24 @@
+{
+  "appid": "2448570",
+  "name": "Road Rash™: 30th Anniversary Edition（暴力摩托：30 周年纪念版）",
+  "installDir": "",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054892-1-1《《暴力摩托™：30 周年纪念版》4K画质|AI汉化|人工测试》。\n下载：夸克网盘 http://pan.quark.cn/s/c55f232e540c （补丁 300MB+）；项目页 https://github.com/Translate-with-LOVE/RoadRash-zh-CN 与 https://github.com/Translate-with-LOVE/RoadRash-HD ；作者博客 https://www.bysb.net/4188.html。\n4K 画质包与汉化包分开提供，人工测试；转载请保留制作说明。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "patches": [
+    {
+      "id": "keylol-1054892",
+      "name": "4K 画质 + AI 简中汉化整合补丁",
+      "category": "language",
+      "type": "archive",
+      "url": "https://keylol.com/t1054892-1-1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "4K 画质 + AI 简中汉化整合补丁。4K 画质包与汉化包分开提供，人工测试；转载请保留制作说明。从帖子内下载补丁包后点「选择文件并安装」，程序会解压覆盖到游戏目录（安装前自动备份，支持一键回滚）。",
+      "archiveFormat": "auto",
+      "verified": false,
+      "enabled": true,
+      "stripRoot": true,
+      "backup": true
+    }
+  ]
+}

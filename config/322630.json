@@ -1,0 +1,23 @@
+{
+  "appid": "322630",
+  "name": "Mind Zero (MIND≒0 / 意零)",
+  "installDir": "",
+  "notes": "Steam 版《MIND≒0》（PC 移植自 PSV）。补丁为覆盖即用型：解压后把包内 CDImage/ 与 jp/ 直接覆盖到 MIND.exe 所在目录。注意先把游戏语言设为「日本語」，否则补丁不生效（appmanifest_322630.acf 已是 japanese）。",
+  "patches": [
+    {
+      "id": "mindzero-cht",
+      "name": "繁体中文汉化补丁 v1.0.0",
+      "category": "language",
+      "type": "archive",
+      "url": "https://github.com/wknet1988/Mind-Zero-CHT-lang-pack/releases/download/v1.0.0/MindZero_CHT_patch_v1.0.0.7z",
+      "localFile": "",
+      "version": "1.0.0",
+      "description": "繁体中文汉化（覆盖即用）。包内为 CDImage/ 与 jp/ 两个目录，直接覆盖到游戏根目录即可；引擎会自动剥离唯一顶层目录（若有），多顶层时原样落盘。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": true
+    }
+  ]
+}

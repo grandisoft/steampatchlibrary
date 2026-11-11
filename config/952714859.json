@@ -1,0 +1,27 @@
+{
+  "appid": "952714859",
+  "name": "蒸汽之都的少女侦探",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 22 页）。\n英文名：Detective Girl。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/蒸汽之都的少女侦探-补丁安装说明/\n注意：未能确认该游戏的真实 Steam APPID（Steam 未检索到该游戏），本文件使用内部占位 ID。补丁下载与安装不受影响；如需自动定位游戏目录，请在配置里填写 installDir，或把文件名与 appid 一起改成真实 APPID。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v2.02",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Detective%20Girl/Detective%20Girl%20CN%20Patch%20v2.02.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Detective%20Girl/Detective%20Girl%20CN%20Patch%20v2.02.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Detective%20Girl/Detective%20Girl%20CN%20Patch%20v2.02.exe",
+        "https://drive.google.com/file/d/1c9ZyjJ7Dk7VA2r-oSLJ67fKAKf1okiAt/view?usp=share_link"
+      ],
+      "localFile": "",
+      "version": "2.02",
+      "description": "Detective Girl 的简体中文无码补丁 v2.02。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

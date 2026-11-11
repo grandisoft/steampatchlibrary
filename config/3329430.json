@@ -1,0 +1,28 @@
+{
+  "appid": "3329430",
+  "name": "不知何故独来独往的玛蒂尔达小姐",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 6 页）。\n英文名：Adventuring With Matilda。\nSteam 商店名：Adventuring With Matilda!。\n补丁体积约 214MB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e4%b8%8d%e7%9f%a5%e4%bd%95%e6%95%85%e7%8b%ac%e6%9d%a5%e7%8b%ac%e5%be%80%e7%9a%84%e7%8e%9b%e8%92%82%e5%b0%94%e8%be%be%e5%b0%8f%e5%a7%90-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n额外网盘备用已一并写入补丁的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载补丁包后，把文件放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/11YfbawAnxV1STSo_SouGCw?pwd=v110",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.1",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Adventuring%20With%20Matilda/Adventuring%20With%20Matilda%20CN%20Patch%20v1.1.0.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Adventuring%20With%20Matilda/Adventuring%20With%20Matilda%20CN%20Patch%20v1.1.0.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Adventuring%20With%20Matilda/Adventuring%20With%20Matilda%20CN%20Patch%20v1.1.0.exe",
+        "https://drive.google.com/file/d/1te620iQB7efYigFfIEA0G0Nlqv1n1NfF/view?usp=drive_link",
+        "https://pan.baidu.com/s/11YfbawAnxV1STSo_SouGCw?pwd=v110"
+      ],
+      "localFile": "",
+      "version": "1.1",
+      "description": "Adventuring With Matilda 的简体中文无码补丁 v1.1（约 214MB）。已内置 5 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

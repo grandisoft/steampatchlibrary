@@ -1,0 +1,27 @@
+{
+  "appid": "1342110",
+  "name": "穿越奥雷库塔沙漠",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 11 页）。\n英文名：Mage of the Olekta Desert。\nSteam 商店名：Mage of the Olekta Desert。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e7%a9%bf%e8%b6%8a%e5%a5%a5%e9%9b%b7%e5%ba%93%e5%a1%94%e6%b2%99%e6%bc%a0-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Mage%20of%20the%20Olekta%20Desert/Mage%20of%20the%20Olekta%20Desert%20CN%20Patch%20v1.01.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Mage%20of%20the%20Olekta%20Desert/Mage%20of%20the%20Olekta%20Desert%20CN%20Patch%20v1.01.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Mage%20of%20the%20Olekta%20Desert/Mage%20of%20the%20Olekta%20Desert%20CN%20Patch%20v1.01.exe",
+        "https://drive.google.com/file/d/1gZ_nQgEJU-gWWcJ6Cp1GsfO8ErATSD6z/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "Mage of the Olekta Desert 的简体中文无码补丁 v1.01。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

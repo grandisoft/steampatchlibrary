@@ -1,0 +1,27 @@
+{
+  "appid": "2215650",
+  "name": "关于我转生变成魅魔这档事",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 11 页）。\n英文名：That Time I Got Reincarnated as a Succubus。\nSteam 商店名：That Time I Got Reincarnated as a Succubus。\nSteam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e5%85%b3%e4%ba%8e%e6%88%91%e8%bd%ac%e7%94%9f%e5%8f%98%e6%88%90%e9%ad%85%e9%ad%94%e8%bf%99%e6%a1%a3%e4%ba%8b-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus%20CN%20Patch%20v1.01.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus%20CN%20Patch%20v1.01.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus/That%20Time%20I%20Got%20Reincarnated%20as%20a%20Succubus%20CN%20Patch%20v1.01.exe",
+        "https://drive.google.com/file/d/1SgtHVEbVlhkbyKZONahZXqzBv8FaVoH6/view?usp=sharing"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "That Time I Got Reincarnated as a Succubus 的简体中文无码补丁 v1.01。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

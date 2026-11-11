@@ -1,0 +1,27 @@
+{
+  "appid": "3041820",
+  "name": "乱欲牢城~监狱都市的花之少女~(带cosplay一起的）",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 6 页）。\n英文名：Lilia The Fallen Flower in the Prison City。\nSteam 商店名：Lilia: The Fallen Flower in the Prison City。\n补丁体积约 4.6GB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/%e4%b9%b1%e6%ac%b2%e7%89%a2%e5%9f%8e%e7%9b%91%e7%8b%b1%e9%83%bd%e5%b8%82%e7%9a%84%e8%8a%b1%e4%b9%8b%e5%b0%91%e5%a5%b3-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.03",
+      "category": "r18",
+      "type": "archive",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City%20CN%20Patch%20v1.03%20with%20Cosplay%20DLC.zip",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City%20CN%20Patch%20v1.03%20with%20Cosplay%20DLC.zip",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City/Lilia%20The%20Fallen%20Flower%20in%20the%20Prison%20City%20CN%20Patch%20v1.03%20with%20Cosplay%20DLC.zip",
+        "https://drive.google.com/file/d/14bm2GILGg3V6JG6gbkCm4NYPHfqsABEs/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.03",
+      "description": "Lilia The Fallen Flower in the Prison City 的简体中文无码补丁 v1.03（约 4.6GB）。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

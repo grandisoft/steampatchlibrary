@@ -1,0 +1,27 @@
+{
+  "appid": "943089356",
+  "name": "OBSCURITE MAGIE ~ 女神的精灵石",
+  "notes": "R18 中文无码补丁（来源 kagurafan.com，第 4 页）。\n英文名：Obscurite Magie 3。\n补丁体积约 709MB，Steam 与 GOG 平台通用。\n请勿使用 QQ/360/火狐等浏览器直接下载（易被拦截损坏），建议用本工具下载或用 Chrome/Edge。\n安装说明：https://kagurafan.com/obscurite-magie-%e5%a5%b3%e7%a5%9e%e7%9a%84%e7%b2%be%e7%81%b5%e7%9f%b3-%e8%a1%a5%e4%b8%81%e5%ae%89%e8%a3%85%e8%af%b4%e6%98%8e/\n注意：未能确认该游戏的真实 Steam APPID（Steam 未检索到该游戏），本文件使用内部占位 ID。补丁下载与安装不受影响；如需自动定位游戏目录，请在配置里填写 installDir，或把文件名与 appid 一起改成真实 APPID。",
+  "patches": [
+    {
+      "id": "r18-cn-patch",
+      "name": "中文无码补丁包 v1.01",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://kaguraserver.com/KaguraGames/CN/patch/Obscurite%20Magie%203/Obscurite%20Magie%203%20-%20The%20Divine%20Stones%20CN%20Patch%20v1.01.exe",
+      "altUrls": [
+        "https://kagurachan.com/KaguraGames/CN/patch/Obscurite%20Magie%203/Obscurite%20Magie%203%20-%20The%20Divine%20Stones%20CN%20Patch%20v1.01.exe",
+        "https://kaguragamespatch.com/KaguraGames/CN/patch/Obscurite%20Magie%203/Obscurite%20Magie%203%20-%20The%20Divine%20Stones%20CN%20Patch%20v1.01.exe",
+        "https://drive.google.com/file/d/1caA3CUARFx_2uVVf2O08Z4coeeLvP3Rt/view?usp=drive_link"
+      ],
+      "localFile": "",
+      "version": "1.01",
+      "description": "Obscurite Magie 3 的简体中文无码补丁 v1.01（约 709MB）。已内置 4 个下载地址，主地址（第一个游戏地址）优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

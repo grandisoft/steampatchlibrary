@@ -1,0 +1,41 @@
+{
+  "appid": "3099780",
+  "name": "我与空狐的日常",
+  "notes": "官方补丁来源：akaeroCore 补丁页（https://www.akaerocore.com/zh-cn/patches），开发商：Megami Soft。\n繁体名称：我與空狐的日常；英文名称：My Sweet Waifu Konko。\n本配置同时收录「简体中文」与「繁體中文」两个补丁条目，二者互斥，请只勾选其中一个安装；官网说明补丁语系与游戏内语系设定互相独立。\n安装前请在 Steam 库 → 游戏属性 → 语言中先把游戏语言设为与补丁一致的语系；装错语系导致文字异常时，用 Steam「验证游戏文件完整性」还原后重装正确语系补丁。\n安装方式：官网要求直接运行 exe 安装向导，程序下载后弹窗确认启动，请在向导里把目标目录设为界面显示的「安装目录」。\n百度网盘备用已写入简体条目的 altUrls 末位兜底；网盘链接不是直链，程序无法自动下载，请在网盘客户端手动下载后放到 downloads/<APPID>/ 或填写 localFile 再安装：\n  · https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core\n官网标注的补丁教程更新日期：2026.10.08。\nSteam 版本更新后补丁通常会失效，出现异常时请重新下载最新版补丁再覆盖一次。",
+  "patches": [
+    {
+      "id": "akaero-sc-patch",
+      "name": "简体中文补丁（2026-10-07）",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://download.akaerocore.com/konko/KonkoPatch_sc_20261007.exe",
+      "altUrls": [
+        "https://pan.baidu.com/s/1hQAaahxfpAcx-wedTvPp0Q?pwd=Core"
+      ],
+      "localFile": "",
+      "version": "20261007",
+      "description": "来自 akaeroCore 官网的《我与空狐的日常》简体中文补丁（2026-10-07，EXE）。官网教程：直接运行下载的安装程序，在向导里选择 Steam 游戏目录完成安装；程序只负责下载并弹窗确认启动，不会代替你点击安装向导。已内置 2 个下载地址，主地址优先，失败自动切换备用地址。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    },
+    {
+      "id": "akaero-tc-patch",
+      "name": "繁體中文補丁（2026-10-07）",
+      "category": "r18",
+      "type": "installer",
+      "url": "https://download.akaerocore.com/konko/KonkoPatch_tc_20261007.exe",
+      "altUrls": [],
+      "localFile": "",
+      "version": "20261007",
+      "description": "来自 akaeroCore 官网的《我与空狐的日常》繁體中文补丁（2026-10-07，EXE）。官网教程：直接运行下载的安装程序，在向导里选择 Steam 游戏目录完成安装；程序只负责下载并弹窗确认启动，不会代替你点击安装向导。使用官网直链下载。",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false
+    }
+  ]
+}

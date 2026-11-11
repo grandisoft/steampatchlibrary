@@ -1,0 +1,24 @@
+{
+  "appid": "261110",
+  "name": "Killer is Dead - Nightmare Edition",
+  "installDir": "",
+  "notes": "简繁中文整合补丁。解压后把 KID_v1.5.2/KidGame 整体覆盖到游戏根目录；安装后双击 SwitchLanguage.bat 在 INT(简)/JPN(繁) 之间切换。已填入 SHA-256，下载后会自动校验。",
+  "patches": [
+    {
+      "id": "kid-chs-cht",
+      "name": "简繁中文整合补丁 v1.5.2",
+      "category": "language",
+      "type": "archive",
+      "url": "https://github.com/wknet1988/KillerIsDead-CHS-CHT-lang-pack/releases/download/v1.5.2/KillerIsDead_CHS_CHT_v1.5.2.7z",
+      "localFile": "",
+      "version": "1.5.2",
+      "description": "整合起源汉化组 v1.5.1 简体与繁体；覆盖 KidGame/ 到游戏根目录后，用 SwitchLanguage.bat 切换简繁。",
+      "target": "",
+      "archiveFormat": "auto",
+      "sha256": "53cc5a013d842bf76ce33e07f87855ce0c541d11901ab4a779272a862e169dc8",
+      "stripRoot": true,
+      "backup": true,
+      "verified": true
+    }
+  ]
+}
