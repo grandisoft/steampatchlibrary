@@ -1,0 +1,35 @@
+#!/bin/sh
+# SteamPatchLibrary AppImage 启动器
+#
+# AppImage 挂载点（squashfs）是只读的，而共享主窗口会把 config/、downloads/、
+# cache/、backups/ 和 settings.json 写到程序目录。所以这里把用户数据指到
+# $XDG_DATA_HOME/SteamPatchLibrary；steamos/main.py 的 app_root() 会在首次启动时
+# 从 usr/share/steampatchlibrary/ 播种默认配置与图标。
+set -eu
+
+# AppImage runtime 会设置 APPDIR；源码/解包运行时用 AppRun 自身位置兜底
+if [ -n "${APPDIR:-}" ]; then
+    HERE="$APPDIR"
+else
+    HERE="$(dirname "$(readlink -f "$0")")"
+fi
+
+export STEAMPATCH_APPDIR="$HERE"
+export STEAMPATCH_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/SteamPatchLibrary"
+mkdir -p "$STEAMPATCH_DATA_DIR"
+
+# 随包的 7-Zip（bin/7zzs）与 ELF 加入 PATH，供 shutil.which 探测
+export PATH="$HERE/usr/bin:$HERE/usr:$PATH"
+
+# 只有在确实带了系统库目录时才扩展，避免污染 PyInstaller 自带的 Qt 库
+for libdir in "$HERE/usr/lib" "$HERE/usr/lib64"; do
+    if [ -d "$libdir" ]; then
+        export LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+    fi
+done
+
+export XDG_DATA_DIRS="$HERE/usr/share${XDG_DATA_DIRS:+:$XDG_DATA_DIRS}"
+export QT_AUTO_SCREEN_SCALE_FACTOR="${QT_AUTO_SCREEN_SCALE_FACTOR:-0}"
+
+cd "$HERE/usr" || exit 1
+exec "$HERE/usr/SteamPatchLibrary" "$@"

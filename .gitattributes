@@ -1,0 +1,11 @@
+# 换行符：shell 脚本与 AppRun 必须是 LF。
+# Windows 下 core.autocrlf=true 时若存成 CRLF，Linux/CI 上会报
+# "bad interpreter: /usr/bin/env bash^M" 而直接执行失败。
+*.sh text eol=lf
+steamos/packaging/AppRun text eol=lf
+
+# 二进制资源不做换行转换
+*.png binary
+*.ico binary
+*.7z binary
+*.AppImage binary

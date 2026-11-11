@@ -1,0 +1,7 @@
+# SteamOS / Linux 构建依赖（与 Windows 版共用同一份业务代码）
+PySide6>=6.8,<7
+requests>=2.31
+py7zr>=0.20
+PyInstaller>=6.11
+PySocks>=1.7.1
+certifi>=2023.7.22

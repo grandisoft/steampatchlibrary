@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=SteamPatchLibrary
+GenericName=Steam 补丁库
+Comment=按 APPID 下载、解压、备份并安装 Steam 游戏补丁（SteamOS 版）
+Exec=@APP@
+Icon=@ICON@
+Terminal=false
+Categories=Game;Utility;
+StartupNotify=true

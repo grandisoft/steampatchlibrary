@@ -30,3 +30,9 @@ signing/*.pfx
 .vscode/
 nul
 *.log
+
+# SteamOS 构建：下载的打包工具与自检生成的报告页不入库
+steamos/packaging/appimagetool-x86_64.AppImage
+steamos/packaging/runtime-x86_64
+steamos/steamos_summary.html
+tools/steamos_verify.json

@@ -1,0 +1,98 @@
+name: Build SteamOS
+
+# 在真正的 Linux runner 上产出 ELF（PyInstaller 不支持 Windows 交叉编译，
+# 所以 Windows 开发机上无法直接编译 SteamOS 版；用这个 workflow 云端出包）。
+on:
+  workflow_dispatch:
+  push:
+    # 只写 tags 的话分支推送不会触发（GitHub 明确：只定义 tags 时，
+    # 影响未定义 ref 的事件不触发），paths 过滤也就形同虚设。
+    # 补上 branches 后：分支推送按下面的 paths 过滤，tag 推送不看 paths。
+    branches:
+      - '**'
+    paths:
+      - 'src/**'
+      - 'steamos/**'
+      - 'config/**'
+      - '.github/workflows/build-steamos.yml'
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    # Ubuntu 22.04 的 glibc 2.35 比 SteamOS 3（Arch，glibc 更新）旧，
+    # 在旧 glibc 上编译出的二进制可以跑在更新的系统上，反之不行。
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Qt / 7-Zip 系统依赖
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4 \
+            libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 \
+            libxcb-xinerama0 libxcb-xkb1 libdbus-1-3 libfontconfig1 \
+            libxrender1 libxext6 libxi6 libxrandr2 libxcursor1 \
+            libfuse2 p7zip-full p7zip-rar squashfs-tools
+
+      - name: 安装 Python 依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r steamos/requirements.txt
+
+      - name: 依赖与 Linux 画像只读检查（不安装任何东西）
+        run: python -m steamos.deps --check
+
+      - name: 静态自检（共享源码未改动 + 平台胶水 + Linux 画像 + 依赖自举）
+        run: python tools/verify_steamos.py
+
+      # 已装 libfuse2；若容器仍无 /dev/fuse，build_appimage.sh 会自动改用
+      # --appimage-extract-and-run 自解压运行 appimagetool
+      - name: 构建 ELF + 配置库 + tar.gz + AppImage（编译后自动打包）
+        run: python steamos/build_steamos.py --package --appimage
+
+      # 只编译不执行的话，产出一个起不来的 ELF 也发现不了：这里离屏启动 25 秒，
+      # 被 timeout 杀掉（124）才算正常驻留；提前退出/崩溃都判失败。
+      - name: 冒烟启动（离屏 25 秒）
+        run: |
+          set +e
+          QT_QPA_PLATFORM=offscreen timeout 25 ./steamos/dist/SteamPatchLibrary/SteamPatchLibrary
+          rc=$?
+          if [ "$rc" -ne 124 ]; then
+            echo "启动异常退出（退出码 $rc）；只有 124（被 timeout 终止）才算正常驻留" >&2
+            exit 1
+          fi
+          echo "已正常驻留 25 秒"
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: SteamPatchLibrary-SteamOS-x86_64
+          path: |
+            steamos/dist/*.tar.gz
+            steamos/dist/*.AppImage
+          if-no-files-found: error
+
+      - name: 挂到 Release（仅 tag 推送）
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            steamos/dist/*.tar.gz
+            steamos/dist/*.AppImage
+          # 不覆盖 Windows 版的 7z/exe 资产，Windows 客户端的更新器会忽略 .tar.gz / .AppImage
+          append_body: true
+          body: |
+            SteamOS / Linux x86_64 构建（AppImage + tar.gz），由 Build SteamOS workflow 自动生成。
+            - `*.AppImage`：单文件，加可执行位后直接运行，无需安装依赖。
+            - `*.tar.gz`：目录版 ELF，解压后运行 `install-desktop.sh` 安装桌面启动器。

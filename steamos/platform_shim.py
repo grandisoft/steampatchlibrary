@@ -1,0 +1,186 @@
+"""运行时平台胶水：把共享 ``src/`` 里 6 个 Windows 专属实现换成 Linux 版。
+
+设计原则（用户要求）：**主要代码共享，Windows 版源码原封不动**。
+本模块只在 SteamOS 版进程内做函数级替换，不写回磁盘、不影响仓库根的主程序。
+共享的下载器、安装引擎、配置解析、备份回滚、头图、网盘识别、更新检查、
+本地添加向导与全部业务模型都继续用 ``src/`` 的原件。
+
+替换清单（都是「不改就跑不起来 / 会误操作」的点）：
+
+===========================  ====================================================
+共享模块                      为什么要换
+===========================  ====================================================
+steam.find_steam_path         原版只查注册表 + C:\\Program Files，Linux 上永远返回 None
+steam.parse_library_folders   追加 Steam Deck microSD (/run/media) 游戏库
+sevenzip.find_7zip            原 PATH 列表只认 7za/7z，补上官方 Linux 版 7zzs/7zz
+netdisk.open_resource_page    原版用 os.startfile()，Linux 上没有这个 API
+netdisk.copy_to_clipboard     原版 PowerShell / clip.exe 回退，换成 wl-copy / xclip
+installer.launch_installer    .exe 在 Linux 上需要 Wine；ELF 补可执行位；shlex posix
+updater.can_self_update       禁止把 Windows 的 .exe 更新包下载并替换 Linux 主程序
+===========================  ====================================================
+
+UI 差异（字体 / 窗口尺寸 / 触控 / 游戏模式）不在这里，见 ``steamos/ui/``。
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from steamos import platform_utils as pu
+
+LogFn = __import__("typing").Callable[[str], None]
+
+_APPLIED: dict[str, str] = {}
+
+
+def _find_steam_path() -> Path | None:
+    for path in pu.steam_client_candidates():
+        if pu.looks_like_steam_root(path):
+            return path
+    return None
+
+
+def _find_7zip() -> Path | None:
+    # 打包版优先用 bin/ 里随程序带的 Linux 静态版。
+    # 注意：onedir 的 sys._MEIPASS 是「<程序目录>/_internal」，而 build_steamos.py
+    # 把 7-Zip 放在 exe 同级的 bin/，所以两个位置都得查——只查 _MEIPASS 会让
+    # tar.gz / 目录版永远找不到随包的 7-Zip。
+    bases: list[Path] = []
+    if getattr(sys, "frozen", False):
+        try:
+            bases.append(Path(sys.executable).resolve().parent / "bin")
+        except OSError:
+            pass
+        meipass = getattr(sys, "_MEIPASS", "")
+        if meipass:
+            bases.append(Path(meipass) / "bin")
+    for base in bases:
+        for name in pu.sevenzip_names():
+            candidate = base / name
+            if candidate.is_file():
+                return candidate
+    # 源码运行：仓库根 assets/bin 里是 Windows exe，Linux 上直接走 PATH
+    for name in pu.sevenzip_names():
+        found = shutil.which(name)
+        if found:
+            return Path(found)
+    return None
+
+
+def _open_resource_page(url: str, log: LogFn) -> bool:
+    from src import netdisk
+    _kind, key = netdisk.classify_url(url)
+    provider = netdisk.PROVIDERS.get(key or "", {}) if key else {}
+    name = provider.get("name", "下载源")
+    log(f"正在用默认浏览器打开{name}资源页面 …")
+    ok = pu.open_url(url)
+    if ok:
+        log("✓ 已打开资源页面，请按页面提示登录并下载补丁包")
+    else:
+        log("[提醒] 打开资源页面失败，请手动把链接复制到浏览器")
+    return ok
+
+
+def _launch_installer(patch, game_dir: Path, executable: Path, log: LogFn) -> str:
+    import shlex
+    from src.installer import InstallError
+
+    executable = Path(executable)
+    if not executable.exists():
+        raise InstallError(f"安装包不存在：{executable}")
+    args = shlex.split(patch.run_args, posix=True) if patch.run_args else []
+
+    if executable.suffix.lower() in (".exe", ".msi"):
+        wine = shutil.which("wine") or shutil.which("wine64")
+        if not wine:
+            raise InstallError(
+                "SteamOS 上不能直接运行 Windows 安装包（.exe / .msi）。\n"
+                "请在桌面模式用 Wine / Proton 手动运行该文件，或改用 zip / 7z "
+                "格式的补丁包（archive 类型可直接自动安装）。"
+            )
+        cmd = [wine, str(executable), *args]
+        log(f"通过 Wine 启动安装程序：{executable.name} {patch.run_args}".strip())
+    else:
+        pu.make_executable(executable)
+        cmd = [str(executable), *args]
+        log(f"启动安装程序：{executable.name} {patch.run_args}".strip())
+
+    try:
+        subprocess.Popen(
+            cmd,
+            cwd=str(game_dir if game_dir.exists() else executable.parent),
+            shell=False,
+            start_new_session=True,
+        )
+    except OSError as exc:
+        raise InstallError(f"无法启动安装程序：{exc}") from exc
+    return f"已启动 {executable.name}，请在安装向导中把目标目录设为：{game_dir}"
+
+
+def _can_self_update() -> tuple[bool, str]:
+    return False, (
+        "SteamOS / Linux 版不支持自动替换主程序（发布资产里的 .exe 是 Windows 版）。"
+        "请到发布页下载新的 Linux 构建手动覆盖。"
+    )
+
+
+def apply() -> dict[str, str]:
+    """在导入 UI 之前调用一次；返回「替换点 -> 说明」，便于启动日志与自检。"""
+    if _APPLIED:
+        return dict(_APPLIED)
+
+    from src import installer, netdisk, sevenzip, steam, updater
+
+    # Steam 目录探测
+    original_parse = steam.parse_library_folders
+
+    def _parse_library_folders(steam_path: Path) -> list[Path]:
+        libs = original_parse(steam_path)
+        for path in pu.extra_library_candidates():
+            if path not in libs and path.exists() and pu.looks_like_steam_root(path):
+                libs.append(path)
+        return libs
+
+    steam.find_steam_path = _find_steam_path
+    steam.parse_library_folders = _parse_library_folders
+
+    # 7-Zip
+    sevenzip._CACHED = None       # 清掉共享模块里可能已缓存的「找不到」
+    sevenzip.find_7zip = _find_7zip
+
+    # 网盘：剪贴板 + 打开浏览器
+    netdisk.copy_to_clipboard = pu.copy_to_clipboard
+    netdisk.open_resource_page = _open_resource_page
+
+    # 安装器
+    installer.launch_installer = _launch_installer
+    try:
+        from src.ui import main_window
+        main_window.launch_installer = _launch_installer   # from-import 已绑定的那份
+    except ImportError:  # pragma: no cover - UI 稍后才导入时由入口再补
+        pass
+
+    # 更新器
+    updater.can_self_update = _can_self_update
+
+    _APPLIED.update({
+        "steam.find_steam_path": "Linux/SteamOS 客户端目录",
+        "steam.parse_library_folders": "追加 microSD 游戏库",
+        "sevenzip.find_7zip": "7zzs / 7zz / 7z / 7za",
+        "netdisk.copy_to_clipboard": "Qt + wl-copy/xclip",
+        "netdisk.open_resource_page": "QDesktopServices + xdg-open",
+        "installer.launch_installer": "Wine / ELF + posix shlex",
+        "updater.can_self_update": "禁用（避免下载 Windows exe）",
+    })
+    return dict(_APPLIED)
+
+
+def ensure_ui_binding() -> None:
+    """入口在导入主窗口后调用，确保 from-import 绑定的安装器函数也被替换。"""
+    try:
+        from src.ui import main_window
+        main_window.launch_installer = _launch_installer
+    except ImportError:  # pragma: no cover
+        pass
