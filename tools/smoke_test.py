@@ -906,13 +906,13 @@ def main() -> int:
     assert card.install_button.text() == "安装补丁", "Archive.org 应走自动下载而非手动选文件"
     window.grab().save(str(ROOT / "assets" / "preview_archive.png"), "PNG")
 
-    # King Exit：用户确认 king_exit_cn_patch 也是 R18 补丁，卡片徽标应显示「R18 包」
+    # King Exit：用户确认 king_exit_cn_patch 也是 R18 补丁，卡片徽标应显示「🔞 R18 包」
     window.select_game("712840")
     app.processEvents()
     king_card = next(iter(window.cards.values()))
     king_tag = king_card.findChild(QLabel, "patchTag")
-    assert king_tag is not None and king_tag.text() == "R18 包", \
-        "King Exit 卡片应显示「R18 包」徽标"
+    assert king_tag is not None and king_tag.text() == "🔞 R18 包", \
+        "King Exit 卡片应显示「🔞 R18 包」徽标"
     assert not king_card.isHidden(), "R18 Only 档下 King Exit 补丁卡片应可见"
     window.grab().save(str(ROOT / "assets" / "preview_king_exit.png"), "PNG")
     print("King Exit：king_exit_cn_patch 已按 R18 补丁显示")
