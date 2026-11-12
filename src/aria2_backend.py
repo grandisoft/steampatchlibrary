@@ -35,6 +35,7 @@ from .downloader import (
     _safe_filename,
     sha256_file,
 )
+from .proc import silent_kwargs
 
 LogFn = Callable[[str], None]
 ProgressFn = Callable[[int, int, float], None]
@@ -239,6 +240,7 @@ def aria2_download(
             bufsize=1,
             encoding="utf-8",
             errors="replace",
+            **silent_kwargs(),
         )
     except OSError as exc:
         raise Aria2Error(f"无法启动 aria2c：{exc}") from exc

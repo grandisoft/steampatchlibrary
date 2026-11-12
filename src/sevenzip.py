@@ -17,6 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .proc import silent_kwargs
+
 LogFn = __import__("typing").Callable[[str], None]
 
 _CACHED: "Path | None | object" = None
@@ -80,6 +82,7 @@ def extract(archive: Path, dest: Path, *, log_cb: LogFn | None = None) -> bool:
             capture_output=True,
             text=True,
             timeout=900,
+            **silent_kwargs(),     # 无控制台程序里解压时不弹黑窗
         )
     except Exception as exc:  # noqa: BLE001
         log(f"7-Zip 调用失败：{exc}")
@@ -102,7 +105,9 @@ def version() -> str:
     if exe is None:
         return "未找到 7-Zip"
     try:
-        out = subprocess.run([str(exe)], capture_output=True, text=True, timeout=10)
+        out = subprocess.run(
+            [str(exe)], capture_output=True, text=True, timeout=10, **silent_kwargs()
+        )
         for line in (out.stdout + out.stderr).splitlines():
             if "7-Zip" in line and "Copyright" in line:
                 return line.strip()
