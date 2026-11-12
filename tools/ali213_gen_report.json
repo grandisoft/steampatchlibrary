@@ -1,0 +1,3324 @@
+{
+  "source": "https://patch.ali213.net/hanhua/",
+  "generated_at": "2026-11-12 21:56:36",
+  "dry_run": false,
+  "candidates": 684,
+  "created": 560,
+  "appended": 12,
+  "skipped": 112,
+  "policy": "只加 APPID 唯一确认的；同一游戏只留最新一条；已有配置追加、同链接跳过",
+  "created_list": [
+    {
+      "appid": "1593500",
+      "name": "God of War",
+      "patch_id": "ali213-183403"
+    },
+    {
+      "appid": "1222700",
+      "name": "A Way Out",
+      "patch_id": "ali213-89531"
+    },
+    {
+      "appid": "242920",
+      "name": "Banished",
+      "patch_id": "ali213-36523"
+    },
+    {
+      "appid": "244450",
+      "name": "Men of War: Assault Squad 2",
+      "patch_id": "ali213-29510"
+    },
+    {
+      "appid": "209160",
+      "name": "Call of Duty®: Ghosts",
+      "patch_id": "ali213-26067"
+    },
+    {
+      "appid": "1817070",
+      "name": "Marvel’s Spider-Man Remastered",
+      "patch_id": "ali213-199461"
+    },
+    {
+      "appid": "202970",
+      "name": "Call of Duty®: Black Ops II",
+      "patch_id": "ali213-19943"
+    },
+    {
+      "appid": "2116120",
+      "name": "Incursion Red River",
+      "patch_id": "ali213-268673"
+    },
+    {
+      "appid": "220440",
+      "name": "DmC: Devil May Cry",
+      "patch_id": "ali213-21049"
+    },
+    {
+      "appid": "454650",
+      "name": "DRAGON BALL XENOVERSE 2",
+      "patch_id": "ali213-63945"
+    },
+    {
+      "appid": "1677280",
+      "name": "Company of Heroes 3",
+      "patch_id": "ali213-171213"
+    },
+    {
+      "appid": "239140",
+      "name": "Dying Light",
+      "patch_id": "ali213-39109"
+    },
+    {
+      "appid": "21690",
+      "name": "Resident Evil 5",
+      "patch_id": "ali213-39807"
+    },
+    {
+      "appid": "1966720",
+      "name": "Lethal Company",
+      "patch_id": "ali213-226023"
+    },
+    {
+      "appid": "219990",
+      "name": "Grim Dawn",
+      "patch_id": "ali213-279593"
+    },
+    {
+      "appid": "1144200",
+      "name": "Ready or Not",
+      "patch_id": "ali213-181211"
+    },
+    {
+      "appid": "201270",
+      "name": "全面战争：幕府将军2",
+      "patch_id": "ali213-13354"
+    },
+    {
+      "appid": "244210",
+      "name": "神力科莎 Assetto Corsa",
+      "patch_id": "ali213-275539"
+    },
+    {
+      "appid": "2124780",
+      "name": "Endoparasitic",
+      "patch_id": "ali213-273541"
+    },
+    {
+      "appid": "1207650",
+      "name": "Suzerain",
+      "patch_id": "ali213-270965"
+    },
+    {
+      "appid": "1468720",
+      "name": "Ultimate Epic Battle Simulator 2",
+      "patch_id": "ali213-192833"
+    },
+    {
+      "appid": "1674170",
+      "name": "Sprocket",
+      "patch_id": "ali213-174291"
+    },
+    {
+      "appid": "1165870",
+      "name": "Mahou Arms",
+      "patch_id": "ali213-141441"
+    },
+    {
+      "appid": "872410",
+      "name": "三国志14",
+      "patch_id": "ali213-129261"
+    },
+    {
+      "appid": "1026680",
+      "name": "FINAL FANTASY VIII - REMASTERED",
+      "patch_id": "ali213-129015"
+    },
+    {
+      "appid": "579180",
+      "name": "Ys VIII: Lacrimosa of DANA",
+      "patch_id": "ali213-267931"
+    },
+    {
+      "appid": "207350",
+      "name": "Ys Origin",
+      "patch_id": "ali213-267313"
+    },
+    {
+      "appid": "220",
+      "name": "Half-Life 2",
+      "patch_id": "ali213-258351"
+    },
+    {
+      "appid": "204100",
+      "name": "Max Payne 3",
+      "patch_id": "ali213-283735"
+    },
+    {
+      "appid": "2016590",
+      "name": "越来越黑暗 Dark and Darker",
+      "patch_id": "ali213-211499"
+    },
+    {
+      "appid": "108700",
+      "name": "Death Rally",
+      "patch_id": "ali213-17182"
+    },
+    {
+      "appid": "204880",
+      "name": "Sins of a Solar Empire®: Rebellion",
+      "patch_id": "ali213-17176"
+    },
+    {
+      "appid": "218620",
+      "name": "PAYDAY 2",
+      "patch_id": "ali213-59997"
+    },
+    {
+      "appid": "17330",
+      "name": "Crysis Warhead®",
+      "patch_id": "ali213-50323"
+    },
+    {
+      "appid": "250110",
+      "name": "Assault Android Cactus+",
+      "patch_id": "ali213-48253"
+    },
+    {
+      "appid": "1173810",
+      "name": "FINAL FANTASY V",
+      "patch_id": "ali213-47533"
+    },
+    {
+      "appid": "105600",
+      "name": "Terraria",
+      "patch_id": "ali213-47433"
+    },
+    {
+      "appid": "237930",
+      "name": "Transistor",
+      "patch_id": "ali213-29498"
+    },
+    {
+      "appid": "201810",
+      "name": "Wolfenstein: The New Order",
+      "patch_id": "ali213-29448"
+    },
+    {
+      "appid": "219740",
+      "name": "饥荒",
+      "patch_id": "ali213-29323"
+    },
+    {
+      "appid": "238960",
+      "name": "Path of Exile",
+      "patch_id": "ali213-25743"
+    },
+    {
+      "appid": "438490",
+      "name": "GOD EATER 2 Rage Burst",
+      "patch_id": "ali213-66285"
+    },
+    {
+      "appid": "249870",
+      "name": "Scribblenauts Unmasked: A DC Comics Adventure",
+      "patch_id": "ali213-26641"
+    },
+    {
+      "appid": "220200",
+      "name": "Kerbal Space Program",
+      "patch_id": "ali213-24152"
+    },
+    {
+      "appid": "236090",
+      "name": "Dust: An Elysian Tail",
+      "patch_id": "ali213-22439"
+    },
+    {
+      "appid": "40100",
+      "name": "Supreme Commander 2",
+      "patch_id": "ali213-7427"
+    },
+    {
+      "appid": "414700",
+      "name": "Outlast 2",
+      "patch_id": "ali213-70185"
+    },
+    {
+      "appid": "236850",
+      "name": "Europa Universalis IV",
+      "patch_id": "ali213-55487"
+    },
+    {
+      "appid": "241540",
+      "name": "State of Decay",
+      "patch_id": "ali213-31885"
+    },
+    {
+      "appid": "22380",
+      "name": "Fallout: New Vegas",
+      "patch_id": "ali213-288501"
+    },
+    {
+      "appid": "1449690",
+      "name": "The Walking Dead: The Telltale Definitive Series",
+      "patch_id": "ali213-271527"
+    },
+    {
+      "appid": "205100",
+      "name": "Dishonored",
+      "patch_id": "ali213-26563"
+    },
+    {
+      "appid": "16900",
+      "name": "GROUND BRANCH",
+      "patch_id": "ali213-256145"
+    },
+    {
+      "appid": "221040",
+      "name": "Resident Evil 6",
+      "patch_id": "ali213-21710"
+    },
+    {
+      "appid": "429050",
+      "name": "Feed and Grow: Fish",
+      "patch_id": "ali213-193575"
+    },
+    {
+      "appid": "1625450",
+      "name": "Muck",
+      "patch_id": "ali213-172497"
+    },
+    {
+      "appid": "621060",
+      "name": "装机模拟器 (PC Building Simulator)",
+      "patch_id": "ali213-90567"
+    },
+    {
+      "appid": "589590",
+      "name": "Kindergarten",
+      "patch_id": "ali213-297601"
+    },
+    {
+      "appid": "1491670",
+      "name": "Venba",
+      "patch_id": "ali213-297319"
+    },
+    {
+      "appid": "1846170",
+      "name": "Iron Lung",
+      "patch_id": "ali213-297111"
+    },
+    {
+      "appid": "1030300",
+      "name": "Hollow Knight: Silksong",
+      "patch_id": "ali213-296567"
+    },
+    {
+      "appid": "1393820",
+      "name": "Prodigal",
+      "patch_id": "ali213-303811"
+    },
+    {
+      "appid": "1985690",
+      "name": "The Looker",
+      "patch_id": "ali213-303451"
+    },
+    {
+      "appid": "4327530",
+      "name": "ギルド探求団へようこそ！",
+      "patch_id": "ali213-303449"
+    },
+    {
+      "appid": "2240530",
+      "name": "BABBDI",
+      "patch_id": "ali213-299703"
+    },
+    {
+      "appid": "1355650",
+      "name": "Filcher",
+      "patch_id": "ali213-296969"
+    },
+    {
+      "appid": "1154030",
+      "name": "Titan Quest II",
+      "patch_id": "ali213-295617"
+    },
+    {
+      "appid": "2093940",
+      "name": "vivid/stasis",
+      "patch_id": "ali213-294503"
+    },
+    {
+      "appid": "1021210",
+      "name": "《赛博骑士：闪点行动 Cyber Knights: Flashpoint》",
+      "patch_id": "ali213-294409"
+    },
+    {
+      "appid": "2142790",
+      "name": "Fields of Mistria",
+      "patch_id": "ali213-294407"
+    },
+    {
+      "appid": "1681060",
+      "name": "Exogate Initiative",
+      "patch_id": "ali213-291577"
+    },
+    {
+      "appid": "2219890",
+      "name": "THE MUTE HOUSE",
+      "patch_id": "ali213-291351"
+    },
+    {
+      "appid": "1810820",
+      "name": "世界树的迷宫Ⅲ 星海的访客 HD REMASTER",
+      "patch_id": "ali213-289889"
+    },
+    {
+      "appid": "1257360",
+      "name": "Bloodstained: Curse of the Moon 2",
+      "patch_id": "ali213-288837"
+    },
+    {
+      "appid": "1590230",
+      "name": "Tyrion Cuthbert: Attorney of the Arcane",
+      "patch_id": "ali213-287385"
+    },
+    {
+      "appid": "2246340",
+      "name": "Monster Hunter Wilds",
+      "patch_id": "ali213-287081"
+    },
+    {
+      "appid": "1245620",
+      "name": "艾尔登法环",
+      "patch_id": "ali213-285923"
+    },
+    {
+      "appid": "1750770",
+      "name": "Starcom: Unknown Space",
+      "patch_id": "ali213-285973"
+    },
+    {
+      "appid": "401890",
+      "name": "ARSLAN: THE WARRIORS OF LEGEND",
+      "patch_id": "ali213-284603"
+    },
+    {
+      "appid": "211280",
+      "name": "Primal Fears",
+      "patch_id": "ali213-283113"
+    },
+    {
+      "appid": "237870",
+      "name": "Planet Explorers",
+      "patch_id": "ali213-280535"
+    },
+    {
+      "appid": "18470",
+      "name": "Helldorado",
+      "patch_id": "ali213-280273"
+    },
+    {
+      "appid": "606230",
+      "name": "Thea 2: The Shattering",
+      "patch_id": "ali213-282201"
+    },
+    {
+      "appid": "226860",
+      "name": "Galactic Civilizations III",
+      "patch_id": "ali213-280033"
+    },
+    {
+      "appid": "9350",
+      "name": "Supreme Commander",
+      "patch_id": "ali213-278877"
+    },
+    {
+      "appid": "630",
+      "name": "Alien Swarm",
+      "patch_id": "ali213-278875"
+    },
+    {
+      "appid": "203630",
+      "name": "Warlock - Master of the Arcane",
+      "patch_id": "ali213-278433"
+    },
+    {
+      "appid": "242680",
+      "name": "Nuclear Throne",
+      "patch_id": "ali213-50919"
+    },
+    {
+      "appid": "425210",
+      "name": "Shadwen",
+      "patch_id": "ali213-277065"
+    },
+    {
+      "appid": "914620",
+      "name": "Mist Survival",
+      "patch_id": "ali213-276859"
+    },
+    {
+      "appid": "238370",
+      "name": "Magicka 2",
+      "patch_id": "ali213-51021"
+    },
+    {
+      "appid": "207610",
+      "name": "The Walking Dead",
+      "patch_id": "ali213-16428"
+    },
+    {
+      "appid": "1507580",
+      "name": "渎神之夜 Enigma of Fear",
+      "patch_id": "ali213-277233"
+    },
+    {
+      "appid": "201490",
+      "name": "Airline Tycoon 2",
+      "patch_id": "ali213-277063"
+    },
+    {
+      "appid": "8930",
+      "name": "Sid Meier's Civilization® V",
+      "patch_id": "ali213-16071"
+    },
+    {
+      "appid": "42170",
+      "name": "Krater",
+      "patch_id": "ali213-16016"
+    },
+    {
+      "appid": "1716740",
+      "name": "Starfield",
+      "patch_id": "ali213-275929"
+    },
+    {
+      "appid": "1446780",
+      "name": "MONSTER HUNTER RISE",
+      "patch_id": "ali213-275623"
+    },
+    {
+      "appid": "205550",
+      "name": "Foreign Legion: Multi Massacre",
+      "patch_id": "ali213-16739"
+    },
+    {
+      "appid": "204360",
+      "name": "Castle Crashers®",
+      "patch_id": "ali213-18203"
+    },
+    {
+      "appid": "16720",
+      "name": "Velvet Assassin",
+      "patch_id": "ali213-275125"
+    },
+    {
+      "appid": "1766060",
+      "name": "HumanitZ",
+      "patch_id": "ali213-228299"
+    },
+    {
+      "appid": "238430",
+      "name": "传染病",
+      "patch_id": "ali213-51883"
+    },
+    {
+      "appid": "1505430",
+      "name": "Inversion",
+      "patch_id": "ali213-16878"
+    },
+    {
+      "appid": "18120",
+      "name": "Unstoppable Gorg",
+      "patch_id": "ali213-16660"
+    },
+    {
+      "appid": "944010",
+      "name": "S.W.I.N.E. HD Remaster",
+      "patch_id": "ali213-274323"
+    },
+    {
+      "appid": "1433140",
+      "name": "德州电锯杀人狂",
+      "patch_id": "ali213-273615"
+    },
+    {
+      "appid": "216210",
+      "name": "Secret Files 3",
+      "patch_id": "ali213-17924"
+    },
+    {
+      "appid": "200010",
+      "name": "Quantum Conundrum",
+      "patch_id": "ali213-16407"
+    },
+    {
+      "appid": "245620",
+      "name": "Tropico 5",
+      "patch_id": "ali213-50675"
+    },
+    {
+      "appid": "202860",
+      "name": "Real Warfare 2: Northern Crusades",
+      "patch_id": "ali213-16848"
+    },
+    {
+      "appid": "57740",
+      "name": "Jagged Alliance - Back in Action",
+      "patch_id": "ali213-16609"
+    },
+    {
+      "appid": "1895890",
+      "name": "9 Childs Street",
+      "patch_id": "ali213-272795"
+    },
+    {
+      "appid": "19900",
+      "name": "Far Cry® 2",
+      "patch_id": "ali213-273071"
+    },
+    {
+      "appid": "1522960",
+      "name": "Anemoiapolis: Chapter 1",
+      "patch_id": "ali213-273037"
+    },
+    {
+      "appid": "1643320",
+      "name": "潜行者2：切尔诺贝利之心",
+      "patch_id": "ali213-272503"
+    },
+    {
+      "appid": "1604270",
+      "name": "断箭",
+      "patch_id": "ali213-270913"
+    },
+    {
+      "appid": "1552550",
+      "name": "Castlevania Advance Collection",
+      "patch_id": "ali213-269675"
+    },
+    {
+      "appid": "427730",
+      "name": "Who's Your Daddy?!",
+      "patch_id": "ali213-268935"
+    },
+    {
+      "appid": "20920",
+      "name": "The Witcher 2: Assassins of Kings Enhanced Edition",
+      "patch_id": "ali213-267001"
+    },
+    {
+      "appid": "1069160",
+      "name": "SKALD: Against the Black Priory",
+      "patch_id": "ali213-266671"
+    },
+    {
+      "appid": "1328990",
+      "name": "Godsworn",
+      "patch_id": "ali213-266387"
+    },
+    {
+      "appid": "2107090",
+      "name": "模型制作世界 / KitHack Model Club",
+      "patch_id": "ali213-266127"
+    },
+    {
+      "appid": "2071430",
+      "name": "Roots of Yggdrasil",
+      "patch_id": "ali213-265861"
+    },
+    {
+      "appid": "879050",
+      "name": "Drakkar Crew",
+      "patch_id": "ali213-266669"
+    },
+    {
+      "appid": "2208780",
+      "name": "Psycho Fear",
+      "patch_id": "ali213-262151"
+    },
+    {
+      "appid": "1093840",
+      "name": "NiGHT SIGNAL",
+      "patch_id": "ali213-260187"
+    },
+    {
+      "appid": "1796790",
+      "name": "Chef RPG",
+      "patch_id": "ali213-259459"
+    },
+    {
+      "appid": "1062520",
+      "name": "Dinkum(金垦小镇)",
+      "patch_id": "ali213-258141"
+    },
+    {
+      "appid": "1043810",
+      "name": "Tactical Breach Wizards",
+      "patch_id": "ali213-258929"
+    },
+    {
+      "appid": "1682820",
+      "name": "Sheba: A New Dawn",
+      "patch_id": "ali213-256643"
+    },
+    {
+      "appid": "2071120",
+      "name": "Dreambound",
+      "patch_id": "ali213-255425"
+    },
+    {
+      "appid": "1289310",
+      "name": "Helltaker",
+      "patch_id": "ali213-254951"
+    },
+    {
+      "appid": "1575940",
+      "name": "Sins of a Solar Empire II",
+      "patch_id": "ali213-253999"
+    },
+    {
+      "appid": "2197680",
+      "name": "关于我转生变成史莱姆这档事 坦派斯特开拓谭 ",
+      "patch_id": "ali213-253079"
+    },
+    {
+      "appid": "1566450",
+      "name": "Setteeh",
+      "patch_id": "ali213-252057"
+    },
+    {
+      "appid": "1996010",
+      "name": "Crow Country",
+      "patch_id": "ali213-251583"
+    },
+    {
+      "appid": "1131620",
+      "name": "Dominion",
+      "patch_id": "ali213-250947"
+    },
+    {
+      "appid": "924140",
+      "name": "Hand Simulator: Survival",
+      "patch_id": "ali213-250443"
+    },
+    {
+      "appid": "945710",
+      "name": "DreadOut 2",
+      "patch_id": "ali213-250247"
+    },
+    {
+      "appid": "612640",
+      "name": "Dunk Lords",
+      "patch_id": "ali213-250013"
+    },
+    {
+      "appid": "999220",
+      "name": "Amnesia: Rebirth",
+      "patch_id": "ali213-249637"
+    },
+    {
+      "appid": "1444650",
+      "name": "Haydee 2",
+      "patch_id": "ali213-249431"
+    },
+    {
+      "appid": "2378900",
+      "name": "The Coffin of Andy and Leyley",
+      "patch_id": "ali213-249069"
+    },
+    {
+      "appid": "954740",
+      "name": "Terminator: Resistance",
+      "patch_id": "ali213-248805"
+    },
+    {
+      "appid": "1432860",
+      "name": "Sun Haven",
+      "patch_id": "ali213-246615"
+    },
+    {
+      "appid": "1875060",
+      "name": "造物主 2",
+      "patch_id": "ali213-245077"
+    },
+    {
+      "appid": "1375900",
+      "name": "血色矿脉",
+      "patch_id": "ali213-241551"
+    },
+    {
+      "appid": "2088570",
+      "name": "Tiny Rogues",
+      "patch_id": "ali213-239237"
+    },
+    {
+      "appid": "1111930",
+      "name": "空间之下",
+      "patch_id": "ali213-237405"
+    },
+    {
+      "appid": "2108180",
+      "name": "剑湾奇旅",
+      "patch_id": "ali213-236901"
+    },
+    {
+      "appid": "2399420",
+      "name": "Le Mans Ultimate",
+      "patch_id": "ali213-235093"
+    },
+    {
+      "appid": "1028310",
+      "name": "司辰之书",
+      "patch_id": "ali213-222357"
+    },
+    {
+      "appid": "2027330",
+      "name": "GoreBox",
+      "patch_id": "ali213-222205"
+    },
+    {
+      "appid": "1532200",
+      "name": "Mars First Logistics",
+      "patch_id": "ali213-221801"
+    },
+    {
+      "appid": "1941780",
+      "name": "Zumbi Blocks 2 Open Alpha",
+      "patch_id": "ali213-218243"
+    },
+    {
+      "appid": "1939160",
+      "name": "Shadows Over Loathing",
+      "patch_id": "ali213-214737"
+    },
+    {
+      "appid": "1229240",
+      "name": "宿命残响（Chained Echoes）",
+      "patch_id": "ali213-214203"
+    },
+    {
+      "appid": "1973530",
+      "name": "Limbus Company",
+      "patch_id": "ali213-213161"
+    },
+    {
+      "appid": "973230",
+      "name": "We Who Are About To Die",
+      "patch_id": "ali213-209193"
+    },
+    {
+      "appid": "1874490",
+      "name": "魔药经济学：神秘的魔法药水商店",
+      "patch_id": "ali213-209123"
+    },
+    {
+      "appid": "1205520",
+      "name": "Pentiment",
+      "patch_id": "ali213-209295"
+    },
+    {
+      "appid": "975370",
+      "name": "Dwarf Fortress",
+      "patch_id": "ali213-207271"
+    },
+    {
+      "appid": "1063660",
+      "name": "Bendy and the Dark Revival",
+      "patch_id": "ali213-205639"
+    },
+    {
+      "appid": "1304930",
+      "name": "The Outlast Trials",
+      "patch_id": "ali213-203611"
+    },
+    {
+      "appid": "1363080",
+      "name": "庄园领主 Manor Lords",
+      "patch_id": "ali213-202483"
+    },
+    {
+      "appid": "1227780",
+      "name": "Taur",
+      "patch_id": "ali213-202005"
+    },
+    {
+      "appid": "1915550",
+      "name": "Nemesis: Lockdown",
+      "patch_id": "ali213-201635"
+    },
+    {
+      "appid": "1944570",
+      "name": "Boneraiser Minions",
+      "patch_id": "ali213-201063"
+    },
+    {
+      "appid": "1295920",
+      "name": "The Mortuary Assistant",
+      "patch_id": "ali213-200863"
+    },
+    {
+      "appid": "909660",
+      "name": "《瓦格鲁斯 - 万壑之地》",
+      "patch_id": "ali213-200751"
+    },
+    {
+      "appid": "1893620",
+      "name": "Circadian Dice",
+      "patch_id": "ali213-200281"
+    },
+    {
+      "appid": "1578650",
+      "name": "深空梦里人",
+      "patch_id": "ali213-200017"
+    },
+    {
+      "appid": "1488200",
+      "name": "战争交响曲：尼菲林传奇",
+      "patch_id": "ali213-198933"
+    },
+    {
+      "appid": "1059980",
+      "name": "吾王保卫战 Just King",
+      "patch_id": "ali213-198833"
+    },
+    {
+      "appid": "1060230",
+      "name": "Sapiens",
+      "patch_id": "ali213-198623"
+    },
+    {
+      "appid": "1593030",
+      "name": "伊始之地",
+      "patch_id": "ali213-195811"
+    },
+    {
+      "appid": "1703340",
+      "name": "The Stanley Parable: Ultra Deluxe",
+      "patch_id": "ali213-195653"
+    },
+    {
+      "appid": "1135230",
+      "name": "Ember Knights",
+      "patch_id": "ali213-194683"
+    },
+    {
+      "appid": "1914580",
+      "name": "Spirit Hunters: Infinite Horde",
+      "patch_id": "ali213-194219"
+    },
+    {
+      "appid": "1940340",
+      "name": "暗黑地牢2 Darkest Dungeon II",
+      "patch_id": "ali213-194107"
+    },
+    {
+      "appid": "597180",
+      "name": "Old World",
+      "patch_id": "ali213-193181"
+    },
+    {
+      "appid": "1572080",
+      "name": "Home Wind",
+      "patch_id": "ali213-191577"
+    },
+    {
+      "appid": "1948280",
+      "name": "Stacklands",
+      "patch_id": "ali213-190491"
+    },
+    {
+      "appid": "1734320",
+      "name": "Brutal Orchestra",
+      "patch_id": "ali213-190025"
+    },
+    {
+      "appid": "1431230",
+      "name": "Gods of Sand",
+      "patch_id": "ali213-189293"
+    },
+    {
+      "appid": "1843760",
+      "name": "Rogue Tower",
+      "patch_id": "ali213-187549"
+    },
+    {
+      "appid": "1527950",
+      "name": "Wartales",
+      "patch_id": "ali213-185001"
+    },
+    {
+      "appid": "1794680",
+      "name": "Vampire Survivors - 吸血鬼幸存者",
+      "patch_id": "ali213-184791"
+    },
+    {
+      "appid": "1471410",
+      "name": "SYNTHETIK 2",
+      "patch_id": "ali213-184575"
+    },
+    {
+      "appid": "979640",
+      "name": "Cepheus Protocol",
+      "patch_id": "ali213-184493"
+    },
+    {
+      "appid": "1769420",
+      "name": "Noble Fates",
+      "patch_id": "ali213-184165"
+    },
+    {
+      "appid": "891370",
+      "name": "The Last Hex",
+      "patch_id": "ali213-183039"
+    },
+    {
+      "appid": "1335830",
+      "name": "莱恩岛生存指南",
+      "patch_id": "ali213-182735"
+    },
+    {
+      "appid": "1069660",
+      "name": "Ultimate Admiral: Dreadnoughts",
+      "patch_id": "ali213-182559"
+    },
+    {
+      "appid": "1149460",
+      "name": "翼星求生 ICARUS",
+      "patch_id": "ali213-180577"
+    },
+    {
+      "appid": "648410",
+      "name": "Colony Ship: A Post-Earth Role Playing Game",
+      "patch_id": "ali213-178807"
+    },
+    {
+      "appid": "1159560",
+      "name": "通灵塔2",
+      "patch_id": "ali213-178301"
+    },
+    {
+      "appid": "1287530",
+      "name": "Lords and Villeins",
+      "patch_id": "ali213-176007"
+    },
+    {
+      "appid": "607080",
+      "name": "Psychonauts 2",
+      "patch_id": "ali213-175597"
+    },
+    {
+      "appid": "1426450",
+      "name": "黑暗时代：背水一战 ",
+      "patch_id": "ali213-175501"
+    },
+    {
+      "appid": "1163870",
+      "name": "Mecha Knights: Nightmare",
+      "patch_id": "ali213-175141"
+    },
+    {
+      "appid": "1352850",
+      "name": "Citystate II",
+      "patch_id": "ali213-175099"
+    },
+    {
+      "appid": "1139940",
+      "name": "ATOM RPG Trudograd",
+      "patch_id": "ali213-174867"
+    },
+    {
+      "appid": "1374840",
+      "name": "Dark Deity",
+      "patch_id": "ali213-173355"
+    },
+    {
+      "appid": "941460",
+      "name": "Death Trash",
+      "patch_id": "ali213-172411"
+    },
+    {
+      "appid": "1062140",
+      "name": "Garden Story",
+      "patch_id": "ali213-172339"
+    },
+    {
+      "appid": "1156510",
+      "name": "Peachleaf Pirates",
+      "patch_id": "ali213-172031"
+    },
+    {
+      "appid": "1316230",
+      "name": "Force of Nature 2: Ghost Keeper",
+      "patch_id": "ali213-171273"
+    },
+    {
+      "appid": "1199030",
+      "name": "Tainted Grail: Conquest (污痕圣杯)",
+      "patch_id": "ali213-170779"
+    },
+    {
+      "appid": "945360",
+      "name": "Among Us",
+      "patch_id": "ali213-169771"
+    },
+    {
+      "appid": "1385100",
+      "name": "孤山难越 Insurmountable",
+      "patch_id": "ali213-169553"
+    },
+    {
+      "appid": "1295270",
+      "name": "SaGa Frontier Remastered",
+      "patch_id": "ali213-169323"
+    },
+    {
+      "appid": "1589260",
+      "name": "Happy Z-Day",
+      "patch_id": "ali213-168783"
+    },
+    {
+      "appid": "1385380",
+      "name": "Across the Obelisk",
+      "patch_id": "ali213-167105"
+    },
+    {
+      "appid": "620",
+      "name": "Portal 2",
+      "patch_id": "ali213-166835"
+    },
+    {
+      "appid": "1157390",
+      "name": "King Arthur: Knight's Tale",
+      "patch_id": "ali213-163749"
+    },
+    {
+      "appid": "1372810",
+      "name": "Teamfight Manager",
+      "patch_id": "ali213-163495"
+    },
+    {
+      "appid": "1154850",
+      "name": "9th Dawn III",
+      "patch_id": "ali213-163223"
+    },
+    {
+      "appid": "1297300",
+      "name": "The Shore",
+      "patch_id": "ali213-162725"
+    },
+    {
+      "appid": "1359120",
+      "name": "The Dungeon Beneath",
+      "patch_id": "ali213-162511"
+    },
+    {
+      "appid": "1218280",
+      "name": "Bad Guys at School",
+      "patch_id": "ali213-162217"
+    },
+    {
+      "appid": "874390",
+      "name": "The Battle of Polytopia",
+      "patch_id": "ali213-160987"
+    },
+    {
+      "appid": "1128920",
+      "name": "永恒空间2",
+      "patch_id": "ali213-160477"
+    },
+    {
+      "appid": "876650",
+      "name": "Aground",
+      "patch_id": "ali213-160245"
+    },
+    {
+      "appid": "1235140",
+      "name": "人中之龙7　光与暗的去向　国际版",
+      "patch_id": "ali213-159535"
+    },
+    {
+      "appid": "1105670",
+      "name": "最后的咒语",
+      "patch_id": "ali213-159303"
+    },
+    {
+      "appid": "1307890",
+      "name": "Kingdoms Reborn 王国重生",
+      "patch_id": "ali213-158967"
+    },
+    {
+      "appid": "1232580",
+      "name": "Knock on the Coffin Lid",
+      "patch_id": "ali213-158647"
+    },
+    {
+      "appid": "1672970",
+      "name": "Minecraft Dungeons",
+      "patch_id": "ali213-158227"
+    },
+    {
+      "appid": "1276660",
+      "name": "工匠镇",
+      "patch_id": "ali213-157199"
+    },
+    {
+      "appid": "605140",
+      "name": "Kings of Lorn: The Fall of Ebris",
+      "patch_id": "ali213-157143"
+    },
+    {
+      "appid": "1216320",
+      "name": "Shieldwall",
+      "patch_id": "ali213-156911"
+    },
+    {
+      "appid": "1180660",
+      "name": "Tell Me Why",
+      "patch_id": "ali213-156685"
+    },
+    {
+      "appid": "418530",
+      "name": "Spelunky 2",
+      "patch_id": "ali213-154499"
+    },
+    {
+      "appid": "439340",
+      "name": "Tavern Tycoon - Dragon's Hangover",
+      "patch_id": "ali213-154073"
+    },
+    {
+      "appid": "965580",
+      "name": "Root",
+      "patch_id": "ali213-153041"
+    },
+    {
+      "appid": "864700",
+      "name": "恐龙化石猎人 古生物学家模拟器 (Dinosaur Fossil Hunter)",
+      "patch_id": "ali213-151701"
+    },
+    {
+      "appid": "1149710",
+      "name": "Tesla Force",
+      "patch_id": "ali213-151115"
+    },
+    {
+      "appid": "1253920",
+      "name": "Rogue Legacy 2",
+      "patch_id": "ali213-149617"
+    },
+    {
+      "appid": "946990",
+      "name": "Secret Government",
+      "patch_id": "ali213-149327"
+    },
+    {
+      "appid": "962130",
+      "name": "Grounded",
+      "patch_id": "ali213-148911"
+    },
+    {
+      "appid": "1020730",
+      "name": "Dark Bestiary",
+      "patch_id": "ali213-148233"
+    },
+    {
+      "appid": "1283220",
+      "name": "Devolverland Expo",
+      "patch_id": "ali213-147537"
+    },
+    {
+      "appid": "1054510",
+      "name": "Survivalist: Invisible Strain",
+      "patch_id": "ali213-146049"
+    },
+    {
+      "appid": "1186630",
+      "name": "1971 PROJECT HELIOS",
+      "patch_id": "ali213-145745"
+    },
+    {
+      "appid": "1119600",
+      "name": "Help Will Come Tomorrow",
+      "patch_id": "ali213-144701"
+    },
+    {
+      "appid": "926140",
+      "name": "CHANGE：无家可归的生存体验",
+      "patch_id": "ali213-143981"
+    },
+    {
+      "appid": "427940",
+      "name": "Industries of Titan",
+      "patch_id": "ali213-141041"
+    },
+    {
+      "appid": "1122120",
+      "name": "STATIONflow",
+      "patch_id": "ali213-140827"
+    },
+    {
+      "appid": "868260",
+      "name": "Zoo Constructor",
+      "patch_id": "ali213-140089"
+    },
+    {
+      "appid": "1203930",
+      "name": "The Last Haven",
+      "patch_id": "ali213-139677"
+    },
+    {
+      "appid": "1069650",
+      "name": "Ultimate Admiral: Age of Sail",
+      "patch_id": "ali213-138861"
+    },
+    {
+      "appid": "913740",
+      "name": "恐怖的世界",
+      "patch_id": "ali213-138735"
+    },
+    {
+      "appid": "1181830",
+      "name": "Urtuk: The Desolation",
+      "patch_id": "ali213-138425"
+    },
+    {
+      "appid": "2660410",
+      "name": "CORRUPTION 2029",
+      "patch_id": "ali213-138063"
+    },
+    {
+      "appid": "1069640",
+      "name": "This Land Is My Land",
+      "patch_id": "ali213-136933"
+    },
+    {
+      "appid": "1167950",
+      "name": "Vampire's Fall: Origins",
+      "patch_id": "ali213-135799"
+    },
+    {
+      "appid": "1087110",
+      "name": "Football School",
+      "patch_id": "ali213-135603"
+    },
+    {
+      "appid": "872680",
+      "name": "Z Dawn",
+      "patch_id": "ali213-134805"
+    },
+    {
+      "appid": "1108370",
+      "name": "鼠的大城邦",
+      "patch_id": "ali213-133213"
+    },
+    {
+      "appid": "1024480",
+      "name": "Immortal Realms: Vampire Wars",
+      "patch_id": "ali213-132911"
+    },
+    {
+      "appid": "1148650",
+      "name": "The Legend of Bum-Bo",
+      "patch_id": "ali213-130571"
+    },
+    {
+      "appid": "1098940",
+      "name": "Home Sweet Home EP2",
+      "patch_id": "ali213-129325"
+    },
+    {
+      "appid": "1067600",
+      "name": "The Defender: Farm and Castle",
+      "patch_id": "ali213-128697"
+    },
+    {
+      "appid": "1015090",
+      "name": "Last Day of Rome",
+      "patch_id": "ali213-128629"
+    },
+    {
+      "appid": "1040070",
+      "name": "天空商人",
+      "patch_id": "ali213-127865"
+    },
+    {
+      "appid": "1049320",
+      "name": "River City Girls",
+      "patch_id": "ali213-127483"
+    },
+    {
+      "appid": "585710",
+      "name": "Blazing Beaks / 神鸭特攻",
+      "patch_id": "ali213-126933"
+    },
+    {
+      "appid": "987720",
+      "name": "ONINAKI",
+      "patch_id": "ali213-126877"
+    },
+    {
+      "appid": "1102100",
+      "name": "TINY METAL: FULL METAL RUMBLE",
+      "patch_id": "ali213-126703"
+    },
+    {
+      "appid": "1050000",
+      "name": "Bear With Me: The Lost Robots",
+      "patch_id": "ali213-126577"
+    },
+    {
+      "appid": "1038370",
+      "name": "火焰审判 Trials of Fire",
+      "patch_id": "ali213-126519"
+    },
+    {
+      "appid": "1011390",
+      "name": "Field of Glory: Empires",
+      "patch_id": "ali213-126107"
+    },
+    {
+      "appid": "894940",
+      "name": "Littlewood",
+      "patch_id": "ali213-124151"
+    },
+    {
+      "appid": "1098700",
+      "name": "Escape from Chernobyl",
+      "patch_id": "ali213-123907"
+    },
+    {
+      "appid": "1225590",
+      "name": "Sea of Solitude",
+      "patch_id": "ali213-123817"
+    },
+    {
+      "appid": "898720",
+      "name": "Kubifaktorium",
+      "patch_id": "ali213-123517"
+    },
+    {
+      "appid": "899770",
+      "name": "最后纪元",
+      "patch_id": "ali213-120117"
+    },
+    {
+      "appid": "629760",
+      "name": "MORDHAU",
+      "patch_id": "ali213-119091"
+    },
+    {
+      "appid": "859580",
+      "name": "Imperator: Rome",
+      "patch_id": "ali213-118381"
+    },
+    {
+      "appid": "590380",
+      "name": "Into the Breach",
+      "patch_id": "ali213-114687"
+    },
+    {
+      "appid": "937050",
+      "name": "JackQuest: The Tale of The Sword",
+      "patch_id": "ali213-114543"
+    },
+    {
+      "appid": "858810",
+      "name": "Dawn of Man",
+      "patch_id": "ali213-112617"
+    },
+    {
+      "appid": "951440",
+      "name": "Volcanoids",
+      "patch_id": "ali213-111941"
+    },
+    {
+      "appid": "896960",
+      "name": "DreamWorks Dragons: Dawn of New Riders",
+      "patch_id": "ali213-111033"
+    },
+    {
+      "appid": "447120",
+      "name": "Where the Water Tastes Like Wine",
+      "patch_id": "ali213-108529"
+    },
+    {
+      "appid": "947300",
+      "name": "Grim Nights",
+      "patch_id": "ali213-108003"
+    },
+    {
+      "appid": "923590",
+      "name": "Forebearers",
+      "patch_id": "ali213-107875"
+    },
+    {
+      "appid": "853550",
+      "name": "Equilinox",
+      "patch_id": "ali213-106277"
+    },
+    {
+      "appid": "606500",
+      "name": "HellSign",
+      "patch_id": "ali213-106173"
+    },
+    {
+      "appid": "962400",
+      "name": "Granny",
+      "patch_id": "ali213-105861"
+    },
+    {
+      "appid": "910880",
+      "name": "Mad Tower Tycoon",
+      "patch_id": "ali213-104087"
+    },
+    {
+      "appid": "946610",
+      "name": "Pocket Rogues",
+      "patch_id": "ali213-104047"
+    },
+    {
+      "appid": "973760",
+      "name": "Thronebreaker: The Witcher Tales",
+      "patch_id": "ali213-103523"
+    },
+    {
+      "appid": "594330",
+      "name": "Visage",
+      "patch_id": "ali213-102237"
+    },
+    {
+      "appid": "880180",
+      "name": "Long Road",
+      "patch_id": "ali213-102125"
+    },
+    {
+      "appid": "886960",
+      "name": "Dragon Spear",
+      "patch_id": "ali213-99975"
+    },
+    {
+      "appid": "600460",
+      "name": "Dustwind",
+      "patch_id": "ali213-100001"
+    },
+    {
+      "appid": "898000",
+      "name": "Uventa",
+      "patch_id": "ali213-99849"
+    },
+    {
+      "appid": "630030",
+      "name": "War Tech Fighters",
+      "patch_id": "ali213-99537"
+    },
+    {
+      "appid": "603460",
+      "name": "King and Assassins",
+      "patch_id": "ali213-99311"
+    },
+    {
+      "appid": "625960",
+      "name": "紫色晶石",
+      "patch_id": "ali213-98703"
+    },
+    {
+      "appid": "582010",
+      "name": "Monster Hunter: World",
+      "patch_id": "ali213-98659"
+    },
+    {
+      "appid": "851890",
+      "name": "Gal*Gun 2",
+      "patch_id": "ali213-98349"
+    },
+    {
+      "appid": "882900",
+      "name": "吕布梦工厂",
+      "patch_id": "ali213-98261"
+    },
+    {
+      "appid": "860660",
+      "name": "To Hell with Hell",
+      "patch_id": "ali213-97393"
+    },
+    {
+      "appid": "610080",
+      "name": "Realm Grinder",
+      "patch_id": "ali213-97013"
+    },
+    {
+      "appid": "620980",
+      "name": "Beat Saber",
+      "patch_id": "ali213-93667"
+    },
+    {
+      "appid": "446120",
+      "name": "Bunker Punks",
+      "patch_id": "ali213-93597"
+    },
+    {
+      "appid": "585450",
+      "name": "Shadows: Awakening",
+      "patch_id": "ali213-92585"
+    },
+    {
+      "appid": "575970",
+      "name": "Golem Gates",
+      "patch_id": "ali213-90813"
+    },
+    {
+      "appid": "244030",
+      "name": "Take On Mars",
+      "patch_id": "ali213-90047"
+    },
+    {
+      "appid": "598060",
+      "name": "Slasher's Keep",
+      "patch_id": "ali213-89523"
+    },
+    {
+      "appid": "576260",
+      "name": "Winds Of Trade",
+      "patch_id": "ali213-86917"
+    },
+    {
+      "appid": "589780",
+      "name": "红弦俱乐部",
+      "patch_id": "ali213-86385"
+    },
+    {
+      "appid": "587180",
+      "name": "Wulverblade",
+      "patch_id": "ali213-86353"
+    },
+    {
+      "appid": "603940",
+      "name": "Pixel Shopkeeper",
+      "patch_id": "ali213-86025"
+    },
+    {
+      "appid": "587620",
+      "name": "Okami HD",
+      "patch_id": "ali213-84825"
+    },
+    {
+      "appid": "576130",
+      "name": "State of Anarchy: Master of Mayhem",
+      "patch_id": "ali213-84489"
+    },
+    {
+      "appid": "611750",
+      "name": "Welcome to Hanwell",
+      "patch_id": "ali213-84427"
+    },
+    {
+      "appid": "628890",
+      "name": "NOBUNAGA'S AMBITION: Taishi",
+      "patch_id": "ali213-82573"
+    },
+    {
+      "appid": "240720",
+      "name": "Getting Over It with Bennett Foddy",
+      "patch_id": "ali213-80769"
+    },
+    {
+      "appid": "598960",
+      "name": "Mashinky",
+      "patch_id": "ali213-80309"
+    },
+    {
+      "appid": "411300",
+      "name": "ELEX",
+      "patch_id": "ali213-80297"
+    },
+    {
+      "appid": "633360",
+      "name": "Remothered: Tormented Fathers",
+      "patch_id": "ali213-80219"
+    },
+    {
+      "appid": "427700",
+      "name": "Zwei: The Ilvard Insurrection",
+      "patch_id": "ali213-79879"
+    },
+    {
+      "appid": "625980",
+      "name": "Yomawari: Midnight Shadows",
+      "patch_id": "ali213-79311"
+    },
+    {
+      "appid": "577940",
+      "name": "Killer Instinct",
+      "patch_id": "ali213-77983"
+    },
+    {
+      "appid": "610190",
+      "name": "無雙☆群星大會串",
+      "patch_id": "ali213-76209"
+    },
+    {
+      "appid": "1284410",
+      "name": "巫师之昆特牌",
+      "patch_id": "ali213-76029"
+    },
+    {
+      "appid": "629770",
+      "name": "Tiny Echo",
+      "patch_id": "ali213-75951"
+    },
+    {
+      "appid": "597220",
+      "name": "West of Loathing",
+      "patch_id": "ali213-75015"
+    },
+    {
+      "appid": "614630",
+      "name": "Tiny Rails",
+      "patch_id": "ali213-74715"
+    },
+    {
+      "appid": "433340",
+      "name": "Slime Rancher",
+      "patch_id": "ali213-74497"
+    },
+    {
+      "appid": "603700",
+      "name": "The Low Road",
+      "patch_id": "ali213-74443"
+    },
+    {
+      "appid": "631980",
+      "name": "Immortal Planet",
+      "patch_id": "ali213-74339"
+    },
+    {
+      "appid": "244750",
+      "name": "Aztez",
+      "patch_id": "ali213-74221"
+    },
+    {
+      "appid": "580200",
+      "name": "Yonder: The Cloud Catcher Chronicles",
+      "patch_id": "ali213-73443"
+    },
+    {
+      "appid": "436290",
+      "name": "Children of Zodiarcs",
+      "patch_id": "ali213-73369"
+    },
+    {
+      "appid": "617480",
+      "name": "时光之塔",
+      "patch_id": "ali213-73283"
+    },
+    {
+      "appid": "583470",
+      "name": "The End Is Nigh",
+      "patch_id": "ali213-73117"
+    },
+    {
+      "appid": "622650",
+      "name": "Bendy and the Ink Machine",
+      "patch_id": "ali213-72803"
+    },
+    {
+      "appid": "612720",
+      "name": "SAELIG",
+      "patch_id": "ali213-72797"
+    },
+    {
+      "appid": "631540",
+      "name": "Community Inc",
+      "patch_id": "ali213-72727"
+    },
+    {
+      "appid": "607660",
+      "name": "21 Days",
+      "patch_id": "ali213-72573"
+    },
+    {
+      "appid": "417430",
+      "name": "Moto Racer  4",
+      "patch_id": "ali213-72057"
+    },
+    {
+      "appid": "603840",
+      "name": "Randall",
+      "patch_id": "ali213-71953"
+    },
+    {
+      "appid": "401810",
+      "name": "Poi",
+      "patch_id": "ali213-71741"
+    },
+    {
+      "appid": "597150",
+      "name": "Hyper Knights",
+      "patch_id": "ali213-71649"
+    },
+    {
+      "appid": "2227840",
+      "name": "The last door",
+      "patch_id": "ali213-71527"
+    },
+    {
+      "appid": "616560",
+      "name": "Ultimate Epic Battle Simulator",
+      "patch_id": "ali213-71457"
+    },
+    {
+      "appid": "601540",
+      "name": "Veil of Crows",
+      "patch_id": "ali213-70673"
+    },
+    {
+      "appid": "595140",
+      "name": "Immortal Redneck",
+      "patch_id": "ali213-70227"
+    },
+    {
+      "appid": "401710",
+      "name": "Flinthook",
+      "patch_id": "ali213-70055"
+    },
+    {
+      "appid": "435100",
+      "name": "2Dark",
+      "patch_id": "ali213-69881"
+    },
+    {
+      "appid": "589510",
+      "name": "Shovel Knight: Specter of Torment",
+      "patch_id": "ali213-69475"
+    },
+    {
+      "appid": "598330",
+      "name": "SimAirport",
+      "patch_id": "ali213-69285"
+    },
+    {
+      "appid": "409890",
+      "name": "Stranger of Sword City",
+      "patch_id": "ali213-68451"
+    },
+    {
+      "appid": "415300",
+      "name": "Monster Monpiece",
+      "patch_id": "ali213-68443"
+    },
+    {
+      "appid": "223100",
+      "name": "Homefront®: The Revolution",
+      "patch_id": "ali213-68379"
+    },
+    {
+      "appid": "418240",
+      "name": "Shadow Tactics: Blades of the Shogun",
+      "patch_id": "ali213-68127"
+    },
+    {
+      "appid": "420290",
+      "name": "Blackwake",
+      "patch_id": "ali213-68087"
+    },
+    {
+      "appid": "586310",
+      "name": "Gunman Taco Truck",
+      "patch_id": "ali213-67531"
+    },
+    {
+      "appid": "428690",
+      "name": "Youtubers Life",
+      "patch_id": "ali213-66799"
+    },
+    {
+      "appid": "415200",
+      "name": "Motorsport Manager",
+      "patch_id": "ali213-66501"
+    },
+    {
+      "appid": "204530",
+      "name": "Infested Planet",
+      "patch_id": "ali213-66283"
+    },
+    {
+      "appid": "412660",
+      "name": "Klang",
+      "patch_id": "ali213-66245"
+    },
+    {
+      "appid": "1036440",
+      "name": "Kingdom Wars 2: Definitive Edition",
+      "patch_id": "ali213-66159"
+    },
+    {
+      "appid": "425580",
+      "name": "The Room Two",
+      "patch_id": "ali213-66139"
+    },
+    {
+      "appid": "211820",
+      "name": "Starbound",
+      "patch_id": "ali213-65733"
+    },
+    {
+      "appid": "451400",
+      "name": "Meridian: Squad 22",
+      "patch_id": "ali213-65631"
+    },
+    {
+      "appid": "408740",
+      "name": "Pro Gamer Manager",
+      "patch_id": "ali213-65359"
+    },
+    {
+      "appid": "424370",
+      "name": "Wolcen: Lords of Mayhem",
+      "patch_id": "ali213-65333"
+    },
+    {
+      "appid": "425670",
+      "name": "Seraph",
+      "patch_id": "ali213-64481"
+    },
+    {
+      "appid": "403970",
+      "name": "The Dwarves",
+      "patch_id": "ali213-64219"
+    },
+    {
+      "appid": "446800",
+      "name": "Transport Fever",
+      "patch_id": "ali213-64059"
+    },
+    {
+      "appid": "115800",
+      "name": "猫头鹰男孩",
+      "patch_id": "ali213-63963"
+    },
+    {
+      "appid": "363930",
+      "name": "Dead Age",
+      "patch_id": "ali213-63589"
+    },
+    {
+      "appid": "451780",
+      "name": "Trillion: God of Destruction",
+      "patch_id": "ali213-63385"
+    },
+    {
+      "appid": "403980",
+      "name": "World Ship Simulator",
+      "patch_id": "ali213-63337"
+    },
+    {
+      "appid": "447530",
+      "name": "VA-11 Hall-A: Cyberpunk Bartender Action",
+      "patch_id": "ali213-63135"
+    },
+    {
+      "appid": "402750",
+      "name": "Giant Machines 2017",
+      "patch_id": "ali213-62267"
+    },
+    {
+      "appid": "423580",
+      "name": "Project Highrise",
+      "patch_id": "ali213-62265"
+    },
+    {
+      "appid": "443810",
+      "name": "This Is the Police",
+      "patch_id": "ali213-61883"
+    },
+    {
+      "appid": "435530",
+      "name": "The Final Station",
+      "patch_id": "ali213-61195"
+    },
+    {
+      "appid": "426790",
+      "name": "Grow Up",
+      "patch_id": "ali213-60347"
+    },
+    {
+      "appid": "410320",
+      "name": "EARTH DEFENSE FORCE 4.1 The Shadow of New Despair",
+      "patch_id": "ali213-59901"
+    },
+    {
+      "appid": "444140",
+      "name": "Sonicomi",
+      "patch_id": "ali213-59737"
+    },
+    {
+      "appid": "431250",
+      "name": "Mushroom Wars",
+      "patch_id": "ali213-59659"
+    },
+    {
+      "appid": "453090",
+      "name": "Parkitect",
+      "patch_id": "ali213-59629"
+    },
+    {
+      "appid": "450250",
+      "name": "Aegis of Earth: Protonovus Assault",
+      "patch_id": "ali213-59393"
+    },
+    {
+      "appid": "452510",
+      "name": "UNDER NIGHT IN-BIRTH Exe:Late",
+      "patch_id": "ali213-59075"
+    },
+    {
+      "appid": "402180",
+      "name": "Sakura Swim Club",
+      "patch_id": "ali213-58805"
+    },
+    {
+      "appid": "221910",
+      "name": "The Stanley Parable",
+      "patch_id": "ali213-58801"
+    },
+    {
+      "appid": "423230",
+      "name": "Furi",
+      "patch_id": "ali213-58635"
+    },
+    {
+      "appid": "408760",
+      "name": "Pro Cycling Manager 2016",
+      "patch_id": "ali213-58211"
+    },
+    {
+      "appid": "211400",
+      "name": "Deadlight",
+      "patch_id": "ali213-58187"
+    },
+    {
+      "appid": "463270",
+      "name": "Ghost 1.0",
+      "patch_id": "ali213-58101"
+    },
+    {
+      "appid": "452420",
+      "name": "Koihime Enbu",
+      "patch_id": "ali213-57215"
+    },
+    {
+      "appid": "429620",
+      "name": "地城进击者",
+      "patch_id": "ali213-56995"
+    },
+    {
+      "appid": "427510",
+      "name": "Way of the Samurai 3",
+      "patch_id": "ali213-55655"
+    },
+    {
+      "appid": "408640",
+      "name": "Code of Princess",
+      "patch_id": "ali213-55635"
+    },
+    {
+      "appid": "439190",
+      "name": "Stories: The Path of Destinies",
+      "patch_id": "ali213-55615"
+    },
+    {
+      "appid": "420930",
+      "name": "CHKN",
+      "patch_id": "ali213-55463"
+    },
+    {
+      "appid": "423270",
+      "name": "ZHEROS",
+      "patch_id": "ali213-55427"
+    },
+    {
+      "appid": "400800",
+      "name": "MXGP2 - The Official Motocross Videogame",
+      "patch_id": "ali213-55327"
+    },
+    {
+      "appid": "437000",
+      "name": "GUILTY GEAR 2 -OVERTURE-",
+      "patch_id": "ali213-55027"
+    },
+    {
+      "appid": "427660",
+      "name": "NightCry",
+      "patch_id": "ali213-54929"
+    },
+    {
+      "appid": "418950",
+      "name": "DreadOut: Keepers of The Dark",
+      "patch_id": "ali213-54859"
+    },
+    {
+      "appid": "414920",
+      "name": "Corgi Warlock",
+      "patch_id": "ali213-53823"
+    },
+    {
+      "appid": "433100",
+      "name": "The Town of Light",
+      "patch_id": "ali213-53749"
+    },
+    {
+      "appid": "353190",
+      "name": "Bombshell",
+      "patch_id": "ali213-52675"
+    },
+    {
+      "appid": "247080",
+      "name": "节奏地牢",
+      "patch_id": "ali213-51979"
+    },
+    {
+      "appid": "410110",
+      "name": "12 is Better Than 6",
+      "patch_id": "ali213-50551"
+    },
+    {
+      "appid": "208730",
+      "name": "Game of Thrones",
+      "patch_id": "ali213-50231"
+    },
+    {
+      "appid": "403190",
+      "name": "Planetbase",
+      "patch_id": "ali213-49805"
+    },
+    {
+      "appid": "203770",
+      "name": "Crusader Kings II",
+      "patch_id": "ali213-49483"
+    },
+    {
+      "appid": "226620",
+      "name": "Desktop Dungeons",
+      "patch_id": "ali213-46785"
+    },
+    {
+      "appid": "222730",
+      "name": "Reus",
+      "patch_id": "ali213-46609"
+    },
+    {
+      "appid": "115100",
+      "name": "Costume Quest",
+      "patch_id": "ali213-46269"
+    },
+    {
+      "appid": "211180",
+      "name": "Unmechanical",
+      "patch_id": "ali213-46247"
+    },
+    {
+      "appid": "249230",
+      "name": "Risen 3 - Titan Lords",
+      "patch_id": "ali213-46139"
+    },
+    {
+      "appid": "237990",
+      "name": "The Banner Saga",
+      "patch_id": "ali213-45567"
+    },
+    {
+      "appid": "2124490",
+      "name": "SILENT HILL 2",
+      "patch_id": "ali213-44577"
+    },
+    {
+      "appid": "246110",
+      "name": "MASSIVE CHALICE",
+      "patch_id": "ali213-43967"
+    },
+    {
+      "appid": "246760",
+      "name": "Legends of Eisenwald",
+      "patch_id": "ali213-43587"
+    },
+    {
+      "appid": "214560",
+      "name": "Mark of the Ninja",
+      "patch_id": "ali213-42535"
+    },
+    {
+      "appid": "200670",
+      "name": "Disciples III - Resurrection",
+      "patch_id": "ali213-42099"
+    },
+    {
+      "appid": "212680",
+      "name": "FTL: Faster Than Light",
+      "patch_id": "ali213-41335"
+    },
+    {
+      "appid": "226840",
+      "name": "Age of Wonders III",
+      "patch_id": "ali213-40735"
+    },
+    {
+      "appid": "245370",
+      "name": "Etherium",
+      "patch_id": "ali213-39593"
+    },
+    {
+      "appid": "208750",
+      "name": "Apotheon",
+      "patch_id": "ali213-38325"
+    },
+    {
+      "appid": "246070",
+      "name": "Hack 'n' Slash",
+      "patch_id": "ali213-32153"
+    },
+    {
+      "appid": "252750",
+      "name": "MouseCraft",
+      "patch_id": "ali213-30493"
+    },
+    {
+      "appid": "242880",
+      "name": "Sir, You Are Being Hunted",
+      "patch_id": "ali213-30123"
+    },
+    {
+      "appid": "205990",
+      "name": "Warlock 2: The Exiled",
+      "patch_id": "ali213-29958"
+    },
+    {
+      "appid": "243930",
+      "name": "Bound By Flame",
+      "patch_id": "ali213-29240"
+    },
+    {
+      "appid": "244850",
+      "name": "Space Engineers",
+      "patch_id": "ali213-29239"
+    },
+    {
+      "appid": "238320",
+      "name": "Outlast",
+      "patch_id": "ali213-29190"
+    },
+    {
+      "appid": "239250",
+      "name": "Castlevania: Lords of Shadow 2",
+      "patch_id": "ali213-29014"
+    },
+    {
+      "appid": "431750",
+      "name": "Iron Sea Defenders",
+      "patch_id": "ali213-28542"
+    },
+    {
+      "appid": "214550",
+      "name": "Eets Munchies",
+      "patch_id": "ali213-28311"
+    },
+    {
+      "appid": "224480",
+      "name": "Octodad: Dadliest Catch",
+      "patch_id": "ali213-28226"
+    },
+    {
+      "appid": "116100",
+      "name": "Super Toy Cars",
+      "patch_id": "ali213-28202"
+    },
+    {
+      "appid": "249650",
+      "name": "Blackguards",
+      "patch_id": "ali213-28135"
+    },
+    {
+      "appid": "238910",
+      "name": "Bionic Dues",
+      "patch_id": "ali213-27925"
+    },
+    {
+      "appid": "108600",
+      "name": "Project Zomboid",
+      "patch_id": "ali213-27128"
+    },
+    {
+      "appid": "8870",
+      "name": "生化奇兵：无限 完全版",
+      "patch_id": "ali213-27117"
+    },
+    {
+      "appid": "248650",
+      "name": "Draw a Stickman: EPIC",
+      "patch_id": "ali213-27116"
+    },
+    {
+      "appid": "237470",
+      "name": "Battle Worlds: Kronos",
+      "patch_id": "ali213-26091"
+    },
+    {
+      "appid": "247910",
+      "name": "Sniper Elite: Nazi Zombie Army 2",
+      "patch_id": "ali213-25959"
+    },
+    {
+      "appid": "243800",
+      "name": "Gas Guzzlers Extreme",
+      "patch_id": "ali213-25452"
+    },
+    {
+      "appid": "243950",
+      "name": "Divinity: Dragon Commander",
+      "patch_id": "ali213-25265"
+    },
+    {
+      "appid": "249680",
+      "name": "Marlow Briggs and the Mask of Death",
+      "patch_id": "ali213-25070"
+    },
+    {
+      "appid": "236510",
+      "name": "Takedown: Red Sabre",
+      "patch_id": "ali213-25062"
+    },
+    {
+      "appid": "243450",
+      "name": "Urban Trial Freestyle",
+      "patch_id": "ali213-25040"
+    },
+    {
+      "appid": "222640",
+      "name": "Aarklash: Legacy",
+      "patch_id": "ali213-24992"
+    },
+    {
+      "appid": "107410",
+      "name": "武装突袭3",
+      "patch_id": "ali213-24885"
+    },
+    {
+      "appid": "239200",
+      "name": "Amnesia: A Machine for Pigs",
+      "patch_id": "ali213-24839"
+    },
+    {
+      "appid": "242550",
+      "name": "Rayman® Legends",
+      "patch_id": "ali213-24657"
+    },
+    {
+      "appid": "237630",
+      "name": "DuckTales: Remastered",
+      "patch_id": "ali213-24292"
+    },
+    {
+      "appid": "237550",
+      "name": "Realms of Arkania: Blade of Destiny",
+      "patch_id": "ali213-24020"
+    },
+    {
+      "appid": "217140",
+      "name": "Rise of the Triad",
+      "patch_id": "ali213-24005"
+    },
+    {
+      "appid": "241600",
+      "name": "Rogue Legacy",
+      "patch_id": "ali213-23863"
+    },
+    {
+      "appid": "204450",
+      "name": "Call of Juarez: Gunslinger",
+      "patch_id": "ali213-23663"
+    },
+    {
+      "appid": "96900",
+      "name": "Slam Bolt Scrappers",
+      "patch_id": "ali213-23505"
+    },
+    {
+      "appid": "201790",
+      "name": "Orcs Must Die! 2",
+      "patch_id": "ali213-23500"
+    },
+    {
+      "appid": "1128000",
+      "name": "Cube World",
+      "patch_id": "ali213-23338"
+    },
+    {
+      "appid": "236970",
+      "name": "Jack Keane 2 - The Fire Within",
+      "patch_id": "ali213-23200"
+    },
+    {
+      "appid": "209630",
+      "name": "Magrunner: Dark Pulse",
+      "patch_id": "ali213-23041"
+    },
+    {
+      "appid": "222750",
+      "name": "Wargame: Airland Battle",
+      "patch_id": "ali213-22643"
+    },
+    {
+      "appid": "222480",
+      "name": "Resident Evil Revelations",
+      "patch_id": "ali213-22332"
+    },
+    {
+      "appid": "236730",
+      "name": "Anomaly 2",
+      "patch_id": "ali213-22251"
+    },
+    {
+      "appid": "209360",
+      "name": "All Zombies Must Die!: Scorepocalypse ",
+      "patch_id": "ali213-22111"
+    },
+    {
+      "appid": "434070",
+      "name": "Plight of the Zombie",
+      "patch_id": "ali213-22090"
+    },
+    {
+      "appid": "206230",
+      "name": "Clan of Champions",
+      "patch_id": "ali213-22084"
+    },
+    {
+      "appid": "215690",
+      "name": "Zeno Clash 2",
+      "patch_id": "ali213-22009"
+    },
+    {
+      "appid": "215530",
+      "name": "The Incredible Adventures of Van Helsing",
+      "patch_id": "ali213-21815"
+    },
+    {
+      "appid": "207930",
+      "name": "Sacred Citadel",
+      "patch_id": "ali213-21703"
+    },
+    {
+      "appid": "225260",
+      "name": "Brutal Legend",
+      "patch_id": "ali213-21580"
+    },
+    {
+      "appid": "225420",
+      "name": "Cities in Motion 2",
+      "patch_id": "ali213-21500"
+    },
+    {
+      "appid": "205610",
+      "name": "Port Royale 3",
+      "patch_id": "ali213-21284"
+    },
+    {
+      "appid": "8850",
+      "name": "BioShock® 2",
+      "patch_id": "ali213-21241"
+    },
+    {
+      "appid": "202130",
+      "name": "Impire",
+      "patch_id": "ali213-20991"
+    },
+    {
+      "appid": "204240",
+      "name": "The Bridge",
+      "patch_id": "ali213-20884"
+    },
+    {
+      "appid": "215160",
+      "name": "The Book of Unwritten Tales",
+      "patch_id": "ali213-20518"
+    },
+    {
+      "appid": "218510",
+      "name": "Planets Under Attack",
+      "patch_id": "ali213-20014"
+    },
+    {
+      "appid": "220240",
+      "name": "Far Cry 3",
+      "patch_id": "ali213-19848"
+    },
+    {
+      "appid": "211160",
+      "name": "Viking: Battle for Asgard",
+      "patch_id": "ali213-19830"
+    },
+    {
+      "appid": "217270",
+      "name": "Karateka",
+      "patch_id": "ali213-19754"
+    },
+    {
+      "appid": "224900",
+      "name": "Iron Sky: Invasion",
+      "patch_id": "ali213-19666"
+    },
+    {
+      "appid": "213610",
+      "name": "Sonic Adventure 2",
+      "patch_id": "ali213-19602"
+    },
+    {
+      "appid": "207040",
+      "name": "Sine Mora",
+      "patch_id": "ali213-19601"
+    },
+    {
+      "appid": "220460",
+      "name": "Cargo Commander",
+      "patch_id": "ali213-19473"
+    },
+    {
+      "appid": "214870",
+      "name": "Painkiller Hell & Damnation",
+      "patch_id": "ali213-19195"
+    },
+    {
+      "appid": "203350",
+      "name": "国王的恩赐：北方勇士",
+      "patch_id": "ali213-19193"
+    },
+    {
+      "appid": "216910",
+      "name": "Of Orcs And Men",
+      "patch_id": "ali213-18961"
+    },
+    {
+      "appid": "223220",
+      "name": "Giana Sisters: Twisted Dreams",
+      "patch_id": "ali213-18935"
+    },
+    {
+      "appid": "220820",
+      "name": "Zombie Driver HD",
+      "patch_id": "ali213-18932"
+    },
+    {
+      "appid": "219640",
+      "name": "Chivalry: Medieval Warfare",
+      "patch_id": "ali213-18799"
+    },
+    {
+      "appid": "218640",
+      "name": "Lucius",
+      "patch_id": "ali213-18798"
+    },
+    {
+      "appid": "200170",
+      "name": "Worms Revolution",
+      "patch_id": "ali213-18692"
+    },
+    {
+      "appid": "200510",
+      "name": "XCOM: Enemy Unknown",
+      "patch_id": "ali213-18676"
+    },
+    {
+      "appid": "205230",
+      "name": "Hell Yeah! Wrath of the Dead Rabbit",
+      "patch_id": "ali213-18403"
+    },
+    {
+      "appid": "214910",
+      "name": "Air Conflicts: Pacific Carriers",
+      "patch_id": "ali213-18402"
+    },
+    {
+      "appid": "211500",
+      "name": "RaceRoom Racing Experience",
+      "patch_id": "ali213-17745"
+    },
+    {
+      "appid": "215770",
+      "name": "Shad'O",
+      "patch_id": "ali213-17709"
+    },
+    {
+      "appid": "205810",
+      "name": "Jagged Alliance: Crossfire",
+      "patch_id": "ali213-17458"
+    },
+    {
+      "appid": "204300",
+      "name": "Awesomenauts",
+      "patch_id": "ali213-17132"
+    },
+    {
+      "appid": "42910",
+      "name": "Magicka",
+      "patch_id": "ali213-17081"
+    },
+    {
+      "appid": "203750",
+      "name": "Binary Domain",
+      "patch_id": "ali213-16941"
+    },
+    {
+      "appid": "1949030",
+      "name": "Sherlock Holmes The Awakened",
+      "patch_id": "ali213-15893"
+    },
+    {
+      "appid": "596620",
+      "name": "Gas Guzzlers: Combat Carnage",
+      "patch_id": "ali213-15676"
+    },
+    {
+      "appid": "63380",
+      "name": "Sniper Elite V2",
+      "patch_id": "ali213-15595"
+    },
+    {
+      "appid": "202750",
+      "name": "Alan Wake's American Nightmare",
+      "patch_id": "ali213-15560"
+    },
+    {
+      "appid": "92300",
+      "name": "A.R.E.S.: Extinction Agenda",
+      "patch_id": "ali213-15417"
+    },
+    {
+      "appid": "40390",
+      "name": "Risen 2: Dark Waters",
+      "patch_id": "ali213-15377"
+    },
+    {
+      "appid": "58610",
+      "name": "Wargame: European Escalation",
+      "patch_id": "ali213-15373"
+    },
+    {
+      "appid": "204560",
+      "name": "Confrontation",
+      "patch_id": "ali213-15298"
+    },
+    {
+      "appid": "96800",
+      "name": "Nexuiz",
+      "patch_id": "ali213-15240"
+    },
+    {
+      "appid": "15120",
+      "name": "Tom Clancy's Rainbow Six® Vegas 2",
+      "patch_id": "ali213-15001"
+    },
+    {
+      "appid": "208670",
+      "name": "Blades of Time",
+      "patch_id": "ali213-14970"
+    },
+    {
+      "appid": "205730",
+      "name": "Insanely Twisted Shadow Planet",
+      "patch_id": "ali213-14861"
+    },
+    {
+      "appid": "115110",
+      "name": "Stacking",
+      "patch_id": "ali213-14859"
+    },
+    {
+      "appid": "202370",
+      "name": "Scary Girl",
+      "patch_id": "ali213-14774"
+    },
+    {
+      "appid": "204860",
+      "name": "Men of War: Condemned Heroes",
+      "patch_id": "ali213-14697"
+    },
+    {
+      "appid": "202310",
+      "name": "Ridge Racer™ Unbounded",
+      "patch_id": "ali213-14666"
+    },
+    {
+      "appid": "207490",
+      "name": "雷曼：起源",
+      "patch_id": "ali213-14475"
+    },
+    {
+      "appid": "209750",
+      "name": "Cannon Fodder 3",
+      "patch_id": "ali213-13835"
+    },
+    {
+      "appid": "102840",
+      "name": "Shank 2",
+      "patch_id": "ali213-13793"
+    },
+    {
+      "appid": "58550",
+      "name": "A Game of Thrones - Genesis",
+      "patch_id": "ali213-13676"
+    },
+    {
+      "appid": "10240",
+      "name": "A Stroke of Fate: Operation Valkyrie",
+      "patch_id": "ali213-13601"
+    },
+    {
+      "appid": "200390",
+      "name": "Oil Rush",
+      "patch_id": "ali213-13539"
+    },
+    {
+      "appid": "43190",
+      "name": "The Haunted: Hells Reach",
+      "patch_id": "ali213-13417"
+    },
+    {
+      "appid": "110800",
+      "name": "L.A. Noire",
+      "patch_id": "ali213-13170"
+    },
+    {
+      "appid": "99300",
+      "name": "Renegade Ops",
+      "patch_id": "ali213-13145"
+    },
+    {
+      "appid": "102810",
+      "name": "Gatling Gears",
+      "patch_id": "ali213-13021"
+    },
+    {
+      "appid": "201870",
+      "name": "刺客信条：启示录",
+      "patch_id": "ali213-12518"
+    },
+    {
+      "appid": "102600",
+      "name": "Orcs Must Die!",
+      "patch_id": "ali213-12307"
+    },
+    {
+      "appid": "24240",
+      "name": "PAYDAY™ The Heist",
+      "patch_id": "ali213-11959"
+    },
+    {
+      "appid": "200550",
+      "name": "Dungeons - The Dark Lord",
+      "patch_id": "ali213-11516"
+    },
+    {
+      "appid": "22300",
+      "name": "Fallout 3",
+      "patch_id": "ali213-11461"
+    },
+    {
+      "appid": "57690",
+      "name": "Tropico 4",
+      "patch_id": "ali213-11449"
+    },
+    {
+      "appid": "22230",
+      "name": "Rock of Ages",
+      "patch_id": "ali213-11313"
+    },
+    {
+      "appid": "107100",
+      "name": "Bastion",
+      "patch_id": "ali213-11227"
+    },
+    {
+      "appid": "57900",
+      "name": "Duke Nukem Forever",
+      "patch_id": "ali213-10522"
+    },
+    {
+      "appid": "22350",
+      "name": "BRINK",
+      "patch_id": "ali213-10323"
+    },
+    {
+      "appid": "57620",
+      "name": "Patrician IV",
+      "patch_id": "ali213-9875"
+    },
+    {
+      "appid": "18050",
+      "name": "DeathSpank: Thongs of Virtue",
+      "patch_id": "ali213-9802"
+    },
+    {
+      "appid": "18040",
+      "name": "DeathSpank",
+      "patch_id": "ali213-8734"
+    },
+    {
+      "appid": "2450",
+      "name": "Bloody Good Time",
+      "patch_id": "ali213-8459"
+    },
+    {
+      "appid": "43000",
+      "name": "Front Mission Evolved",
+      "patch_id": "ali213-8433"
+    },
+    {
+      "appid": "61600",
+      "name": "Zen Bound 2",
+      "patch_id": "ali213-8293"
+    },
+    {
+      "appid": "22670",
+      "name": "Alien Breed 3: Descent",
+      "patch_id": "ali213-8240"
+    },
+    {
+      "appid": "22600",
+      "name": "Worms Reloaded",
+      "patch_id": "ali213-7867"
+    },
+    {
+      "appid": "211010",
+      "name": "Alien Shooter 2 Conscription",
+      "patch_id": "ali213-7949"
+    },
+    {
+      "appid": "60800",
+      "name": "Numen: Contest of Heroes",
+      "patch_id": "ali213-7505"
+    },
+    {
+      "appid": "24880",
+      "name": "《破坏者》",
+      "patch_id": "ali213-7043"
+    },
+    {
+      "appid": "17390",
+      "name": "SPORE™",
+      "patch_id": "ali213-5752"
+    }
+  ],
+  "appended_list": [
+    {
+      "appid": "2448570",
+      "name": "Road Rash™: 30th Anniversary Edition（暴力摩托：30 周年纪念版）",
+      "patch_id": "ali213-320923"
+    },
+    {
+      "appid": "1414250",
+      "name": "CORPSE FACTORY",
+      "patch_id": "ali213-320007"
+    },
+    {
+      "appid": "1680000",
+      "name": "Rewrite",
+      "patch_id": "ali213-275517"
+    },
+    {
+      "appid": "930910",
+      "name": "命运石之门：线形拘束的表征图",
+      "patch_id": "ali213-275353"
+    },
+    {
+      "appid": "970560",
+      "name": "命运石之门：比翼恋理的爱人",
+      "patch_id": "ali213-275351"
+    },
+    {
+      "appid": "4122860",
+      "name": "Z.A.T.O. // I Love the World and Everything In It",
+      "patch_id": "ali213-299283"
+    },
+    {
+      "appid": "2052410",
+      "name": "魔法使之夜",
+      "patch_id": "ali213-292583"
+    },
+    {
+      "appid": "1518430",
+      "name": "英雄战姬GOLD",
+      "patch_id": "ali213-275513"
+    },
+    {
+      "appid": "438130",
+      "name": "Root Double -Before Crime * After Days-",
+      "patch_id": "ali213-261439"
+    },
+    {
+      "appid": "1121910",
+      "name": "我爱你山德士上校",
+      "patch_id": "ali213-128399"
+    },
+    {
+      "appid": "445190",
+      "name": "Expeditions: Viking（远征军：维京）",
+      "patch_id": "ali213-70239"
+    },
+    {
+      "appid": "237430",
+      "name": "Expeditions: Conquistador（远征：征服者）",
+      "patch_id": "ali213-22922"
+    }
+  ],
+  "skipped_list": [
+    {
+      "appid": "4249140",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "3979330",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "4018950",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "219150",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "231430",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2429860",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "202170",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2080800",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1243850",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1091500",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1782210",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "587100",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1721470",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1378290",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2123640",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "20530",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1293820",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1813820",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1174180",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1373510",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "425460",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1615100",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1305300",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1089980",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "4519130",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "411830",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1583230",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "588430",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1409530",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "12130",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "587260",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "4175330",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "242760",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2056220",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1650590",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "991270",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2057760",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1173220",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2107540",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1388770",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "633060",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1887400",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "966320",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1722860",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2183900",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1907440",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2208350",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1587130",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "214170",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1147690",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "980830",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2097890",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2085000",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1271100",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2446600",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1671210",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "410890",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "413150",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1771300",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2067920",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1086940",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "210770",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1239080",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1093670",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1328670",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "426690",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1431850",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2605720",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1739900",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2389570",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2204350",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1768650",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2181100",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1573860",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2193540",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1961950",
+      "reason": "补丁包超过 2GB，疑似完整游戏包而非补丁"
+    },
+    {
+      "appid": "1765780",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1782120",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "91700",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2497920",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2067780",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1876590",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1236720",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1063580",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2216040",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "208520",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "19680",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2242710",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1329360",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2006140",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1129580",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "2379780",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1055540",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "239350",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "612470",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "427190",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "425220",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "214490",
+      "reason": "不是汉化补丁（修改器/存档/升级档等）"
+    },
+    {
+      "appid": "446390",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "402310",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "418340",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "455400",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "404640",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "406720",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "243970",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "238090",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "1641080",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "205650",
+      "reason": "不是汉化补丁（修改器/存档/升级档等）"
+    },
+    {
+      "appid": "13540",
+      "reason": "不是汉化补丁（修改器/存档/升级档等）"
+    },
+    {
+      "appid": "21100",
+      "reason": "不是汉化补丁（修改器/存档/升级档等）"
+    },
+    {
+      "appid": "1693980",
+      "reason": "直链预检不可用（HTTP/包体）"
+    },
+    {
+      "appid": "24400",
+      "reason": "不是汉化补丁（修改器/存档/升级档等）"
+    }
+  ]
+}
