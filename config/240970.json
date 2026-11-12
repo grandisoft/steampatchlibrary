@@ -2,7 +2,7 @@
   "appid": "240970",
   "name": "Half Minute Hero: The Second Coming（勇者30：再次降临）",
   "installDir": "",
-  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054362-1-1《勇者30：再次降临（Half Minute Hero: The Second Coming）简体中文补丁 v1.0》。\n下载：GitHub 项目 https://github.com/nuke996/Half-Minute-Hero-Two-CN ；百度网盘 https://pan.baidu.com/s/1J3Lyqn11t-IC1u4bE_logQ?pwd=emao （提取码 emao）。\n安装：解压后双击「安装.bat」，脚本会自动定位游戏目录、校验版本、备份、写入并自校验；还原双击「还原.bat」或用 Steam「验证游戏文件完整性」。适用 HMH2.exe 1,985,536 字节 / MD5 867308FCD87A561BAA0D195E4BCBD953；差分补丁约 2 MB，不含游戏文件，必须拥有 Steam 正版。\n授权：转载 + 二次修改，汉化主体来自 GitHub 项目 nuke996/Half-Minute-Hero-Two-CN（MIT / CC BY-SA 4.0），早期译文底本来自 3DM；补齐英文侧遗留名字类文本（81% → 97.5%）并把宋体字模换成 12px 像素字体。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054362-1-1《勇者30：再次降临（Half Minute Hero: The Second Coming）简体中文补丁 v1.0》。\n下载：GitHub 项目 https://github.com/nuke996/Half-Minute-Hero-Two-CN ；百度网盘 https://pan.baidu.com/s/1J3Lyqn11t-IC1u4bE_logQ?pwd=emao （提取码 emao）。\n安装：解压后双击「安装.bat」，脚本会自动定位游戏目录、校验版本、备份、写入并自校验；还原双击「还原.bat」或用 Steam「验证游戏文件完整性」。适用 HMH2.exe 1,985,536 字节 / MD5 867308FCD87A561BAA0D195E4BCBD953；差分补丁约 2 MB，不含游戏文件，必须拥有 Steam 正版。\n授权：转载 + 二次修改，汉化主体来自 GitHub 项目 nuke996/Half-Minute-Hero-Two-CN（MIT / CC BY-SA 4.0），早期译文底本来自 3DM；补齐英文侧遗留名字类文本（81% → 97.5%）并把宋体字模换成 12px 像素字体。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201404/357579.shtml 《勇者30：再次降临》3DM汉化补丁v1.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/240970）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。",
   "patches": [
     {
       "id": "keylol-1054362",
@@ -19,6 +19,21 @@
       "archiveFormat": "auto",
       "stripRoot": false,
       "backup": false,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-357579",
+      "name": "《勇者30：再次降临》3DM汉化补丁v1.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201404/357579.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "1.0",
+      "description": "游民星空《勇者30：再次降临》汉化补丁（2014-04-25 更新，94.00 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 / 百度网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2014 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
       "verified": false,
       "enabled": true
     }

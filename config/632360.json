@@ -3,7 +3,7 @@
   "name": "雨中冒险2（Risk of Rain 2）",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/632360/header.jpg",
   "installDir": "",
-  "notes": "第三方 CodeBay 正體中文模组（非官方）。手动下载源：CodeBay 帖子里的真正下载在 MEGA / pCloud，下载后点「选择文件并安装」选中补丁包。安装方式见 CodeBay 帖子（通常为 BepInEx 模组）。第三方非官方汉化，不显示认证徽标。",
+  "notes": "第三方 CodeBay 正體中文模组（非官方）。手动下载源：CodeBay 帖子里的真正下载在 MEGA / pCloud，下载后点「选择文件并安装」选中补丁包。安装方式见 CodeBay 帖子（通常为 BepInEx 模组）。第三方非官方汉化，不显示认证徽标。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201904/1174436.shtml 《雨中冒险2》LMAO汉化补丁V2.1。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/632360）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。",
   "patches": [
     {
       "id": "codebay-chinese",
@@ -22,6 +22,21 @@
       "verified": false,
       "enabled": true,
       "needsProxy": true
+    },
+    {
+      "id": "gamersky-1174436",
+      "name": "《雨中冒险2》LMAO汉化补丁V2.1",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201904/1174436.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "2.1",
+      "description": "游民星空《雨中冒险2》汉化补丁（2019-04-18 更新，98.98 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2019 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
     }
   ]
 }

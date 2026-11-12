@@ -2,7 +2,7 @@
   "appid": "372360",
   "name": "Tales of Symphonia（仙乐传说 / 交响传奇）",
   "installDir": "",
-  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054196-1-1《【整合】《仙乐传说》决定版 Mod × 官方中文 共存补丁 v2.1（繁体 / 单文件安装）》；中文移植原帖 https://keylol.com/t1049416-1-1 （lsmlxc），决定版 Mod 来自 Tales of ABCDE 团队，本补丁只负责把两者的主程序改动合并。\n下载：百度网盘 https://pan.baidu.com/s/1WMoYN3WqYFp22zm_esPg4A?pwd=9zl6 （提取码 9zl6）；包内只有「安装.exe」（约 925MB，内含 1.1GB 的 R01 归档）与「说明.txt」，绿色单文件、不写注册表。\n前置条件：游戏已装好决定版 Mod（目录里应有 d3d9.dll 与 mods\\tlfile\\00 Restored Content），完全退出游戏，预留约 3GB 空间；补丁会校验 TOS.exe 的 SHA1，版本不符会直接中止，不会写坏文件。\n安装：双击「安装.exe」按提示选 [1]，程序自动寻找 Steam 游戏目录，找不到就把 Tales of Symphonia 文件夹拖进窗口；中文为基于 NS 官方中文移植的繁体（未简中化）。卸载 / 还原：再运行一次「安装.exe」选 [2]，备份文件不删。\n注意：装完后不要在 Steam 点「验证游戏文件完整性」，否则主程序与 R01 归档被还原、中文消失，重跑安装程序即可；杀软 / SmartScreen 报毒属修改主程序导致的误判。Steam Deck / Proton 下把 exe 放进游戏目录用 Wine 或强制 Proton 运行同样可用。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载「安装.exe」后点「选择文件并安装」选中它；程序归档到 downloads/372360/ 并弹窗确认，再启动安装向导。安装器写入的文件不受本程序备份 / 回滚接管。第三方整合补丁，无认证徽标。",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054196-1-1《【整合】《仙乐传说》决定版 Mod × 官方中文 共存补丁 v2.1（繁体 / 单文件安装）》；中文移植原帖 https://keylol.com/t1049416-1-1 （lsmlxc），决定版 Mod 来自 Tales of ABCDE 团队，本补丁只负责把两者的主程序改动合并。\n下载：百度网盘 https://pan.baidu.com/s/1WMoYN3WqYFp22zm_esPg4A?pwd=9zl6 （提取码 9zl6）；包内只有「安装.exe」（约 925MB，内含 1.1GB 的 R01 归档）与「说明.txt」，绿色单文件、不写注册表。\n前置条件：游戏已装好决定版 Mod（目录里应有 d3d9.dll 与 mods\\tlfile\\00 Restored Content），完全退出游戏，预留约 3GB 空间；补丁会校验 TOS.exe 的 SHA1，版本不符会直接中止，不会写坏文件。\n安装：双击「安装.exe」按提示选 [1]，程序自动寻找 Steam 游戏目录，找不到就把 Tales of Symphonia 文件夹拖进窗口；中文为基于 NS 官方中文移植的繁体（未简中化）。卸载 / 还原：再运行一次「安装.exe」选 [2]，备份文件不删。\n注意：装完后不要在 Steam 点「验证游戏文件完整性」，否则主程序与 R01 归档被还原、中文消失，重跑安装程序即可；杀软 / SmartScreen 报毒属修改主程序导致的误判。Steam Deck / Proton 下把 exe 放进游戏目录用 Wine 或强制 Proton 运行同样可用。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载「安装.exe」后点「选择文件并安装」选中它；程序归档到 downloads/372360/ 并弹窗确认，再启动安装向导。安装器写入的文件不受本程序备份 / 回滚接管。第三方整合补丁，无认证徽标。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201602/714575.shtml 《仙乐传说》LMAO汉化补丁V2.2。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/372360）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。\n本站共收录该游戏 2 个不同的汉化补丁。",
   "patches": [
     {
       "id": "keylol-1054196",
@@ -18,6 +18,36 @@
       "archiveFormat": "auto",
       "stripRoot": false,
       "backup": false,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-714575",
+      "name": "《仙乐传说》LMAO汉化补丁V2.2",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201602/714575.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "2.2",
+      "description": "游民星空《仙乐传说》汉化补丁（2016-03-08 更新，24.61 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2016 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-718116",
+      "name": "《仙乐传说》轩辕简体汉化补丁v2.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201602/718116.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "2.0",
+      "description": "游民星空《仙乐传说》汉化补丁（2016-02-24 更新，9.53 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 / 百度网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2016 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
       "verified": false,
       "enabled": true
     }

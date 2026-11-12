@@ -1,0 +1,40 @@
+{
+  "appid": "637090",
+  "name": "暴战机甲兵（BATTLETECH）",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/637090/header.jpg",
+  "installDir": "",
+  "notes": "来源：游民星空下载中心 https://down.gamersky.com/pc/201807/1071085.shtml 《暴战机甲兵》LMAO汉化补丁V3.1。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/637090）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。\n本站共收录该游戏 2 个不同的汉化补丁。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "gamersky-1071085",
+      "name": "《暴战机甲兵》LMAO汉化补丁V3.1",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201807/1071085.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "3.1",
+      "description": "游民星空《暴战机甲兵》汉化补丁（2018-07-10 更新，204.33 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2018 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-1040640",
+      "name": "《暴战机甲兵》3DM简体汉化补丁v1.1",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201804/1040640.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "1.1",
+      "description": "游民星空《暴战机甲兵》汉化补丁（2018-04-25 更新，5.51 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2018 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    }
+  ]
+}

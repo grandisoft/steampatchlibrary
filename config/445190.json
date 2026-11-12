@@ -2,7 +2,7 @@
   "appid": "445190",
   "name": "Expeditions: Viking（远征军：维京）",
   "installDir": "",
-  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054372-1-1《[子非鱼Ai汉化]《远征军：维京》/《Expeditions: Viking》》。\n下载：GitHub https://github.com/zfyu222/expeditions-viking-hanhua/releases/ ；百度网盘 https://pan.baidu.com/s/55WCb0S9w_YxQB09pHQli_Q ；问题反馈（腾讯文档）https://docs.qq.com/sheet/DTkRSWXVvRVZVV1Zn?tab=BB08J2 。\n安装：解压到游戏根目录，运行 ZFY_Translation_Patch 文件夹里的「应用汉化补丁.bat」，游戏内语言保持 English。升级或卸载都用 Steam「验证游戏文件完整性」恢复原版，再解压新版运行脚本。适用 Steam 当前版本（Unity 5.6.4f1，原始 resources.assets 344,539,620 字节）。汉化对白、选项、常用界面、技能、物品、教程、家园、场景与角色名称，AI 辅助翻译。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。\n\n—— 以下为游侠网汉化补丁（ali213）收录说明 ——\n补丁来源：游侠网「汉化补丁」栏目（https://patch.ali213.net/hanhua/）→ 详情页 https://patch.ali213.net/showpatch/70239.html。\nAPPID 445190 由 Steam 商店唯一精确名称匹配 + appdetails 确认（商店名「Expeditions: Viking」）。\n\n【下载方式】url 是可直接下载的压缩包直链（游侠资源地址页给出的第三方镜像），不是补丁详情页；若直链失效，可打开上面的详情页 →「点击查找资源地址」手动下载，再用卡片上的「选择文件并安装」选中下载好的压缩包。\n\n【适用范围】游侠汉化补丁多面向 PC 硬盘版／其他发行版本，未注明适用于 Steam 正版；安装前请核对游戏本体版本，覆盖前程序会自动备份，出问题用「回滚」还原。\n\n【安装】解压后把包内文件覆盖到游戏根目录；包内若含汉化安装器 exe，请先解压出来手动运行。游戏更新或重装后可能需要重新打补丁。",
+  "notes": "来源：其乐 Keylol 华语汉化版 https://keylol.com/t1054372-1-1《[子非鱼Ai汉化]《远征军：维京》/《Expeditions: Viking》》。\n下载：GitHub https://github.com/zfyu222/expeditions-viking-hanhua/releases/ ；百度网盘 https://pan.baidu.com/s/55WCb0S9w_YxQB09pHQli_Q ；问题反馈（腾讯文档）https://docs.qq.com/sheet/DTkRSWXVvRVZVV1Zn?tab=BB08J2 。\n安装：解压到游戏根目录，运行 ZFY_Translation_Patch 文件夹里的「应用汉化补丁.bat」，游戏内语言保持 English。升级或卸载都用 Steam「验证游戏文件完整性」恢复原版，再解压新版运行脚本。适用 Steam 当前版本（Unity 5.6.4f1，原始 resources.assets 344,539,620 字节）。汉化对白、选项、常用界面、技能、物品、教程、家园、场景与角色名称，AI 辅助翻译。\n无直链：点「复制链接并打开下载页」打开帖子，从帖内下载补丁包后再点「选择文件并安装」；实际下载与安装方式以帖子为准。\n\n—— 以下为游侠网汉化补丁（ali213）收录说明 ——\n补丁来源：游侠网「汉化补丁」栏目（https://patch.ali213.net/hanhua/）→ 详情页 https://patch.ali213.net/showpatch/70239.html。\nAPPID 445190 由 Steam 商店唯一精确名称匹配 + appdetails 确认（商店名「Expeditions: Viking」）。\n\n【下载方式】url 是可直接下载的压缩包直链（游侠资源地址页给出的第三方镜像），不是补丁详情页；若直链失效，可打开上面的详情页 →「点击查找资源地址」手动下载，再用卡片上的「选择文件并安装」选中下载好的压缩包。\n\n【适用范围】游侠汉化补丁多面向 PC 硬盘版／其他发行版本，未注明适用于 Steam 正版；安装前请核对游戏本体版本，覆盖前程序会自动备份，出问题用「回滚」还原。\n\n【安装】解压后把包内文件覆盖到游戏根目录；包内若含汉化安装器 exe，请先解压出来手动运行。游戏更新或重装后可能需要重新打补丁。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201705/905796.shtml 《远征军：维京》3DM简体汉化补丁v4.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/445190）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。\n本站共收录该游戏 2 个不同的汉化补丁。",
   "patches": [
     {
       "id": "keylol-1054372",
@@ -37,6 +37,36 @@
       "stripRoot": true,
       "backup": true,
       "postNote": "补丁已解压覆盖到游戏目录。游侠汉化补丁可能只适用于特定版本，若游戏无法启动或仍是英文，请用「回滚」还原后核对版本；Steam 更新游戏后可能需要重新打补丁。第三方非官方汉化，不显示认证徽标。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-905796",
+      "name": "《远征军：维京》3DM简体汉化补丁v4.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201705/905796.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "4.0",
+      "description": "游民星空《远征军维京》汉化补丁（2017-05-18 更新，4.09 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2017 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-899334",
+      "name": "《远征军：维京》LMAO汉化补丁V1.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201704/899334.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "1.0",
+      "description": "游民星空《远征军维京》汉化补丁（2017-04-28 更新，152.01 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2017 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
       "verified": false,
       "enabled": true
     }

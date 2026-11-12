@@ -3,7 +3,7 @@
   "name": "樱花之灵",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/313740/header.jpg",
   "installDir": "",
-  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8588；APPID 由 VNDB 发行版外链确认（v15251 → Sakura Spirit）。",
+  "notes": "补丁来源 moyu.moe（鲲 Galgame 补丁库）https://www.moyu.moe/galgame/8588；APPID 由 VNDB 发行版外链确认（v15251 → Sakura Spirit）。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201409/471599.shtml 《樱花之灵》蒹葭汉化补丁V1.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/313740）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。",
   "r18": false,
   "patches": [
     {
@@ -35,6 +35,21 @@
       "description": "来源 moyu.moe（鲲 Galgame 补丁库）页面 https://www.moyu.moe/galgame/8588 的资源「【蒹葭汉化组&V1.0】サクラ・スピリット ～焼き付く想い～ - 人工汉化补丁」。注意：资源没写明适用于 Steam 版，可能只对应日文原版，安装前请先核对版本。直链由 moyu 的存储站点提供，程序可直接下载。原作者说明：Winged Cloud - サクラ・スピリット ～焼き付く想い～ 中文化补丁 由 蒹葭汉化组&V1.0 开坑于 14-07-09, 完成于 14-08-29 本补丁由 VN视觉小说汉化补丁遗产归档 归档 WingedCloud20140709サクラスピリット焼き付く想いv15251Windows蒹葭汉化组V1020140829CHS.rar",
       "target": "",
       "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-471599",
+      "name": "《樱花之灵》蒹葭汉化补丁V1.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201409/471599.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "1.0",
+      "description": "游民星空《樱花之灵》汉化补丁（2014-09-29 更新，75.00 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 / 百度网盘 / 通道4 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2014 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
       "stripRoot": true,
       "backup": true,
       "verified": false,

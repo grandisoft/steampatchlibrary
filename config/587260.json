@@ -2,7 +2,7 @@
   "appid": "587260",
   "name": "东京迷城eX+（Tokyo Xanadu eX+）",
   "installDir": "",
-  "notes": "东京迷城eX+（Tokyo Xanadu eX+）Steam / GOG 版简体中文汉化补丁，来自 trails-game.com「东京迷城 – 汉化补丁」页面。\n来源文章：https://trails-game.com/resource/patches/tokyo-xanadu-patches/（发布 2021-01-22，最后更新 2024-04-14，原作者 科洛蒂娅公主）。\n\n【适用版本】\n目前游戏可在 Steam 或 GOG 购买，搜索关键字 Tokyo Xanadu；本补丁基于日文版游戏汉化，Steam 版与 GOG 版共用 STEP-1～3，STEP-4 中文主程序需按平台分别选包。\n从 Steam/GOG 购买下载并已更新到最新版本的游戏不需要 STEP-0（1 号升级补丁只给 2018-02-28 前的最初版本用）。云豹发行的官方繁体中文版不适用本补丁。\n\n【资源地址】\n百度网盘：https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74　提取码：oz74\nOneDrive 备用（可能更新不及时）：https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE\n网盘内本作目录：Tokyo Xanadu ex+ 汉化补丁 / Xanadu下的东京迷城_Steam_GOG版汉化补丁\nSteam 安装目录（页面示例）：Steam\\steamapps\\common\\Tokyo Xanadu eX+\n游戏目录判据：目录下应有 Tokyo Xanadu.exe；单独安装的请按自己的路径定位。\n\n【安装方式】\n补丁以网盘文件夹分发，没有单文件直链，程序无法自动下载。点卡片上的「复制链接并打开网盘」，进入上面的本作目录，按 STEP 编号下载对应压缩包；然后按 STEP-0 → 1 → 2 → 3 → 4 顺序，依次点各卡片的「选择文件并安装」选中刚下载的压缩包，程序会解压覆盖到游戏目录（安装前自动备份，支持回滚）。\nSTEP 顺序不能颠倒，每个包都要解压到游戏根目录并覆盖；简体 / 繁体在 STEP-3 里二选一，STEP-4 按 Steam / GOG 平台二选一，标为「可选」的包按页面条件跳过即可。\nSTEP-0 特殊：这是官方 1 号升级补丁，解压后需手动运行包内 Setup 完成安装（程序只负责解压，不会代点安装向导），安装路径要选到游戏自身目录为止。\n\n【运行设置】\nSteam 版：库中 Tokyo Xanadu eX+ 右键 → 属性 → 语言 → Japanese 并关闭；GOG 版在平台界面做类似设置。补丁基于日文版汉化，不设为日文会在游戏中因文本顺序问题崩溃。运行 Steam 版游戏时请先确保客户端处于打开状态。\n21:9 带鱼屏（仅 Steam 版）：STEP-4 可选包内按分辨率提供多个主程序，把对应自己显示器的那个拖到游戏路径下后直接双击运行它，并在游戏里设置最接近的分辨率（如 1920×1080 / 2560×1440）。\n\n【游戏更新后】\n在平台里重新验证游戏完整性，恢复到原版最新版本，等汉化补丁适配后重新按顺序打一遍（STEP-1 没有变化时通常只需从 STEP-2 开始重打）。GOG 版请自行探索对应操作。\n\n【本作注意事项】\n· 全部安装完成后，下载和拷贝的原始压缩包均可删除。\n· 图片均基于 PS4 版繁体中文制作；STEP-2 装完后游戏目录出现很多 pkg 后缀图片文件包属正常现象。\n· STEP-3 两个版本：繁中版完全按主机最新补丁版本、不作翻译与图片修正；繁转简字库版把繁体转简体显示，统一系列前作名词、按简繁习惯调整并修正明显错误。\n\n本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本。",
+  "notes": "东京迷城eX+（Tokyo Xanadu eX+）Steam / GOG 版简体中文汉化补丁，来自 trails-game.com「东京迷城 – 汉化补丁」页面。\n来源文章：https://trails-game.com/resource/patches/tokyo-xanadu-patches/（发布 2021-01-22，最后更新 2024-04-14，原作者 科洛蒂娅公主）。\n\n【适用版本】\n目前游戏可在 Steam 或 GOG 购买，搜索关键字 Tokyo Xanadu；本补丁基于日文版游戏汉化，Steam 版与 GOG 版共用 STEP-1～3，STEP-4 中文主程序需按平台分别选包。\n从 Steam/GOG 购买下载并已更新到最新版本的游戏不需要 STEP-0（1 号升级补丁只给 2018-02-28 前的最初版本用）。云豹发行的官方繁体中文版不适用本补丁。\n\n【资源地址】\n百度网盘：https://pan.baidu.com/s/1BltaAl94g6KK2IzYQIkLQg?pwd=oz74　提取码：oz74\nOneDrive 备用（可能更新不及时）：https://1drv.ms/f/s!AgQgdmE7jBCJuGIXnvVg9BvnrW3x?e=scVZIE\n网盘内本作目录：Tokyo Xanadu ex+ 汉化补丁 / Xanadu下的东京迷城_Steam_GOG版汉化补丁\nSteam 安装目录（页面示例）：Steam\\steamapps\\common\\Tokyo Xanadu eX+\n游戏目录判据：目录下应有 Tokyo Xanadu.exe；单独安装的请按自己的路径定位。\n\n【安装方式】\n补丁以网盘文件夹分发，没有单文件直链，程序无法自动下载。点卡片上的「复制链接并打开网盘」，进入上面的本作目录，按 STEP 编号下载对应压缩包；然后按 STEP-0 → 1 → 2 → 3 → 4 顺序，依次点各卡片的「选择文件并安装」选中刚下载的压缩包，程序会解压覆盖到游戏目录（安装前自动备份，支持回滚）。\nSTEP 顺序不能颠倒，每个包都要解压到游戏根目录并覆盖；简体 / 繁体在 STEP-3 里二选一，STEP-4 按 Steam / GOG 平台二选一，标为「可选」的包按页面条件跳过即可。\nSTEP-0 特殊：这是官方 1 号升级补丁，解压后需手动运行包内 Setup 完成安装（程序只负责解压，不会代点安装向导），安装路径要选到游戏自身目录为止。\n\n【运行设置】\nSteam 版：库中 Tokyo Xanadu eX+ 右键 → 属性 → 语言 → Japanese 并关闭；GOG 版在平台界面做类似设置。补丁基于日文版汉化，不设为日文会在游戏中因文本顺序问题崩溃。运行 Steam 版游戏时请先确保客户端处于打开状态。\n21:9 带鱼屏（仅 Steam 版）：STEP-4 可选包内按分辨率提供多个主程序，把对应自己显示器的那个拖到游戏路径下后直接双击运行它，并在游戏里设置最接近的分辨率（如 1920×1080 / 2560×1440）。\n\n【游戏更新后】\n在平台里重新验证游戏完整性，恢复到原版最新版本，等汉化补丁适配后重新按顺序打一遍（STEP-1 没有变化时通常只需从 STEP-2 开始重打）。GOG 版请自行探索对应操作。\n\n【本作注意事项】\n· 全部安装完成后，下载和拷贝的原始压缩包均可删除。\n· 图片均基于 PS4 版繁体中文制作；STEP-2 装完后游戏目录出现很多 pkg 后缀图片文件包属正常现象。\n· STEP-3 两个版本：繁中版完全按主机最新补丁版本、不作翻译与图片修正；繁转简字库版把繁体转简体显示，统一系列前作名词、按简繁习惯调整并修正明显错误。\n\n本资源所有文本版权归索尼互动娱乐和云豹所有，仅供学习使用，请考虑支持购买云豹发行的繁体中文版本。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201801/1006768.shtml 《东京迷城eX+》3DM简体汉化补丁v2.7。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/587260）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。\n本站共收录该游戏 2 个不同的汉化补丁。",
   "patches": [
     {
       "id": "xanadu-step0",
@@ -109,6 +109,36 @@
       "stripRoot": true,
       "backup": true,
       "postNote": "全部 STEP 装完后请注意运行设置：\nSteam 版：库中 Tokyo Xanadu eX+ 右键 → 属性 → 语言 → Japanese 并关闭；GOG 版在平台界面做类似设置。补丁基于日文版汉化，不设为日文会在游戏中因文本顺序问题崩溃。运行 Steam 版游戏时请先确保客户端处于打开状态。\n装完后下载和拷贝的原始压缩包均可删除。",
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-1006768",
+      "name": "《东京迷城eX+》3DM简体汉化补丁v2.7",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201801/1006768.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "2.7",
+      "description": "游民星空《东京迷城eX+》汉化补丁（2018-03-02 更新，151.80 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2018 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
+    },
+    {
+      "id": "gamersky-990290",
+      "name": "《东京迷城eX+》LMAO汉化补丁V1.0",
+      "type": "archive",
+      "category": "language",
+      "url": "https://down.gamersky.com/pc/201712/990290.shtml",
+      "altUrls": [],
+      "localFile": "",
+      "version": "1.0",
+      "description": "游民星空《东京迷城eX+》汉化补丁（2017-12-13 更新，142.56 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2017 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
+      "stripRoot": true,
+      "backup": true,
       "verified": false,
       "enabled": true
     }
