@@ -587,10 +587,7 @@ class GameItemWidget(QWidget):
             if not show_r18 and cat is PatchCategory.R18:
                 continue
             if any(p.category is cat for p in patches):
-                label = cat.label
-                if cat is PatchCategory.R18:
-                    label = "🔞 " + label  # R18 补丁统一打上成人内容标识
-                cats.append(label)
+                cats.append(cat.label)
         meta = f"APPID {self.game.appid}  ·  {len(patches)} 个补丁"
         if cats:
             meta += "  ·  " + " / ".join(cats)
@@ -678,10 +675,7 @@ class PatchCard(QFrame):
 
         tags = QHBoxLayout()
         tags.setSpacing(6)
-        cat_label = patch.category.label
-        if patch.category is PatchCategory.R18:
-            cat_label = "🔞 " + cat_label  # R18 补丁统一打上成人内容标识
-        cat_tag = QLabel(cat_label, self)
+        cat_tag = QLabel(patch.category.label, self)
         cat_tag.setObjectName("patchTag")
         # Qt 样式表的 8 位 #RRGGBBAA 会被当作 #AARRGGBB 解析，这里显式用 rgba
         color = QColor(patch.category.color)
