@@ -1,12 +1,12 @@
 {
-  "version": "1.1.3",
-  "tag": "v1.1.3",
-  "title": "v1.1.3",
+  "version": "1.1.4",
+  "tag": "v1.1.4",
+  "title": "v1.1.4",
   "date": "2026-11-12",
-  "notes": "### SteamPatchLibrary v1.1.3\n\n本次 Release **只提供 Windows 平台的完整安装包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.3.7z`（62,832,069 字节 / 59.9 MB）\n  **主程序 + 全部 1240 款游戏配置（1490 条补丁）+ README**，7z 极限压缩\n  （LZMA2:64m、fb=273、BCJ 过滤器、固实块）。解压到任意目录即可运行，\n  开箱就是完整补丁库，不用等首次启动联网补配置。\n- 解压后的程序本体固定叫 `SteamPatchLibrary.exe`，不带平台与版本号。\n- Linux / SteamOS 产物（AppImage、tar.gz）**本次不随 Release 发布**，\n  需要请到仓库 Actions 的构建产物中获取。\n\n### 本版改动\n\n**补丁库 680 款 → 1240 款（918 条 → 1490 条）**\n\n- 新增游侠网（ali213）汉化补丁 **560 款**，全部是站内直链，程序可直接下载安装。\n- 剔除 CORPSE FACTORY 失效的游侠网补丁条目，保留其可用配置。\n- 补丁库随仓库一起维护：配置文件都是普通 JSON，改完即时生效，不用等发版。\n\n**新增 aria2 下载引擎**\n\n- 支持断点续传：网络中断、关掉程序后重新点下载会接着传，不用从头来。\n- 界面上有简单的下载进度显示；多来源自动接力（主链接失败自动换备用链接）。\n- aria2c 与 7-Zip 改为静默子进程执行，下载和解压时**不再弹出黑色控制台窗口**。\n\n**修复 Win64 任务栏图标**\n\n- 上一版任务栏显示的是 Windows 通用白图标。原因是任务栏在窗口出现后约 1 秒内\n  向程序取图标，而此时界面正在为首屏上千个列表项做布局，消息超时后 explorer\n  就退化成默认图标并缓存。\n- 现在把图标直接钉在窗口类上，任务栏可以跨进程直接读取，不再依赖程序响应，\n  界面再忙也不影响。\n\n**其它**\n\n- 「关于」对话框加上项目地址，方便直接跳转仓库与问题反馈。\n\n### 升级方式\n\n在设置里点「检查更新」或等启动时的自动检查，确认后自动下载、校验（体积 +\nSHA256）、替换并重启；也可以直接下载本页 7z 解压覆盖，配置与本地设置不会丢。\nv1.1.0 及更早的客户端不认识 7z 包，需要手动下载解压覆盖一次。\n\n### 校验值\n\n```\nsha256: 0b6ca4b4eefcc2707457ba1c329e80f915aecfd3a95b11d2757cd8e39f8e0185\n```\n\n（也写在 `version.json` 的 `package_sha256` 里，客户端自动更新时会逐项核对体积与\nSHA256，任何一项不符就中止替换。）\n\n> 本程序不提供任何补丁文件，只按配置下载、解压、备份与安装。",
-  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.3",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.1.3.7z",
-  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.3/SteamPatchLibrary-windows-x64-v1.1.3.7z",
-  "package_size": 62832069,
-  "package_sha256": "0b6ca4b4eefcc2707457ba1c329e80f915aecfd3a95b11d2757cd8e39f8e0185"
+  "notes": "### SteamPatchLibrary v1.1.4\n\n本次 Release **只提供 Windows 平台的完整包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.4.7z`（62,910,003 / 60.0 MB）\n  **主程序 + 全部 1709 款游戏配置（2559 条补丁）+ README**，7z 极限压缩\n  （LZMA2:64m、fb=273、BCJ 过滤器、实心块）。解压到任意目录即可运行，\n  开箱就是完整补丁库，不用等首次启动联网补配置。\n- 解压后的程序本体固定叫 `SteamPatchLibrary.exe`，不带平台与版本号。\n- Linux / SteamOS 产物（AppImage、tar.gz）**本次不随 Release 发布**，\n  需要请到仓库 Actions 的构建产物中获取。\n\n### 本版改动\n\n**修复：部分补丁「以前能下、现在下不了」**\n\n- 根因是完整文件旁边残留了 aria2 的 `.aria2` 控制文件。aria2 只要看到这个文件就\n  无条件续传，哪怕文件其实已经下全，续传时远端校验一变就反复失败。现在下载前先比对\n  本地体积与远端大小，一致就清掉残留控制文件、直接复用，不再无谓重下。\n- aria2 自身**不读 Windows 的系统代理**，只有程序里手动填代理才走代理。现在会把\n  「Internet 选项」里的系统代理（含手动代理）自动传给 aria2，程序内设置的代理仍然\n  优先级最高。\n- 官方补丁源（GitHub）直连不稳时，自动追加镜像地址做兜底，多来源逐个接力。\n\n**新增：游民星空汉化补丁**\n\n- 补丁库 **1240 款 / 1490 条 → 1709 款 / 2559 条**。\n- 游民星空的汉化补丁只挂网盘、不给直链，因此收录时已把详情页「本地下载」通道\n  逐个解析成**最终的网盘分享页**（百度 / 城通 / 夸克），卡片上点「打开下载页」直接\n  进网盘取件，与其它网盘来源的补丁走同一套逻辑。\n- 已经失效的通道直接剔除（迅雷快传、QQ 旋风等早已停服），城通分享统一改走\n  `ctfile.com` 正牌域名，并补齐了需要访问密码的那些链接。\n- 2020 年以前发布的汉化多半只对应当时的游戏版本，描述里已加兼容提醒。\n- 收的都是补丁 / 汉化整合包，**不收完整游戏本体**。\n\n**其它**\n\n- 补丁库随仓库一起维护：配置都是普通 JSON，改完即时生效，不用等发版。\n\n### 升级方式\n\n在设置里点「检查更新」或等启动时的自动检查，确认后自动下载、校验（体积 +\nSHA256）、替换并重启；也可以直接下载本页 7z 解压覆盖，配置与本地设置不会丢。\nv1.1.0 及更早的客户端不认识 7z 包，需要手动下载解压覆盖一次。\n\n### 校验值\n\n```\nsha256: f0c15cff13bac6c23c3729bf3c27ee7bd7d75ada29e7fcd3c75bcf6a768863d0\n```\n\n（也写在 `version.json` 的 `package_sha256` 里，客户端自动更新时会逐项核对体积与\nSHA256，任何一项不符就中止替换。）\n\n> 本程序不提供任何补丁文件，只按配置下载、解压、备份与安装。",
+  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.4",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.4.7z",
+  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.4/SteamPatchLibrary-windows-x64-v1.1.4.7z",
+  "package_size": 62910003,
+  "package_sha256": "f0c15cff13bac6c23c3729bf3c27ee7bd7d75ada29e7fcd3c75bcf6a768863d0"
 }
