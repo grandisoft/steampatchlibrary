@@ -3,7 +3,7 @@
   "name": "永恒终焉 4K/HD 版",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/645730/header.jpg",
   "installDir": "",
-  "notes": "游戏全名：RESONANCE OF FATE / END OF ETERNITY 4K/HD EDITION（Steam APPID 645730）。\n来源：B 站动态 https://www.bilibili.com/opus/1257204328516550659（作者 DrewTZ，2026-10-09）；下载页 https://www.kdocs.cn/l/cmUOpQrgltuz（金山文档 / WPS 云文档，约 332 MB，可能需要登录 WPS 账号）。\n适用于 Windows 版，需要启用高清 DLC 并把游戏语言设置为日文。\n本补丁是脚本安装型：程序只负责把压缩包里的补丁文件夹解压到游戏目录（与 0000.bin / 0001.bin 同级），真正的安装需你手动运行 INSTALL.cmd，程序不会代跑。\n下载完成后点卡片上的「选择文件并安装」选中该压缩包；程序会先把它移动到 downloads/645730/ 归档，再把补丁文件夹解压到游戏目录。\n安装前置：完全退出游戏、使用干净的原版资源；装过其它汉化或资源修改请先还原。至少预留 10 GB 空闲空间用于备份和生成待写资源，校验会读取约 82 GB 游戏资源，请耐心等待。\n安装步骤：完整解压（不要直接在压缩包内运行）-> 程序把补丁文件夹放到游戏目录后，进入该文件夹双击 INSTALL.cmd -> 等窗口出现 Installation completed and verified -> 再启动游戏。\n补丁不修改游戏存档、EXE 或 DLL；还原请保留自动生成的备份文件夹，退出游戏后运行 RESTORE.cmd；包内另有 VERIFY.cmd 与完整中文说明，无需 Python 或开发工具。\n这是汉化测试版，全作每个章节、场景与分支尚未全部实测；遇到漏译、翻译不合适或显示异常，反馈请附当前章节、具体位置、触发步骤和截图。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201812/1129748.shtml 《永恒终焉》3DM简体汉化补丁v2.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/645730）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。",
+  "notes": "游戏全名：RESONANCE OF FATE / END OF ETERNITY 4K/HD EDITION（Steam APPID 645730）。\n来源：B 站动态 https://www.bilibili.com/opus/1257204328516550659（作者 DrewTZ，2026-10-09）；下载页 https://www.kdocs.cn/l/cmUOpQrgltuz（金山文档 / WPS 云文档，约 332 MB，可能需要登录 WPS 账号）。\n适用于 Windows 版，需要启用高清 DLC 并把游戏语言设置为日文。\n本补丁是脚本安装型：程序只负责把压缩包里的补丁文件夹解压到游戏目录（与 0000.bin / 0001.bin 同级），真正的安装需你手动运行 INSTALL.cmd，程序不会代跑。\n下载完成后点卡片上的「选择文件并安装」选中该压缩包；程序会先把它移动到 downloads/645730/ 归档，再把补丁文件夹解压到游戏目录。\n安装前置：完全退出游戏、使用干净的原版资源；装过其它汉化或资源修改请先还原。至少预留 10 GB 空闲空间用于备份和生成待写资源，校验会读取约 82 GB 游戏资源，请耐心等待。\n安装步骤：完整解压（不要直接在压缩包内运行）-> 程序把补丁文件夹放到游戏目录后，进入该文件夹双击 INSTALL.cmd -> 等窗口出现 Installation completed and verified -> 再启动游戏。\n补丁不修改游戏存档、EXE 或 DLL；还原请保留自动生成的备份文件夹，退出游戏后运行 RESTORE.cmd；包内另有 VERIFY.cmd 与完整中文说明，无需 Python 或开发工具。\n这是汉化测试版，全作每个章节、场景与分支尚未全部实测；遇到漏译、翻译不合适或显示异常，反馈请附当前章节、具体位置、触发步骤和截图。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201812/1129748.shtml 《永恒终焉》3DM简体汉化补丁v2.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/645730）确认。",
   "patches": [
     {
       "id": "rof-chs-font32-r1",
@@ -20,21 +20,6 @@
       "archiveFormat": "auto",
       "stripRoot": false,
       "backup": true,
-      "enabled": true
-    },
-    {
-      "id": "gamersky-1129748",
-      "name": "《永恒终焉》3DM简体汉化补丁v2.0",
-      "type": "archive",
-      "category": "language",
-      "url": "https://down.gamersky.com/pc/201812/1129748.shtml",
-      "altUrls": [],
-      "localFile": "",
-      "version": "2.0",
-      "description": "游民星空《永恒终焉》汉化补丁（2018-12-13 更新，103.83 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2018 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
-      "stripRoot": true,
-      "backup": true,
-      "verified": false,
       "enabled": true
     }
   ]

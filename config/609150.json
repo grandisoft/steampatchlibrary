@@ -3,7 +3,7 @@
   "name": "星之海洋4：最后的希望 4K/HD 重制版",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/609150/header.jpg",
   "installDir": "",
-  "notes": "游戏全名：STAR OCEAN - THE LAST HOPE - 4K & Full HD Remaster（Steam APPID 609150）。\n来源：B 站动态 https://www.bilibili.com/opus/1255244753978523689（作者 DrewTZ，2026-10-04）；下载页 https://www.kdocs.cn/l/cnJBmdQaQ8K3（金山文档 / WPS 云文档，约 38 MB，可能需要登录 WPS 账号）。\n本补丁是「数据替换版」脚本安装器：程序只负责把压缩包里的 SO4-CN-Delta-r2 文件夹解压到游戏根目录（StarOceanTheLastHope.exe 所在位置），真正的汉化安装需你手动运行文件夹里的 cmd 脚本，程序不会代跑。\n下载完成后点卡片上的「选择文件并安装」选中该压缩包；程序会先把它移动到 downloads/609150/ 归档，再把补丁文件夹解压到游戏目录。\n安装前置：在 Steam 里把游戏语言设为日文、完全退出游戏；使用原版干净资源，暂时不要与其它汉化或 MOD 混用。\n安装步骤：进入游戏目录里的 SO4-CN-Delta-r2 文件夹 -> 双击 verify.cmd 校验版本 -> 双击 install.cmd 等待完成 -> 启动游戏读取存档。\n包内 XINPUT1_3.dll 由游戏启动时加载，用于旧存档默认姓名与中文字符映射，并转发手柄输入，不改写磁盘上的 EXE 或玩家存档，自定义姓名也会保留。\n回滚：保留补丁文件夹和游戏目录里的 .so4-cn-delta 备份目录，完全退出游戏后运行 restore.cmd。\n作者说明这还不是全流程通关后的最终版，少量来源不明的文本与长说明排版仍可能有问题，反馈请附截图和出现位置。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201801/1000167.shtml 《星之海洋4》3DM简体汉化补丁v2.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/609150）确认。\n下载：游民不提供直链，详情页「本地下载」区只有夸克 / 城通等网盘入口。点「复制链接并打开下载页」用浏览器打开详情页取回补丁包，再用「选择文件并安装」安装。",
+  "notes": "游戏全名：STAR OCEAN - THE LAST HOPE - 4K & Full HD Remaster（Steam APPID 609150）。\n来源：B 站动态 https://www.bilibili.com/opus/1255244753978523689（作者 DrewTZ，2026-10-04）；下载页 https://www.kdocs.cn/l/cnJBmdQaQ8K3（金山文档 / WPS 云文档，约 38 MB，可能需要登录 WPS 账号）。\n本补丁是「数据替换版」脚本安装器：程序只负责把压缩包里的 SO4-CN-Delta-r2 文件夹解压到游戏根目录（StarOceanTheLastHope.exe 所在位置），真正的汉化安装需你手动运行文件夹里的 cmd 脚本，程序不会代跑。\n下载完成后点卡片上的「选择文件并安装」选中该压缩包；程序会先把它移动到 downloads/609150/ 归档，再把补丁文件夹解压到游戏目录。\n安装前置：在 Steam 里把游戏语言设为日文、完全退出游戏；使用原版干净资源，暂时不要与其它汉化或 MOD 混用。\n安装步骤：进入游戏目录里的 SO4-CN-Delta-r2 文件夹 -> 双击 verify.cmd 校验版本 -> 双击 install.cmd 等待完成 -> 启动游戏读取存档。\n包内 XINPUT1_3.dll 由游戏启动时加载，用于旧存档默认姓名与中文字符映射，并转发手柄输入，不改写磁盘上的 EXE 或玩家存档，自定义姓名也会保留。\n回滚：保留补丁文件夹和游戏目录里的 .so4-cn-delta 备份目录，完全退出游戏后运行 restore.cmd。\n作者说明这还不是全流程通关后的最终版，少量来源不明的文本与长说明排版仍可能有问题，反馈请附截图和出现位置。\n\n来源：游民星空下载中心 https://down.gamersky.com/pc/201801/1000167.shtml 《星之海洋4》3DM简体汉化补丁v2.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/609150）确认。",
   "patches": [
     {
       "id": "so4-chs-delta-r2",
@@ -20,21 +20,6 @@
       "archiveFormat": "auto",
       "stripRoot": false,
       "backup": true,
-      "enabled": true
-    },
-    {
-      "id": "gamersky-1000167",
-      "name": "《星之海洋4》3DM简体汉化补丁v2.0",
-      "type": "archive",
-      "category": "language",
-      "url": "https://down.gamersky.com/pc/201801/1000167.shtml",
-      "altUrls": [],
-      "localFile": "",
-      "version": "2.0",
-      "description": "游民星空《星之海洋4》汉化补丁（2018-01-09 更新，23.86 MB）。该站不提供直链，补丁包通过「本地下载」区的 夸克网盘 / 城通网盘 / 迅雷网盘 分发。点「复制链接并打开下载页」打开详情页，在页面底部下载区取回补丁包后，再点「选择文件并安装」。安装方式以包内说明为准：多数汉化补丁解压后直接覆盖到游戏根目录（含 xxx_Data 的目录），覆盖前请确认与游戏当前版本匹配。注意：这个补丁发布于 2018 年，多半只对应当时的游戏版本，游戏经过多年更新后可能已不兼容；覆盖前程序会自动备份，出问题用「回滚」还原。",
-      "stripRoot": true,
-      "backup": true,
-      "verified": false,
       "enabled": true
     }
   ]
