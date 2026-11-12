@@ -600,12 +600,15 @@ def main() -> int:
         check("如龙0 头图指向 Steam CDN", "steam/apps/638970/header.jpg" in g_yakuza.header_url)
         check("游民星空详情页不再登记为下载源",
               "down.gamersky.com" not in nd.PROVIDERS)
-        check("城通网盘各域名统一识别为「城通网盘」",
-              nd.provider_name("https://545c.com/file/2014893-406461200") == "城通网盘"
-              and nd.provider_name("https://url93.ctfile.com/f/2014893-1534129996-00a08a")
+        check("城通网盘只登记正牌域名，历史短域名已从库里清掉",
+              nd.provider_name("https://url93.ctfile.com/fs/2014893-406461200")
               == "城通网盘"
-              and nd.provider_name("https://474b.com/f/2014893-504018918-390036") == "城通网盘"
-              and nd.classify_url("https://545c.com/file/2014893-406461200")[0] == "netdisk")
+              and nd.provider_name("https://u2014893.ctfile.com/f/2014893-485049175-0e0add")
+              == "城通网盘"
+              and nd.classify_url("https://url93.ctfile.com/f/2014893-485049175-0e0add")
+              [0] == "netdisk"
+              and "545c.com" not in nd.PROVIDERS
+              and "474b.com" not in nd.PROVIDERS)
 
         # 真实队列：百度网盘手动源 + installer 类型 -> 弹窗确认后交给用户，不解压 exe
         from src.models import PatchType  # noqa: E402
