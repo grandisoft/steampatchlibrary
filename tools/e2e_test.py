@@ -598,9 +598,14 @@ def main() -> int:
               and "不会代替你点击向导" in p_yakuza.description)
         check("如龙0 installer 类型不使用 postNote", p_yakuza.post_note == "")
         check("如龙0 头图指向 Steam CDN", "steam/apps/638970/header.jpg" in g_yakuza.header_url)
-        check("游民星空 / 城通网盘专用登记已撤回",
-              "down.gamersky.com" not in nd.PROVIDERS
-              and "u062.com" not in nd.PROVIDERS and "ctfile.com" not in nd.PROVIDERS)
+        check("游民星空详情页不再登记为下载源",
+              "down.gamersky.com" not in nd.PROVIDERS)
+        check("城通网盘各域名统一识别为「城通网盘」",
+              nd.provider_name("https://545c.com/file/2014893-406461200") == "城通网盘"
+              and nd.provider_name("https://url93.ctfile.com/f/2014893-1534129996-00a08a")
+              == "城通网盘"
+              and nd.provider_name("https://474b.com/f/2014893-504018918-390036") == "城通网盘"
+              and nd.classify_url("https://545c.com/file/2014893-406461200")[0] == "netdisk")
 
         # 真实队列：百度网盘手动源 + installer 类型 -> 弹窗确认后交给用户，不解压 exe
         from src.models import PatchType  # noqa: E402
