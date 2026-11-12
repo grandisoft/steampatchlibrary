@@ -2,13 +2,12 @@
 from __future__ import annotations
 
 import shutil
-import sys
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QTimer, QUrl
-from PySide6.QtGui import QDesktopServices, QIcon
+from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -42,6 +41,7 @@ from ..settings import (
 )
 from .. import __version__, steam, updater
 from .help_text import CONFIG_HELP
+from .icons import app_icon
 from .theme import ACCENT, CARD, TEXT_MUTED
 from .about import AboutDialog
 from .add_local_dialog import AddLocalDialog
@@ -103,14 +103,9 @@ class SteamPatchWindow(QMainWindow):
         self.setWindowTitle("SteamPatchLibrary · 补丁库 by Grandisoft")
         self.resize(1200, 780)
         self.setMinimumSize(1000, 640)
-        icon_candidates = [self.root / "assets" / "icon.png"]
-        bundle = getattr(sys, "_MEIPASS", None)
-        if bundle:
-            icon_candidates.insert(0, Path(bundle) / "assets" / "icon.png")
-        for icon_path in icon_candidates:
-            if icon_path.exists():
-                self.setWindowIcon(QIcon(str(icon_path)))
-                break
+        window_icon = app_icon(self.root)
+        if not window_icon.isNull():
+            self.setWindowIcon(window_icon)
         self.setStyleSheet(self._qss())
 
         self._build_ui()
