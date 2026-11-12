@@ -59,7 +59,9 @@ class PatchWorker(QThread):
         self.downloads_root = Path(downloads_root)
         self.root = Path(root) if root else self.downloads_root.parent
         self.reuse = reuse
-        self.proxies = Settings.load(self.root).proxies()
+        settings = Settings.load(self.root)
+        self.proxies = settings.proxies()
+        self.prefer_aria2 = settings.prefer_aria2
         self._cancel = threading.Event()
         self.result_summary = ""
         # installer 类型需要等用户在弹窗里做决定，才能结束任务并继续队列
@@ -168,6 +170,7 @@ class PatchWorker(QThread):
                     sha256=patch.sha256,
                     force=(idx > 0) or (not self.reuse),
                     proxies=self.proxies,
+                    prefer_aria2=self.prefer_aria2,
                 )
                 if idx > 0:
                     self.log.emit("备用地址下载成功。")

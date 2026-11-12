@@ -85,7 +85,7 @@ def sha256_file(path: Path, cancel_cb: CancelFn | None = None) -> str:
     return digest.hexdigest()
 
 
-def download(
+def _requests_download(
     url: str,
     dest_dir: Path,
     *,
@@ -97,7 +97,7 @@ def download(
     force: bool = False,
     proxies: dict | None = None,
 ) -> DownloadResult:
-    """把 url 下载到 dest_dir，返回最终文件路径。已有缓存会尽量复用。"""
+    """基于 requests 的下载实现（aria2 不可用时的兜底）。"""
     log = log_cb or (lambda _msg: None)
     cancelled = cancel_cb or (lambda: False)
     dest_dir = Path(dest_dir)
@@ -219,6 +219,50 @@ def download(
     os.replace(part_path, final_path)
     log(f"下载完成：{final_path.name}（{done / 1048576:.1f} MB）")
     return DownloadResult(final_path, done, False, name)
+
+
+def download(
+    url: str,
+    dest_dir: Path,
+    *,
+    progress_cb: ProgressFn | None = None,
+    cancel_cb: CancelFn | None = None,
+    log_cb: LogFn | None = None,
+    sha256: str = "",
+    filename_hint: str = "",
+    force: bool = False,
+    proxies: dict | None = None,
+    prefer_aria2: bool = True,
+) -> DownloadResult:
+    """把 url 下载到 dest_dir，返回最终文件路径。
+
+    优先用 aria2 引擎（断点续传 + 多连接提速 + 进度回传）；只有 aria2 引擎
+    自身出错（而非网络不可达）时才回退到内置的 requests 实现。两者对外接口与
+    行为保证完全一致，调用方无需关心底层用的是哪个。
+    """
+    log = log_cb or (lambda _msg: None)
+    if prefer_aria2:
+        try:
+            from . import aria2_backend
+            if aria2_backend.aria2_supported():
+                return aria2_backend.aria2_download(
+                    url, dest_dir,
+                    progress_cb=progress_cb, cancel_cb=cancel_cb, log_cb=log_cb,
+                    sha256=sha256, filename_hint=filename_hint, force=force,
+                    proxies=proxies,
+                )
+        except DownloadCancelled:
+            raise
+        except aria2_backend.Aria2Error as exc:
+            # aria2 引擎自身失败（启动失败 / 非零退出 / 校验不通过）：回退到内置下载器
+            log(f"aria2 下载失败，回退到内置下载器：{exc}")
+        except Exception as exc:  # noqa: BLE001 - 任何意外都兜底，不让后台线程静默崩
+            log(f"aria2 调用异常，回退到内置下载器：{exc}")
+    return _requests_download(
+        url, dest_dir,
+        progress_cb=progress_cb, cancel_cb=cancel_cb, log_cb=log_cb,
+        sha256=sha256, filename_hint=filename_hint, force=force, proxies=proxies,
+    )
 
 
 def _has_image_magic(data: bytes) -> bool:

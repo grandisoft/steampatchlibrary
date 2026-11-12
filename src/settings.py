@@ -62,6 +62,8 @@ class Settings:
     proxy_type: str = "http"
     proxy_host: str = ""
     proxy_port: int = 0
+    # 优先用 aria2 引擎下载补丁包（断点续传 + 多连接提速）；关闭则走内置 requests 实现
+    prefer_aria2: bool = True
 
     def __post_init__(self) -> None:
         if self.content_mode not in VALID_CONTENT_MODES:
@@ -139,4 +141,5 @@ class Settings:
             proxy_type=raw_type if raw_type in VALID_PROXY_TYPES else "http",
             proxy_host=str(data.get("proxy_host", "")).strip(),
             proxy_port=int(data.get("proxy_port", 0) or 0),
+            prefer_aria2=bool(data.get("prefer_aria2", True)),
         )

@@ -173,6 +173,12 @@ class SettingsDialog(QDialog):
         )
         t_layout.addWidget(self.chk_auto_update)
 
+        self.chk_prefer_aria2 = QCheckBox("优先用 aria2 下载补丁（断点续传、更快）", tools_group)
+        self.chk_prefer_aria2.setToolTip(
+            "关闭后改用内置下载器；aria2 不可用时也会自动回退到内置下载器"
+        )
+        t_layout.addWidget(self.chk_prefer_aria2)
+
         grid = QGridLayout()
         grid.setHorizontalSpacing(10)
         grid.setVerticalSpacing(8)
@@ -234,6 +240,7 @@ class SettingsDialog(QDialog):
         self._on_enabled_toggled(s.proxy_enabled)
         self.chk_auto_sync.setChecked(s.auto_sync_configs)
         self.chk_auto_update.setChecked(s.auto_check_update)
+        self.chk_prefer_aria2.setChecked(s.prefer_aria2)
 
     def _on_enabled_toggled(self, checked: bool) -> None:
         self.combo_type.setEnabled(checked)
@@ -286,6 +293,7 @@ class SettingsDialog(QDialog):
             # 启动同步开关由本对话框勾选框决定
             auto_sync_configs=self.chk_auto_sync.isChecked(),
             auto_check_update=self.chk_auto_update.isChecked(),
+            prefer_aria2=self.chk_prefer_aria2.isChecked(),
             # 「跳过此版本」是用户点过的一次性选择，别因为保存代理设置被清空
             skipped_version=self._settings.skipped_version,
             proxy_enabled=enabled,

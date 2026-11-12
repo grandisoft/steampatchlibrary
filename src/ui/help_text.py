@@ -217,6 +217,10 @@ backups/<APPID>/<补丁>/<时间戳>/   安装前的原文件备份
 · 压缩包会做 Zip Slip 防护，拒绝写出游戏目录之外的路径。
 · 7z 解压由内置的官方 7-Zip 完成（bin/7z.exe，LGPL 协议，许可证见
   7-Zip-License.txt）；找不到时会自动回退到纯 Python 的 py7zr。
+· 补丁包下载默认用内置的 aria2 引擎（bin/aria2c.exe，GPLv2 协议，许可证见
+  aria2-GPL-COPYING.txt）：支持断点续传（中断/取消后再次下载会接着下，不必重头
+  来）与多连接加速，实时进度显示在底部状态栏；在「设置 → 工具与目录」里可关闭
+  「优先用 aria2 下载」改用内置下载器。aria2 不可用时也会自动回退到内置下载器。
 · 游戏目录自动探测：Windows 注册表 -> libraryfolders.vdf 多游戏库
   -> appmanifest_<APPID>.acf 的 installdir。探测不到就用 installDir 指定。
 · 建议先备份存档，安装补丁前关闭游戏与 Steam。
