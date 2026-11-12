@@ -123,8 +123,13 @@ jobs:
             steamos/dist/*.AppImage
           if-no-files-found: error
 
-      - name: 挂到 Release（仅 tag 推送）
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: 挂到 Release（默认关闭：Release 只发 Windows）
+        # 用户明确要求 Release 只发 Win 平台。注意：创建 Release 时 GitHub 会顺带建 tag，
+        # 而 tag push 同样触发本 workflow —— 原来只判断 refs/tags/ 会让 CI 把 AppImage /
+        # tar.gz 自动挂到 Release，并用 append_body 改写发布说明（v1.1.2 踩过一次）。
+        # Linux 产物只留在 Actions artifacts；确需一起发布时把仓库变量
+        # RELEASE_LINUX_ASSETS 设为 1 即可重新打开。
+        if: ${{ vars.RELEASE_LINUX_ASSETS == '1' && startsWith(github.ref, 'refs/tags/') }}
         uses: softprops/action-gh-release@v2
         with:
           files: |
@@ -134,5 +139,5 @@ jobs:
           append_body: true
           body: |
             SteamOS / Linux x86_64 构建（AppImage + tar.gz），由 Build SteamOS workflow 自动生成。
-            - `*.AppImage`：单文件，加可执行位后直接运行，无需安装依赖。
+            - `*.AppImage`：下载后先 `chmod +x *.AppImage`（浏览器 / Actions 下载不带可执行位），再运行。
             - `*.tar.gz`：目录版 ELF，解压后运行 `install-desktop.sh` 安装桌面启动器。
