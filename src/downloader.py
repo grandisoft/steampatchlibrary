@@ -13,6 +13,8 @@ from urllib.request import url2pathname
 
 import requests
 
+from .netproxy import describe, system_proxies
+
 LogFn = Callable[[str], None]
 ProgressFn = Callable[[int, int, float], None]  # downloaded, total, bytes/s
 CancelFn = Callable[[], bool]
@@ -239,8 +241,17 @@ def download(
     优先用 aria2 引擎（断点续传 + 多连接提速 + 进度回传）；只有 aria2 引擎
     自身出错（而非网络不可达）时才回退到内置的 requests 实现。两者对外接口与
     行为保证完全一致，调用方无需关心底层用的是哪个。
+
+    代理：程序设置里配了就用配置；没配就沿用系统代理（Windows 注册表里
+    登记的那个）。旧版纯 requests 靠 ``trust_env`` 自动走系统代理，aria2 不会，
+    不显式传的话「没填代理」就退化成纯直连，GitHub 等站点会下不动。
     """
     log = log_cb or (lambda _msg: None)
+    if not proxies:
+        inherited = system_proxies()
+        if inherited:
+            log(f"未配置代理，沿用系统代理：{describe(inherited)}")
+            proxies = inherited
     if prefer_aria2:
         try:
             from . import aria2_backend

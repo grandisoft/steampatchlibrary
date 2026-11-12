@@ -24,6 +24,7 @@ from ..header_sources import HeaderCandidate
 from ..installer import InstallError, install_archive
 from .. import local_add, repo_sync, updater
 from ..models import PatchEntry, PatchState
+from ..netproxy import mirror_urls
 from ..settings import Settings
 
 
@@ -153,6 +154,13 @@ class PatchWorker(QThread):
             urls = list(dict.fromkeys(
                 archive_urls + [u for u in urls if u != patch.url]
             ))
+        # 官方仓库的补丁托管在 GitHub Releases：直连在部分网络下会被重置，
+        # 追加镜像作为最后一道兜底，用户不必专程去设置里配代理。
+        if patch.is_official:
+            for original in list(urls):
+                for mirrored in mirror_urls(original):
+                    if mirrored not in urls:
+                        urls.append(mirrored)
         last_exc: Exception | None = None
         for idx, u in enumerate(urls):
             # 主地址之后的备用地址：强制重新下载，避免跨镜像复用上一条残留的 .part 导致损坏

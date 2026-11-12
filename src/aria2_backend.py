@@ -35,6 +35,7 @@ from .downloader import (
     _safe_filename,
     sha256_file,
 )
+from .netproxy import describe, system_proxies
 from .proc import silent_kwargs
 
 LogFn = Callable[[str], None]
@@ -175,6 +176,10 @@ def aria2_download(
     if exe is None:
         raise Aria2Error("未找到 aria2c 可执行文件")
 
+    # aria2 不读 Windows 系统代理，设置里也没填时用它兜底，否则会退化成纯直连
+    if not proxies:
+        proxies = system_proxies()
+
     name, remote_size = _head_meta(url, proxies, log)
     final = dest_dir / name
     control = dest_dir / (name + ".aria2")   # aria2 控制文件
@@ -182,6 +187,13 @@ def aria2_download(
 
     # --- 复用到期的完整文件 / 清理损坏文件 ---
     if control.exists():
+        # 上次 aria2 异常退出（崩溃 / 被强杀 / 网络断在半路）会留下控制文件。
+        # 若文件其实已经下全，就必须直接复用：否则会拿一份过期的分片状态去续传，
+        # 远端 302 到别的 CDN 节点或 ETag 变化时 aria2 会反复失败，表现为「下不动」。
+        if final.exists() and remote_size and final.stat().st_size == remote_size:
+            control.unlink(missing_ok=True)
+            log(f"缓存文件已完整（{remote_size / 1048576:.1f} MB），清理残留控制文件后直接复用")
+            return DownloadResult(final, remote_size, True, name)
         # 上次 aria2 没下完，交给下面的 -c 续传，不要动它
         log("发现上次未完成的下载，将从断点继续")
     elif final.exists() and not force:
@@ -226,11 +238,11 @@ def aria2_download(
         f"--out={name}",
         url,
     ]
-    proxy = (proxies or {}).get("https") or (proxies or {}).get("http")
+    proxy = describe(proxies)
     if proxy:
         cmd.append(f"--all-proxy={proxy}")
 
-    log(f"使用 aria2 下载（断点续传）：{url}")
+    log(f"使用 aria2 下载（断点续传{'，代理 ' + proxy if proxy else ''}）：{url}")
     try:
         proc = subprocess.Popen(
             cmd,
