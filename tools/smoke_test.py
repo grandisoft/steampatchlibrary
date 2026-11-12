@@ -1055,11 +1055,16 @@ def main() -> int:
         # 批量安装：手动下载源选好文件后与其它补丁一起进队列
         src3 = user_dir / "SO4-CN-Delta-r2.zip"
         src3.write_bytes(payload)
+        # 批量安装：手动下载源选好文件后与其它补丁一起进队列。
+        # 同一游戏可能有多个手动下载补丁，逐个弹文件选择会消耗临时文件（第二个就选不到了，
+        # 还会弹「文件无效」模态框卡住无人值守的测试），这里直接替掉选择逻辑。
         with mock.patch.object(window, "downloads_root", drop_root), \
-             mock.patch.object(QFileDialog, "getOpenFileName", return_value=(str(src3), "")), \
+             mock.patch.object(window, "_choose_local_package",
+                               return_value=drop_root / "609150" / "picked.zip") as chooser, \
              mock.patch.object(window, "_start_queue") as all_queue:
             window._install_all()
             assert all_queue.called and kd_patch in all_queue.call_args[0][0]
+            assert chooser.called, "批量安装应逐个为手动下载补丁选择文件"
     print("手动下载源：选择文件 -> 移动归档 -> 继续安装（单个 / 批量 / 取消）验证通过")
 
     # ---- 本地添加向导：选补丁 → 反查 APPID → 自动刮削 → 生成配置 ----
@@ -1252,6 +1257,20 @@ def main() -> int:
     backup_path.unlink(missing_ok=True)
 
     window.grab().save(str(out), "PNG")
+    # 前面若干用例会留下「任务进行中」的状态，closeEvent 遇到它会弹模态确认框，
+    # 无人值守跑测试时就会永久卡在对话框上。关窗前先把状态清干净。
+    if getattr(window, "_busy", False):
+        window._cancel_current()
+        app.processEvents()
+        window._busy = False
+    for attr in ("_worker", "_header_loader", "_repo_sync", "_update_checker", "_update_dl"):
+        worker = getattr(window, attr, None)
+        if worker is not None and hasattr(worker, "isRunning") and worker.isRunning():
+            for stop_name in ("cancel", "stop"):
+                if hasattr(worker, stop_name):
+                    getattr(worker, stop_name)()
+                    break
+            worker.wait(3000)
     window.close()
     return 0
 

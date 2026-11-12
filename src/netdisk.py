@@ -1,8 +1,10 @@
 """非直链下载源处理：复制到剪贴板 + 用默认浏览器打开资源页面。
 
 有些补丁不提供直链下载，只通过百度网盘等云盘、金山文档（kdocs.cn）、
-论坛 / 资讯帖（如 codebay.in、keylol.com，真实下载藏在帖内的网盘），
+论坛 / 资讯帖（如 codebay.in、keylol.com，真实下载藏在帖内的网盘）、
 或需登录领取的官网补丁页分发（例如 072project.com 的免费 R18 补丁）。
+游民星空（down.gamersky.com）的补丁同样不给直链，只在详情页挂夸克 /
+城通 / 迅雷网盘入口。
 对这类链接，程序不尝试 HTTP 下载
 （下载到的只是网页），而是：
   1. 把完整链接（含提取码）复制到剪贴板；
@@ -38,6 +40,8 @@ PROVIDERS = {
     "aliyundrive.com": {"name": "阿里云盘"},
     "pan.quark.cn": {"name": "夸克网盘"},
     "cloud.189.cn": {"name": "天翼云盘"},
+    "ctfile.com": {"name": "城通网盘"},
+    "down.gamersky.com": {"name": "游民星空下载页"},
 }
 
 
@@ -119,7 +123,7 @@ def open_resource_page(url: str, log: LogFn) -> bool:
     log(f"正在用默认浏览器打开{name}资源页面 …")
     try:
         os.startfile(url)  # type: ignore[attr-defined]  # Windows 默认浏览器打开资源页面
-        log("✓ 已打开资源页面，请按页面提示登录并下载补丁包")
+        log("✓ 已打开资源页面，请在页面里挑一个下载入口取回补丁包")
         return True
     except Exception as exc:  # noqa: BLE001
         log(f"[提醒] 打开资源页面失败：{exc}")
