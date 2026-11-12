@@ -22,6 +22,9 @@ from .. import __version__
 # Gamediso 宣传位：附带的项目链接
 GITHUB_URL = "https://github.com/wknet1988/Gamediso"
 
+# SteamPatchLibrary 项目自身地址
+PROJECT_URL = "https://github.com/wknet1988/SteamPatchLibrary"
+
 # 与主题保持一致的 Steam 风格样式
 ABOUT_QSS = """
 QDialog { background-color: #1b2838; }
@@ -72,7 +75,7 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setWindowTitle("关于 SteamPatchLibrary")
-        self.setFixedSize(480, 380)
+        self.setFixedSize(480, 420)
         # 去掉 Windows 默认的「?」帮助按钮
         self.setWindowFlags(self.windowFlags() & ~Qt.WindowContextHelpButtonHint)
         self.setStyleSheet(ABOUT_QSS)
@@ -128,6 +131,18 @@ class AboutDialog(QDialog):
         intro.setObjectName("aboutText")
         intro.setWordWrap(True)
         body.addWidget(intro)
+
+        # ---- 项目地址 ----
+        proj = QVBoxLayout()
+        proj.setSpacing(5)
+        proj_label = QLabel("项目地址", self)
+        proj_label.setObjectName("aboutSection")
+        proj.addWidget(proj_label)
+        proj_link = QLabel(f'<a href="{PROJECT_URL}">{PROJECT_URL}</a>', self)
+        proj_link.setObjectName("adLink")
+        proj_link.setOpenExternalLinks(True)
+        proj.addWidget(proj_link)
+        body.addLayout(proj)
 
         # ---- Gamediso 宣传位 ----
         ad = QFrame(self)
