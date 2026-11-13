@@ -36,7 +36,7 @@
 
 ## 配置库
 
-仓库自带一份已收录维护的补丁库：**1709 款 Steam 游戏、2559 条补丁条目**，全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+仓库自带一份已收录维护的补丁库：**1710 款 Steam 游戏、2560 条补丁条目**，全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
 
 > 从 [moyu.moe](https://www.moyu.moe/galgame) 收录的条目用 VNDB 发行版的 Steam 外链反查 APPID：只在 VNDB 明确挂了 Steam 版、且 APPID 通过商店接口复核后才收；映射不到的（纯日文原版 PC 游戏）一律跳过。
 
