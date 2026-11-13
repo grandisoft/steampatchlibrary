@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 )
 
 from .. import __version__
+from .sponsor import SponsorDialog
 
 # Gamediso 宣传位：附带的项目链接
 GITHUB_URL = "https://github.com/wknet1988/Gamediso"
@@ -54,6 +55,14 @@ QPushButton#aboutVisit {
     border-radius: 3px; padding: 8px 18px; font-size: 12px;
 }
 QPushButton#aboutVisit:hover { background-color: #26547c; color: #ffffff; }
+QPushButton#aboutSponsor {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffd45e, stop:1 #e0a319);
+    color: #2c1a0c; font-size: 12px; font-weight: 600;
+    border: none; border-radius: 3px; padding: 9px 22px;
+}
+QPushButton#aboutSponsor:hover {
+    background-color: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #ffe189, stop:1 #f0b429);
+}
 """
 
 
@@ -177,7 +186,7 @@ class AboutDialog(QDialog):
 
         body.addStretch(1)
 
-        # ---- 版权 + 关闭 ----
+        # ---- 版权 + 赞助 + 关闭 ----
         foot = QHBoxLayout()
         foot.setContentsMargins(24, 0, 24, 0)
         foot.setSpacing(8)
@@ -185,8 +194,18 @@ class AboutDialog(QDialog):
         copyright_.setObjectName("copyright")
         foot.addWidget(copyright_)
         foot.addStretch(1)
+        sponsor = QPushButton("赞助", self)
+        sponsor.setObjectName("aboutSponsor")
+        sponsor.setCursor(Qt.PointingHandCursor)
+        sponsor.setToolTip("支持后续开发与维护")
+        sponsor.clicked.connect(self._open_sponsor)
+        foot.addWidget(sponsor)
         close = QPushButton("关闭", self)
         close.setObjectName("aboutClose")
         close.clicked.connect(self.accept)
         foot.addWidget(close)
         body.addLayout(foot)
+
+    def _open_sponsor(self) -> None:
+        """以本对话框为父窗口打开赞助页，保持模态层级。"""
+        SponsorDialog(self).exec()

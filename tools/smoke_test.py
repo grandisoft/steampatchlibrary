@@ -148,6 +148,32 @@ def main() -> int:
     assert "简繁切换自检" in window.log_view.toPlainText(), "日志区未切回简体"
     saved_settings.save(window.root)
 
+    # 「关于」里的赞助入口：按钮在位，赞助页能把两张二维码真正加载出来
+    from src.ui.about import AboutDialog  # noqa: E402
+    from src.ui.sponsor import SponsorDialog  # noqa: E402
+
+    about_dlg = AboutDialog(window)
+    about_buttons = [b.text() for b in about_dlg.findChildren(QPushButton)]
+    assert "赞助" in about_buttons, f"关于里缺少赞助按钮：{about_buttons}"
+
+    sponsor_dlg = SponsorDialog(about_dlg)
+    cards = [lbl for lbl in sponsor_dlg.findChildren(QLabel) if lbl.objectName() == "qrCard"]
+    assert len(cards) == 2, f"赞助页应有支付宝/微信两张二维码，实际 {len(cards)}"
+    for card in cards:
+        pix = card.pixmap()
+        assert pix is not None and not pix.isNull() and pix.width() >= 150, "二维码未加载"
+    print("赞助页二维码尺寸:", [(c.pixmap().width(), c.pixmap().height()) for c in cards])
+    assert [b.text() for b in sponsor_dlg.findChildren(QPushButton)][0] == "通过 PayPal 赞助"
+
+    # 繁体下同样跟随（直接改 i18n 语言，不碰磁盘上的设置）
+    from src.ui import i18n  # noqa: E402
+    i18n.set_language(LANG_HANT)
+    assert SponsorDialog().windowTitle() == "贊助 SteamPatchLibrary", "赞助页标题未转繁体"
+    assert "贊助" in [b.text() for b in AboutDialog(window).findChildren(QPushButton)]
+    i18n.set_language(LANG_HANS)
+    about_dlg.deleteLater()
+    sponsor_dlg.deleteLater()
+
     # 原先挤在顶栏的入口应全部收进设置的「工具与目录」
     from src.ui.settings_dialog import SettingsDialog  # noqa: E402
     settings_dlg = SettingsDialog(window.root, window, tools={})
