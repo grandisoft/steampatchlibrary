@@ -18,6 +18,22 @@
       "stripRoot": true,
       "backup": true,
       "verified": true
+    },
+    {
+      "id": "lostdimension-jp-voice",
+      "name": "日语语音包（Japanese Dub Patch）",
+      "category": "other",
+      "type": "archive",
+      "url": "https://pan.quark.cn/s/d9d12c078745?pwd=LiHS",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "PC 版《Lost Dimension》官方只带英文语音，这个包把语音换成日语。与上面的简体中文汉化补丁相互独立，可单独安装，装不装都不影响中文显示。夸克网盘里是 637 MB 的 RAR，解开是「Lost Dimension - Japanese Dub Patch\\Sound.bra」（约 230 MB）：点「复制链接并打开下载页」取回压缩包，再用「选择文件并安装」，程序会把 Sound.bra 覆盖到游戏根目录（与 LostDimension.exe 同级），并在覆盖前备份原文件——汉化补丁自带的「安装.bat」只备份 Data.bra、不碰语音文件，所以这里必须让它备份。想还原用回滚，或在 Steam 里「验证游戏文件完整性」。来源：其乐帖 https://keylol.com/t1054869-1-1 另附的语音包；Google Drive 为备用下载（需代理）。",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true
     }
   ]
 }
