@@ -837,14 +837,18 @@ class SteamPatchWindow(QMainWindow):
         # 文案已由 refresh 重设，这里只把两段按钮的选中态同步过来
         self.lang_switch.set_language(lang)
 
+        label = "繁体中文" if lang == LANG_HANT else "简体中文"
         try:
             settings = Settings.load(self.root)
             settings.language = lang
             settings.save(self.root)
-        except OSError:
-            pass
+        except OSError as exc:
+            # 目录只读（例如解压到 Program Files）时不能静默失败：
+            # 本次仍生效，但要说清下次启动可能回到默认语言，免得用户以为「没记住」。
+            self.log(f"界面语言已切换为{label}，但设置写入失败（{exc}），下次启动将无法沿用。")
+            return
 
-        self.log(f"界面语言已切换为{'繁体中文' if lang == LANG_HANT else '简体中文'}。")
+        self.log(f"界面语言已切换为{label}，已记住，下次启动沿用。")
 
     def _apply_filter(self, text: str) -> None:
         query = (text or "").strip().lower()

@@ -511,7 +511,10 @@ def main() -> int:
               json.loads(result3.config_path.read_text(encoding="utf-8"))["r18"] is True)
 
         # --- 内容模式三档持久化 + 旧版 settings.json 兼容 ---
-        from src.settings import MODE_ALL, MODE_GENERAL, MODE_R18, Settings  # noqa: E402
+        from src.settings import (  # noqa: E402
+            DEFAULT_LANGUAGE, LANG_HANS, LANG_HANT, MODE_ALL, MODE_GENERAL, MODE_R18,
+            Settings, detect_system_language, normalize_language,
+        )
         sroot = WORK / "settingsroot"
         sroot.mkdir(parents=True, exist_ok=True)
         spath = sroot / "settings.json"
@@ -543,6 +546,33 @@ def main() -> int:
         loaded = Settings.load(sroot)
         check("代理设置在「全部」档下仍保留",
               loaded.is_proxy_configured() and loaded.content_mode == MODE_ALL)
+
+        # --- 界面语言：顶栏开关落盘，下次启动沿用；手写值归一 ---
+        spath.write_text(json.dumps({"content_mode": MODE_GENERAL, "language": LANG_HANT}),
+                         encoding="utf-8")
+        check("繁体选择落盘后重新加载仍是繁体（重启沿用）",
+              Settings.load(sroot).language == LANG_HANT)
+        st = Settings.load(sroot)
+        st.content_mode = MODE_ALL          # 模拟「又切了别的设置再保存」
+        st.save(sroot)
+        check("保存其它设置不会把界面语言改回简体",
+              Settings.load(sroot).language == LANG_HANT)
+        for alias in ("zh-TW", "zh_HK", "zh-Hant-HK", "繁體", "繁体", "traditional"):
+            spath.write_text(json.dumps({"language": alias}), encoding="utf-8")
+            check(f"手写语言值 {alias} 归一为繁体",
+                  Settings.load(sroot).language == LANG_HANT)
+        for alias in ("zh-CN", "zh_Hans", "zh_SG", "简体"):
+            spath.write_text(json.dumps({"language": alias}), encoding="utf-8")
+            check(f"手写语言值 {alias} 归一为简体",
+                  Settings.load(sroot).language == LANG_HANS)
+        spath.write_text(json.dumps({"language": "klingon"}), encoding="utf-8")
+        check("认不出的语言值回退默认",
+              Settings.load(sroot).language == DEFAULT_LANGUAGE)
+        check("标准标签归一后保持不变",
+              normalize_language(LANG_HANT) == LANG_HANT
+              and normalize_language(LANG_HANS) == LANG_HANS)
+        check("系统语言探测结果合法",
+              detect_system_language() in (LANG_HANS, LANG_HANT))
 
         # --- 后台线程：成功 / 失败 / 取消 ---
         worker_req = la.AddEntryRequest(root=root2, appid="123456", patches=[])

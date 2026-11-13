@@ -122,6 +122,8 @@ def main() -> int:
     print("切繁后顶栏:", [b.text() for b in topbar.findChildren(QPushButton)])
     assert lang_switch.current_language() == LANG_HANT, "开关状态未切到繁体"
     assert settings_btn.text() == "設置", f"繁体下按钮文案未转换：{settings_btn.text()}"
+    # 落盘验证：这个值就是下次启动 Settings.load(...).language 读到的值
+    assert Settings.load(window.root).language == LANG_HANT, "切到繁体后未写入 settings.json"
     window.log("简繁切换自检")
     assert "簡繁切換自檢" in window.log_view.toPlainText(), "日志区未跟随切换"
 

@@ -14,6 +14,8 @@
    （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
 4. 版本更新：启动时是否检查 Release 频道是否有新版本（auto_check_update，默认开启）；
    skipped_version 记录用户点过「跳过此版本」的版本号，同一个版本不再弹窗，直到出新的。
+5. 界面语言：顶栏「简 / 繁」开关点过就落盘（language），下次启动沿用它；
+   文件里还没有该字段时，按系统语言给初值（简体系统简体、港台系统繁体）。
 
 代理类型：
 - http   ：HTTP 代理  http://host:port
@@ -22,6 +24,8 @@
 from __future__ import annotations
 
 import json
+import os
+import sys
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
@@ -45,6 +49,61 @@ LANG_HANS = "zh-Hans"
 LANG_HANT = "zh-Hant"
 VALID_LANGUAGES = (LANG_HANS, LANG_HANT)
 DEFAULT_LANGUAGE = LANG_HANS
+
+# settings.json 里 language 除了标准标签，还允许这些写法：手改配置时写 zh-TW / 繁體
+# 都很常见；旧版脚本或系统区域名（zh_TW）也会漏进来。凡是认得的都归一，
+# 认不出的才回退默认值——否则「切了繁体、下次启动又变简体」正是被静默丢弃造成的。
+_HANT_ALIASES = frozenset({
+    "zh-hant", "zh-tw", "zh-hk", "zh-mo", "zh-hant-tw", "zh-hant-hk", "zh-hant-mo",
+    "hant", "tw", "hk", "mo", "trad", "traditional", "繁體", "繁体", "正體", "正体",
+})
+_HANS_ALIASES = frozenset({
+    "zh-hans", "zh-cn", "zh-sg", "zh-my", "hans", "cn", "sg", "simp", "simplified",
+    "简体", "簡體",
+})
+
+
+def normalize_language(raw) -> Optional[str]:
+    """把各种写法归一到 LANG_HANS / LANG_HANT；认不出返回 None。"""
+    if raw is None:
+        return None
+    text = str(raw).strip().lower().replace("_", "-")
+    if not text:
+        return None
+    if text in _HANT_ALIASES or text.startswith("zh-hant"):
+        return LANG_HANT
+    if text in _HANS_ALIASES or text.startswith("zh-hans"):
+        return LANG_HANS
+    return None
+
+
+def detect_system_language() -> str:
+    """首次启动（settings.json 里还没有 language）时按系统语言给个初值。
+
+    只决定「用户还没表过态」时的默认值；一旦设置文件里有了 language，
+    一律以文件为准（用户自己切过的那一档）。
+    """
+    if sys.platform == "win32":
+        try:
+            import ctypes
+
+            langid = int(ctypes.windll.kernel32.GetUserDefaultUILanguage())
+            # 直接按 MAKELANGID 的已知值判断，别去拆主/次语言位：
+            # zh-TW 0x0404 / zh-HK 0x0C04 / zh-MO 0x1404 是繁体，
+            # zh-CN 0x0804 / zh-SG 0x1004 是简体（简体中文的次语言位是 0x02，不是 0x01）
+            if langid in (0x0404, 0x0C04, 0x1404):
+                return LANG_HANT
+            if langid in (0x0804, 0x1004) or (langid & 0x3FF) == 0x04:
+                return LANG_HANS
+        except Exception:          # 非 Windows NT 或 API 不可用，退回环境变量
+            pass
+    for key in ("LC_ALL", "LC_MESSAGES", "LANG"):
+        value = os.environ.get(key, "")
+        if value:
+            guess = normalize_language(value.split(".")[0].split("@")[0])
+            if guess:
+                return guess
+    return DEFAULT_LANGUAGE
 
 
 @dataclass
@@ -70,8 +129,7 @@ class Settings:
             self.content_mode = MODE_R18 if self.r18_mode else MODE_GENERAL
         # 兼容字段始终跟随主字段，避免两份状态不一致
         self.r18_mode = self.content_mode == MODE_R18
-        if self.language not in VALID_LANGUAGES:
-            self.language = DEFAULT_LANGUAGE
+        self.language = normalize_language(self.language) or DEFAULT_LANGUAGE
 
     def _is_type_valid(self) -> bool:
         return self.proxy_type in VALID_PROXY_TYPES
@@ -127,9 +185,13 @@ class Settings:
         if raw_mode not in VALID_CONTENT_MODES:
             # 旧版 settings.json 只有 r18_mode，据此推导；也挡掉手写脏值
             raw_mode = MODE_R18 if bool(data.get("r18_mode", False)) else MODE_GENERAL
-        raw_lang = str(data.get("language", DEFAULT_LANGUAGE)).strip()
-        if raw_lang not in VALID_LANGUAGES:
-            raw_lang = DEFAULT_LANGUAGE
+        raw_lang = data.get("language")
+        if raw_lang is None or not str(raw_lang).strip():
+            # 老 settings.json 没有这个字段：按系统语言给初值，
+            # 用户点过顶栏开关后就会写成明确值，之后一律以文件为准
+            raw_lang = detect_system_language()
+        else:
+            raw_lang = normalize_language(raw_lang) or DEFAULT_LANGUAGE
         return cls(
             content_mode=raw_mode,
             r18_mode=bool(data.get("r18_mode", False)),

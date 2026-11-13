@@ -288,8 +288,9 @@ class SettingsDialog(QDialog):
             # 内容模式由游戏库开关控制，这里整份原样保留（含「全部」档）
             content_mode=self._settings.content_mode,
             r18_mode=self._settings.r18_mode,
-            # 界面语言由顶栏简繁开关控制，这里同样原样保留，否则会被重置成简体
-            language=self._settings.language,
+            # 界面语言由顶栏简繁开关控制：以磁盘上的最新值为准（对话框开着时也可能切过），
+            # 否则保存代理设置会把语言退回对话框打开时的那一档
+            language=Settings.load(self.root).language,
             # 启动同步开关由本对话框勾选框决定
             auto_sync_configs=self.chk_auto_sync.isChecked(),
             auto_check_update=self.chk_auto_update.isChecked(),
