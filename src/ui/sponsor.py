@@ -1,8 +1,10 @@
 """赞助对话框：支付宝 / 微信收款二维码，外加 PayPal 链接。
 
-二维码图见 ``assets/sponsor/``：原图是带蓝色/绿色背景、大标题与「打开支付宝扫一扫」
-提示的收款截图，这里只保留二维码本体（四周补了 5% 白边当静区），
-所以在界面里只呈现一枚干净的方块码，不再重复原图的宣传文案。
+二维码图见 ``assets/sponsor/``：原始素材是带蓝色/绿色背景、大标题与「打开支付宝扫一扫」
+提示的收款截图，码心还叠了头像（微信那张右下角带绿色对勾）。直接擦除会把中间若干
+模块一起涂没，所以改法是先用 zxing 解出码内容，再用 segno 按**同样的内容和纠错等级**
+重新排一张纯黑白码（版本 6、41 模块，含 4 模块静区共 49 模块）。内容不变、可扫性更好，
+界面上就只剩一枚干净的方块码。
 """
 from __future__ import annotations
 
@@ -24,9 +26,12 @@ from PySide6.QtWidgets import (
 #: 海外用户可用，直接跳浏览器
 PAYPAL_URL = "https://www.paypal.me/wknet1988"
 
-#: 二维码在界面里的显示边长（px）。原图 600~850px，这里只是缩小显示，
-#: 用最近邻缩放保持黑块边缘锐利，屏幕上更好扫。
+#: 二维码卡片边长（px）。
 QR_DISPLAY = 224
+
+#: 卡片里二维码的实际边长。两张码都是 49 模块（41 + 4×2 静区），
+#: 取 49 的整数倍 196（每模块正好 4px），最近邻缩放后每个黑块等宽，边缘不会糊。
+QR_INNER = 196
 
 SPONSOR_QSS = """
 QDialog { background-color: #1b2838; }
@@ -172,11 +177,10 @@ class SponsorDialog(QDialog):
         card.setAlignment(Qt.AlignCenter)
         path = _qr_path(filename)
         if path:
-            # 图比卡片小一圈，让 QSS 的圆角白底露出来；二维码自带白边，视觉上仍然连成一片
-            inner = QR_DISPLAY - 16
+            # 图比卡片小一圈，让 QSS 的圆角白底露出来；二维码自带静区，视觉上仍然连成一片
             card.setPixmap(
                 QPixmap(str(path)).scaled(
-                    inner, inner, Qt.KeepAspectRatio, Qt.FastTransformation
+                    QR_INNER, QR_INNER, Qt.KeepAspectRatio, Qt.FastTransformation
                 )
             )
             card.setToolTip(f"{name}收款码")

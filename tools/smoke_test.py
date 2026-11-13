@@ -15,7 +15,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from PySide6.QtGui import QFontDatabase  # noqa: E402
+from PySide6.QtGui import QFontDatabase, QImage  # noqa: E402
 from PySide6.QtWidgets import QApplication, QLabel  # noqa: E402
 
 from src.settings import MODE_ALL, MODE_GENERAL, Settings  # noqa: E402
@@ -162,6 +162,11 @@ def main() -> int:
     for card in cards:
         pix = card.pixmap()
         assert pix is not None and not pix.isNull() and pix.width() >= 150, "二维码未加载"
+        # 码心不能有头像/logo：纯黑白码的灰度值只允许是 0 或 255
+        img = pix.toImage().convertToFormat(QImage.Format_Grayscale8)
+        raw = bytes(img.constBits())
+        odd = [v for v in raw if 40 <= v <= 215]
+        assert not odd, f"二维码里混入了非黑非白的像素（疑似头像没去掉），共 {len(odd)} 个"
     print("赞助页二维码尺寸:", [(c.pixmap().width(), c.pixmap().height()) for c in cards])
     assert [b.text() for b in sponsor_dlg.findChildren(QPushButton)][0] == "通过 PayPal 赞助"
 
