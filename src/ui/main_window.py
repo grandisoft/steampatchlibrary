@@ -1,6 +1,7 @@
 """主窗口：模仿 Steam 客户端布局 —— 左侧游戏库列表，右侧头图详情与安装操作。"""
 from __future__ import annotations
 
+import bisect
 import shutil
 from collections import Counter
 from datetime import datetime
@@ -60,6 +61,13 @@ HEADER_W, HEADER_H = 460, 215
 HEADER_ROW_H = 62            # GameItemWidget 的固定行高，用于估算可视区域
 HEADER_PREFETCH_ROWS = 3     # 视口上下各多预取几行，滚动时不出现空白缩略图
 
+# 列表懒加载：启动时只建前 20 项，10 秒后再按批补齐其余（1710 项全建一次要几秒，
+# 而这部分工作首屏根本用不到）。用户搜索 / 主动重新扫描时一次性建全。
+INITIAL_LIST_ITEMS = 20      # 首屏建项数
+LIST_RESUME_DELAY_MS = 10_000   # 启动后多久开始补剩余项
+LIST_GROW_CHUNK = 60         # 每批补几项
+LIST_GROW_INTERVAL_MS = 30   # 批间隔
+
 
 class SteamPatchWindow(QMainWindow):
     def __init__(self, root: Path):
@@ -90,6 +98,13 @@ class SteamPatchWindow(QMainWindow):
         self._header_log_snapshot = ""              # 懒加载每轮空闲都会汇总，去重后再写日志
         self._queue: list[PatchEntry] = []
         self._queue_total = 0
+        # 列表懒加载状态：_list_built 是已建的「前缀长度」，_built_indices 记录已建项在
+        # self.games 里的下标（有序），用于把跳建的项插到正确位置；_list_timer 是补齐定时器
+        self._list_built = 0
+        self._built_indices: list[int] = []
+        self._list_timer: QTimer | None = None
+        self._growth_rearmed = False               # showEvent 里是否已按显示时刻重排补齐计时
+        self._game_index: dict[str, int] = {}      # appid -> 在 self.games 里的下标
         self._filter_cat: str = "all"
         self._busy = False
         # 内容模式：general（绿）/ all（黄）/ r18（红），三档状态持久化到 settings.json
@@ -670,7 +685,8 @@ class SteamPatchWindow(QMainWindow):
         for path, err in report.errors:
             self.log(f"[配置错误] {path.name}: {err}")
 
-        self._rebuild_list()
+        self._apply_game_order()
+        self._rebuild_list(defer=initial)
         self._sync_cat_filter()
         if self.games:
             query = (self.search_box.text() or "").strip().lower()
@@ -695,7 +711,25 @@ class SteamPatchWindow(QMainWindow):
             self._show_empty_state()
         self._load_headers()
 
-    def _rebuild_list(self) -> None:
+    def _apply_game_order(self) -> None:
+        """Grandisoft 官方（绿勾「官方认证」）提供的补丁排在整库最前。
+
+        ConfigStore 按游戏名排序返回，这里只把官方那几款上提到队首，
+        其余保持原来的名称顺序（list.sort 稳定，不会打乱同组内的次序）。
+        顺带建一份 appid → 下标表，懒加载按需补建列表项时要用。
+        """
+        self.games.sort(
+            key=lambda g: (0 if g.official_patch_count else 1, g.display_name.lower())
+        )
+        self._game_index = {g.appid: i for i, g in enumerate(self.games)}
+
+    def _rebuild_list(self, defer: bool = False) -> None:
+        """重建左侧游戏列表。
+
+        defer=True（仅启动首屏）只建前 INITIAL_LIST_ITEMS 项，其余等
+        LIST_RESUME_DELAY_MS 之后再按批补齐；重新扫描配置等主动操作则一次建全。
+        """
+        self._stop_list_growth()
         while self.list_layout.count():
             item = self.list_layout.takeAt(0)
             widget = item.widget()
@@ -703,13 +737,86 @@ class SteamPatchWindow(QMainWindow):
                 widget.setParent(None)
                 widget.deleteLater()
         self.items.clear()
-        for game in self.games:
-            item = GameItemWidget(game, self.list_host)
-            item.set_content_mode(self._show_r18_patches)
-            item.clicked.connect(self.select_game)
-            self.list_layout.insertWidget(self.list_layout.count() - 1, item)
-            self.items[game.appid] = item
+        self._built_indices.clear()
+        self._list_built = 0
+
+        self._grow_list(INITIAL_LIST_ITEMS if defer else len(self.games))
         self._apply_filter(self.search_box.text() if hasattr(self, "search_box") else "")
+
+        pending = len(self.games) - self._list_built
+        if pending > 0:
+            self.log(f"首屏先载入前 {self._list_built} 款游戏，其余 {pending} 款将在 "
+                     f"{LIST_RESUME_DELAY_MS // 1000} 秒后继续载入。")
+            self._list_timer = QTimer(self)
+            self._list_timer.setSingleShot(True)
+            self._list_timer.timeout.connect(self._resume_list_growth)
+            # 先按构造完成时刻起算兜底；窗口真正 show 时再重排一次（见 showEvent），
+            # 否则构造本身耗时超过 10 秒时，定时器会在窗口刚出现时就开跑
+            self._growth_rearmed = False
+            self._list_timer.start(LIST_RESUME_DELAY_MS)
+
+    # ------------------------------------------------------- 列表懒加载
+    def _stop_list_growth(self) -> None:
+        if self._list_timer is not None:
+            self._list_timer.stop()
+            self._list_timer = None
+
+    def _create_item(self, index: int) -> GameItemWidget:
+        """按 self.games 的下标建一个列表项，插到「已建项」里的正确位置。"""
+        game = self.games[index]
+        item = GameItemWidget(game, self.list_host)
+        item.set_content_mode(self._show_r18_patches)
+        item.clicked.connect(self.select_game)
+        pos = bisect.bisect_left(self._built_indices, index)
+        self.list_layout.insertWidget(pos, item)
+        bisect.insort(self._built_indices, index)
+        self.items[game.appid] = item
+        query = ""
+        if hasattr(self, "search_box"):
+            query = (self.search_box.text() or "").strip().lower()
+        item.setVisible(self._game_matches(game, query))
+        return item
+
+    def _grow_list(self, count: int) -> None:
+        """从 _list_built 起按顺序补 count 项（已建过的跳过）。"""
+        end = min(len(self.games), self._list_built + max(0, int(count)))
+        while self._list_built < end:
+            index = self._list_built
+            self._list_built += 1
+            if self.games[index].appid in self.items:
+                continue
+            self._create_item(index)
+
+    def _resume_list_growth(self) -> None:
+        """启动 10 秒后开始补齐剩余项，每批 LIST_GROW_CHUNK 项，免得一次性卡住界面。"""
+        if self._list_built >= len(self.games):
+            self._list_timer = None
+            return
+        self._grow_list(LIST_GROW_CHUNK)
+        self._load_visible_headers()
+        if self._list_built >= len(self.games):
+            self._list_timer = None
+            self.log(f"列表已全部载入（{len(self.games)} 款）。")
+            return
+        self._list_timer.start(LIST_GROW_INTERVAL_MS)
+
+    def materialize_list(self) -> None:
+        """一次性建完剩余列表项（搜索、跳到未载入项、测试时用）。"""
+        self._stop_list_growth()
+        if self._list_built < len(self.games):
+            self._grow_list(len(self.games) - self._list_built)
+
+    def _ensure_item(self, appid: str) -> None:
+        """保证某款游戏的列表项已存在：正好是下一个待建项就顺延，否则跳建并插到对的位置。"""
+        if appid in self.items:
+            return
+        index = self._game_index.get(appid)
+        if index is None:
+            return
+        if index == self._list_built:
+            self._grow_list(1)
+        else:
+            self._create_item(index)
 
     # ------------------------------------------------------------- 内容模式
     @property
@@ -852,14 +959,17 @@ class SteamPatchWindow(QMainWindow):
 
     def _apply_filter(self, text: str) -> None:
         query = (text or "").strip().lower()
-        visible = 0
-        for game in self.games:
-            item = self.items.get(game.appid)
-            if item is None:
-                continue
-            show = self._game_matches(game, query)
-            item.setVisible(show)
-            visible += int(show)
+        # 一次遍历算好整库的可见性：懒加载期间列表项还没建全，条数也不能跟着变少
+        flags = {game.appid: self._game_matches(game, query) for game in self.games}
+        visible = sum(1 for keep in flags.values() if keep)
+        if query:
+            # 命中的项可能还在懒加载队列里，先补建这几项，否则搜到了却看不见；
+            # 不命中的项等 10 秒后的补齐流程按当前搜索词自动隐藏，不必现在全建一遍
+            for game in self.games:
+                if flags[game.appid]:
+                    self._ensure_item(game.appid)
+        for appid, item in self.items.items():
+            item.setVisible(flags.get(appid, True))
         self._update_library_count(visible)
         # 过滤后可见的行变了，重新调度可视区头图
         self._load_visible_headers()
@@ -952,6 +1062,10 @@ class SteamPatchWindow(QMainWindow):
     def showEvent(self, event) -> None:  # noqa: N802
         """窗口显示后视口尺寸才确定，重新计算一次可视区域。"""
         super().showEvent(event)
+        # 首屏补齐的 10 秒从「窗口真正出现」算起（构造本身可能就耗掉十几秒）
+        if self._list_timer is not None and not self._growth_rearmed:
+            self._growth_rearmed = True
+            self._list_timer.start(LIST_RESUME_DELAY_MS)
         self._load_visible_headers()
 
     def resizeEvent(self, event) -> None:  # noqa: N802
@@ -987,6 +1101,7 @@ class SteamPatchWindow(QMainWindow):
         game = next((g for g in self.games if g.appid == appid), None)
         if game is None or not self._game_allowed(game):
             return
+        self._ensure_item(appid)      # 懒加载期间选到还没建项的项时补建
         self.current_appid = appid
         for key, item in self.items.items():
             item.set_selected(key == appid)

@@ -78,6 +78,22 @@ def main() -> int:
         app.processEvents()
         time.sleep(0.02)
 
+    # 懒加载：启动首屏只建前 20 项，其余等 10 秒后分批补；这里先验首屏再一次性建全，
+    # 后面的断言都按整库检查。
+    built = len(window.items)
+    assert mw_module.INITIAL_LIST_ITEMS <= built < len(window.games), \
+        f"首屏应只建前 {mw_module.INITIAL_LIST_ITEMS} 项左右，实际建了 {built} 项"
+    print(f"首屏列表项：{built} / {len(window.games)}")
+    window.materialize_list()
+    assert len(window.items) == len(window.games), "补齐后列表项数应与游戏数一致"
+    # Grandisoft 官方（绿勾）提供的补丁排在整库最前
+    official = [g for g in window.games if g.official_patch_count > 0]
+    assert official, "库里应有 Grandisoft 官方提供的补丁"
+    assert window.games[:len(official)] == official, "官方提供的游戏应整体排在列表最前"
+    assert window.games[len(official)].official_patch_count == 0, "官方项之后不该再夹官方项"
+    for _ in range(3):
+        app.processEvents()
+
     print("游戏数量:", len(window.games))
     print("选中 APPID:", window.current_appid)
     print("补丁卡片:", len(window.cards))

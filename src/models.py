@@ -373,6 +373,14 @@ class GameConfig:
         return any(p.is_official for p in self.patches)
 
     @property
+    def official_patch_count(self) -> int:
+        """带「官方认证」（Grandisoft 官方仓库 / 配置 verified）的补丁数。
+
+        列表排序用：官方提供的补丁排在整库最前（见 main_window._apply_game_order）。
+        """
+        return sum(1 for p in self.patches if p.cert_kind == CERT_OFFICIAL)
+
+    @property
     def is_certified(self) -> bool:
         """游戏内是否存在带认证标识的补丁。"""
         return any(p.is_certified for p in self.patches)
