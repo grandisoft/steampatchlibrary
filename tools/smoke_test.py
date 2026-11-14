@@ -18,7 +18,9 @@ sys.path.insert(0, str(ROOT))
 from PySide6.QtGui import QFontDatabase, QImage  # noqa: E402
 from PySide6.QtWidgets import QApplication, QLabel  # noqa: E402
 
-from src.settings import MODE_ALL, MODE_GENERAL, Settings  # noqa: E402
+from src.settings import (  # noqa: E402
+    CONFIG_SYNC_PAUSED, MODE_ALL, MODE_GENERAL, Settings, config_sync_allowed,
+)
 from src.ui.main_window import SteamPatchWindow  # noqa: E402
 
 
@@ -105,6 +107,13 @@ def main() -> int:
         assert button.isVisible(), "安装按钮不可见"
     assert window._auto_sync_enabled is False, "关闭自动同步后窗口仍按开启处理"
     assert "[配置同步]" in window.log_view.toPlainText(), "关闭自动同步时应写一行日志说明"
+    # 全局暂停开关优先于用户设置：即使用户原本勾了，启动期也不该发起同步
+    assert config_sync_allowed(user_enabled=True) is (not CONFIG_SYNC_PAUSED)
+    # 代码路径仍放行手动调用（便于以后恢复 / 外部调用），UI 是否显示由设置对话框决定
+    assert config_sync_allowed(manual=True) is True, "手动同步代码路径不应被暂停开关拦住"
+    if CONFIG_SYNC_PAUSED:
+        assert "已暂停" in window.log_view.toPlainText(), "全局暂停时日志应写明原因"
+        assert mw_module.CONFIG_SYNC_PAUSED is True, "窗口模块应读到同一个暂停开关"
     assert window._auto_update_enabled is False, "关闭自动检查更新后窗口仍按开启处理"
     assert "[更新] 设置里已关闭" in window.log_view.toPlainText(), "关闭检查更新时应写一行日志"
     print("Steam:", window.steam_info.message)
@@ -184,14 +193,26 @@ def main() -> int:
     settings_dlg = SettingsDialog(window.root, window, tools={})
     tool_texts = [b.text() for b in settings_dlg.tool_buttons.values()]
     print("设置里的工具:", tool_texts)
-    assert set(settings_dlg.tool_buttons) == {
-        "help", "add_local", "open_config", "open_downloads", "sync_repo",
-        "check_update", "reload"
-    }, f"设置工具入口缺失：{sorted(settings_dlg.tool_buttons)}"
+    expected_tools = {
+        "help", "add_local", "open_config", "open_downloads",
+        "check_update", "reload",
+    }
+    if not CONFIG_SYNC_PAUSED:
+        expected_tools.add("sync_repo")
+    assert set(settings_dlg.tool_buttons) == expected_tools, \
+        f"设置工具入口不符：{sorted(settings_dlg.tool_buttons)}"
     assert not any(t in top_texts for t in tool_texts), "工具按钮不应再出现在顶栏"
     assert hasattr(settings_dlg, "chk_auto_sync"), "设置里缺少「启动时自动同步」勾选框"
     assert settings_dlg.chk_auto_sync.isChecked() is False, "冒烟关闭自动同步后勾选框应未选中"
     assert settings_dlg.chk_auto_sync.height() > 12, "勾选框被压缩（对话框高度不足）"
+    # 暂停期间界面要标注清楚，且手动同步入口整个隐藏；恢复开关后自动回来
+    if CONFIG_SYNC_PAUSED:
+        assert "已暂停" in settings_dlg.chk_auto_sync.text(), "暂停时勾选框应有标注"
+        assert settings_dlg.chk_auto_sync.isEnabled() is False, "暂停时勾选框应禁用"
+        assert "sync_repo" not in settings_dlg.tool_buttons, "暂停时手动同步按钮应隐藏"
+    else:
+        assert settings_dlg.tool_buttons["sync_repo"].isVisible(), \
+            "恢复后「立即同步配置」按钮应重新出现"
     assert hasattr(settings_dlg, "chk_auto_update"), "设置里缺少「启动时检查更新」勾选框"
     assert settings_dlg.chk_auto_update.isChecked() is False, "冒烟关掉自动检查后勾选框应未选中"
     assert settings_dlg.chk_auto_update.height() > 12, "更新勾选框被压缩（对话框高度不足）"

@@ -37,8 +37,9 @@ from ..header_sources import (
 from ..installer import InstallError, launch_installer, list_backups, restore_backup
 from ..models import GameConfig, LoadReport, PatchCategory, PatchEntry, PatchState
 from ..settings import (
-    LANG_HANS, LANG_HANT, MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
-    VALID_LANGUAGES, Settings,
+    CONFIG_SYNC_PAUSED, CONFIG_SYNC_PAUSE_REASON, LANG_HANS, LANG_HANT,
+    MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
+    VALID_LANGUAGES, Settings, config_sync_allowed,
 )
 from .. import __version__, steam, updater
 from .help_text import CONFIG_HELP
@@ -469,13 +470,24 @@ class SteamPatchWindow(QMainWindow):
     # --------------------------------------------------------- 配置库同步
     def _schedule_auto_sync(self) -> None:
         """启动后稍等一下再同步：先把窗口画出来、首屏头图跑起来，再占带宽下配置。"""
-        if not self._auto_sync_enabled:
+        # 全局开关优先于用户设置：源维护期间谁都不去拉取，手动按钮仍可单独触发。
+        if CONFIG_SYNC_PAUSED:
+            self.log(
+                f"[配置同步] 配置同步已暂停（{CONFIG_SYNC_PAUSE_REASON}），"
+                "启动期不拉取配置；程序内的手动同步入口也已隐藏。"
+            )
+            return
+        if not config_sync_allowed(user_enabled=self._auto_sync_enabled):
             self.log("[配置同步] 设置里已关闭「启动时自动同步」，跳过。")
             return
         QTimer.singleShot(1200, lambda: self._start_repo_sync(manual=False))
 
     def _start_repo_sync(self, manual: bool = False) -> None:
         """后台跑一次「补齐本地缺失配置」。manual=True 由设置里的按钮触发。"""
+        # 双保险：万一以后还有别的自动入口，也统一挡在这里；manual 不受影响。
+        if not config_sync_allowed(manual=manual):
+            self.log(f"[配置同步] 启动自动同步已暂停（{CONFIG_SYNC_PAUSE_REASON}），跳过。")
+            return
         worker = self._repo_sync
         if worker is not None and worker.isRunning():
             self.log("[配置同步] 正在同步中，请稍候 …")

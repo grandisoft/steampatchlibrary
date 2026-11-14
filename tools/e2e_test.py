@@ -51,6 +51,17 @@ def make_zip(entries: dict[str, bytes]) -> bytes:
 
 
 def main() -> int:
+    # 配置同步暂停开关：全局闸门覆盖用户设置；手动调用的代码路径始终放行
+    # （UI 里那个按钮是否显示由设置对话框按开关决定，冒烟里单独断言）。
+    # 断言写成「跟随开关」而非写死 True，恢复开关后测试依然成立。
+    from src import settings as st  # noqa: E402
+    check("自动同步遵循全局暂停开关",
+          st.config_sync_allowed(user_enabled=True) is (not st.CONFIG_SYNC_PAUSED))
+    check("用户关闭时一律不发起自动同步",
+          st.config_sync_allowed(user_enabled=False) is False)
+    check("暂停开关不拦截手动同步", st.config_sync_allowed(manual=True) is True)
+    check("暂停原因文案可用于界面提示", bool(st.CONFIG_SYNC_PAUSE_REASON.strip()))
+
     if WORK.exists():
         shutil.rmtree(WORK, ignore_errors=True)
     web = WORK / "web"

@@ -12,6 +12,7 @@
    不启用则沿用系统网络设置。配置库同步也走同一套代理设置。
 3. 配置库同步：启动时是否从 GitHub 仓库补齐本地缺失的 config/<APPID>.json
    （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
+   当前由下方的 CONFIG_SYNC_PAUSED 全局暂停，详见开关处的说明。
 4. 版本更新：启动时是否检查 Release 频道是否有新版本（auto_check_update，默认开启）；
    skipped_version 记录用户点过「跳过此版本」的版本号，同一个版本不再弹窗，直到出新的。
 5. 界面语言：顶栏「简 / 繁」开关点过就落盘（language），下次启动沿用它；
@@ -31,6 +32,29 @@ from pathlib import Path
 from typing import Optional
 
 SETTINGS_FILE = "settings.json"
+
+# --------------------------------------------------------------- 功能开关
+# 远程配置源（GitHub API / raw / jsDelivr）维护期间，全局暂停配置同步。
+# 作用范围：启动期自动同步不发起；设置里的勾选框标注「已暂停」并禁用，
+# 「立即同步配置」手动按钮一并隐藏。程序内不再有任何联网拉配置的入口。
+# 用户的勾选状态原样留在 settings.json，恢复后无需重新设置。
+# 恢复步骤：把 CONFIG_SYNC_PAUSED 改回 False（只需改这一处），
+# 勾选框与按钮会自动恢复，再重建两个平台的产物。
+CONFIG_SYNC_PAUSED = True
+CONFIG_SYNC_PAUSE_REASON = "远程配置源维护中"
+
+
+def config_sync_allowed(manual: bool = False, user_enabled: bool = True) -> bool:
+    """是否允许发起配置同步。
+
+    manual=True 表示显式手动调用（代码路径保留，暂停期间 UI 不显示入口），
+    不受全局暂停开关限制；启动期的自动同步则同时受用户设置与
+    CONFIG_SYNC_PAUSED 约束。
+    """
+    if manual:
+        return True
+    return bool(user_enabled) and not CONFIG_SYNC_PAUSED
+
 
 VALID_PROXY_TYPES = ("http", "socks5")
 

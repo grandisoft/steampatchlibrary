@@ -16,7 +16,9 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..settings import Settings, VALID_PROXY_TYPES
+from ..settings import (
+    CONFIG_SYNC_PAUSED, CONFIG_SYNC_PAUSE_REASON, Settings, VALID_PROXY_TYPES,
+)
 from .theme import ACCENT_DEEP, BASE, BASE_DARK, BORDER, TEXT, TEXT_BRIGHT, TEXT_MUTED
 
 QSS = f"""
@@ -27,6 +29,8 @@ QFrame#groupBox {{ background-color: {BASE_DARK}; border: 1px solid {BORDER}; bo
 QCheckBox {{ color: {TEXT}; spacing: 7px; }}
 QCheckBox::indicator {{ width: 15px; height: 15px; border: 1px solid #4a6a86; border-radius: 2px; background: #0e141c; }}
 QCheckBox::indicator:checked {{ background-color: {ACCENT_DEEP}; border-color: {ACCENT_DEEP}; }}
+QCheckBox:disabled {{ color: {TEXT_MUTED}; }}
+QCheckBox::indicator:disabled {{ border-color: #3a4a58; }}
 QLineEdit#setEdit {{
     background-color: #0e141c; border: 1px solid {BORDER}; border-radius: 3px;
     padding: 7px 10px; color: {TEXT}; selection-background-color: {ACCENT_DEEP};
@@ -166,6 +170,16 @@ class SettingsDialog(QDialog):
 
         # 启动时自动补齐配置：与下面的「立即同步配置」是同一套逻辑
         self.chk_auto_sync = QCheckBox("启动时自动从仓库同步缺失的配置", tools_group)
+        if CONFIG_SYNC_PAUSED:
+            # 暂停期间勾了也不会生效，禁用并标注，避免用户以为设置没保存上。
+            # 原勾选值仍原样写回 settings.json，恢复开关后自动继续生效。
+            self.chk_auto_sync.setText(self.chk_auto_sync.text() + "（已暂停）")
+            self.chk_auto_sync.setEnabled(False)
+            self.chk_auto_sync.setToolTip(
+                f"配置同步已临时暂停：{CONFIG_SYNC_PAUSE_REASON}。\n"
+                "启动时不会拉取，手动同步入口也一并隐藏；"
+                "你的勾选状态会保留，恢复后自动生效。"
+            )
         t_layout.addWidget(self.chk_auto_sync)
         self.chk_auto_update = QCheckBox("启动时检查新版本（Release 频道）", tools_group)
         self.chk_auto_update.setToolTip(
@@ -191,6 +205,14 @@ class SettingsDialog(QDialog):
             ("check_update", "检查更新", "查询 Release 频道是否有新版本", 2, 1),
             ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 0),
         ]
+        if CONFIG_SYNC_PAUSED:
+            # 暂停期间手动同步同样连不上，整个入口一起隐藏（不是禁用，避免点了白等）。
+            # 把「检查更新」挪到左半格填掉空位；恢复开关后这些按钮自动原样回来。
+            specs = [
+                (key, text, tip, row, 0 if key == "check_update" else col)
+                for key, text, tip, row, col in specs
+                if key != "sync_repo"
+            ]
         self.tool_buttons: dict[str, QPushButton] = {}
         for key, text, tip, row, col in specs:
             btn = QPushButton(text, tools_group)
