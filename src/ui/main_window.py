@@ -606,6 +606,17 @@ class SteamPatchWindow(QMainWindow):
             )
             QDesktopServices.openUrl(QUrl(info.page_url or updater.PAGE_URL))
             return
+        if not info.has_asset:
+            label = updater.platform_label()
+            self.log(f"[更新] v{info.version} 没有适用于 {label} 的安装包。")
+            QMessageBox.information(
+                self, "该版本暂无本平台安装包",
+                f"v{info.version} 没有发布适用于 {label} 的安装包"
+                f"（可能只发布了其它平台）。\n\n"
+                "可以到发布页看看，或稍后再试。",
+            )
+            QDesktopServices.openUrl(QUrl(info.page_url or updater.PAGE_URL))
+            return
         if self._busy:
             QMessageBox.information(self, "正在安装补丁", "请等当前补丁任务结束后再更新程序。")
             return

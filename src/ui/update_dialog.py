@@ -159,9 +159,9 @@ class UpdateDialog(QDialog):
         layout.addLayout(row)
 
         if not info.has_asset:
-            # 没有安装包就只能去发布页手动下载
+            # 没有本平台的安装包就只能去发布页手动下载
             self.btn_update.setEnabled(False)
-            self.btn_update.setToolTip("该版本没有可直接下载的 exe")
+            self.btn_update.setToolTip("该版本没有适用于本平台的安装包")
 
     def _open_page(self) -> None:
         QDesktopServices.openUrl(QUrl(self.info.page_url or "https://github.com"))

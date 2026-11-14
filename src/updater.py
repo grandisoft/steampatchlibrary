@@ -16,6 +16,12 @@
   配置一律交给启动时的仓库同步处理，绝不覆盖用户改过的文件。
   （7z 包名带平台与版本，包内与装好的程序本体始终叫 `SteamPatchLibrary.exe`。）
 
+平台判定
+  资产名里带平台标识（`windows` / `linux` / `win64` / `appimage` …）就按标识判定：
+  别的平台一律跳过，标了本平台的优先于没标的；名字里没有平台标识的老资产
+  （如裸 `SteamPatchLibrary.exe`）退回按扩展名挑选。这样 Release 上同时挂
+  Windows 与 Linux 产物时，不会再靠资产在 JSON 里的先后顺序决胜负。
+
 安全检查
   - 体积必须与 Release 里声明的一致；
   - 有 sha256 就校验，不一致直接丢弃；
@@ -40,6 +46,7 @@ import requests
 
 from . import __version__
 from .repo_sync import OWNER, REPO, REPO_URL, make_session
+from .version import PLATFORM_TAGS
 
 _API_LATEST = f"https://api.github.com/repos/{OWNER}/{REPO}/releases/latest"
 _RAW_VERSION = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main/version.json"
@@ -117,15 +124,80 @@ def is_newer(remote: str, local: str = __version__) -> bool:
 
 
 # ------------------------------------------------------------------ 解析
+#: 资产名里的平台标识 -> 平台短名。程序名（SteamPatchLibrary）本身不含这些词，
+#: 所以直接在整串文件名里找子串就够了。注意别把裸 "win" 收进来：`darwin` 里也有。
+PLATFORM_WORDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("windows", ("windows", "win64", "win32", "win-x64", "win-x86")),
+    ("linux", ("linux", "steamos", "appimage", "flatpak", "ubuntu", "fedora")),
+)
+
+PLATFORM_LABELS = {"windows": "Windows", "linux": "Linux / SteamOS"}
+
+
+def detect_platform_in_name(name: str) -> str:
+    """从资产名里认平台，返回 ``windows`` / ``linux``；认不出返回空串。"""
+    low = str(name or "").lower()
+    for key, words in PLATFORM_WORDS:
+        if any(word in low for word in words):
+            return key
+    return ""
+
+
+def current_platform() -> str:
+    """当前运行平台，短名与 ``version.PLATFORM_TAGS`` 对齐。"""
+    if sys.platform.startswith("win"):
+        return "windows"
+    if sys.platform.startswith("linux"):
+        return "linux"
+    return sys.platform.split("-", 1)[0]
+
+
+def platform_label(platform: str | None = None) -> str:
+    """给界面文案用的平台名。"""
+    key = (platform or current_platform()).lower()
+    return PLATFORM_LABELS.get(key, key or "当前平台")
+
+
 def is_package(name: str) -> bool:
     """资产名是不是完整包（7z）。"""
     return str(name or "").lower().endswith(PACKAGE_SUFFIX)
 
 
-def parse_release(payload: dict) -> ReleaseInfo | None:
+def file_name_of(url: str) -> str:
+    """从下载地址里取文件名（去掉查询串与锚点）。"""
+    tail = str(url or "").rsplit("/", 1)[-1]
+    return tail.split("?", 1)[0].split("#", 1)[0]
+
+
+def _asset_rank(name: str, platform: str) -> int:
+    """资产优先级；返回 ``-1`` 表示不适用于当前平台，应当跳过。
+
+    文件名带平台标识时以标识为准（别的平台直接排除，标了本平台的再加分）；
+    没带标识就沿用原来的扩展名规则：7z 优于 exe，名字里带程序名的再往前。
+    """
+    tagged = detect_platform_in_name(name)
+    if tagged and tagged != platform:
+        return -1
+    if is_package(name):
+        rank = 2
+    elif str(name or "").lower().endswith(".exe"):
+        if platform != "windows":
+            return -1      # 裸 exe 没写平台，但格式本身就只适用于 Windows
+        rank = 1
+    else:
+        return -1
+    if tagged:
+        rank += 4          # 明确标注本平台的，压过没标平台的老资产
+    if REPO.lower() in str(name or "").lower():
+        rank += 2
+    return rank
+
+
+def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | None:
     """解析 GitHub Release JSON。
 
-    优先挑完整包 `.7z`（主程序 + 配置，体积更小），没有才退回裸 `.exe`。
+    先按资产名里的平台标识筛掉别的平台，再挑完整包 `.7z`（主程序 + 配置，
+    体积更小），没有才退回裸 `.exe`。``platform`` 缺省取当前运行平台。
     """
     if not isinstance(payload, dict):
         return None
@@ -134,25 +206,21 @@ def parse_release(payload: dict) -> ReleaseInfo | None:
     if not parse_version(version):
         return None
 
+    target = (platform or current_platform()).lower()
     best: dict | None = None
     best_rank = -1
     for asset in payload.get("assets") or []:
         if not isinstance(asset, dict):
             continue
         name = str(asset.get("name") or "")
-        if is_package(name):
-            rank = 2
-        elif name.lower().endswith(".exe"):
-            rank = 1
-        else:
+        rank = _asset_rank(name, target)
+        if rank < 0:
             continue
-        # 同名次里再优先带程序名的那份，别把别的工具当成安装包
-        if REPO.lower() in name.lower():
-            rank += 2
         if rank > best_rank:
             best, best_rank = asset, rank
     if best is None:
         return None
+
 
     digest = str(best.get("digest") or "")
     sha256 = digest.split(":", 1)[1] if digest.lower().startswith("sha256:") else ""
@@ -170,28 +238,40 @@ def parse_release(payload: dict) -> ReleaseInfo | None:
     )
 
 
-def parse_version_file(payload: dict) -> ReleaseInfo | None:
+def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInfo | None:
     """解析仓库根目录的 version.json（API 限流时的兜底来源）。
 
     `package` 字段是完整包（7z），有就用它；老客户端只认 `asset`（裸 exe），互不影响。
+
+    包名（没写就取下载地址末段）里带平台标识且不是本平台时，保留版本信息但清空
+    下载地址——这样界面照旧提示「有新版本」，只是不会去下一个装不上的包。
     """
     if not isinstance(payload, dict):
         return None
     version = str(payload.get("version") or "").strip().lstrip("vV")
     if not parse_version(version):
         return None
+    target = (platform or current_platform()).lower()
+    tag = PLATFORM_TAGS.get(target, target)
     package = str(payload.get("package") or "")
     if package:
-        asset_name = str(payload.get("package_name")
-                         or f"SteamPatchLibrary-windows-x64-v{version}.7z")
+        asset_name = str(payload.get("package_name") or file_name_of(package)
+                         or f"SteamPatchLibrary-{tag}-v{version}.7z")
         asset_url = package
         asset_size = int(payload.get("package_size") or 0)
         asset_sha256 = str(payload.get("package_sha256") or "")
     else:
-        asset_name = str(payload.get("asset_name") or "SteamPatchLibrary.exe")
         asset_url = str(payload.get("asset") or "")
+        asset_name = str(payload.get("asset_name") or file_name_of(asset_url)
+                         or "SteamPatchLibrary.exe")
         asset_size = int(payload.get("size") or 0)
         asset_sha256 = str(payload.get("sha256") or "")
+    tagged = detect_platform_in_name(asset_name) or detect_platform_in_name(asset_url)
+    if tagged:
+        if tagged != target:
+            asset_url = ""
+    elif asset_name.lower().endswith(".exe") and target != "windows":
+        asset_url = ""      # 裸 exe 没写平台，但只有 Windows 装得上
     return ReleaseInfo(
         version=version,
         tag=str(payload.get("tag") or f"v{version}"),
@@ -229,7 +309,7 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                 info = parse_release(resp.json())
                 if info is not None:
                     return CheckResult(ok=True, info=info, source="GitHub API")
-                problems.append("Release 里没有 .exe 安装包")
+                problems.append("Release 里没有适用于当前平台的安装包")
         except requests.RequestException as exc:
             problems.append(f"GitHub API：{type(exc).__name__}")
         except ValueError:

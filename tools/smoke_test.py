@@ -304,13 +304,13 @@ def main() -> int:
             {"name": "SteamPatchLibrary-windows-x64-v9.9.9.7z", "size": 90,
              "browser_download_url": "https://example.com/a.7z", "digest": "sha256:bb"},
         ],
-    })
+    }, platform="windows")
     assert both and both.asset_name.endswith(".7z") and both.asset_sha256 == "bb", both
     only_pkg = updater.parse_release({
         "tag_name": "v9.9.9",
         "assets": [{"name": "SteamPatchLibrary-windows-x64-v9.9.9.7z", "size": 90,
                     "browser_download_url": "https://example.com/a.7z"}],
-    })
+    }, platform="windows")
     assert only_pkg and only_pkg.has_asset, "只有完整包的版本也应可更新"
     from_file = updater.parse_version_file(
         {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1, "sha256": "x"}
@@ -320,10 +320,52 @@ def main() -> int:
     pkg_file = updater.parse_version_file(
         {"version": "9.9.9", "asset": "https://example.com/a.exe", "size": 1,
          "package": "https://example.com/a.7z", "package_name": "SteamPatchLibrary-windows-x64-v9.9.9.7z",
-         "package_size": 90, "package_sha256": "bb"}
+         "package_size": 90, "package_sha256": "bb"}, platform="windows"
     )
     assert pkg_file and pkg_file.asset_name.endswith(".7z") and pkg_file.asset_size == 90, pkg_file
     assert updater.parse_version_file({"version": "不是版本号"}) is None
+
+    # 平台判定：文件名带平台标识就以标识为准，与资产在 JSON 里的先后顺序无关
+    def _rel(names, platform):
+        return updater.parse_release({
+            "tag_name": "v9.9.9",
+            "assets": [{"name": n, "browser_download_url": "https://example.com/" + n}
+                       for n in names],
+        }, platform=platform)
+
+    win_pkg, lin_pkg = ("SteamPatchLibrary-windows-x64-v9.9.9.7z",
+                        "SteamPatchLibrary-linux-x64-v9.9.9.7z")
+    for names in ((win_pkg, lin_pkg), (lin_pkg, win_pkg)):
+        picked = _rel(names, "windows")
+        assert picked and picked.asset_name == win_pkg, f"Windows 端挑错了资产：{picked}"
+        assert updater.detect_platform_in_name(picked.asset_name) == "windows"
+    assert _rel((lin_pkg,), "windows") is None, "只有别平台资产时不该挑到包"
+    assert _rel(("SteamPatchLibrary-linux-x64-v9.9.9.tar.gz",), "linux") is None, \
+        "tar.gz / AppImage 不是可直接安装的包"
+    # 没有平台标识的老资产：退回按扩展名规则，哪个平台都认
+    for plat in ("windows", "linux"):
+        legacy = _rel(("SteamPatchLibrary-v9.9.9.7z",), plat)
+        assert legacy and legacy.asset_name.endswith(".7z"), f"{plat} 端应认无平台标识的包"
+    assert updater.detect_platform_in_name("SteamPatchLibrary.exe") == ""
+    assert updater.detect_platform_in_name("SteamPatchLibrary-win64-v1.0.7z") == "windows"
+    # 裸 exe 不带平台标识，但只有 Windows 装得上：非 Windows 平台必须跳过
+    assert _rel(("SteamPatchLibrary.exe",), "linux") is None, \
+        "Linux 端不该挑裸 exe"
+    assert _rel(("SteamPatchLibrary.exe",), "windows") is not None
+    # version.json 里的包标了别的平台：版本号照报，但不给下载地址
+    cross = updater.parse_version_file(
+        {"version": "9.9.9", "package": "https://example.com/a.7z",
+         "package_name": lin_pkg}, platform="windows")
+    assert cross and cross.version == "9.9.9" and not cross.has_asset, cross
+    same = updater.parse_version_file(
+        {"version": "9.9.9", "package": "https://example.com/a.7z",
+         "package_name": lin_pkg}, platform="linux")
+    assert same and same.has_asset, "本平台的包应当保留下载地址"
+    # 老 version.json 只有裸 exe：Windows 认，其它平台不给地址
+    legacy_exe = {"version": "9.9.9", "asset": "https://example.com/SteamPatchLibrary.exe",
+                  "size": 1, "sha256": "x"}
+    assert updater.parse_version_file(legacy_exe, platform="windows").has_asset
+    assert not updater.parse_version_file(legacy_exe, platform="linux").has_asset
 
     self_ok, self_reason = updater.can_self_update()
     assert self_ok is False and self_reason, "源码运行时不应允许自我更新"

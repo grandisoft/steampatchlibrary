@@ -119,10 +119,22 @@ def _launch_installer(patch, game_dir: Path, executable: Path, log: LogFn) -> st
     return f"已启动 {executable.name}，请在安装向导中把目标目录设为：{game_dir}"
 
 
+STEAMOS_ACTIONS_URL = (
+    "https://github.com/wknet1988/SteamPatchLibrary/actions/workflows/build-steamos.yml"
+)
+
+
 def _can_self_update() -> tuple[bool, str]:
+    """Linux 端不做自动替换：产物是 AppImage / tar.gz，替换方式与 Windows 的 ps1 不同。
+
+    版本检查照旧可用（能提示「有新版本」），更新包由 ``updater`` 按平台过滤，
+    不会误下 Windows 的 .exe / .7z。Linux 构建目前只发在 Actions 的产物里，
+    所以提示里直接给出构建页地址，省得用户去 Release 页找不到东西。
+    """
     return False, (
-        "SteamOS / Linux 版不支持自动替换主程序（发布资产里的 .exe 是 Windows 版）。"
-        "请到发布页下载新的 Linux 构建手动覆盖。"
+        "SteamOS / Linux 版不支持自动替换主程序。"
+        "请到仓库 Actions 的构建产物里下载最新的 Linux 包，解压覆盖即可"
+        f"：{STEAMOS_ACTIONS_URL}"
     )
 
 
