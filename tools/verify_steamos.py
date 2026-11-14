@@ -241,6 +241,11 @@ def check_layout_fit() -> None:
         "触控不放大字号": "return 12\n" not in profile_src,
         "日志高度由 QSS 定": "QTextEdit#logView" in theme_src,
         "三档开关不吃通用按钮规则": "QFrame#modeSwitch QPushButton" in theme_src,
+        "简繁开关不吃通用按钮规则": "QFrame#langSwitch QPushButton" in theme_src,
+        "小开关例外排在样式链最后":
+            "return base + DECK_QSS + extra + SMALL_SWITCH_QSS" in theme_src,
+        "通用按钮规则不污染对话框": "QWidget#root QPushButton" in theme_src,
+        "简繁胶囊按画像定尺寸": "_tune_lang_switch" in layout_src,
     }
     failed = [k for k, ok in checks.items() if not ok]
     record("分辨率自适应（不写死尺寸）", not failed,

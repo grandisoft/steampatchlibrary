@@ -108,6 +108,30 @@ def _tune_count_label(window: Any) -> None:
     label.setMinimumWidth(0)
 
 
+# ------------------------------------------------------------- 简繁开关
+def _tune_lang_switch(window: Any, profile: Any = None) -> str:
+    """顶栏简/繁胶囊按画像放大一点：Linux 字体更宽，Deck 还要照顾触控。
+
+    共享控件写死 54x22；这里只改几何，防住溢出的关键是
+    ``deck_theme.SMALL_SWITCH_QSS`` 把通用按钮的 min-height 归零。
+    """
+    from PySide6.QtWidgets import QSizePolicy
+
+    switch = getattr(window, "lang_switch", None)
+    if switch is None:
+        return ""
+    touch = bool(getattr(profile, "touch_first", False))
+    width, height = (72, 30) if touch else (62, 26)
+    switch.setFixedSize(width, height)
+    # QPushButton 垂直策略默认是 Fixed，不改成 Expanding 的话按钮只按字号
+    # 撑到 12px，放大后的胶囊里会出现「文字缩在中间、上下空一大截」的错位。
+    for name in ("btn_hans", "btn_hant"):
+        btn = getattr(switch, name, None)
+        if btn is not None:
+            btn.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+    return f"{width}x{height}"
+
+
 # ----------------------------------------------------------------- 顶栏
 def _tune_topbar(window: Any) -> None:
     from PySide6.QtWidgets import QLabel, QSizePolicy
@@ -200,6 +224,7 @@ def apply_linux_layout(window: Any, profile: Any = None) -> dict[str, Any]:
     applied["sidebar_width"] = side_w
 
     _tune_count_label(window)
+    applied["lang_switch"] = _tune_lang_switch(window, profile)
     split = _split_title_row(window, sidebar)
     applied["title_rows"] = 2 if split else 1
 

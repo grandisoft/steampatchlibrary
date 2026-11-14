@@ -1436,6 +1436,46 @@ def main() -> int:
                     break
             worker.wait(3000)
     window.close()
+
+    # Steam Deck 布局回归：Linux 通用按钮规则不能把简繁胶囊撑爆，
+    # 也不能通过样式表级联把设置对话框撑到比 800px 屏幕还高。
+    from types import SimpleNamespace
+    from PySide6.QtWidgets import QVBoxLayout, QWidget
+    from src.ui import theme as ui_theme
+    from src.ui.settings_dialog import SettingsDialog
+    from src.ui.widgets import LangSwitch
+    from steamos.ui.deck_theme import deck_qss
+    from steamos.ui.linux_layout import _tune_lang_switch
+
+    deck = SimpleNamespace(
+        touch_first=True, compact=True, height=800, width=1280, scale=1.0,
+        label=lambda: "Deck 游戏模式", desktop_env="kde", session="game")
+    host = QWidget()
+    host.setStyleSheet(deck_qss(ui_theme.QSS, deck))
+    root = QWidget(host)
+    root.setObjectName("root")
+    row = QVBoxLayout(root)
+    switch = LangSwitch(parent=root)
+    row.addWidget(switch)
+    _tune_lang_switch(SimpleNamespace(lang_switch=switch), deck)
+    host.show()
+    app.processEvents()
+    switch.ensurePolished()
+    for btn in (switch.btn_hans, switch.btn_hant):
+        assert btn.y() >= 0 and btn.y() + btn.height() <= switch.height(), \
+            "Deck 上简/繁按钮溢出胶囊"
+        assert btn.height() >= 18, "Deck 上简/繁按钮被压得太扁"
+    dlg = SettingsDialog(window.root, host)
+    dlg.show()
+    app.processEvents()
+    dlg.ensurePolished()
+    assert dlg.height() <= 720, f"Deck 上设置对话框过高：{dlg.height()}px"
+    assert all(b.height() <= 42 for b in dlg.tool_buttons.values()), \
+        "设置对话框按钮被主窗口样式撑高"
+    print(f"Deck 布局：简繁胶囊 {switch.width()}x{switch.height()} 不溢出、"
+          f"设置对话框 {dlg.width()}x{dlg.height()} 不被撑高 验证通过")
+    dlg.close()
+    host.close()
     return 0
 
 
