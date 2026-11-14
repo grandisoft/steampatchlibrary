@@ -385,20 +385,40 @@ def check_auto_deps() -> None:
 
 
 def check_entry_wiring() -> None:
-    """入口必须「先装依赖 → 再导入 Qt → 补画像 → 后台补系统依赖」。"""
+    """入口必须「先装依赖 → 再导入 Qt → 补画像 → 后台补系统依赖」。
+
+    只看 ``_run()`` 的函数体：main() 的兜底分支里也有一句 ``from PySide6``
+    （为了弹权限提示），排在前面会干扰按字符串位置做的顺序判断。
+    """
     source = (STEAMOS / "main.py").read_text(encoding="utf-8")
+    marker = "def _run() -> int:"
+    body = source[source.find(marker):] if marker in source else source
     positions = {
-        "deps": source.find("deps.ensure_python_dependencies()"),
-        "qt": source.find("from PySide6"),
-        "app": source.find("QApplication(sys.argv)"),
-        "profile": source.find("lp.detect_linux_profile(app)"),
-        "job": source.find("deps.start_background_bootstrap()"),
+        "deps": body.find("deps.ensure_python_dependencies()"),
+        "qt": body.find("from PySide6"),
+        "app": body.find("QApplication(sys.argv)"),
+        "profile": body.find("lp.detect_linux_profile(app)"),
+        "job": body.find("deps.start_background_bootstrap()"),
     }
     ordered = (0 <= positions["deps"] < positions["qt"] < positions["app"]
                < positions["profile"] < positions["job"])
     record("入口引导顺序", ordered,
            "依赖自动安装 → Qt 导入 → QApplication → 画像补全 → 后台补系统依赖"
            if ordered else f"顺序异常：{positions}")
+
+    # Deck 上数据目录属 root 时，Python 3.11 的 Path.stat() 会抛 EACCES
+    # （pathlib.py:1013）；入口必须有真实探针、自动回退与兜底提示
+    guards = {
+        "真实写入探针": "_probe_dir" in source and "probe.stat()" in source,
+        "数据目录回退": "_candidate_roots" in source and "ROOT_NOTE" in source,
+        "播种全程容错": "except OSError as exc" in source and "_seed_user_data" in source,
+        "权限异常兜底": "except PermissionError as exc" in source
+                       and "_fatal_permission" in source,
+    }
+    bad_guards = [k for k, ok in guards.items() if not ok]
+    record("数据目录权限加固", not bad_guards,
+           "写入探针 / 自动回退 / 播种容错 / 中文兜底" if not bad_guards
+           else f"缺失：{bad_guards}")
 
 
 def check_appimage_chain() -> None:
@@ -448,6 +468,9 @@ def check_appimage_chain() -> None:
         "可写数据目录": "STEAMPATCH_DATA_DIR" in apprun,
         "随包 7-Zip 入 PATH": "usr/bin" in apprun,
         "exec ELF": 'exec "$HERE/usr/SteamPatchLibrary"' in apprun,
+        # 目录属 root 时 mkdir -p 会失败；set -e 下不能让 shell 先退出，
+        # 要留给 Python 的 app_root() 做探针与回退
+        "建目录失败不阻断": 'mkdir -p "$STEAMPATCH_DATA_DIR" 2>/dev/null || true' in apprun,
     }
     bad = [k for k, ok in apprun_checks.items() if not ok]
     record("AppRun 数据目录处理", not bad,
@@ -520,9 +543,30 @@ def check_appimage_userdata() -> None:
                    f"播种={seeded} 目录={dirs_ok} 保留用户改动={preserved} 空目录补播种={reseeded}"
                    if ok else f"失败：root={got} 播种={seeded} 目录={dirs_ok} "
                               f"保留={preserved} 补播种={reseeded}")
+
+            # 模拟「原数据目录 stat 抛 EACCES」：app_root() 必须换到备用目录，
+            # 配置照样播种，并留下日志提示，而不是让异常冒到 bootloader
+            from unittest import mock
+            fallback = base / "fallback"
+            with mock.patch.object(main_mod, "_candidate_roots",
+                                   return_value=[data, fallback]), \
+                 mock.patch.object(main_mod, "_probe_dir",
+                                   side_effect=lambda p: "模拟 EACCES"
+                                   if p == data.resolve() else ""):
+                alt = main_mod.app_root()
+            fallback_ok = (alt == fallback.resolve()
+                           and (alt / "config" / "123.json").is_file()
+                           and "回退" in main_mod.ROOT_NOTE)
+            record("权限不足自动回退", fallback_ok,
+                   f"备用目录={alt}、配置已播种、日志有提示" if fallback_ok
+                   else f"失败：root={alt} note={main_mod.ROOT_NOTE!r}")
     finally:
         for key, value in saved.items():
             os.environ.pop(key, None)
+            if value is not None:
+                os.environ[key] = value
+        if "main_mod" in locals():
+            main_mod.ROOT_NOTE = ""
             if value is not None:
                 os.environ[key] = value
 

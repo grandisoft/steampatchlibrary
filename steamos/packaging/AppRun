@@ -16,7 +16,9 @@ fi
 
 export STEAMPATCH_APPDIR="$HERE"
 export STEAMPATCH_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/SteamPatchLibrary"
-mkdir -p "$STEAMPATCH_DATA_DIR"
+# 目录可能已存在但属 root / 只读；这里失败也别在 shell 层退出，
+# 交给 steamos/main.py 的 app_root() 做真实写入探针并自动回退到可写目录。
+mkdir -p "$STEAMPATCH_DATA_DIR" 2>/dev/null || true
 
 # 随包的 7-Zip（bin/7zzs）与 ELF 加入 PATH，供 shutil.which 探测
 export PATH="$HERE/usr/bin:$HERE/usr:$PATH"

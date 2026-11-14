@@ -16,6 +16,7 @@ from __future__ import annotations
 import os
 import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 # 源码运行时要能 import 到仓库根的 src/；PyInstaller 打包后模块已在 bundle 里
@@ -30,53 +31,168 @@ from steamos import deps                                   # noqa: E402
 from steamos.ui import linux_profile as lp                 # noqa: E402
 
 
+# app_root() 若因权限问题换了目录，main() 会把这句话写进日志，免得用户找不到旧配置
+ROOT_NOTE = ""
+
+# 共享主窗口构造时会在 root 下建这些目录；预检里一起建好，避免它中途抛 PermissionError
+_DATA_SUBDIRS = ("config", "cache", "downloads", "backups")
+
+
 def _seed_user_data(root: Path, bundle: Path) -> None:
     """AppImage 首次启动：把只读 squashfs 里的默认配置 / 图标播种到可写目录。
 
     共享主窗口会把 config/、downloads/、cache/、backups/ 和 settings.json
     全部写在 root 下，而 AppImage 挂载点是只读的，不能直接拿来当 root。
+    播种只是锦上添花，任何一步失败都只记一行 stderr，绝不阻断启动。
     """
     seed = bundle / "usr" / "share" / "steampatchlibrary"
     for name in ("config", "assets"):
         source, target = seed / name, root / name
-        if not source.is_dir():
-            continue
-        # 已有内容就保留（用户可能改过配置）；目录被清空时才重新播种
-        if target.is_dir() and any(target.iterdir()):
-            continue
         try:
+            if not source.is_dir():
+                continue
+            # 已有内容就保留（用户可能改过配置）；目录被清空时才重新播种
+            if target.is_dir() and any(target.iterdir()):
+                continue
             if target.is_dir():
                 shutil.rmtree(target)
             shutil.copytree(source, target)
-        except OSError:
-            pass
-    for name in ("cache", "downloads", "backups"):
+        except OSError as exc:
+            # Python 3.11 的 Path.is_dir()/exists() 内部走 Path.stat()，
+            # 而 _ignore_error 不认 EACCES —— 属主不对时这里会抛，必须接住
+            print(f"[SteamPatchLibrary] 播种 {name} 失败（不影响启动）：{exc}",
+                  file=sys.stderr)
+    for name in _DATA_SUBDIRS:
         try:
             (root / name).mkdir(parents=True, exist_ok=True)
-        except OSError:
+        except OSError as exc:
+            print(f"[SteamPatchLibrary] 建 {name}/ 失败：{exc}", file=sys.stderr)
+
+
+def _probe_dir(root: Path) -> str:
+    """真实探针：能建、能写、能 stat。返回空串表示可用，否则给出原因。
+
+    不能用 ``root.is_dir()`` 或 ``os.access()`` 代替：目录属 root 且 700 时，
+    Python 3.11 的 Path.stat() 会抛 EACCES（pathlib.py:1013），而
+    ``mkdir(exist_ok=True)`` 对已存在目录同样要 stat 一次。写一次文件 + stat
+    一次，才能把「只读挂载 / 属主不对 / 缺执行位」一次性测出来。
+    """
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        for name in _DATA_SUBDIRS:
+            (root / name).mkdir(parents=True, exist_ok=True)
+        probe = root / ".spl_write_probe"
+        probe.write_text("ok", encoding="utf-8")
+        probe.stat()
+        probe.unlink()
+    except OSError as exc:
+        return f"{type(exc).__name__}: {exc}"
+    return ""
+
+
+def _candidate_roots() -> list[Path]:
+    """数据目录候选，按优先级：AppRun 指定 → XDG → ~/.local/share → $HOME → /tmp。"""
+    out: list[Path] = []
+
+    def add(path: Path) -> None:
+        try:
+            item = Path(path).expanduser()
+            if item not in out:
+                out.append(item)
+        except (OSError, RuntimeError):
             pass
+
+    env = os.environ.get("STEAMPATCH_DATA_DIR", "").strip()
+    if env:
+        add(Path(env))
+    home = Path.home()
+    xdg = os.environ.get("XDG_DATA_HOME", "").strip()
+    if xdg:
+        add(Path(xdg) / "SteamPatchLibrary")
+    add(home / ".local" / "share" / "SteamPatchLibrary")
+    add(home / "SteamPatchLibrary-data")
+    uid = getattr(os, "getuid", lambda: "user")()
+    add(Path(tempfile.gettempdir()) / f"steampatchlibrary-{uid}")
+    return out
 
 
 def app_root() -> Path:
     """源码运行：仓库根；普通冻结版：ELF 同级目录；AppImage：可写用户数据目录。
 
     AppRun 会设置 STEAMPATCH_APPDIR（squashfs 挂载点）与
-    STEAMPATCH_DATA_DIR（$XDG_DATA_HOME/SteamPatchLibrary），后者可写。
+    STEAMPATCH_DATA_DIR（$XDG_DATA_HOME/SteamPatchLibrary）。Deck 上这个目录
+    可能因曾用 sudo 启动而属了 root，此时自动回退到其它可写位置，而不是让
+    Path.stat() 抛 EACCES 把整个程序带崩。
     """
+    global ROOT_NOTE
+    ROOT_NOTE = ""
     data_dir = os.environ.get("STEAMPATCH_DATA_DIR", "").strip()
-    if data_dir:
-        root = Path(data_dir).expanduser().resolve()
-        root.mkdir(parents=True, exist_ok=True)
+    if not data_dir:
+        if getattr(sys, "frozen", False):
+            return Path(sys.executable).resolve().parent
+        return ROOT
+
+    problems: list[str] = []
+    for index, candidate in enumerate(_candidate_roots()):
+        try:
+            root = candidate.resolve()
+        except OSError as exc:
+            problems.append(f"{candidate}: {exc}")
+            continue
+        problem = _probe_dir(root)
+        if problem:
+            problems.append(f"{root}: {problem}")
+            continue
+        if index:
+            ROOT_NOTE = (f"原数据目录不可用，已回退到 {root}；旧目录里的配置与"
+                         "下载不会自动迁移，修好权限后可手动复制回来。")
+            print(f"[SteamPatchLibrary] {ROOT_NOTE}", file=sys.stderr)
         appdir = os.environ.get("STEAMPATCH_APPDIR", "").strip()
         if appdir:
             _seed_user_data(root, Path(appdir))
         return root
-    if getattr(sys, "frozen", False):
-        return Path(sys.executable).resolve().parent
-    return ROOT
+
+    detail = "；".join(problems[:3]) or "所有候选目录都不可访问"
+    raise PermissionError(
+        f"找不到可读写的数据目录：{detail}。\n"
+        "桌面模式终端执行：\n"
+        "  sudo chown -R \"$(id -un):$(id -gn)\" ~/.local/share/SteamPatchLibrary\n"
+        "  chmod -R u+rwX ~/.local/share/SteamPatchLibrary"
+    )
+
+
+def _fatal_permission(exc: PermissionError) -> None:
+    """权限类崩溃给人话提示，别再让 PyInstaller 只丢一行 [PYI-xxx:ERROR]。"""
+    message = (
+        "SteamPatchLibrary 启动失败：数据目录没有读写权限。\n\n"
+        f"{exc}\n\n"
+        "SteamOS / Steam Deck 上最常见的原因是曾用 sudo 启动，导致数据目录属了 root。\n"
+        "桌面模式终端执行：\n"
+        "  sudo chown -R deck:deck ~/.local/share/SteamPatchLibrary\n"
+        "  chmod -R u+rwX ~/.local/share/SteamPatchLibrary\n\n"
+        "免 sudo 快速验证（换一个全新的数据目录，AppImage 适用）：\n"
+        "  XDG_DATA_HOME=\"$HOME/spl-data\" ./SteamPatchLibrary-linux-x64-v1.1.5.AppImage\n"
+    )
+    print(message, file=sys.stderr)
+    try:
+        from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+        app = QApplication.instance() or QApplication(sys.argv)
+        QMessageBox.critical(None, "SteamPatchLibrary · 权限错误", message)
+        app.processEvents()
+    except Exception:  # noqa: BLE001 - 游戏模式下可能没有可用显示，stderr 已经够了
+        pass
 
 
 def main() -> int:
+    """入口兜底：任何漏网的 PermissionError 都显示可操作的修复指引。"""
+    try:
+        return _run()
+    except PermissionError as exc:
+        _fatal_permission(exc)
+        return 1
+
+
+def _run() -> int:
     # 1) 依赖自动安装：缺 Python 包时装好并重启一次；冻结版直接跳过
     deps_result = deps.ensure_python_dependencies()
     if deps_result.get("action") == "failed":
@@ -134,6 +250,8 @@ def main() -> int:
     log(f"[平台] {platform_label()} 版，共享 src/ 业务代码；"
         f"已适配 {len(replaced)} 处系统交互差异。")
     log(f"[画像] {lp.profile_summary(profile)}")
+    if ROOT_NOTE:
+        log(f"[警告] {ROOT_NOTE}")
 
     def report_geometry() -> None:
         """把真实窗口尺寸与布局适配结果写进日志，方便分辨率问题排查。"""

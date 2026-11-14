@@ -157,6 +157,13 @@ SteamOS 版目前由 CI 在真正的 Linux 上构建（PyInstaller 不支持交�
   也不需要 Python / PySide6。用户数据放在 `~/.local/share/SteamPatchLibrary/`。
 - **目录版**：`SteamPatchLibrary-linux-x64-v<版本>.tar.gz`，解压后跑 `./install-desktop.sh`。
 
+数据目录若因曾用 `sudo` 启动而属了 root，启动时会抛 `[Errno 13]`（Python 3.11 的
+`Path.stat()` 对 EACCES 不吞异常）。程序启动时会做一次真实写入探针：目录不可用就
+自动回退到 `~/.local/share/SteamPatchLibrary` → `~/SteamPatchLibrary-data` → 临时目录，
+并在日志写 `[警告]`；全都不可用时弹中文修复指引，不再让 bootloader 只报一行
+`[PYI-xxx:ERROR]`。可用 `bash steamos/fix_deck_permissions.sh --apply` 诊断并修复，
+或临时用 `XDG_DATA_HOME="$HOME/spl-data" ./xxx.AppImage` 换一个全新数据目录验证。
+
 产物在 Actions 的 **Build SteamOS** workflow → Artifacts 下载；打 `v*` tag 时会自动挂到 Release。
 想自己编译：`bash steamos/install_appimage.sh`（Linux / Deck 桌面模式，一条命令出 AppImage 并装好启动器）。
 
@@ -181,7 +188,7 @@ PyInstaller 不支持跨平台编译，Windows 上编不出 Linux ELF，请用�
 bash steamos/install_appimage.sh           # 一键：自动编译 + AppImage + 启动器（推荐）
 bash steamos/build_linux.sh --package      # 只要原生 ELF + tar.gz
 python -m steamos.deps --check             # 只读检查依赖与当前 Linux 画像（不安装）
-python tools/verify_steamos.py             # 构建链自检（Windows/Linux 都能跑，35 项）
+python tools/verify_steamos.py             # 构建链自检（Windows/Linux 都能跑，38 项）
 ```
 
 也可以推送 `steamos/` 或 `src/` 的改动触发 `.github/workflows/build-steamos.yml`，
