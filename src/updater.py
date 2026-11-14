@@ -22,6 +22,10 @@
   （如裸 `SteamPatchLibrary.exe`）退回按扩展名挑选。这样 Release 上同时挂
   Windows 与 Linux 产物时，不会再靠资产在 JSON 里的先后顺序决胜负。
 
+  **版本检测同样按平台**：只有「远端版本号更新」且「该版本有本平台可下载的
+  安装包」两个条件同时成立，才算检测到新版本、才会弹升级提示。别的平台发了
+  新版（哪怕版本号更高）只写一行日志，不打扰本平台用户。
+
 安全检查
   - 体积必须与 Release 里声明的一致；
   - 有 sha256 就校验，不一致直接丢弃；
@@ -98,7 +102,7 @@ class CheckResult:
 
     @property
     def has_update(self) -> bool:
-        return bool(self.ok and self.info and is_newer(self.info.version))
+        return bool(self.ok and has_applicable_update(self.info))
 
 
 # ------------------------------------------------------------------ 版本比较
@@ -121,6 +125,15 @@ def is_newer(remote: str, local: str = __version__) -> bool:
     newer += (0,) * (width - len(newer))
     current += (0,) * (width - len(current))
     return newer > current
+
+
+def has_applicable_update(info: ReleaseInfo | None, local: str = __version__) -> bool:
+    """是否检测到「本平台」的新版本，这是弹升级提示的唯一判据。
+
+    两个条件缺一不可：版本号比本地新，且该版本有本平台可下载的安装包。
+    远端只发布了别的平台的包时，版本号再高也不算更新，不提示、不写跳过记录。
+    """
+    return bool(info and info.has_asset and is_newer(info.version, local))
 
 
 # ------------------------------------------------------------------ 解析
@@ -221,7 +234,6 @@ def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | N
     if best is None:
         return None
 
-
     digest = str(best.get("digest") or "")
     sha256 = digest.split(":", 1)[1] if digest.lower().startswith("sha256:") else ""
     return ReleaseInfo(
@@ -244,7 +256,7 @@ def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInf
     `package` 字段是完整包（7z），有就用它；老客户端只认 `asset`（裸 exe），互不影响。
 
     包名（没写就取下载地址末段）里带平台标识且不是本平台时，保留版本信息但清空
-    下载地址——这样界面照旧提示「有新版本」，只是不会去下一个装不上的包。
+    下载地址；`fetch_latest` 会据此判定「本平台没有新版本」，不弹升级提示。
     """
     if not isinstance(payload, dict):
         return None
@@ -288,10 +300,31 @@ def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInf
 
 # ------------------------------------------------------------------ 检查
 def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> CheckResult:
-    """查最新版本：API → 仓库 version.json → jsDelivr，全部失败才算失败。"""
+    """查最新版本：API → 仓库 version.json → jsDelivr，全部失败才算失败。
+
+    只把「带本平台可下载安装包」的版本当成检测结果返回。若所有来源都只发布了
+    别的平台的包，返回 ``ok=True, info=None`` 并说明原因：这不算检查失败，也
+    绝不能变成一条「有新版本」的提示。
+    """
     say = log or (lambda _m: None)
     session = make_session(proxies)
     problems: list[str] = []
+    platform = current_platform()
+    platform_name = platform_label(platform)
+    other_platform: list[tuple[str, str]] = []     # [(来源, 远端版本号)]
+
+    def accept(info: ReleaseInfo | None, source: str) -> bool:
+        """本平台有包才算有效结果；别平台的版本只记下来用于日志。"""
+        if info is None:
+            problems.append(f"{source}：没有适用于 {platform_name} 的安装包")
+            return False
+        if not info.has_asset:
+            other_platform.append((source, info.version))
+            problems.append(
+                f"{source}：v{info.version} 没有适用于 {platform_name} 的安装包")
+            return False
+        return True
+
     try:
         try:
             resp = session.get(
@@ -306,10 +339,9 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                 problems.append(f"GitHub API 限流（HTTP {resp.status_code}）")
             else:
                 resp.raise_for_status()
-                info = parse_release(resp.json())
-                if info is not None:
+                info = parse_release(resp.json(), platform=platform)
+                if accept(info, "GitHub API"):
                     return CheckResult(ok=True, info=info, source="GitHub API")
-                problems.append("Release 里没有适用于当前平台的安装包")
         except requests.RequestException as exc:
             problems.append(f"GitHub API：{type(exc).__name__}")
         except ValueError:
@@ -321,15 +353,21 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                 if resp.status_code != 200:
                     problems.append(f"{label}：HTTP {resp.status_code}")
                     continue
-                info = parse_version_file(resp.json())
-                if info is not None:
+                info = parse_version_file(resp.json(), platform=platform)
+                if accept(info, label):
                     return CheckResult(ok=True, info=info, source=label)
-                problems.append(f"{label}：内容无效")
             except (requests.RequestException, ValueError) as exc:
                 problems.append(f"{label}：{type(exc).__name__}")
     finally:
         session.close()
 
+    if other_platform:
+        # 远端确实有更高版本，但没给本平台发安装包：不提示升级，也不报「检查失败」。
+        source, version = other_platform[0]
+        message = (f"远端 v{version} 没有发布适用于 {platform_name} 的安装包，"
+                   "暂不提示升级。")
+        say("[更新] " + message + "（" + "；".join(problems) + "）")
+        return CheckResult(ok=True, info=None, source=source, message=message)
     say("[更新] " + "；".join(problems))
     return CheckResult(ok=False, message="；".join(problems) or "检查更新失败")
 

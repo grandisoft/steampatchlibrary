@@ -367,6 +367,68 @@ def main() -> int:
     assert updater.parse_version_file(legacy_exe, platform="windows").has_asset
     assert not updater.parse_version_file(legacy_exe, platform="linux").has_asset
 
+    # 版本检测的唯一判据：版本号更新 + 有本平台可下载的安装包，缺一不可
+    applicable = updater.ReleaseInfo(
+        version="9.9.9", asset_name=win_pkg,
+        asset_url="https://example.com/" + win_pkg)
+    foreign = updater.ReleaseInfo(version="9.9.9", asset_name=lin_pkg)
+    older = updater.ReleaseInfo(version="1.0.0",
+                                asset_url="https://example.com/" + win_pkg)
+    assert updater.has_applicable_update(applicable, local="1.1.5")
+    assert not updater.has_applicable_update(foreign, local="1.1.5"), \
+        "别平台的新版本不该被当成更新"
+    assert not updater.has_applicable_update(older, local="1.1.5")
+    assert updater.CheckResult(ok=True, info=applicable).has_update
+    assert not updater.CheckResult(ok=True, info=foreign).has_update, \
+        "没有本平台安装包时 has_update 必须为 False"
+
+    # fetch_latest：三个源都只有别平台的包 -> 不算检查失败，也不返回可提示的版本
+    class _Resp:
+        status_code = 200
+
+        def __init__(self, payload):
+            self._payload = payload
+
+        def json(self):
+            return self._payload
+
+        def raise_for_status(self):
+            return None
+
+    class _Session:
+        def __init__(self, payload_for):
+            self._payload_for = payload_for
+
+        def get(self, url, **_kw):
+            return _Resp(self._payload_for(url))
+
+        def close(self):
+            return None
+
+    def _payload_for(pkg_name):
+        def make(url):
+            if "api.github.com" in url:
+                return {"tag_name": "v9.9.9", "assets": [
+                    {"name": pkg_name,
+                     "browser_download_url": "https://example.com/" + pkg_name}]}
+            return {"version": "9.9.9", "package": "https://example.com/" + pkg_name,
+                    "package_name": pkg_name}
+        return make
+
+    with mock.patch.object(updater, "current_platform", return_value="linux"), \
+            mock.patch.object(updater, "make_session",
+                              return_value=_Session(_payload_for(win_pkg))):
+        result = updater.fetch_latest()
+    assert result.ok and result.info is None, result
+    assert not result.has_update and "暂不提示升级" in result.message, result
+
+    with mock.patch.object(updater, "current_platform", return_value="linux"), \
+            mock.patch.object(updater, "make_session",
+                              return_value=_Session(_payload_for(lin_pkg))):
+        result = updater.fetch_latest()
+    assert result.ok and result.info and result.has_update, result
+    assert result.info.asset_name == lin_pkg, "本平台有包时应正常返回可更新版本"
+
     self_ok, self_reason = updater.can_self_update()
     assert self_ok is False and self_reason, "源码运行时不应允许自我更新"
 
@@ -452,7 +514,18 @@ def main() -> int:
             window._check_updates(manual=False)
             app.processEvents()
     assert prompted == [], "旧版本号不应触发提示"
-    print("版本更新：解析 / 比较 / 弹窗决策 / 非打包环境降级 验证通过")
+
+    # 别平台发了新版本：不弹升级提示（UI 层二次把关，不依赖 fetch_latest 的过滤）
+    pending_info[0] = updater.ReleaseInfo(version="9.9.9", asset_name=lin_pkg)
+    prompted.clear()
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == [], "只有别平台安装包的新版本不应触发升级提示"
+    assert "不提示升级" in window.log_view.toPlainText(), "未记录不提示的原因"
+    print("版本更新：解析 / 平台判定 / 弹窗决策 / 非打包环境降级 验证通过")
 
     # 下载：官方 → 镜像的顺序，前一个源失败就换下一个；全部失败才报错
     cands = updater.candidate_urls(new_info)

@@ -565,14 +565,25 @@ class SteamPatchWindow(QMainWindow):
                 )
             return
         if info is None:
-            self.log("[更新] 仓库还没有发布任何版本。")
+            text = message or "仓库还没有发布任何版本。"
+            self.log(f"[更新] {text}")
             if manual:
-                QMessageBox.information(self, "检查更新", "仓库还没有发布任何版本。")
+                QMessageBox.information(self, "检查更新", text)
             return
         self.log(f"[更新] 最新版本 v{info.version}（来源 {source}），当前 v{__version__}。")
-        if not updater.is_newer(info.version):
+        if not updater.has_applicable_update(info):
+            # 只有「版本更新 + 有本平台安装包」才提示；别平台发了新版不打扰用户
+            if not updater.is_newer(info.version):
+                if manual:
+                    QMessageBox.information(self, "检查更新", f"已是最新版本 v{__version__}。")
+                return
+            label = updater.platform_label()
+            self.log(f"[更新] 远端 v{info.version} 没有适用于 {label} 的安装包，不提示升级。")
             if manual:
-                QMessageBox.information(self, "检查更新", f"已是最新版本 v{__version__}。")
+                QMessageBox.information(
+                    self, "检查更新",
+                    f"远端 v{info.version} 没有发布适用于 {label} 的安装包，暂不提示升级。",
+                )
             return
         if not manual:
             skipped = Settings.load(self.root).skipped_version
