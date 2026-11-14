@@ -164,6 +164,21 @@ SteamOS 版目前由 CI 在真正的 Linux 上构建（PyInstaller 不支持交�
 `[PYI-xxx:ERROR]`。可用 `bash steamos/fix_deck_permissions.sh --apply` 诊断并修复，
 或临时用 `XDG_DATA_HOME="$HOME/spl-data" ./xxx.AppImage` 换一个全新数据目录验证。
 
+外置 SD 卡若以 root 身份挂载（路径形如 `/run/media/root/SteamLibrary`），是另一条
+`[Errno 13]` 来源：启动扫描游戏库时 `os.stat()` 抛 EACCES，安装补丁往该库复制文件时
+也会失败。程序现在会对每个游戏库做「可 stat + 可列目录」检查，跳过无权访问的库并在
+日志写 `[Steam] 已跳过不可访问的游戏库：…`，不会再让窗口显示前就崩。根治是把库改成
+当前用户所有：
+
+```bash
+sudo chown -R deck:deck /run/media/root/SteamLibrary
+chmod -R u+rwX /run/media/root/SteamLibrary
+```
+
+诊断可执行 `bash steamos/fix_deck_permissions.sh`（自动列出 `/run/media`、`/media`、
+`/mnt` 下的所有游戏库），或只查一个库：
+`bash steamos/fix_deck_permissions.sh --game-dir /run/media/root/SteamLibrary`。
+
 产物在 Actions 的 **Build SteamOS** workflow → Artifacts 下载；打 `v*` tag 时会自动挂到 Release。
 想自己编译：`bash steamos/install_appimage.sh`（Linux / Deck 桌面模式，一条命令出 AppImage 并装好启动器）。
 

@@ -187,6 +187,33 @@ steamos/dist/SteamPatchLibrary/
 6. 手动兜底：字体 `sudo pacman -S noto-fonts-cjk`；7-Zip `sudo pacman -S p7zip`
    （或 `yay -S 7zip` 得到 `7zzs`）。没装时会自动回退到 `py7zr`（只能解 7z，RAR 需要 7-Zip）。
 
+## [Errno 13] 与 root 挂载的 SD 卡
+
+Steam Deck 上外置存储正常应挂在 `/run/media/<卷标>`。若出现
+`/run/media/root/SteamLibrary`，说明这块卡是在 root 会话里挂载的（例如用 `sudo`
+挂载、或在 root 身份的桌面会话里插卡），库和里面的游戏目录都可能属 `root:root`。
+此时有两个独立的故障点：
+
+1. **启动期**：CI 用 Python 3.11，`pathlib.py:1013` 的 `Path.stat()` 不忽略 EACCES。
+   扫描 `libraryfolders.vdf` 或 `/run/media/*` 时对这类路径调 `exists()` 会直接抛
+   `PermissionError`，窗口还没显示就退出（旧版表现为 `[PYI-xxx:ERROR]`）。
+2. **安装期**：往该库的游戏目录复制补丁文件同样会 `[Errno 13]`。
+
+程序侧的兜底在 `platform_utils.py` 的 `safe_stat` / `safe_is_dir` / `can_list_dir`，
+`platform_shim.py::_parse_library_folders` 会逐个过滤掉访问不了的库并记入
+`skipped_libraries()`，启动日志里给出 `[Steam] 已跳过不可访问的游戏库：…`；
+`main.py` 的数据目录写入探针与自动回退是另一套独立机制。根治仍是改属主：
+
+```bash
+bash steamos/fix_deck_permissions.sh                       # 只诊断，不改文件
+sudo chown -R deck:deck /run/media/root/SteamLibrary
+chmod -R u+rwX /run/media/root/SteamLibrary
+```
+
+脚本还会自动遍历 `/run/media`、`/media`、`/mnt` 下的每个游戏库，检查「能否列目录 +
+能否写入」；只查某一个库用 `--game-dir <路径>`。Steam 自带库若也不可访问，
+`~/.local/share/Steam` 的数据目录问题用 `--apply` 修。
+
 ## 与 Windows 版的行为差异
 
 | | Windows 版 | SteamOS 版 |
@@ -216,5 +243,6 @@ python tools/verify_steamos.py
 平台胶水替换点、**UI 结构未变**、**7 种 Linux 画像变体**、**依赖自动安装接口与兜底路径**、
 **入口引导顺序**、**AppImage 打包链（含 `bash -n` 脚本语法与 CI 上传）**、
 **AppImage 用户数据播种实测**、配置库 JSON，并实测 shim 生效。CI 构建前会自动跑一遍。
-当前 **35 项 0 失败 0 跳过**。报告写到 `tools/steamos_verify.json`，
+当前 **38 项 0 失败 0 跳过**（含 root 挂载游戏库触发 EACCES 时的容错实测）。
+报告写到 `tools/steamos_verify.json`，
 汇总页写到 `steamos/steamos_summary.html`。

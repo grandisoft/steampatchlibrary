@@ -11,7 +11,7 @@
 共享模块                      为什么要换
 ===========================  ====================================================
 steam.find_steam_path         原版只查注册表 + C:\\Program Files，Linux 上永远返回 None
-steam.parse_library_folders   追加 Steam Deck microSD (/run/media) 游戏库
+steam.parse_library_folders   追加 microSD 库，并跳过 root 挂载导致的 EACCES 路径
 sevenzip.find_7zip            原 PATH 列表只认 7za/7z，补上官方 Linux 版 7zzs/7zz
 netdisk.open_resource_page    原版用 os.startfile()，Linux 上没有这个 API
 netdisk.copy_to_clipboard     原版 PowerShell / clip.exe 回退，换成 wl-copy / xclip
@@ -147,13 +147,48 @@ def apply() -> dict[str, str]:
     from src import installer, netdisk, sevenzip, steam, updater
 
     # Steam 目录探测
-    original_parse = steam.parse_library_folders
+    def _accessible_library(path: Path) -> bool:
+        """库目录可列、且 steamapps/ 可列；locate_game() 会去读里面的 appmanifest。"""
+        if not pu.can_list_dir(path):
+            return False
+        apps = path / "steamapps"
+        return not pu.safe_is_dir(apps) or pu.can_list_dir(apps)
 
     def _parse_library_folders(steam_path: Path) -> list[Path]:
-        libs = original_parse(steam_path)
+        """VDF 里的库 + microSD 挂载点，逐个过滤掉当前用户访问不了的目录。
+
+        不能调用原版 src/steam.py 的实现：它用 path.exists()，而 CI 用的
+        Python 3.11 不忽略 EACCES。Steam Deck 上 /run/media/root/SteamLibrary
+        这类 root 挂载的库会让它在窗口显示前抛 PermissionError。共享 src/
+        一字不改，Linux 侧自己解析 VDF 并跳过不可访问的库。
+        """
+        libs: list[Path] = []
+        vdf = steam_path / "steamapps" / "libraryfolders.vdf"
+        try:
+            text = vdf.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            text = ""
+        for match in steam._PATH_RE.finditer(text):
+            path = Path(steam._unescape_vdf(match.group(1)))
+            if path in libs:
+                continue
+            if not pu.safe_exists(path):
+                # 已卸载的库与「root 挂载导致 os.stat 抛 EACCES」在 3.11 下
+                # 都只表现为取不到，外置挂载点留一行线索方便用户排查。
+                if str(path).startswith(("/run/media/", "/media/", "/mnt/")):
+                    pu.note_skipped_library(path, "路径不存在或当前用户无权访问")
+                continue
+            if not _accessible_library(path):
+                pu.note_skipped_library(path, "VDF 登记的游戏库不可访问")
+                continue
+            libs.append(path)
         for path in pu.extra_library_candidates():
-            if path not in libs and path.exists() and pu.looks_like_steam_root(path):
+            if path in libs or not _accessible_library(path):
+                continue
+            if pu.looks_like_steam_root(path):
                 libs.append(path)
+        if pu.safe_exists(steam_path) and steam_path not in libs:
+            libs.insert(0, steam_path)
         return libs
 
     steam.find_steam_path = _find_steam_path

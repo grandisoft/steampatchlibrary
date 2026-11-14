@@ -218,7 +218,9 @@ def _run() -> int:
             "或在桌面模式手动安装 steamos/requirements.txt。"
         ) from exc
 
-    from steamos.platform_utils import apply_app_font, platform_label  # noqa: E402
+    from steamos.platform_utils import (  # noqa: E402
+        apply_app_font, platform_label, skipped_libraries,
+    )
     from steamos import platform_shim                    # noqa: E402
     from steamos.ui.deck_window import SteamDeckWindow    # noqa: E402
     # 显式引用共享主窗口，确保 PyInstaller 把整个 src/ui 收进 bundle
@@ -252,6 +254,11 @@ def _run() -> int:
     log(f"[画像] {lp.profile_summary(profile)}")
     if ROOT_NOTE:
         log(f"[警告] {ROOT_NOTE}")
+    for item in skipped_libraries():
+        log(f"[Steam] 已跳过不可访问的游戏库：{item}")
+    if skipped_libraries():
+        log("[Steam] 多为 SD 卡以 root 身份挂载；桌面模式执行 "
+            "sudo chown -R deck:deck <库目录> 后重启即可重新识别。")
 
     def report_geometry() -> None:
         """把真实窗口尺寸与布局适配结果写进日志，方便分辨率问题排查。"""

@@ -8,6 +8,9 @@
 #     解压目录里。两者一旦属主不是当前用户（常见于曾用 sudo 启动、或 root 解压），
 #     写 settings.json / 建缓存目录就会抛 [Errno 13]。
 #   * 从 Windows 拷贝过来的 AppImage 会丢可执行位，直接运行会报 Permission denied。
+#   * SD 卡若以 root 身份挂载，游戏库会出现在 /run/media/root/SteamLibrary：
+#     启动扫描游戏库时 os.stat() 抛 EACCES，安装补丁时复制文件也会 [Errno 13]。
+#     本脚本会逐个列出外置游戏库并检查「能否列目录 + 能否写入」。
 #   * CI 用 Python 3.11：pathlib.py:1013 是 Path.stat() 里的 os.stat()。
 #     mkdir(exist_ok=True) / exists() / is_dir() 内部都要走它，而 3.11 的
 #     _ignore_error 不忽略 EACCES，所以「能看见目录但没执行位」同样会崩。
@@ -19,6 +22,8 @@
 #   bash fix_deck_permissions.sh --dir ~/SteamPatchLibrary --apply   # 顺带修 tar.gz 解压目录
 #   bash fix_deck_permissions.sh --appimage ~/Downloads/SteamPatchLibrary*.AppImage --apply
 #   bash fix_deck_permissions.sh --game-dir ~/.local/share/Steam/steamapps/common/游戏名  # 只诊断安装目标
+#   bash fix_deck_permissions.sh --game-dir /run/media/root/SteamLibrary               # 诊断 root 挂载的 SD 卡库
+#   （不加参数时也会自动列出 /run/media、/media、/mnt 下的全部游戏库）
 #
 # 安全约定：只碰 SteamPatchLibrary 自己的数据目录 / 指定的 --dir / 指定的 AppImage；
 # 不递归删除、不动系统目录、不自动提权。属主是 root 时会打印需要手动执行的 sudo 命令。
@@ -257,6 +262,36 @@ if [ -n "$GAME_DIR" ]; then
     mount_line="$(awk -v p="$(cd "$GAME_DIR" && pwd -P)" \
         'index(p, $2)==1 {print $2, $4}' /proc/mounts 2>/dev/null | tail -1 || true)"
     [ -n "$mount_line" ] && say "  最近挂载点：$mount_line"
+fi
+
+# ---- 4b. 外置 / SD 卡游戏库（只读诊断，绝不修改）-------------------------
+# /run/media/root/SteamLibrary 里的 "root" 就是挂载者用户名，不是 Steam 用户名。
+# 这类库既会让启动期的 Path.stat() 抛 EACCES，也会让安装补丁时复制文件失败。
+say ""
+say "== 外置存储游戏库（/run/media、/media、/mnt）=="
+found_ext_lib=0
+for base in /run/media /media /mnt; do
+    [ -d "$base" ] || continue
+    for child in "$base"/*; do
+        [ -d "$child" ] || continue
+        for lib in "$child/SteamLibrary" "$child"; do
+            [ -d "$lib" ] || continue
+            found_ext_lib=1
+            say "  $lib：$(owner_mode "$lib")"
+            if ! ls "$lib" >/dev/null 2>&1; then
+                note_issue "$lib 无法列出内容 —— 启动扫描游戏库时 Path.stat() 会抛 EACCES"
+                say "    建议：sudo chown -R $ME \"$lib\" && chmod -R u+rwX \"$lib\""
+            elif probe_writable "$lib"; then
+                say "    写入探针：通过"
+            else
+                note_issue "$lib 不可写 —— 装在这个库里的游戏安装补丁会报 [Errno 13]"
+                say "    建议：sudo chown -R $ME \"$lib\" && chmod -R u+rwX \"$lib\""
+            fi
+        done
+    done
+done
+if [ "$found_ext_lib" -eq 0 ]; then
+    say "  未发现外置游戏库（本项不适用）"
 fi
 
 # ---- 5. 系统环境 ---------------------------------------------------------

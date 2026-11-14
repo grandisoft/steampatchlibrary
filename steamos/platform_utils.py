@@ -123,6 +123,60 @@ def copy_to_clipboard(text: str) -> bool:
 
 
 # ---------------------------------------------------------------- Steam 路径
+# CI 用 Python 3.11：Path.exists() / is_dir() 内部都是 Path.stat() -> os.stat()
+# （pathlib.py:1013），而 3.11 的 _ignore_error 不认 EACCES。Steam Deck 上用
+# root 挂载的 SD 卡（/run/media/root/SteamLibrary）会让一次普通的 exists()
+# 直接抛 PermissionError，把窗口显示前的启动流程带崩。所有外部挂载点一律
+# 走下面这组「显式接住 OSError」的探针，绝不用裸 Path.exists()。
+_SKIPPED_LIBRARIES: list[str] = []
+
+
+def safe_stat(path: Path | str):
+    """返回 stat_result；任何 OSError（含 EACCES / EPERM）都返回 None。"""
+    try:
+        return os.stat(path)
+    except OSError:
+        return None
+
+
+def safe_exists(path: Path | str) -> bool:
+    return safe_stat(path) is not None
+
+
+def safe_is_dir(path: Path | str) -> bool:
+    import stat as _stat
+    info = safe_stat(path)
+    return info is not None and _stat.S_ISDIR(info.st_mode)
+
+
+def can_list_dir(path: Path | str) -> bool:
+    """目录能被当前用户 stat + 列出来（需要 r/x 位）。
+
+    只 stat 成功还不够：`/run/media/root` 这类 700 root:root 的挂载点，
+    父目录可见、子项能 stat，但一读内容就 EACCES。
+    """
+    if not safe_is_dir(path):
+        return False
+    try:
+        with os.scandir(path) as entries:
+            next(iter(entries), None)
+    except OSError:
+        return False
+    return True
+
+
+def note_skipped_library(path: Path | str, reason: str) -> None:
+    """记下被跳过的游戏库，启动后写进日志区，方便用户自己修权限。"""
+    text = f"{path}（{reason}）"
+    if text not in _SKIPPED_LIBRARIES:
+        _SKIPPED_LIBRARIES.append(text)
+        print(f"[SteamPatchLibrary] 跳过不可访问的游戏库：{text}", file=sys.stderr)
+
+
+def skipped_libraries() -> list[str]:
+    return list(_SKIPPED_LIBRARIES)
+
+
 def steam_client_candidates() -> list[Path]:
     out: list[Path] = []
     env = os.environ.get("STEAM_PATH")
@@ -142,28 +196,43 @@ def steam_client_candidates() -> list[Path]:
 
 
 def extra_library_candidates() -> list[Path]:
-    """microSD / 外置存储挂载点（Steam Deck 的 /run/media）。"""
+    """microSD / 外置存储挂载点（Steam Deck 的 /run/media）。
+
+    只返回当前用户确实能 stat 且能列目录的库。root 挂载的 SD 卡
+    （典型路径 /run/media/root/SteamLibrary）会被跳过并记进日志，而不是
+    让 Python 3.11 的 Path.stat() 抛 EACCES 打断启动。
+    """
     out: list[Path] = []
     for base in ("/run/media", "/media", "/mnt"):
         root = Path(base)
-        if not root.is_dir():
+        if not can_list_dir(root):
             continue
         try:
-            for child in root.iterdir():
-                if child.is_dir():
-                    out.extend([child / "SteamLibrary", child])
+            children = list(root.iterdir())
         except OSError:
             continue
+        for child in children:
+            if not safe_is_dir(child):
+                continue
+            if not can_list_dir(child):
+                # /run/media/root 这类 700 root:root 的挂载点：能 stat、列不了内容
+                note_skipped_library(child, "挂载点无读取权限，多为 root 挂载的 SD 卡")
+                continue
+            for candidate in (child / "SteamLibrary", child):
+                if not safe_is_dir(candidate):
+                    continue        # 不存在：正常的非 Steam 挂载点，静默跳过
+                if not can_list_dir(candidate):
+                    note_skipped_library(candidate, "无读取权限，多为 root 挂载的 SD 卡")
+                    continue
+                if candidate not in out:
+                    out.append(candidate)
     return out
 
 
 def looks_like_steam_root(path: Path) -> bool:
-    try:
-        if (path / "steamapps").is_dir():
-            return True
-        return any((path / n).exists() for n in ("steam.sh", "steam", "steamcmd"))
-    except OSError:
-        return False
+    if safe_is_dir(path / "steamapps"):
+        return True
+    return any(safe_exists(path / n) for n in ("steam.sh", "steam", "steamcmd"))
 
 
 # ---------------------------------------------------------------- 7-Zip

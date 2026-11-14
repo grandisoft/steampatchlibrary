@@ -623,6 +623,41 @@ def check_runtime_shim() -> None:
                 shim.pu.steam_client_candidates = original_candidates
             probes.append(("Steam 路径探测", found == fake, str(found)))
 
+        # root 挂载的 SD 卡游戏库（如 /run/media/root/SteamLibrary）：
+        # Python 3.11 的 os.stat() 抛 EACCES 时必须跳过，不能把启动带崩
+        with tempfile.TemporaryDirectory() as tmp:
+            good = Path(tmp) / "Steam"
+            (good / "steamapps").mkdir(parents=True)
+            blocked = Path(tmp) / "SteamLibrary"
+            (blocked / "steamapps").mkdir(parents=True)
+            escaped = str(blocked).replace("\\", "\\\\")
+            (good / "steamapps" / "libraryfolders.vdf").write_text(
+                '"libraryfolders"\n{\n\t"0"\n\t{\n\t\t"path"\t\t"%s"\n\t}\n}\n' % escaped,
+                encoding="utf-8",
+            )
+            original_stat = os.stat
+
+            def guarded_stat(path, *args, **kwargs):
+                if str(path).startswith(str(blocked)):
+                    raise PermissionError(13, "Permission denied", str(path))
+                return original_stat(path, *args, **kwargs)
+
+            os.stat = guarded_stat
+            try:
+                stat_safe = (shim.pu.safe_is_dir(blocked) is False
+                             and shim.pu.can_list_dir(blocked) is False)
+                try:
+                    libs = steam.parse_library_folders(good)
+                    lib_safe = good in libs and blocked not in libs
+                except OSError:
+                    lib_safe = False
+                    libs = []
+            finally:
+                os.stat = original_stat
+            probes.append(("EACCES 探针", stat_safe, "os.stat 抛 13 时返回 False"))
+            probes.append(("root 挂载库容错", lib_safe,
+                           f"保留 {len(libs)} 个可访问库，跳过无权库"))
+
         # 7-Zip：模拟系统里有 7zzs
         original_which = shutil.which
         shutil.which = lambda name, *_a, **_k: "/usr/bin/7zzs" if name == "7zzs" else None
