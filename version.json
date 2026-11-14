@@ -1,12 +1,12 @@
 {
-  "version": "1.1.5",
-  "tag": "v1.1.5",
-  "title": "v1.1.5",
-  "date": "2026-11-13",
-  "notes": "### SteamPatchLibrary v1.1.5\n\n本次 Release **只提供 Windows 平台的完整包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.5.7z`（62,921,466 / 60.0 MB）\n  **主程序 + 全部 1710 款游戏配置（2560 条补丁）+ README**，7z 极限压缩\n  （LZMA2:64m、fb=273、BCJ 过滤器、实心块）。解压到任意目录即可运行，\n  开箱就是完整补丁库，不用等首次启动联网补配置。\n- 解压后的程序本体固定叫 `SteamPatchLibrary.exe`，不带平台与版本号。\n- Linux / SteamOS 产物（AppImage、tar.gz）**本次不随 Release 发布**，\n  需要请到仓库 Actions 的构建产物中获取。\n\n### 本版改动\n\n**新增：赞助入口**\n\n- 「关于」页脚加了金色「赞助」按钮，点开是独立的赞助页：支付宝、微信收款码并排，\n  海外用户可用 PayPal。\n- 收款码是纯黑白的干净码（码心的头像、微信码角上的绿勾都已经去掉），\n  屏幕上直接扫即可。\n\n**修复：界面语言「切了繁体，下次启动又变回简体」**\n\n- 设置文件里的语言字段现在能认 `zh-TW`、`zh_HK`、`zh_MO`、`繁體`、`traditional`\n  等一堆写法，以前只认标准标签，其它写法会被**悄悄**丢回简体——这正是「记不住」的成因。\n- 首次启动（设置里还没有语言字段时）按系统语言取初值：港台系统直接是繁体，其余简体。\n- 用户切过之后一律以设置文件为准；万一写入失败，日志会明确说「下次启动将无法沿用」，\n  不再静默吞掉。\n\n**改进：Grandisoft 官方提供的补丁排在列表最前**\n\n- 带「官方认证」绿勾的几款（CORPSE FACTORY、Killer is Dead、Lost Dimension、\n  Memoirs of a Battle Brothel、Mind Zero）整体提到列表最前，其余仍按名称排序。\n  厂商认证（蓝勾）不受影响，位置不变。\n\n**优化：启动更快**\n\n- 首屏只建前 20 个列表项，窗口出现 10 秒后再分批补齐全库（约 1.5 秒补完）。\n  启动阶段少建 1690 个列表项，实测窗口构造 13～16 秒 → 11 秒左右。\n- 期间搜索、手动重扫仍是一次性建全；命中还没建项的条目会按位置插建，\n  列表顺序不会串位，顶部计数也始终是整库数量。\n\n**补丁库**\n\n- 新增《光映魅影》（Contrast，APPID 224460）正體中文模組，\n  库规模 **1709 款 / 2559 条 → 1710 款 / 2560 条**。\n\n### 升级方式\n\n在设置里点「检查更新」或等启动时的自动检查，确认后自动下载、校验（体积 +\nSHA256）、替换并重启；也可以直接下载本页 7z 解压覆盖，配置与本地设置不会丢。\nv1.1.0 及更早的客户端不认识 7z 包，需要手动下载解压覆盖一次。\n\n### 校验值\n\n```\nsha256: ef9a19dd7bdfc016e862d4e28bc87cf23c006cf68202d9b097b188e7e18583cd\n```\n\n（也写在 `version.json` 的 `package_sha256` 里，客户端自动更新时会逐项核对体积与\nSHA256，任何一项不符就中止替换。）\n\n> 本程序不",
-  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.5",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.1.5.7z",
-  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.5/SteamPatchLibrary-windows-x64-v1.1.5.7z",
-  "package_size": 62921466,
-  "package_sha256": "ef9a19dd7bdfc016e862d4e28bc87cf23c006cf68202d9b097b188e7e18583cd"
+  "version": "1.1.6",
+  "tag": "v1.1.6",
+  "title": "v1.1.6",
+  "date": "2026-11-14",
+  "notes": "### SteamPatchLibrary v1.1.6\n\n**只提供 Windows 完整包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.6.7z`（62,927,212 字节 / 60.0 MB）：\n  主程序 + 1711 份配置（去重 1710 款 / 2565 条补丁）+ README，7z 极限压缩。\n  解压即用，包内本体固定叫 `SteamPatchLibrary.exe`。\n- AppImage / tar.gz **不随 Release 发布**，到 Actions 的 **Build SteamOS** 产物取；\n  Deck 上先 `chmod +x *.AppImage`（下载会丢可执行位）。\n\n### 本版改动\n\n**自动更新：只认本平台的包，只在本平台真有新版时才提示**\n\n- 挑包规则：「**文件名带平台标识以标识为准，没带再按扩展名**」；\n  `windows / win64` 与 `linux / steamos / appimage` 优先，裸 `.exe` 只给 Windows。\n- **双层把关**：版本号更新 **且** 该版本有本平台可下载的包才弹提示。Release\n  只有 Windows 包时，SteamOS / Linux 只写日志，不再被装不上的新版打扰，\n  也不误记「跳过此版本」。手动检查会给出真实原因，不报失败。\n\n**SteamOS / Steam Deck 实测问题修复**\n\n- **简繁开关与设置菜单错位**：通用按钮样式不再污染小开关与对话框，胶囊按屏幕\n  画像定尺寸（开关 42px → 24px，对话框 841px → 643~708px）。\n- **数据目录 `[Errno 13]`**：`sudo` 启动会让数据目录属了 root，旧版崩在\n  `pathlib.py` 的 `Path.stat()`，只留 `[PYI-xxx:ERROR]`。现在启动做写入探针，\n  不可用自动回退到 `~/SteamPatchLibrary-data` → 临时目录并写日志；全不可用弹\n  中文指引。附 `steamos/fix_deck_permissions.sh` 一键诊断（默认只读）。\n- **root 挂载的 SD 卡库**（`/run/media/root/SteamLibrary`）：扫描时 `stat` 抛\n  EACCES 同样会在窗口显示前退出。现在用「可 stat + 可列目录」探针过滤，\n  跳过并写 `[Steam] 已跳过不可访问的游戏库：…`。要正常识别仍需\n  `sudo chown -R deck:deck /run/media/root/SteamLibrary`。\n\n**补丁库**：新增《Lost Dimension》（APPID 626600）日语语音包（夸克网盘手动下载，\n约 637 MB，归「其他补丁」）；当前 **1710 款 / 2565 条**。\n\n### 升级方式\n\n「检查更新」或启动自动检查 → 下载、校验（体积 + SHA256）、替换并重启；也可直接\n下载 7z 解压覆盖。v1.1.0 及更早客户端需手动覆盖一次。SteamOS / Linux 不参与\n自动更新，请到 Actions 取包。\n\n### 校验值\n\n```\nsha256: 6841faf7945ac79851c9d8f4d9f1f35422ae344c46bdd044187478a021a9fd4e\n```\n\n> 本程序不",
+  "release": "https://github.com/wknet1988/SteamPatchLibrary/releases/tag/v1.1.6",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.6.7z",
+  "package": "https://github.com/wknet1988/SteamPatchLibrary/releases/download/v1.1.6/SteamPatchLibrary-windows-x64-v1.1.6.7z",
+  "package_size": 62927212,
+  "package_sha256": "6841faf7945ac79851c9d8f4d9f1f35422ae344c46bdd044187478a021a9fd4e"
 }
