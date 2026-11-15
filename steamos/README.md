@@ -110,7 +110,7 @@ python steamos/build_steamos.py --package --appimage   # 依赖已装好时一�
 # 方式 B：GitLab CI（不用自己准备 Linux 机器）
 # 推送 steamos/ 或 src/ 的改动会自动触发 .gitlab-ci.yml 的 build-steamos 任务；
 # 也可在 CI/CD → Pipelines 手动运行，构建完从 Job artifacts 下载 .AppImage 与 .tar.gz。
-# Linux 包按规则不进 Release，只留在 artifacts；Release 只挂 Windows 7z。
+# v1.1.7 起 Release 也挂这两份 Linux 包（文件名带 linux-x64），CI artifacts 仍保留一份。
 # .github/workflows/build-steamos.yml 是旧 GitHub 配方，保留作参考，已不再执行。
 ```
 

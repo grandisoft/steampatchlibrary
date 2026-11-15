@@ -37,7 +37,7 @@
 - **脚本安装型包**：只把压缩包解到指定子目录，并在日志与完成提示里写明需要用户手动运行的 `install.cmd` / 安装器。
 - **内容模式三档**：`一般向` / `全部` / `R18 Only`，按游戏级 `r18` 标记整款隐藏，补丁级 `category` 只影响徽标与筛选。
 - **界面简繁切换**：内置字表的本地转换（零依赖、零联网），切换即时生效；选择写入 `settings.json`，下次启动沿用（首次启动按系统语言取初值）。
-- **关于与赞助**：「关于」页展示版本、GitLab 项目地址与 Gamediso 宣传位（旧 GitHub 地址已停用，入口统一指向 GitLab），右下角「赞助」按钮打开赞助页 —— 支付宝 / 微信收款码（只保留二维码本体，无广告、不强制）与 PayPal 链接。
+- **关于与赞助**：「关于」页展示版本、GitLab 项目地址与 Gamediso 宣传位（`https://gitlab.com/wknet1988/gamediso`，仓库筹备中），右下角「赞助」按钮打开赞助页 —— 支付宝 / 微信收款码（只保留二维码本体，无广告、不强制）与 PayPal 链接。
 - **本地添加向导**：选补丁文件 + 自动识别 APPID / 游戏名 / 头图，生成或追加配置文件。
 - **启动自动同步配置（当前已临时暂停）**：正常行为是每次启动向本仓库核对一遍 `config/`，把本地缺的配置下载补齐（只补缺、不覆盖已有文件），可在设置里关闭或手动触发。远程配置源维护期间由 `src/settings.py::CONFIG_SYNC_PAUSED` 全局跳过启动同步，设置里的「立即同步配置」按钮也一并隐藏，详见下方「配置库」。
 - **版本检查与自我更新**：启动时查询 GitLab Release，发现新版本弹窗提示（含更新说明），确认后自动下载 → 校验体积与 SHA256 → 替换程序 → 自动重启；可「跳过此版本」，也可在设置里关掉自动检查或手动「检查更新」。
@@ -212,7 +212,8 @@ chmod -R u+rwX /run/media/root/SteamLibrary
 `bash steamos/fix_deck_permissions.sh --game-dir /run/media/root/SteamLibrary`。
 
 产物在 GitLab **CI/CD → Pipelines** 的 `build-steamos` 任务里下载（`.gitlab-ci.yml`）；
-按规则 Release 只挂 Windows 包，Linux 产物留在 Job artifacts，不进 Release。
+v1.1.7 起 AppImage 与 tar.gz 也会挂到 Release 附件，CI Job artifacts 仍保留一份。
+这两份 Linux 包只供手动下载，客户端不会拿它们自更新（`parse_release` 只认 `.7z` / `.exe`）。
 想自己编译：`bash steamos/install_appimage.sh`（Linux / Deck 桌面模式，一条命令出 AppImage 并装好启动器）。
 
 Windows 版保持原样，SteamOS 版是**另外一份构建**：主要业务代码仍共用 `src/`，

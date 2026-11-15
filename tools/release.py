@@ -3,10 +3,15 @@
 默认只发完整包，产物名带平台与版本（Windows 主程序 exe 例外，固定名）：
 
   - `SteamPatchLibrary-windows-x64-v<版本>.7z` —— 主程序 + 全部配置，7z 极限压缩。
+  - `--with-linux` 时再带上 dist 里的 `...-linux-x64-v<版本>.AppImage` / `.tar.gz`
+    （v1.1.7 起 SteamOS 产物也挂 Release；这两个包只供手动下载，客户端不拿它们自更新）。
 
 裸 exe（`SteamPatchLibrary.exe`，按约定不带平台与版本号）只在 `--with-exe` 时额外挂一份
 （给只认 .exe 的老客户端救急，v1.1.1 起不再发）。客户端优先下 7z 完整包
 （`parse_release` 挑 .7z，`version.json` 里读 `package`），没有 .7z 才退回 `asset`。
+
+`--attach <tag>` 是增量模式：Release 已发过 Windows 包后，用它把 CI 回拷的 Linux 产物补挂上去。
+同名资产不会重传（Generic Package Registry 拒绝同版本同名覆盖），SPL_META 主包校验值原样保留。
 
 与 GitHub 版的区别
   - GitLab 不会随 Release 自动建 tag，脚本先调 Repository Tags API 确保 tag 存在；
@@ -32,6 +37,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -172,6 +178,52 @@ def upload_package(session: requests.Session, version: str, asset: Path) -> dict
     return {"name": asset.name, "url": url, "size": size, "sha256": sha256_of(asset)}
 
 
+def linux_artifacts(version: str) -> list[Path]:
+    """dist 里当前版本的 SteamOS 产物（从 CI artifacts 回拷得到），缺哪个就跳过哪个。"""
+    out: list[Path] = []
+    for suffix in (".AppImage", ".tar.gz"):
+        hits = sorted(DIST.glob(f"SteamPatchLibrary-linux-*-v{version}{suffix}"))
+        if hits:
+            out.append(hits[-1])
+    return out
+
+
+def attach_release(session: requests.Session, tag: str, version: str,
+                   paths: list[Path], notes_file: str) -> None:
+    """给已存在的 Release 追加资产：不重传同名资产、不动 tag 与主包校验值。"""
+    release = find_release(session, tag)
+    if not release:
+        raise SystemExit(f"找不到 Release {tag}")
+    existing = (release.get("assets") or {}).get("links") or []
+    known = {str(x.get("name") or "") for x in existing}
+    fresh = [p for p in paths if p.name not in known]
+    if not fresh:
+        print("这些资产已挂在 Release 上，跳过上传")
+    else:
+        assets = [upload_package(session, version, p) for p in fresh]
+        link_assets(session, tag, assets)
+        for p in fresh:
+            print(f"本地 {p.name} sha256 = {sha256_of(p)}")
+
+    if notes_file:
+        notes = Path(notes_file).read_text(encoding="utf-8").rstrip()
+        # 线上说明末尾的 SPL_META 只描述 Windows 主包：原样搬过来，
+        # 免得 Linux 包被误认成主包、拿到 7z 的体积与摘要。
+        desc = str(release.get("description") or "")
+        block = re.search(r"<!--\s*SPL_META.*?-->", desc, re.S | re.I)
+        if not block:
+            raise SystemExit("线上说明缺少 SPL_META，拒绝覆盖 description")
+        api(session, "PUT", f"/releases/{tag}",
+            json={"description": notes + "\n\n" + block.group(0)})
+        print(f"已更新 Release {tag} 说明（保留 SPL_META 主包校验值）")
+
+        payload = json.loads(VERSION_FILE.read_text(encoding="utf-8"))
+        payload["notes"] = notes.strip()[:1500]
+        VERSION_FILE.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print("已同步 version.json 的 notes 字段（记得 commit + push）")
+
+
 def spl_meta_block(assets: list[dict]) -> str:
     """发布说明里的结构化元数据；客户端 parse_release() 靠它拿体积与 sha256。
 
@@ -257,6 +309,12 @@ def main() -> None:
     parser.add_argument("--proxy", default="", help="如 http://127.0.0.1:61080")
     parser.add_argument("--delete", default="", help="删除指定 tag 的 Release 后退出")
     parser.add_argument("--no-version-json", action="store_true")
+    parser.add_argument("--with-linux", action="store_true",
+                        help="一并发布 dist 里当前版本的 AppImage / tar.gz")
+    parser.add_argument("--attach", default="",
+                        help="增量模式：给已有 Release 追加资产（填 tag，如 v1.1.7）")
+    parser.add_argument("--extra", nargs="*", default=[],
+                        help="--attach 时指定要追加的资产路径")
     args = parser.parse_args()
 
     session = make_session(gitlab_token(args.token), args.proxy or None)
@@ -267,6 +325,23 @@ def main() -> None:
 
     version = (args.version or source_version()).lstrip("vV")
     tag = f"v{version}"
+
+    if args.attach:
+        attach_tag = args.attach
+        attach_version = (args.version or attach_tag.lstrip("vV")).lstrip("vV")
+        paths: list[Path] = [Path(x) for x in args.extra]
+        if args.with_linux:
+            paths += linux_artifacts(attach_version)
+        paths = list(dict.fromkeys(paths))
+        for p in paths:
+            if not p.is_file():
+                raise SystemExit(f"找不到资产：{p}")
+        if not paths:
+            raise SystemExit("--attach 需要 --extra 或 --with-linux 指定要追加的资产")
+        attach_release(session, attach_tag, attach_version, paths, args.notes)
+        print(f"发布页：{REPO_URL}/-/releases/{attach_tag}")
+        return
+
     default_exe, default_pkg = default_artifacts()
     package_arg = args.package or (str(default_pkg) if default_pkg.is_file() else "")
     include_exe = args.with_exe or not package_arg
@@ -291,6 +366,15 @@ def main() -> None:
 
     # 完整包排在前面：spl_meta_block 只取第一个资产写校验值
     paths = [p for p in (package_path, asset_path) if p is not None]
+    exe_index = paths.index(asset_path) if asset_path is not None else None
+    if args.with_linux:
+        linux = linux_artifacts(version)
+        if linux:
+            print(f"同时发布 {len(linux)} 个 SteamOS 产物："
+                  + ", ".join(p.name for p in linux))
+            paths += linux
+        else:
+            print("dist 里没有当前版本的 Linux 产物，跳过 --with-linux")
     assets = [upload_package(session, version, p) for p in paths]
 
     ensure_tag(session, tag)
@@ -298,7 +382,7 @@ def main() -> None:
     link_assets(session, tag, assets)
 
     pkg_asset = assets[0] if package_path else None
-    exe_asset = assets[-1] if asset_path else None
+    exe_asset = assets[exe_index] if exe_index is not None else None
     for p in paths:
         print(f"本地 {p.name} sha256 = {sha256_of(p)}")
 

@@ -21,9 +21,11 @@ from .. import __version__
 from .sponsor import SponsorDialog
 
 # SteamPatchLibrary 项目自身地址：2026-11 起主仓库在 GitLab。
-# GitHub 账号停用期间 github.com/wknet1988 旧址一律 404，关于页里的推荐位
-# 也统一指向这里，不再保留指向 GitHub 的死链。
 PROJECT_URL = "https://gitlab.com/wknet1988/steampatchlibrary"
+
+# Gamediso 宣传位：GitHub 旧址停用后迁到 GitLab 这个地址。
+# 仓库目前还在筹备中，先按用户给定的路径预留，别改回 github.com。
+GAMEDISO_URL = "https://gitlab.com/wknet1988/gamediso"
 
 # 与主题保持一致的 Steam 风格样式
 ABOUT_QSS = """
@@ -152,7 +154,7 @@ class AboutDialog(QDialog):
         proj.addWidget(proj_link)
         body.addLayout(proj)
 
-        # ---- Gamediso 宣传位（GitHub 旧址停用，入口统一指向 GitLab 主仓库）----
+        # ---- Gamediso 宣传位 ----
         ad = QFrame(self)
         ad.setObjectName("adCard")
         ad_layout = QVBoxLayout(ad)
@@ -165,22 +167,21 @@ class AboutDialog(QDialog):
 
         ad_text = QLabel(
             "多平台游戏聚合管理器 —— 把不同平台的游戏集中收纳、统一检索，"
-            "一处管理你所有的游戏库。\n"
-            "GitHub 旧址已停用，入口现指向本项目 GitLab 主页。",
+            "一处管理你所有的游戏库。",
             ad,
         )
         ad_text.setObjectName("adText")
         ad_text.setWordWrap(True)
         ad_layout.addWidget(ad_text)
 
-        ad_link = QLabel(f'<a href="{PROJECT_URL}">{PROJECT_URL}</a>', ad)
+        ad_link = QLabel(f'<a href="{GAMEDISO_URL}">{GAMEDISO_URL}</a>', ad)
         ad_link.setObjectName("adLink")
         ad_link.setOpenExternalLinks(True)
         ad_layout.addWidget(ad_link)
 
         visit = QPushButton("访问 GitLab 仓库", ad)
         visit.setObjectName("aboutVisit")
-        visit.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(PROJECT_URL)))
+        visit.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(GAMEDISO_URL)))
         ad_layout.addWidget(visit, 0, Qt.AlignLeft)
         body.addWidget(ad)
 

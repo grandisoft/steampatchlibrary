@@ -440,12 +440,14 @@ def main() -> int:
         version="9.9.9", asset_url="https://github.com/x/y/releases/download/v1/a.7z")
     assert len(updater.candidate_urls(legacy_gh)) == len(updater.MIRRORS) + 1, \
         "历史 GitHub 资产仍应保留加速镜像回退"
-    # 迁库过渡期：version.json 里包地址为空，不产生可提示的更新
-    pending = updater.parse_version_file(
-        json.loads((ROOT / "version.json").read_text(encoding="utf-8")),
-        platform="windows")
-    assert pending and pending.version == "1.1.6" and not pending.has_asset, \
-        "暂不上包时不应给出可下载地址"
+    # version.json 只登记 Windows 完整包：平台闸门必须给 Linux 端清空下载地址，
+    # 否则只发 Windows 包的新版本会让 SteamOS 端误判「本平台有更新」。
+    current_vj = json.loads((ROOT / "version.json").read_text(encoding="utf-8"))
+    win_vj = updater.parse_version_file(current_vj, platform="windows")
+    linux_vj = updater.parse_version_file(current_vj, platform="linux")
+    assert win_vj and win_vj.has_asset, "Windows 端应能读到完整包地址"
+    assert linux_vj and not linux_vj.has_asset, \
+        "version.json 只登记 Windows 包，Linux 端不该拿到可下载地址"
 
     # 三源回退：GitLab 还没有 Release（API 返回 []）时不能提前收工，
     # 必须继续读 version.json；否则「只发 version.json 不发 Release」的发布会失效。
