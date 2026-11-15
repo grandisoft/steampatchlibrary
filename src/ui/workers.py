@@ -485,7 +485,7 @@ class AddEntryWorker(QThread):
 
 
 class RepoSyncWorker(QThread):
-    """启动时 / 手动触发的配置库同步：从 GitHub 仓库补齐本地缺失的配置。
+    """启动时 / 手动触发的配置库同步：从 GitLab 仓库补齐本地缺失的配置。
 
     只在后台跑，界面不受影响；网络不通时安静失败，只往日志写一行说明。
     只写本地没有的 APPID，已有配置一律不覆盖（可能被用户改过）。

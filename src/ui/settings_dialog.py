@@ -228,7 +228,7 @@ class SettingsDialog(QDialog):
         t_layout.addLayout(grid)
 
         tools_hint = QLabel(
-            "同步只补本地没有的配置（来源 GitHub 仓库 wknet1988/SteamPatchLibrary），"
+            "同步只补本地没有的配置（来源 GitLab 仓库 wknet1988/steampatchlibrary），"
             "已有文件不会被覆盖；更新会下载并校验 Release 里的安装包再自动替换重启；"
             "「配置说明」「本地添加」会先关掉设置窗口再打开。",
             tools_group,

@@ -28,9 +28,15 @@ cache:
   image: python:3.11-slim-bookworm
   before_script:
     - apt-get update -qq
+    # binutils（objdump）是 PyInstaller 在 Linux 上分析 ELF 依赖的硬依赖：
+    # slim 镜像不预装，缺了会在编译一开始就报 "On Linux, objdump is required"。
+    # xcb 系列是 PySide6 离屏启动所需（Ubuntu hosted runner 自带，slim 镜像没有）。
     - >
       apt-get install -y --no-install-recommends
-      libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 libfontconfig1
+      binutils patchelf
+      libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4
+      libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0
+      libxcb-xinerama0 libxcb-xkb1 libdbus-1-3 libfontconfig1
       libxrender1 libxext6 libxi6 libxrandr2 libxcursor1
       libfuse2 p7zip-full squashfs-tools file
     - python -m pip install --upgrade pip

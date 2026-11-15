@@ -10,7 +10,7 @@
    新代码一律读 / 写 content_mode，旧 settings.json 只有 r18_mode 时会自动推导。
 2. 网络代理：启用后所有联网下载（补丁包、游戏头图）都会经过指定代理；
    不启用则沿用系统网络设置。配置库同步也走同一套代理设置。
-3. 配置库同步：启动时是否从 GitHub 仓库补齐本地缺失的 config/<APPID>.json
+3. 配置库同步：启动时是否从 GitLab 仓库补齐本地缺失的 config/<APPID>.json
    （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
    当前由下方的 CONFIG_SYNC_PAUSED 全局暂停，详见开关处的说明。
 4. 版本更新：启动时是否检查 Release 频道是否有新版本（auto_check_update，默认开启）；
@@ -136,7 +136,7 @@ class Settings:
     content_mode: str = ""
     r18_mode: bool = False          # 旧版兼容字段（派生值），勿单独读写
     language: str = DEFAULT_LANGUAGE
-    # 启动时自动从 GitHub 仓库补齐本地缺失的配置（只补缺，不覆盖已有文件）
+    # 启动时自动从 GitLab 仓库补齐本地缺失的配置（只补缺，不覆盖已有文件）
     auto_sync_configs: bool = True
     # 启动时检查 Release 频道新版本；skipped_version 是用户明确跳过的版本
     auto_check_update: bool = True
