@@ -38,3 +38,8 @@
 
 实际配置只在维护者本机，请自行定期备份整个 `config/` 目录。
 本机快照示例：`build_cache/config-backup-<日期>.7z`（被 gitignore 忽略，不入库）。
+
+也可以直接在程序里用「设置 → 导出配置包」把全部 `<APPID>.json` 打成 ZIP；
+「导入配置包」从 ZIP / 7z / tar.gz 等压缩包恢复，会自动跳过已有的补丁，
+同一 APPID 只追加新补丁（去重按补丁 id / 下载地址 / 名称）。导入时被修改的原配置
+备份到 `config/_import_backup/<时间戳>/`，该目录被 gitignore 忽略，也不会被程序当成配置加载。

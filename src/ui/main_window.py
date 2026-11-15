@@ -41,7 +41,7 @@ from ..settings import (
     MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
     VALID_LANGUAGES, Settings, config_sync_allowed,
 )
-from .. import __version__, steam, updater
+from .. import __version__, config_bundle, steam, updater
 from .help_text import CONFIG_HELP
 from .icons import app_icon
 from .theme import ACCENT, CARD, TEXT_MUTED
@@ -1561,6 +1561,69 @@ class SteamPatchWindow(QMainWindow):
         dialog = AboutDialog(self)
         dialog.exec()
 
+    # ------------------------------------------------------- 配置包（离线备份 / 分享）
+    def _import_config_bundle(self) -> None:
+        """设置 → 导入配置包：选压缩包，跳过已有补丁后写入 config/ 并刷新游戏库。"""
+        if self._busy:
+            QMessageBox.information(self, "正在安装", "请等待当前补丁任务结束后再导入配置包。")
+            return
+        chosen, _ = QFileDialog.getOpenFileName(
+            self, "导入配置包", str(Path.home()),
+            "配置包 (*.zip *.7z *.rar *.tar *.tar.gz *.tgz *.tar.bz2 *.tbz2 "
+            "*.tar.xz *.txz *.json);;ZIP 配置包 (*.zip);;所有文件 (*)",
+        )
+        if not chosen:
+            return
+        path = Path(chosen)
+        try:
+            result = config_bundle.import_bundle(path, self.config_dir)
+        except (config_bundle.BundleError, OSError) as exc:
+            self.log(f"[配置包] 导入失败：{exc}")
+            QMessageBox.warning(self, "导入失败", str(exc))
+            return
+        for line in result.errors[:8]:
+            self.log(f"[配置包] {line}")
+        if len(result.errors) > 8:
+            self.log(f"[配置包] 另有 {len(result.errors) - 8} 条问题未列出。")
+        self.log(f"[配置包] 导入 {path.name}：{result.summary().splitlines()[0]}")
+        if result.changed:
+            # 导入写在 config/ 里，必须重新扫描，列表与头图才会出现新游戏 / 新补丁
+            self.reload_configurations()
+        QMessageBox.information(self, "导入配置包", result.summary())
+
+    def _export_config_bundle(self) -> None:
+        """设置 → 导出配置包：把本机 config/ 全部打成 ZIP。"""
+        stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+        default = str(Path.home() / f"SteamPatchLibrary-configs-{stamp}.zip")
+        chosen, _ = QFileDialog.getSaveFileName(
+            self, "导出配置包", default, "ZIP 配置包 (*.zip)",
+        )
+        if not chosen:
+            return
+        dest = Path(chosen)
+        if dest.suffix.lower() != ".zip":
+            dest = dest.with_name(dest.name + ".zip")
+        try:
+            result = config_bundle.export_bundle(
+                self.config_dir, dest, app_version=__version__
+            )
+        except (config_bundle.BundleError, OSError) as exc:
+            self.log(f"[配置包] 导出失败：{exc}")
+            QMessageBox.warning(self, "导出失败", str(exc))
+            return
+        for line in result.warnings[:5]:
+            self.log(f"[配置包] {line}")
+        self.log(
+            f"[配置包] 已导出 {result.games} 款游戏 / {result.patches} 个补丁："
+            f"{result.path}（{result.size} 字节）"
+        )
+        QMessageBox.information(
+            self, "导出配置包",
+            f"已导出 {result.games} 款游戏、{result.patches} 个补丁。\n"
+            f"文件：{result.path}\n大小：{result.size / 1024:.0f} KB\n\n"
+            "把 ZIP 发给别人，在设置里点「导入配置包」即可；已有的补丁会自动跳过。"
+        )
+
     def _show_settings(self) -> None:
         dialog = SettingsDialog(self.root, self, tools={
             "help": self._show_config_help,
@@ -1576,6 +1639,9 @@ class SteamPatchWindow(QMainWindow):
             # 立即同步：后台线程，对话框可以继续开着
             "sync_repo": lambda: self._start_repo_sync(manual=True),
             "check_update": lambda: self._check_updates(manual=True),
+            # 配置包：会再弹文件选择框，设置窗口先关掉（见 SettingsDialog._CLOSE_FIRST）
+            "import_bundle": self._import_config_bundle,
+            "export_bundle": self._export_config_bundle,
         })
         if dialog.exec() == SettingsDialog.Accepted:
             self._auto_sync_enabled = dialog._settings.auto_sync_configs

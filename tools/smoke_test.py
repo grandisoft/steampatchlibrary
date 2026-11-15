@@ -196,12 +196,16 @@ def main() -> int:
     print("设置里的工具:", tool_texts)
     expected_tools = {
         "help", "add_local", "open_config", "open_downloads",
-        "check_update", "reload",
+        "check_update", "import_bundle", "export_bundle", "reload",
     }
     if not CONFIG_SYNC_PAUSED:
         expected_tools.add("sync_repo")
     assert set(settings_dlg.tool_buttons) == expected_tools, \
         f"设置工具入口不符：{sorted(settings_dlg.tool_buttons)}"
+    assert settings_dlg.tool_buttons["import_bundle"].text() == "导入配置包", \
+        "设置里缺少「导入配置包」按钮"
+    assert settings_dlg.tool_buttons["export_bundle"].text() == "导出配置包", \
+        "设置里缺少「导出配置包」按钮"
     assert not any(t in top_texts for t in tool_texts), "工具按钮不应再出现在顶栏"
     assert hasattr(settings_dlg, "chk_auto_sync"), "设置里缺少「启动时自动同步」勾选框"
     assert settings_dlg.chk_auto_sync.isChecked() is False, "冒烟关闭自动同步后勾选框应未选中"

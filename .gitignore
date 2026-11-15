@@ -18,6 +18,8 @@ config/headers/
 # 仓库里只保留 config/_template.json 模板与 config/README.md 说明；
 # 实际配置由维护者在本机 config/ 目录维护，本地副本不入库、也不被客户端远程拉取。
 config/[0-9]*.json
+# 导入配置包时自动生成的原配置备份（含 <APPID>.json，不能误提交）
+config/_import_backup/
 
 # 本地设置与签名证书（私钥绝不入库）
 settings.json

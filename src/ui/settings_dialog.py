@@ -201,17 +201,27 @@ class SettingsDialog(QDialog):
             ("add_local", "本地添加…", "从本机补丁包生成一条新配置（自动刮削游戏资料）", 0, 1),
             ("open_config", "打开配置目录", "打开 config 文件夹，每个 APPID 一个 JSON 文件", 1, 0),
             ("open_downloads", "打开下载目录", "打开 downloads/<APPID>/，补丁包归档位置", 1, 1),
-            ("sync_repo", "立即同步配置", "现在就检查仓库，补下载本地缺失的配置文件", 2, 0),
-            ("check_update", "检查更新", "查询 Release 频道是否有新版本", 2, 1),
-            ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 0),
         ]
         if CONFIG_SYNC_PAUSED:
             # 配置同步已永久停用，手动入口整个隐藏（不是禁用，避免点了白等）。
-            # 把「检查更新」挪到左半格填掉空位。
-            specs = [
-                (key, text, tip, row, 0 if key == "check_update" else col)
-                for key, text, tip, row, col in specs
-                if key != "sync_repo"
+            # 「检查更新」挪到左半格，其余空位正好放配置包的导入 / 导出两个按钮。
+            specs += [
+                ("check_update", "检查更新", "查询 Release 频道是否有新版本", 2, 0),
+                ("import_bundle", "导入配置包",
+                 "从 ZIP / 7z / tar.gz 等压缩包导入配置；已有的补丁自动跳过，同 APPID 只追加新补丁", 2, 1),
+                ("export_bundle", "导出配置包",
+                 "把本机 config/ 里的全部 <APPID>.json 打包成 ZIP，便于备份或分享", 3, 0),
+                ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 1),
+            ]
+        else:
+            specs += [
+                ("sync_repo", "立即同步配置", "现在就检查仓库，补下载本地缺失的配置文件", 2, 0),
+                ("check_update", "检查更新", "查询 Release 频道是否有新版本", 2, 1),
+                ("import_bundle", "导入配置包",
+                 "从 ZIP / 7z / tar.gz 等压缩包导入配置；已有的补丁自动跳过，同 APPID 只追加新补丁", 3, 0),
+                ("export_bundle", "导出配置包",
+                 "把本机 config/ 里的全部 <APPID>.json 打包成 ZIP，便于备份或分享", 3, 1),
+                ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 4, 0),
             ]
         self.tool_buttons: dict[str, QPushButton] = {}
         for key, text, tip, row, col in specs:
@@ -221,16 +231,18 @@ class SettingsDialog(QDialog):
             btn.setCursor(Qt.PointingHandCursor)
             btn.clicked.connect(lambda _=False, k=key: self._run_tool(k))
             self.tool_buttons[key] = btn
-            if key == "reload":
+            if key == "reload" and row == 4:
                 grid.addWidget(btn, row, col, 1, 2)
             else:
                 grid.addWidget(btn, row, col)
         t_layout.addLayout(grid)
 
         tools_hint = QLabel(
-            "同步只补本地没有的配置（来源 GitLab 仓库 wknet1988/steampatchlibrary），"
-            "已有文件不会被覆盖；更新会下载并校验 Release 里的安装包再自动替换重启；"
-            "「配置说明」「本地添加」会先关掉设置窗口再打开。",
+            "配置包用于离线备份与分享：导出把 config/ 里全部 <APPID>.json 打成 ZIP；"
+            "导入支持 ZIP / 7z / RAR / tar.gz / 单份 JSON，已有的补丁会自动跳过，"
+            "同一 APPID 只追加新补丁，导入后自动重新扫描游戏库。"
+            "更新会下载并校验 Release 里的安装包再自动替换重启；"
+            "「配置说明」「本地添加」和配置包导入导出都会先关掉设置窗口再打开。",
             tools_group,
         )
         tools_hint.setObjectName("helpText")
@@ -269,8 +281,9 @@ class SettingsDialog(QDialog):
         self.edit_host.setEnabled(checked)
         self.edit_port.setEnabled(checked)
 
-    # 这些动作会再弹一个模态窗口，先把设置关掉（等同取消，不保存未保存的修改）
-    _CLOSE_FIRST = {"help", "add_local"}
+    # 这些动作会再弹一个模态窗口，先把设置关掉（等同取消，不保存未保存的修改）。
+    # 配置包的导入 / 导出会弹文件选择框与结果提示，也一并先关掉，避免三层模态叠着。
+    _CLOSE_FIRST = {"help", "add_local", "import_bundle", "export_bundle"}
 
     def _run_tool(self, key: str) -> None:
         callback = self._tools.get(key)
