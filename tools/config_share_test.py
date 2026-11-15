@@ -1,0 +1,296 @@
+"""配置分享码（混淆字符串 / 纯白图标 / 小窗口 / 同 APPID 并集）离线回归测试。
+
+运行： QT_QPA_PLATFORM=offscreen python tools/config_share_test.py
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import zlib
+from pathlib import Path
+
+os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src import config_bundle as cb  # noqa: E402
+from src import config_share as cs  # noqa: E402
+from src.config_store import ConfigStore  # noqa: E402
+
+PASS = 0
+
+
+def check(label: str, condition: bool) -> None:
+    global PASS
+    if not condition:
+        raise AssertionError(f"FAIL: {label}")
+    PASS += 1
+    print(f"  [ok] {label}")
+
+
+def patch(pid: str, name: str, url: str, **extra) -> dict:
+    data = {
+        "id": pid, "name": name, "category": "language", "type": "archive",
+        "url": url, "version": "1.0", "stripRoot": True, "backup": True,
+    }
+    data.update(extra)
+    return data
+
+
+def game(appid: str, name: str, patches: list[dict], **extra) -> dict:
+    data = {
+        "appid": appid, "name": name,
+        "header": f"https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/header.jpg",
+        "patches": patches,
+    }
+    data.update(extra)
+    return data
+
+
+def write(cfg: Path, data: dict) -> None:
+    (cfg / f"{data['appid']}.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+
+def read(cfg: Path, appid: str) -> dict:
+    return json.loads((cfg / f"{appid}.json").read_text(encoding="utf-8"))
+
+
+def crafted_token(envelope: dict) -> str:
+    """绕过 encode_game 直接造 token，用于测试校验 / 解压防护分支。"""
+    plain = json.dumps(envelope, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    packed = hashlib.sha256(plain).digest()[:4] + zlib.compress(plain, 9)
+    masked = cs._mask(packed)
+    return f"SPL1.{hashlib.sha256(masked).hexdigest()[:8]}.{cs._b64encode(masked)}"
+
+
+def expect_error(label: str, text: str, keyword: str = "") -> None:
+    try:
+        cs.decode_share(text)
+    except cs.ShareError as exc:
+        check(label, not keyword or keyword in str(exc))
+    else:
+        check(label, False)
+
+
+def main() -> int:
+    src = game("367520", "虚空骑士", [
+        patch("hk-zh", "简体中文补丁", "https://example.com/hk-zh.zip"),
+        patch("hk-voice", "日语语音包", "https://example.com/hk-voice.zip"),
+    ], notes="本机备注")
+    token = cs.encode_game("367520", src)
+
+    # -------------------------------------------------------------- 编解码
+    check("分享串以 SPL1 开头且为单行纯 ASCII",
+          token.startswith("SPL1.") and token.isascii() and "\n" not in token)
+    check("分享串含 8 位校验位", len(token.split(".")) == 3
+          and len(token.split(".")[1]) == 8)
+    check("明文网址 / 字段名不可见",
+          "https://" not in token and "patches" not in token and "虚空骑士" not in token)
+    check("同一份配置生成同一个分享串", cs.encode_game("367520", src) == token)
+    items = cs.decode_share(token)
+    check("解码后配置与原配置逐字段一致",
+          len(items) == 1 and items[0][0] == "367520" and items[0][1] == src)
+    check("从本机文件编码也一致",
+          cs.decode_share(cs.encode_game("367520", json.dumps(src, ensure_ascii=False))) == items)
+
+    # --------------------------------------------------- 容错 / 反篡改 / 安全
+    broken = token[:60] + "\n  " + token[60:200] + "\r\n" + token[200:]
+    check("空白 / 换行 / 缩进不影响解码", cs.decode_share("  说明：\n" + broken + "\n  ") == items)
+    token2 = cs.encode_game("413150", game("413150", "星露谷", [
+        patch("sv-zh", "中文", "https://example.com/sv.zip")
+    ]))
+    token3 = cs.encode_game("730", game("730", "反恐精英", [
+        patch("cs-zh", "中文", "https://example.com/cs.zip")
+    ]))
+    check("一次粘贴多段（含相邻无分隔）可全部解出",
+          len(cs.decode_share(token + "\n" + token2 + " 另一份：" + token3)) == 3)
+    check("完全相同的分享串去重", len(cs.decode_share(token + " " + token)) == 1)
+    expect_error("没有 SPL1 前缀时明确报错", "这是一段普通文字", "没有识别到")
+    expect_error("校验位不符被拒绝", "SPL1.00000000." + token.split(".")[2], "校验")
+    head, digest, body = token.split(".")
+    changed = body[:20] + ("A" if body[20] != "A" else "B") + body[21:]
+    expect_error("内容被改一个字符被拒绝", f"{head}.{digest}.{changed}", "校验")
+    expect_error("截断的分享串被拒绝", token[: len(token) // 2], "")
+    expect_error("不完整的分享串被拒绝", "SPL1.deadbeef.abc", "不完整")
+    expect_error("超大文本被拒绝", "x" * (cs.MAX_TEXT_CHARS + 1), "过长")
+    expect_error("超过份数上限被拒绝", " ".join([token] * (cs.MAX_TOKENS + 1)), "最多")
+    bad_cfg = game("888888", "坏配置", [
+        {"id": "x", "name": "x", "url": "ftp://not-http"}
+    ])
+    expect_error("非法字段配置在解码阶段被挡下",
+                 crafted_token({"v": 1, "appid": "888888", "config": bad_cfg}), "不合法")
+    expect_error("不支持的版本被拒绝",
+                 crafted_token({"v": 99, "appid": "888888", "config": src}), "版本")
+    expect_error("解压炸弹被拒绝",
+                 crafted_token({"v": 1, "appid": "888888",
+                                "config": {"appid": "888888", "name": "x" *
+                                           (cs.MAX_JSON_BYTES + 64), "patches": []}}),
+                 "过大")
+
+    with tempfile.TemporaryDirectory(prefix="spl-share-") as td:
+        work = Path(td)
+        cfg = work / "config"
+        cfg.mkdir()
+        share_file = work / "367520.json"
+        share_file.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        check("encode_config_file 读本机文件", cs.decode_share(
+            cs.encode_config_file(share_file)) == items)
+        bad_name = work / "notes.json"
+        bad_name.write_text("{}", encoding="utf-8")
+        try:
+            cs.encode_config_file(bad_name)
+        except cs.ShareError:
+            check("文件名不是 APPID 时拒绝", True)
+        else:
+            check("文件名不是 APPID 时拒绝", False)
+
+    # ------------------------------------------------------------- 导入并集
+    with tempfile.TemporaryDirectory(prefix="spl-share-import-") as td:
+        work = Path(td)
+        cfg = work / "config"
+        cfg.mkdir()
+        local = game("367520", "本机游戏名", [
+            patch("local-only", "本机独有补丁", "https://example.com/local.zip"),
+        ], notes="本机备注不能被覆盖")
+        write(cfg, local)
+
+        shared = game("367520", "分享版名字", [
+            patch("local-only", "本机已有（id 相同）", "https://example.com/local.zip"),
+            patch("shared-same-name", "本机独有补丁", "https://example.com/shared-a.zip"),
+            patch("shared-new", "朋友新增补丁", "https://example.com/shared-b.zip"),
+        ], notes="分享版备注")
+        share_token = cs.encode_game("367520", shared)
+
+        r1 = cs.import_shared(share_token, cfg)
+        check("同 APPID 导入只追加新补丁（取并集）",
+              r1.merged_games == 1 and r1.added_games == 0
+              and r1.added_patches == 2 and r1.skipped_patches == 1)
+        merged = read(cfg, "367520")
+        check("本机补丁 + 分享补丁 = 并集",
+              [p["id"] for p in merged["patches"]]
+              == ["local-only", "shared-same-name", "shared-new"])
+        check("同名但下载点不同的补丁不会被误判为重复",
+              any(p["id"] == "shared-same-name" for p in merged["patches"]))
+        check("游戏级字段保留本机值",
+              merged["name"] == "本机游戏名" and merged["notes"] == "本机备注不能被覆盖")
+        check("合并前原配置有备份",
+              r1.backup_dir is not None
+              and (r1.backup_dir / "367520.json").is_file()
+              and read(r1.backup_dir, "367520") == local)
+        check("导入结果能被 ConfigStore 正确加载",
+              len(ConfigStore(cfg).reload().games) == 1
+              and not ConfigStore(cfg).reload().errors)
+        check("日志行写明取并集", any("并集" in w for w in r1.warnings))
+
+        before = {p.name: p.read_bytes() for p in cfg.glob("*.json")}
+        r2 = cs.import_shared(share_token, cfg)
+        check("重复导入没有任何改动",
+              not r2.changed and r2.added_patches == 0 and r2.skipped_patches == 3)
+        check("重复导入不碰磁盘文件",
+              before == {p.name: p.read_bytes() for p in cfg.glob("*.json")})
+
+        # 多段分享串里同一个 APPID 出现两次：依次合并，不互相覆盖
+        extra = game("367520", "另一份", [
+            patch("third", "第三个补丁", "https://example.com/third.zip")
+        ])
+        r3 = cs.import_shared(share_token + "\n" + cs.encode_game("367520", extra), cfg)
+        check("一次导入多段同 APPID 依次取并集",
+              r3.added_patches == 1 and len(read(cfg, "367520")["patches"]) == 4)
+
+        # 全新 APPID 直接整份写入
+        fresh = game("413150", "星露谷物语", [
+            patch("sv-zh", "中文补丁", "https://example.com/sv.zip")
+        ], r18=True)
+        r4 = cs.import_shared(cs.encode_game("413150", fresh), cfg)
+        check("本机没有的 APPID 整份写入",
+              r4.added_games == 1 and r4.added_patches == 1
+              and read(cfg, "413150")["r18"] is True)
+        check("两次导入后库里共 2 款游戏",
+              len(ConfigStore(cfg).reload().games) == 2)
+
+        try:
+            cs.import_shared("这不是分享串", cfg)
+        except cs.ShareError:
+            check("导入非法字符串抛 ShareError", True)
+        else:
+            check("导入非法字符串抛 ShareError", False)
+        check("非法导入不写坏文件", len(list(cfg.glob("[0-9]*.json"))) == 2)
+
+        # 严格并集 vs 配置包的名称去重：两条通道语义各守各的
+        name_clash = game("367520", "别的名字", [
+            patch("brand-new-id", "本机独有补丁", "https://example.com/never-seen.zip")
+        ])
+        clash_bytes = json.dumps(name_clash, ensure_ascii=False).encode("utf-8")
+        zipped = cb.import_entries([("367520", clash_bytes)], cfg)
+        check("配置包通道仍按名称判定重复（老行为不变）",
+              zipped.added_patches == 0 and zipped.skipped_patches == 1)
+        strict = cs.import_shared(cs.encode_game("367520", name_clash), cfg)
+        check("分享通道按强标识取并集，同名不同地址会追加",
+              strict.added_patches == 1 and strict.skipped_patches == 0)
+
+    # ------------------------------------------------------------ UI / 图标
+    from PySide6.QtGui import QImage  # noqa: E402
+    from PySide6.QtWidgets import QApplication, QDialog  # noqa: E402
+
+    app = QApplication.instance() or QApplication(sys.argv)
+    from src.ui.icons import share_icon  # noqa: E402
+    from src.ui.share_dialog import (  # noqa: E402
+        SHARE_HINT, ImportShareDialog, ShareConfigDialog,
+    )
+    from src.ui.widgets import GameItemWidget  # noqa: E402
+    from src.models import GameConfig  # noqa: E402
+
+    icon = share_icon(24)
+    img = icon.pixmap(24, 24).toImage().convertToFormat(QImage.Format_ARGB32)
+    opaque = [
+        (x, y) for y in range(img.height()) for x in range(img.width())
+        if (img.pixel(x, y) >> 24) & 0xFF
+    ]
+    check("分享图标非空且所有墨迹都是纯白",
+          not icon.isNull() and len(opaque) > 40
+          and all(img.pixelColor(x, y).getRgb()[:3] == (255, 255, 255)
+                  for x, y in opaque))
+    check("分享图标带缓存避免上千列表项重复绘制", share_icon(24) is share_icon(24))
+
+    dlg = ShareConfigDialog("虚空骑士", token)
+    check("分享小窗提示语精确", SHARE_HINT == "可以把这段字符串用于分享。"
+          and any(w.text() == SHARE_HINT for w in dlg.findChildren(type(dlg.status))
+                  if w.objectName() == "shareHint"))
+    check("分享小窗展示完整混淆字符串且只读",
+          dlg.text_box.toPlainText() == token and dlg.text_box.isReadOnly())
+    dlg._copy()
+    check("复制按钮写入剪贴板并给出反馈",
+          QApplication.clipboard().text() == token and "已复制" in dlg.status.text())
+
+    imp = ImportShareDialog()
+    imp._accept()
+    check("空粘贴框不会直接导入", imp.result() != QDialog.Accepted
+          and "请先粘贴" in imp.status.text())
+    imp.text_box.setPlainText(token)
+    imp._accept()
+    check("粘贴后点导入可通过", imp.result() == QDialog.Accepted and imp.text() == token)
+    imp.deleteLater()
+    dlg.deleteLater()
+
+    cfg_obj = GameConfig.from_dict(src, Path("367520.json"))
+    item = GameItemWidget(cfg_obj)
+    seen: list[str] = []
+    item.shareClicked.connect(seen.append)
+    item.share_button.click()
+    check("列表行里的 📤 按钮发出该游戏 APPID",
+          seen == ["367520"] and item.share_button.toolTip() == "📤 分享配置")
+    check("列表行分享按钮用的是纯白图标", not item.share_button.icon().isNull())
+    item.deleteLater()
+    app.processEvents()
+
+    print(f"\n配置分享回归：{PASS} 项全部通过")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

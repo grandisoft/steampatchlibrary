@@ -60,6 +60,14 @@ QPushButton#topButton {{
 }}
 QPushButton#topButton:hover {{ background-color: #3b6383; color: white; }}
 QPushButton#topButton:pressed {{ background-color: #1f3a52; }}
+/* 设置左侧的「+」：粘贴分享字符串导入配置，纯白加号 */
+QPushButton#topAddButton {{
+    background-color: #2a475e; color: #ffffff; border: none;
+    border-radius: 3px; padding: 0; font-size: 17px; font-weight: 700;
+    min-width: 30px; max-width: 30px; min-height: 28px; max-height: 28px;
+}}
+QPushButton#topAddButton:hover {{ background-color: #3b6383; }}
+QPushButton#topAddButton:pressed {{ background-color: #1f3a52; }}
 
 /* ---------- 左侧列表 ---------- */
 QWidget#sidebar {{ background-color: {BASE_DARK}; border-right: 1px solid #0e1218; }}
@@ -71,6 +79,13 @@ QPushButton#libraryRefresh {{
 QPushButton#libraryRefresh:hover {{ background-color: #233c53; }}
 QPushButton#libraryRefresh:pressed {{ background-color: #2f5170; }}
 QPushButton#libraryRefresh:disabled {{ background: transparent; }}
+/* 每个游戏条目最右侧的纯白 📤 分享按钮，透明底不抢行内容 */
+QPushButton#gameShare {{
+    background: transparent; border: none; border-radius: 4px; padding: 0;
+    min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px;
+}}
+QPushButton#gameShare:hover {{ background-color: #3b6383; }}
+QPushButton#gameShare:pressed {{ background-color: #2f5170; }}
 QLineEdit#searchBox {{
     background-color: #101822; border: 1px solid #26394d; border-radius: 3px;
     padding: 7px 10px; color: {TEXT}; selection-background-color: {ACCENT_DEEP};
@@ -153,6 +168,15 @@ QPushButton#smallButton {{
 }}
 QPushButton#smallButton:hover {{ background-color: #26547c; color: white; }}
 QPushButton#smallButton:disabled {{ color: #5d6b76; border-color: #33485a; }}
+/* 详情操作行里的纯白 📤 分享按钮（与「安装全部补丁」等高） */
+QPushButton#shareButton {{
+    background-color: #2a475e; border: 1px solid #3f6585; border-radius: 3px;
+    padding: 0; min-width: 40px; max-width: 40px;
+    min-height: 40px; max-height: 40px;
+}}
+QPushButton#shareButton:hover {{ background-color: #3b6383; }}
+QPushButton#shareButton:pressed {{ background-color: #1f3a52; }}
+QPushButton#shareButton:disabled {{ background-color: #243543; border-color: #33485a; }}
 
 /* ---------- 进度 / 日志 ---------- */
 QProgressBar#mainProgress {{

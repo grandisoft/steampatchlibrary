@@ -7,7 +7,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from PySide6.QtCore import Qt, QTimer, QUrl
+from PySide6.QtCore import Qt, QSize, QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import (
     QApplication,
@@ -41,14 +41,15 @@ from ..settings import (
     MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
     VALID_LANGUAGES, Settings, config_sync_allowed,
 )
-from .. import __version__, config_bundle, steam, updater
+from .. import __version__, config_bundle, config_share, steam, updater
 from .help_text import CONFIG_HELP
-from .icons import app_icon
+from .icons import app_icon, share_icon
 from .theme import ACCENT, CARD, TEXT_MUTED
 from .about import AboutDialog
 from .add_local_dialog import AddLocalDialog
 from .i18n import install as install_i18n, set_language as set_ui_language
 from .settings_dialog import SettingsDialog
+from .share_dialog import ImportShareDialog, ShareConfigDialog
 from .update_dialog import UpdateDialog, UpdateProgressDialog
 from .widgets import (
     ContentModeSwitch, GameItemWidget, HeaderLabel, LangSwitch, PatchCard,
@@ -217,12 +218,20 @@ class SteamPatchWindow(QMainWindow):
         self.steam_status.setObjectName("steamStatus")
         layout.addWidget(self.steam_status, 1)
 
-        # 顶栏只留「设置 / 关于」两个入口：配置说明、目录、本地添加、重新扫描
+        # 顶栏只留「+ / 设置 / 关于」：配置说明、目录、本地添加、重新扫描
         # 全部收进设置对话框的「工具与目录」分组，避免顶栏一排按钮越堆越长。
-        # 设置左侧再塞一个 50x22 的简繁小开关，切换走本地字表，不联网。
+        # 「+」用于粘贴别人分享的混淆配置字符串；设置左侧再塞一个 50x22 的
+        # 简繁小开关，切换走本地字表，不联网。
         self.lang_switch = LangSwitch(self._language, bar)
         self.lang_switch.languageChanged.connect(self._on_language_changed)
         layout.addWidget(self.lang_switch, 0, Qt.AlignVCenter)
+
+        self.btn_add_share = QPushButton("+", bar)
+        self.btn_add_share.setObjectName("topAddButton")
+        self.btn_add_share.setToolTip("导入分享配置：粘贴朋友发来的混淆字符串")
+        self.btn_add_share.setCursor(Qt.PointingHandCursor)
+        self.btn_add_share.clicked.connect(self._import_share_string)
+        layout.addWidget(self.btn_add_share, 0, Qt.AlignVCenter)
 
         btn_settings = QPushButton("设置", bar)
         btn_settings.setObjectName("topButton")
@@ -356,6 +365,18 @@ class SteamPatchWindow(QMainWindow):
         self.btn_open_game.setObjectName("secondaryButton")
         self.btn_open_game.clicked.connect(self._open_game_dir)
         actions.addWidget(self.btn_open_game)
+
+        self.btn_share_game = QPushButton(pane)
+        self.btn_share_game.setObjectName("shareButton")
+        self.btn_share_game.setIcon(share_icon(22))
+        self.btn_share_game.setIconSize(QSize(22, 22))
+        self.btn_share_game.setToolTip("📤 分享配置")
+        self.btn_share_game.setAccessibleName("分享配置")
+        self.btn_share_game.setCursor(Qt.PointingHandCursor)
+        self.btn_share_game.clicked.connect(
+            lambda _=False: self._share_game(self.current_appid)
+        )
+        actions.addWidget(self.btn_share_game)
         actions.addStretch(1)
         info.addLayout(actions)
 
@@ -805,6 +826,7 @@ class SteamPatchWindow(QMainWindow):
         item = GameItemWidget(game, self.list_host)
         item.set_content_mode(self._show_r18_patches)
         item.clicked.connect(self.select_game)
+        item.shareClicked.connect(self._share_game)
         pos = bisect.bisect_left(self._built_indices, index)
         self.list_layout.insertWidget(pos, item)
         bisect.insort(self._built_indices, index)
@@ -1165,6 +1187,7 @@ class SteamPatchWindow(QMainWindow):
         self.path_status.style().polish(self.path_status)
         self.btn_open_game.setEnabled(result.found)
         self.btn_install_all.setEnabled(result.found and bool(self._current_enabled()))
+        self.btn_share_game.setEnabled(True)
 
         self._rebuild_patches(game)
         # 选中项的大图优先级最高，立刻通知后台线程
@@ -1232,6 +1255,7 @@ class SteamPatchWindow(QMainWindow):
         self.header_label.set_placeholder()
         self.btn_install_all.setEnabled(False)
         self.btn_open_game.setEnabled(False)
+        self.btn_share_game.setEnabled(False)
         self.patch_count.setText("共 0 项")
         while self.patch_layout.count():
             item = self.patch_layout.takeAt(0)
@@ -1623,6 +1647,58 @@ class SteamPatchWindow(QMainWindow):
             f"文件：{result.path}\n大小：{result.size / 1024:.0f} KB\n\n"
             "把 ZIP 发给别人，在设置里点「导入配置包」即可；已有的补丁会自动跳过。"
         )
+
+    # ------------------------------------------- 配置分享（单款游戏 / 混淆字符串）
+    def _share_game(self, appid: str) -> None:
+        """📤：把这款游戏的 <APPID>.json 编成一行混淆字符串，弹小窗展示。"""
+        game = next((g for g in self.games if g.appid == appid), None)
+        if game is None:
+            QMessageBox.information(self, "分享配置", "请先从左侧选择一个游戏。")
+            return
+        # 以实际加载到的源文件为准；程序内对配置的加工不影响分享内容
+        path = Path(game.source_file) if game.source_file else self.config_dir / f"{appid}.json"
+        try:
+            token = config_share.encode_config_file(path)
+        except (config_share.ShareError, OSError) as exc:
+            self.log(f"[分享配置] 生成失败：{exc}")
+            QMessageBox.warning(self, "分享配置", str(exc))
+            return
+        self.log(
+            f"[分享配置] 已生成 {game.display_name}（{len(game.enabled_patches)} 个补丁）"
+            f"的分享字符串，{len(token)} 字符。"
+        )
+        ShareConfigDialog(game.display_name, token, self).exec()
+
+    def _import_share_string(self) -> None:
+        """顶栏「+」：粘贴分享字符串，与本机同 APPID 配置取补丁并集后重扫游戏库。"""
+        if self._busy:
+            QMessageBox.information(
+                self, "正在安装", "请等待当前补丁任务结束后再导入分享配置。"
+            )
+            return
+        dialog = ImportShareDialog(self)
+        while dialog.exec() == QDialog.Accepted:
+            try:
+                result = config_share.import_shared(dialog.text(), self.config_dir)
+            except (config_share.ShareError, config_bundle.BundleError, OSError) as exc:
+                self.log(f"[分享配置] 导入失败：{exc}")
+                QMessageBox.warning(self, "导入失败", str(exc))
+                dialog.set_status("这段字符串无法识别，请检查是否复制完整后重试。")
+                # 窗口保留已粘贴的内容，改正后可以直接再点「导入」
+                continue
+            for line in result.warnings[:3]:
+                self.log(f"[分享配置] {line}")
+            for line in result.errors[:8]:
+                self.log(f"[分享配置] {line}")
+            self.log(f"[分享配置] {result.summary().splitlines()[0]}")
+            if result.changed:
+                self.reload_configurations()
+            QMessageBox.information(
+                self, "导入分享配置",
+                result.summary()
+                + "\n\n同一款游戏会保留双方补丁的并集，不会覆盖本机已有的补丁。",
+            )
+            break
 
     def _show_settings(self) -> None:
         dialog = SettingsDialog(self.root, self, tools={

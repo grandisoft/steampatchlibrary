@@ -55,6 +55,8 @@ verify:
     - python tools/verify_steamos.py
     # 配置包导入 / 导出（含 Linux 侧 7z 分支，p7zip-full 提供 7za）
     - python tools/config_bundle_test.py
+    # 分享码编解码 / 纯白图标 / 小窗口 / 同 APPID 取并集
+    - python tools/config_share_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

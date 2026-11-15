@@ -7,9 +7,11 @@ Windows 优先用 .ico（内含 16~256 多尺寸，任务栏与 Alt-Tab 取图�
 from __future__ import annotations
 
 import sys
+from functools import lru_cache
 from pathlib import Path
 
-from PySide6.QtGui import QIcon
+from PySide6.QtCore import Qt
+from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPen, QPixmap
 
 WIN_NAMES = ("icon.ico", "icon.png")
 OTHER_NAMES = ("icon.png", "icon.ico")
@@ -33,6 +35,59 @@ def app_icon(*roots: Path | str) -> QIcon:
     """按查找顺序构造 QIcon；找不到时返回空图标（调用方可判 isNull）。"""
     path = icon_path(*roots)
     return QIcon(str(path)) if path else QIcon()
+
+
+# --------------------------------------------------------------- 分享按钮图标
+# 用户要求分享按钮是「📤，纯白色」。📤 的文本呈现（U+1F4E4 + VS15）本来就是
+# 「上方开口的托盘 + 向上箭头」这个轮廓；直接用白色矢量笔画画出来，而不是去
+# 渲染系统 Emoji 字体：彩色位图字体不受 QSS color 控制，染白后会糊成一团，
+# 且各平台字体有无不一。矢量版在 Windows / SteamOS 上都是同一枚纯白图标。
+# 按钮的 tooltip / accessibleName 仍写「📤 分享配置」，保留用户熟悉的称呼。
+
+
+def _force_white(img: QImage) -> QImage:
+    """只留 alpha，RGB 一律设为 #ffffff。图标尺寸很小，逐像素即可。"""
+    img = img.convertToFormat(QImage.Format_ARGB32)
+    for y in range(img.height()):
+        for x in range(img.width()):
+            pixel = img.pixel(x, y)
+            alpha = (pixel >> 24) & 0xFF
+            if alpha:
+                img.setPixel(x, y, (alpha << 24) | 0x00FFFFFF)
+    return img
+
+
+def _draw_outbox(painter: QPainter, size: int) -> None:
+    """系统没有 emoji 字体时的兜底：用白色线条画一个「托盘 + 向上箭头」。"""
+    pen = QPen(QColor("#ffffff"))
+    pen.setWidthF(max(1.4, size * 0.09))
+    pen.setCapStyle(Qt.RoundCap)
+    pen.setJoinStyle(Qt.RoundJoin)
+    painter.setPen(pen)
+    left, right = size * 0.18, size * 0.82
+    top, bottom = size * 0.16, size * 0.84
+    mid = size * 0.50
+    center = size / 2
+    # 上方开口的托盘
+    painter.drawLine(left, mid, left, bottom)
+    painter.drawLine(left, bottom, right, bottom)
+    painter.drawLine(right, bottom, right, mid)
+    # 从托盘里飞出的箭头
+    painter.drawLine(center, top, center, mid + size * 0.06)
+    painter.drawLine(center, top, center - size * 0.17, top + size * 0.17)
+    painter.drawLine(center, top, center + size * 0.17, top + size * 0.17)
+
+
+@lru_cache(maxsize=8)
+def share_icon(size: int = 20) -> QIcon:
+    """纯白色 📤 分享图标（Windows / SteamOS 都能得到白字，不依赖 QSS 着色）。"""
+    img = QImage(size, size, QImage.Format_ARGB32)
+    img.fill(Qt.transparent)
+    painter = QPainter(img)
+    painter.setRenderHint(QPainter.Antialiasing)
+    _draw_outbox(painter, size)
+    painter.end()
+    return QIcon(QPixmap.fromImage(_force_white(img)))
 
 
 def pin_window_icon(window, *roots: Path | str) -> bool:

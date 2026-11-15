@@ -18,6 +18,8 @@
 * 安全性：ZIP / tar 逐条读到内存、绝不按归档内路径落盘（无 zip slip），
   并限制单文件 / 总大小 / 条目数；7z / RAR 走外部 7-Zip 的 `e`（平铺、不带路径）
   解压到临时目录，只提取 *.json。
+* ``import_entries()`` 是「一批 (appid, JSON 字节) → config/」的公共写入口，
+  配置包与分享字符串（见 ``config_share.py``）共用它，保证同一 APPID 的并集行为一致。
 
 本模块不依赖 Qt，Windows 与 SteamOS 共用，也方便离线回归测试直接调用。
 """
@@ -288,11 +290,15 @@ def _patch_urls(patch: dict) -> Iterable[str]:
                     yield item
 
 
-def patch_keys(patch: dict) -> set[str]:
+def patch_keys(patch: dict, *, include_name: bool = True) -> set[str]:
     """一条补丁的重复判定指纹：id / 全部下载地址 / 名称+分类 / 本地文件。
 
     任一指纹与已有补丁相交即视为「同一个补丁」。多个维度是为了兼容不同的分享来源：
     有人改过下载地址、有人只换了 id、有人是同一份本地包，都还能识别出来。
+
+    ``include_name=False`` 用于「分享字符串」导入：只按 id / 下载地址 / 本地文件
+    这些强标识判定，同名但下载点不同的补丁不会被误判成重复 —— 分享的语义是
+    **取补丁并集**，宁可多留一条也不能把别人分享的新地址吞掉。
     """
     if not isinstance(patch, dict):
         return set()
@@ -304,22 +310,25 @@ def patch_keys(patch: dict) -> set[str]:
         norm = _norm_url(raw)
         if norm:
             keys.add("url:" + norm)
-    name = re.sub(r"\s+", "", str(patch.get("name") or "")).lower()
-    category = str(patch.get("category") or "").strip().lower()
-    if name:
-        keys.add(f"name:{category}:{name}")
+    if include_name:
+        name = re.sub(r"\s+", "", str(patch.get("name") or "")).lower()
+        category = str(patch.get("category") or "").strip().lower()
+        if name:
+            keys.add(f"name:{category}:{name}")
     local = str(patch.get("localFile") or "").strip().replace("\\", "/").rstrip("/").lower()
     if local:
         keys.add("local:" + local)
     return keys
 
 
-def _unique_patches(patches: list[dict], known: set[str]) -> tuple[list[dict], int]:
+def _unique_patches(
+    patches: list[dict], known: set[str], *, match_names: bool = True
+) -> tuple[list[dict], int]:
     """按 known 指纹过滤；返回 (新增补丁, 被跳过数量)，并把新增指纹并入 known。"""
     added: list[dict] = []
     skipped = 0
     for patch in patches:
-        keys = patch_keys(patch)
+        keys = patch_keys(patch, include_name=match_names)
         if keys and (keys & known):
             skipped += 1
             continue
@@ -442,9 +451,29 @@ def _parse_config(appid: str, data: bytes, label: str) -> dict:
 
 def import_bundle(archive: Path, config_dir: Path, *, backup: bool = True) -> ImportResult:
     """把配置包导入 config/；已有补丁自动跳过，同 APPID 只追加新补丁。"""
+    return import_entries(read_bundle(archive), config_dir, backup=backup)
+
+
+def import_entries(
+    entries: Iterable[tuple[str, bytes]],
+    config_dir: Path,
+    *,
+    backup: bool = True,
+    match_names: bool = True,
+) -> ImportResult:
+    """把 [(appid, 原始 JSON 字节)] 合并进 config/；同一个 APPID 的补丁取并集。
+
+    这是配置包与「分享字符串」共用的唯一写入口，保证两条通道的去重 / 备份 /
+    原子写行为完全一致。``match_names=False`` 时重复判定不看名称+分类（见
+    :func:`patch_keys`），用于分享字符串的严格并集语义。
+
+    * 本机没有该 APPID → 整份写入；
+    * 本机已有 → 保留游戏级字段与已有补丁，只追加不重复的新补丁；
+    * entries 里同一个 APPID 出现多次 → 依次合并，不会互相覆盖。
+    """
     config_dir = Path(config_dir)
     config_dir.mkdir(parents=True, exist_ok=True)
-    entries = read_bundle(archive)
+    entries = list(entries)
     result = ImportResult()
 
     # 现有配置：解析失败的文件不覆盖、不合并，明确报错让用户自己修
@@ -465,7 +494,7 @@ def import_bundle(archive: Path, config_dir: Path, *, backup: bool = True) -> Im
         local_patches = raw.get("patches")
         keys: set[str] = set()
         for patch in local_patches if isinstance(local_patches, list) else []:
-            keys.update(patch_keys(patch))
+            keys.update(patch_keys(patch, include_name=match_names))
         keys_by_appid[appid] = keys
 
     backup_dir: Path | None = None
@@ -487,14 +516,14 @@ def import_bundle(archive: Path, config_dir: Path, *, backup: bool = True) -> Im
         patches = patches if isinstance(patches, list) else []
         if appid not in existing:
             known: set[str] = set()
-            fresh, skipped = _unique_patches(patches, known)
+            fresh, skipped = _unique_patches(patches, known, match_names=match_names)
             incoming["patches"] = fresh
             to_write = incoming
             keys_by_appid[appid] = known
             result.added_games += 1
         else:
             known = keys_by_appid.setdefault(appid, set())
-            fresh, skipped = _unique_patches(patches, known)
+            fresh, skipped = _unique_patches(patches, known, match_names=match_names)
             if not fresh:
                 result.skipped_patches += skipped
                 continue
