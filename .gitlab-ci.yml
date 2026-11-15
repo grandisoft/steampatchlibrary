@@ -5,8 +5,9 @@
 #
 # gitlab.com 免费共享 runner 只有 Linux，所以这里只产出 SteamOS / Linux 包；
 # Windows 单文件 exe 仍在本机 `python build.py` 构建。
-# 镜像选 Debian bullseye（glibc 2.31）：在较旧的 glibc 上编译，产物可跑在
-# glibc 更新的 SteamOS 3 上，反过来不行。
+# 镜像选 Debian bookworm（glibc 2.36）：在较旧的 glibc 上编译，产物可跑在
+# glibc 更新的 SteamOS 3 上，反过来不行。早期用过 bullseye，但其 security
+# 源在 2026 年已归档，apt 拉包大面积 404（exit 100），故换到仍受支持的版本。
 
 stages:
   - verify
@@ -24,7 +25,7 @@ cache:
     - .cache/pip
 
 .linux_setup: &linux_setup
-  image: python:3.11-slim-bullseye
+  image: python:3.11-slim-bookworm
   before_script:
     - apt-get update -qq
     - >
