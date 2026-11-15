@@ -168,17 +168,17 @@ class SettingsDialog(QDialog):
         t_layout.setContentsMargins(14, 14, 14, 14)
         t_layout.setSpacing(10)
 
-        # 启动时自动补齐配置：与下面的「立即同步配置」是同一套逻辑
+        # 启动时自动补齐配置：与下面的「立即同步配置」是同一套逻辑（现已永久停用）
         self.chk_auto_sync = QCheckBox("启动时自动从仓库同步缺失的配置", tools_group)
         if CONFIG_SYNC_PAUSED:
-            # 暂停期间勾了也不会生效，禁用并标注，避免用户以为设置没保存上。
-            # 原勾选值仍原样写回 settings.json，恢复开关后自动继续生效。
-            self.chk_auto_sync.setText(self.chk_auto_sync.text() + "（已暂停）")
+            # 配置已改为随安装包分发，勾了也不会生效；禁用并标注，
+            # 避免用户以为设置没保存上或程序坏了。
+            self.chk_auto_sync.setText(self.chk_auto_sync.text() + "（已停用）")
             self.chk_auto_sync.setEnabled(False)
             self.chk_auto_sync.setToolTip(
-                f"配置同步已临时暂停：{CONFIG_SYNC_PAUSE_REASON}。\n"
-                "启动时不会拉取，手动同步入口也一并隐藏；"
-                "你的勾选状态会保留，恢复后自动生效。"
+                f"配置同步已停用：{CONFIG_SYNC_PAUSE_REASON}。\n"
+                "补丁库配置随每次 Release 的安装包一起分发，程序不再访问仓库拉配置；\n"
+                "想增删补丁请直接改本机 config/ 目录里的 <APPID>.json，再重新扫描游戏库。"
             )
         t_layout.addWidget(self.chk_auto_sync)
         self.chk_auto_update = QCheckBox("启动时检查新版本（Release 频道）", tools_group)
@@ -206,8 +206,8 @@ class SettingsDialog(QDialog):
             ("reload", "重新扫描游戏库", "重新读取 config/ 并刷新左侧游戏列表", 3, 0),
         ]
         if CONFIG_SYNC_PAUSED:
-            # 暂停期间手动同步同样连不上，整个入口一起隐藏（不是禁用，避免点了白等）。
-            # 把「检查更新」挪到左半格填掉空位；恢复开关后这些按钮自动原样回来。
+            # 配置同步已永久停用，手动入口整个隐藏（不是禁用，避免点了白等）。
+            # 把「检查更新」挪到左半格填掉空位。
             specs = [
                 (key, text, tip, row, 0 if key == "check_update" else col)
                 for key, text, tip, row, col in specs

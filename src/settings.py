@@ -10,9 +10,9 @@
    新代码一律读 / 写 content_mode，旧 settings.json 只有 r18_mode 时会自动推导。
 2. 网络代理：启用后所有联网下载（补丁包、游戏头图）都会经过指定代理；
    不启用则沿用系统网络设置。配置库同步也走同一套代理设置。
-3. 配置库同步：启动时是否从 GitLab 仓库补齐本地缺失的 config/<APPID>.json
-   （auto_sync_configs，默认开启；只补缺，不覆盖已有文件）。
-   当前由下方的 CONFIG_SYNC_PAUSED 全局暂停，详见开关处的说明。
+3. 配置库同步：**已永久停用**。配置只在每次 Release 时随安装包分发，
+   客户端不再从仓库拉取；auto_sync_configs 仍读写 settings.json 以兼容旧配置，
+   但一律不生效（详见下方 CONFIG_SYNC_PAUSED）。
 4. 版本更新：启动时是否检查 Release 频道是否有新版本（auto_check_update，默认开启）；
    skipped_version 记录用户点过「跳过此版本」的版本号，同一个版本不再弹窗，直到出新的。
 5. 界面语言：顶栏「简 / 繁」开关点过就落盘（language），下次启动沿用它；
@@ -34,26 +34,28 @@ from typing import Optional
 SETTINGS_FILE = "settings.json"
 
 # --------------------------------------------------------------- 功能开关
-# 远程配置源（GitHub 账号被暂停，仓库已迁 GitLab）维护期间，全局暂停配置同步。
-# 作用范围：启动期自动同步不发起；设置里的勾选框标注「已暂停」并禁用，
-# 「立即同步配置」手动按钮一并隐藏。程序内不再有任何联网拉配置的入口。
-# 用户的勾选状态原样留在 settings.json，恢复后无需重新设置。
-# 恢复步骤：把 CONFIG_SYNC_PAUSED 改回 False（只需改这一处），
-# 勾选框与按钮会自动恢复，再重建两个平台的产物。
+# 补丁库配置自 2026-11-15 起改为「随安装包分发」，不再从代码仓库远程同步：
+# 仓库只保留 config/_template.json 模板，实际 <APPID>.json 只在每次 Release
+# 的产物里出现。这样既避免公开仓库集中托管第三方补丁索引，也避免客户端
+# 批量遍历仓库文件被平台风控判为滥用。
+#
+# 因此配置同步是**永久停用**，不是「维护期暂停」：
+# 启动期不发起、设置里的勾选框禁用并说明原因、「立即同步配置」入口隐藏，
+# 连 manual=True 的历史代码路径也一律不放行 —— 程序内不再有联网拉配置的可能。
+# 用户的勾选状态仍原样留在 settings.json，只是不会生效。
+# repo_sync 模块与下面两个常量保留，仅为兼容既有设置文件、历史数据与回归测试，
+# 请勿把开关改回 False 来「恢复同步」：仓库里已经没有配置可拉了。
 CONFIG_SYNC_PAUSED = True
-CONFIG_SYNC_PAUSE_REASON = "远程配置源维护中"
+CONFIG_SYNC_PAUSE_REASON = "配置随安装包分发，无需远程同步"
 
 
 def config_sync_allowed(manual: bool = False, user_enabled: bool = True) -> bool:
-    """是否允许发起配置同步。
+    """配置同步已永久停用，任何调用都不允许发起网络请求。
 
-    manual=True 表示显式手动调用（代码路径保留，暂停期间 UI 不显示入口），
-    不受全局暂停开关限制；启动期的自动同步则同时受用户设置与
-    CONFIG_SYNC_PAUSED 约束。
+    manual / user_enabled 形参保留以兼容旧调用方与历史测试，但不再影响结果：
+    这是网络层的硬闸，而不是只把 UI 按钮藏起来的软闸。
     """
-    if manual:
-        return True
-    return bool(user_enabled) and not CONFIG_SYNC_PAUSED
+    return False
 
 
 VALID_PROXY_TYPES = ("http", "socks5")
@@ -136,8 +138,9 @@ class Settings:
     content_mode: str = ""
     r18_mode: bool = False          # 旧版兼容字段（派生值），勿单独读写
     language: str = DEFAULT_LANGUAGE
-    # 启动时自动从 GitLab 仓库补齐本地缺失的配置（只补缺，不覆盖已有文件）
-    auto_sync_configs: bool = True
+    # 兼容字段：旧版「启动时自动补齐配置」。同步已永久停用，恒不生效，
+    # 保留只是为了让老 settings.json 能正常读写、不丢用户其它设置。
+    auto_sync_configs: bool = False
     # 启动时检查 Release 频道新版本；skipped_version 是用户明确跳过的版本
     auto_check_update: bool = True
     skipped_version: str = ""
@@ -220,7 +223,7 @@ class Settings:
             content_mode=raw_mode,
             r18_mode=bool(data.get("r18_mode", False)),
             language=raw_lang,
-            auto_sync_configs=bool(data.get("auto_sync_configs", True)),
+            auto_sync_configs=bool(data.get("auto_sync_configs", False)),
             auto_check_update=bool(data.get("auto_check_update", True)),
             skipped_version=str(data.get("skipped_version", "")).strip(),
             proxy_enabled=bool(data.get("proxy_enabled", False)),

@@ -10,6 +10,9 @@ PyInstaller 不能跨平台编译，所以这里不打 ELF，而是打一份**�
         bin/7zzs                 官方 Linux 静态版 7-Zip（免 root 解 RAR）
         安装说明.txt              给上机测试的人看
 
+注意：`config/` 直接取本机目录（实际配置不进 git 仓库，只随每次 Release 的安装包分发），
+打本源码包前请确认本机 `config/` 是最新的一份。
+
 目标机器上 `bash install.sh` 之后，桌面菜单里就有入口；游戏模式按说明添加为非 Steam 游戏。
 
 用法：

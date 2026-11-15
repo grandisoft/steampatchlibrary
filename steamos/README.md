@@ -112,6 +112,12 @@ python steamos/build_steamos.py --package --appimage   # 依赖已装好时一�
 # 也可在 CI/CD → Pipelines 手动运行，构建完从 Job artifacts 下载 .AppImage 与 .tar.gz。
 # v1.1.7 起 Release 也挂这两份 Linux 包（文件名带 linux-x64），CI artifacts 仍保留一份。
 # .github/workflows/build-steamos.yml 是旧 GitHub 配方，保留作参考，已不再执行。
+#
+# 配置库不进仓库：CI 的 build-steamos 会先从本次 Release 已上传的
+# SteamPatchLibrary-windows-x64-v<版本>.7z（Generic Package）里解出 <APPID>.json 注入 config/，
+# 再执行 build_steamos.py。所以发版必须「先上传 Windows 完整包，再建 tag 触发 CI」，
+# 否则 job 会因配置数量不足直接失败，不会产出空配置的包。
+# 仓库里只有 config/_template.json 模板，详见 ../config/README.md。
 ```
 
 `build_linux.sh` 会在 `steamos/.venv` 建虚拟环境、装 `requirements.txt`，再调 PyInstaller。

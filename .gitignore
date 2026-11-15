@@ -14,9 +14,10 @@ backups/
 downloads/
 config/headers/
 
-# 用户配置：config/*.json 是补丁库数据，随仓库一起维护；
-# 只排除本机头图缓存与本地私有设置
-config/headers/
+# 补丁库配置数据：只在发版时随安装包分发，不再放进 git 仓库（降低公开暴露面）。
+# 仓库里只保留 config/_template.json 模板与 config/README.md 说明；
+# 实际配置由维护者在本机 config/ 目录维护，本地副本不入库、也不被客户端远程拉取。
+config/[0-9]*.json
 
 # 本地设置与签名证书（私钥绝不入库）
 settings.json

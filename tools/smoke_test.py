@@ -65,7 +65,8 @@ def main() -> int:
     # 固定从简体启动：上一轮若停在繁体，下面的文案断言会认不出按钮
     _boot = Settings.load(ROOT)
     _boot.language = "zh-Hans"
-    # 冒烟全程不联网：关掉启动时的配置库同步（联网逻辑由下方 repo_sync 单元断言覆盖）
+    # 冒烟全程不联网：配置库同步已永久停用，这里仍显式关掉用户设置；
+    # repo_sync 纯函数（索引解析 / 内容校验）由下方单元断言覆盖
     _boot.auto_sync_configs = False
     _boot.auto_check_update = False
     _boot.save(ROOT)
@@ -107,13 +108,13 @@ def main() -> int:
         assert button.isVisible(), "安装按钮不可见"
     assert window._auto_sync_enabled is False, "关闭自动同步后窗口仍按开启处理"
     assert "[配置同步]" in window.log_view.toPlainText(), "关闭自动同步时应写一行日志说明"
-    # 全局暂停开关优先于用户设置：即使用户原本勾了，启动期也不该发起同步
+    # 配置同步已永久停用：即使用户原本勾了，启动期也不该发起同步
     assert config_sync_allowed(user_enabled=True) is (not CONFIG_SYNC_PAUSED)
-    # 代码路径仍放行手动调用（便于以后恢复 / 外部调用），UI 是否显示由设置对话框决定
-    assert config_sync_allowed(manual=True) is True, "手动同步代码路径不应被暂停开关拦住"
+    # 网络层硬闸：连 manual=True 的历史代码路径也不放行
+    assert config_sync_allowed(manual=True) is False, "配置随包分发后不应再放行任何同步调用"
     if CONFIG_SYNC_PAUSED:
-        assert "已暂停" in window.log_view.toPlainText(), "全局暂停时日志应写明原因"
-        assert mw_module.CONFIG_SYNC_PAUSED is True, "窗口模块应读到同一个暂停开关"
+        assert "已停用" in window.log_view.toPlainText(), "全局停用时日志应写明原因"
+        assert mw_module.CONFIG_SYNC_PAUSED is True, "窗口模块应读到同一个停用开关"
     assert window._auto_update_enabled is False, "关闭自动检查更新后窗口仍按开启处理"
     assert "[更新] 设置里已关闭" in window.log_view.toPlainText(), "关闭检查更新时应写一行日志"
     print("Steam:", window.steam_info.message)
@@ -205,9 +206,9 @@ def main() -> int:
     assert hasattr(settings_dlg, "chk_auto_sync"), "设置里缺少「启动时自动同步」勾选框"
     assert settings_dlg.chk_auto_sync.isChecked() is False, "冒烟关闭自动同步后勾选框应未选中"
     assert settings_dlg.chk_auto_sync.height() > 12, "勾选框被压缩（对话框高度不足）"
-    # 暂停期间界面要标注清楚，且手动同步入口整个隐藏；恢复开关后自动回来
+    # 停用期间界面要标注清楚，且手动同步入口整个隐藏
     if CONFIG_SYNC_PAUSED:
-        assert "已暂停" in settings_dlg.chk_auto_sync.text(), "暂停时勾选框应有标注"
+        assert "已停用" in settings_dlg.chk_auto_sync.text(), "停用时勾选框应有标注"
         assert settings_dlg.chk_auto_sync.isEnabled() is False, "暂停时勾选框应禁用"
         assert "sync_repo" not in settings_dlg.tool_buttons, "暂停时手动同步按钮应隐藏"
     else:
@@ -260,33 +261,18 @@ def main() -> int:
             "已存在的配置被覆盖了"
     print("配置库同步：索引解析 / 内容校验 / 离线降级 / 只补缺不覆盖 验证通过")
 
-    # 手动同步入口的线程接线（假 worker，不联网）
+    # 配置同步已永久停用：连手动入口也不得创建后台线程或触发游戏库刷新
+    # （QObject / Signal 下面「检查更新」的假 worker 还要用，这里提前导入）
     from PySide6.QtCore import QObject, Signal  # noqa: E402
-    started: list = []
 
-    class FakeSyncWorker(QObject):
-        log = Signal(str)
-        progress = Signal(int, int)
-        done = Signal(bool, str, list)
-
-        def __init__(self, config_dir, proxies=None, parent=None):
-            super().__init__(parent)
-            started.append(self)
-
-        def isRunning(self) -> bool:
-            return False
-
-        def start(self) -> None:
-            self.done.emit(True, "已从仓库补充 2 份配置。", ["1111111", "2222222"])
-
-    with mock.patch.object(mw_module, "RepoSyncWorker", FakeSyncWorker):
+    with mock.patch.object(mw_module, "RepoSyncWorker") as worker_cls:
         with mock.patch.object(window, "reload_configurations") as reloaded:
             window._start_repo_sync(manual=True)
             app.processEvents()
-            assert reloaded.call_count == 1, "补充到新配置后应重新扫描一次游戏库"
-    assert started, "手动同步未创建后台线程"
-    assert "已从仓库补充 2 份配置" in window.log_view.toPlainText(), "同步结果未写入日志"
-    print("配置库同步：手动入口接线与日志验证通过")
+            assert worker_cls.call_count == 0, "停用后不应创建同步线程"
+            assert reloaded.call_count == 0, "没有新配置时不应重新扫描游戏库"
+    assert "已停用" in window.log_view.toPlainText(), "手动调用被拒时应写明停用原因"
+    print("配置库同步：自动与手动入口均被硬闸拦下，验证通过")
 
     # ---- 版本更新：版本比较 / Release 解析 / 弹窗决策 / 非打包环境拒绝自我更新（全程离线）----
     from src import updater  # noqa: E402

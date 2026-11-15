@@ -13,12 +13,11 @@
 到 [Releases](https://gitlab.com/wknet1988/steampatchlibrary/-/releases) 下载 `SteamPatchLibrary-windows-x64-v<版本>.7z`（约 56 MB），
 解压到任意目录即可运行，免安装。
 
-> 2026-11 起仓库由 GitHub 迁到 GitLab，客户端的版本检查、配置同步、发布脚本都改走 GitLab。
-> 迁移过渡期 GitLab 上**尚未上传安装包**，新版客户端因此不会弹可用的升级提示，
-> 需要手动分发本地产物；发布流程见下方「发布」。
+> 2026-11 起仓库由 GitHub 迁到 GitLab，客户端的版本检查与发布脚本都改走 GitLab。
+> 补丁库配置**不再放进代码仓库**，只在每次 Release 时随安装包分发（详见「配置库」）。
 
-包里是**主程序 + 全部 1710 款游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
-开箱就是完整补丁库，离线也能直接用；程序启动时照样会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
+包里是**主程序 + 全部 1793 款游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
+开箱就是完整补丁库，离线也能直接用；程序只读安装位置旁的 `config/`，不会再向仓库拉取，也不会覆盖你改过的文件。
 
 除 Windows 主程序 exe 外，发布产物文件名统一带平台与版本：
 `SteamPatchLibrary-<平台>-<架构>-v<版本>.<后缀>`。
@@ -39,12 +38,12 @@
 - **界面简繁切换**：内置字表的本地转换（零依赖、零联网），切换即时生效；选择写入 `settings.json`，下次启动沿用（首次启动按系统语言取初值）。
 - **关于与赞助**：「关于」页展示版本、GitLab 项目地址与 Gamediso 宣传位（`https://gitlab.com/wknet1988/gamediso`，仓库筹备中），右下角「赞助」按钮打开赞助页 —— 支付宝 / 微信收款码（只保留二维码本体，无广告、不强制）与 PayPal 链接。
 - **本地添加向导**：选补丁文件 + 自动识别 APPID / 游戏名 / 头图，生成或追加配置文件。
-- **启动自动同步配置（当前已临时暂停）**：正常行为是每次启动向本仓库核对一遍 `config/`，把本地缺的配置下载补齐（只补缺、不覆盖已有文件），可在设置里关闭或手动触发。远程配置源维护期间由 `src/settings.py::CONFIG_SYNC_PAUSED` 全局跳过启动同步，设置里的「立即同步配置」按钮也一并隐藏，详见下方「配置库」。
+- **配置随安装包分发（不再远程同步）**：每次 Release 的完整包里自带全部配置，客户端只读本机 `config/`，不再向代码仓库请求配置清单或文件；想增删补丁直接改本机 JSON，再点「重新扫描游戏库」即可，详见下方「配置库」。
 - **版本检查与自我更新**：启动时查询 GitLab Release，发现新版本弹窗提示（含更新说明），确认后自动下载 → 校验体积与 SHA256 → 替换程序 → 自动重启；可「跳过此版本」，也可在设置里关掉自动检查或手动「检查更新」。
 
 ## 配置库
 
-仓库自带一份已收录维护的补丁库：**1710 款 Steam 游戏、2565 条补丁条目**，全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+补丁库由维护者在本机整理，**只在每次 Release 时随安装包分发**（当前 **1793 款 Steam 游戏、2673 条补丁条目**）。仓库里只保留 `config/_template.json` 字段模板与 `config/README.md` 说明，实际 `<APPID>.json` 不入库、也不被客户端远程拉取。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project、otaku-plan 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
 
 > 从 [moyu.moe](https://www.moyu.moe/galgame) 收录的条目用 VNDB 发行版的 Steam 外链反查 APPID：只在 VNDB 明确挂了 Steam 版、且 APPID 通过商店接口复核后才收；映射不到的（纯日文原版 PC 游戏）一律跳过。
 
@@ -55,19 +54,15 @@
 - 直链优先：能直接 HTTP 下载的走下载队列；网盘 / 论坛帖走「复制链接并打开下载页 + 选择文件并安装」。
 - 想只看正常向内容，切到「一般向」档即可整款隐藏成人游戏；「全部」档不做任何过滤。
 - 配置就是普通 JSON，随意增删改；文件名即 APPID，`_` 开头的文件会被跳过。
-- **自动同步（当前已临时暂停）**：`src/settings.py` 的 `CONFIG_SYNC_PAUSED = True` 会让启动期
-  一律跳过配置拉取（不请求清单、不下载文件），用户原有的勾选状态保留在 `settings.json`，
-  设置里该勾选框标注「已暂停」并禁用，手动同步按钮「立即同步配置」也**整个隐藏**
-  （不是禁用，避免暂停期间点了也是白等）；恢复时把 `CONFIG_SYNC_PAUSED` 改回 `False`
-  （只需改这一处），勾选框与按钮会自动恢复，再重建 Windows 与 SteamOS 两个平台的产物即可。
-  正常行为：启动时程序会拉取本仓库的配置清单，只下载本地没有的 APPID，补完自动刷新游戏库。
-  已有文件（包括你自己改过的）一律不覆盖；网络不通时静默跳过，不影响使用。
-  索引走 GitLab Repository Tree API（numeric project id 与项目路径两条 URL 互为备份，
-  按 `X-Next-Page` 翻页）；下载先试 GitLab raw（`/-/raw/main/config/`），
-  再退 Repository Files API。jsDelivr 不支持 GitLab（`/gl/` 返回 404），
-  迁库后已不再作为配置源。
-  代理设置同样作用于同步；恢复自动同步后可在「设置 → 工具与目录」关掉它，
-  暂停期间该勾选框不可改，手动同步按钮也不显示。
+- **远程配置同步已永久停用**：`src/settings.py` 的 `config_sync_allowed()` 是恒 `False` 的网络硬闸，
+  自动与手动入口一律拦下，程序不会请求配置清单、也不会下载配置；设置里该勾选框标注「已停用」并禁用，
+  「立即同步配置」按钮整个隐藏。旧 `settings.json` 中的 `auto_sync_configs` 仍照常读写，只是不再生效。
+  这样既避免公开仓库集中托管第三方补丁索引，也避免客户端批量遍历仓库文件被平台风控判为滥用。
+  `src/repo_sync.py` 只保留纯函数供回归测试与历史兼容，不要再接线。
+- **维护方式**：配置只在维护者本机的 `config/` 目录里维护，发版时由 `build.py`、
+  `tools/make_win_package.py`、`steamos/build_steamos.py` 自动注入产物；GitLab CI 构建 SteamOS 包时
+  会从本次 Release 已上传的 Windows 7z 完整包里解出配置再打包，因此 CI 同样不依赖仓库里的配置。
+  详见 [`config/README.md`](config/README.md)。
 
 ## 自动更新
 
@@ -86,12 +81,17 @@
 
 1. `python tools/bump_version.py --patch` 升版本 → `python build.py` 重建 exe →
    `python tools/make_win_package.py` 生成 7z（必须 `-m0=BCJ`，py7zr 才能解）。
+   **本机 `config/` 是当前配置的唯一来源**，这两个脚本会把它注入 exe 同级目录与 7z 完整包。
 2. **先 commit + push**，保证 Release 的 tag 落在含新版本号的提交上。
 3. `python tools/release.py --package dist/xxx.7z --notes 说明.md`：
    需要 GitLab Personal Access Token（scope `api` + `write_repository`），
-   经 `--token` 或环境变量 `GITLAB_TOKEN` 传入。脚本把包上传到 Generic Package Registry、
-   创建 Release 并挂 asset link，同时重写 `version.json`。
-4. 提交推送脚本改写的 `version.json`。
+   经 `--token` 或环境变量 `GITLAB_TOKEN` 传入。脚本**先**把包上传到 Generic Package Registry，
+   **再**创建 tag / Release 并挂 asset link，同时重写 `version.json`。
+   > 顺序不能反：tag 会触发 CI 的 `build-steamos`，该 job 从刚上传的 7z 里解出配置注入 Linux 包
+   > （仓库里没有配置）。7z 没先上传，CI 会直接因「配置数量异常」失败，不会产出空配置的包。
+4. CI 跑完后把 AppImage / tar.gz 回拷到本机 `dist/`，
+   用 `python tools/release.py --attach vX.Y.Z --with-linux` 补挂 Linux 资产。
+5. 提交推送脚本改写的 `version.json`。
 
 > Git 凭据管理器里那份 `oauth2` 令牌**只能用于 `git push`**，调 API 会返回
 > `403 insufficient_scope`；发版必须另建 PAT。若选择「暂不上包」，`version.json`
@@ -166,7 +166,7 @@ python build.py --onedir   # 目录形式，启动更快
 src/            核心逻辑（download/install/备份回滚/头图/配置解析）
 src/ui/         PySide6 界面（主窗口、卡片、对话框、简繁 i18n）
 tools/          冒烟测试、端到端测试、打包核验与各来源的收录脚本
-config/         补丁库配置（每个 APPID 一份 json，`_template.json` 为字段模板）
+config/         本机补丁库配置（不入库；仓库只保留 `_template.json` 与 `README.md`）
 version.env     版本号唯一来源（`APP_VERSION=x.y.z`，代码与打包脚本都读它）
 version.json    最新版本信息（自动更新查版本时的兜底来源，由 tools/release.py 生成）
 assets/         图标、7z 二进制、界面截图
@@ -175,10 +175,10 @@ sign.py         打包后代码签名（可选）
 
 ## 说明与免责
 
-- 本程序**不提供任何补丁文件**，只负责按配置下载、解压、备份与安装；仓库里的 `config/` 是「去哪找、怎么装」的记录，补丁版权归原作者与发布方所有。
+- 本程序**不提供任何补丁文件**，只负责按配置下载、解压、备份与安装；随安装包分发的 `config/` 是「去哪找、怎么装」的记录，补丁版权归原作者与发布方所有。
 - 请自行确认所使用补丁的合法性与授权范围，尊重游戏厂商与汉化作者的版权；下载与安装行为由使用者自行决定并承担后果。
 - 含成人内容的条目仅面向成年用户，请遵守所在地法律法规；不想看到这些内容，把内容模式切到「一般向」即可整款隐藏。
-- 配置来自公开渠道的人工整理，可能随来源失效而失效；失效条目欢迎提 issue 或 PR。
+- 配置来自公开渠道的人工整理，可能随来源失效而失效；失效条目欢迎反馈（配置不入库、PR 不适用，维护者会随下次发版一并更新）。
 
 ## SteamOS / Linux 版
 

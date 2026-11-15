@@ -64,6 +64,31 @@ build-steamos:
   <<: *linux_setup
   stage: build
   script:
+    # 配置库不再进 git 仓库（仓库只留 config/_template.json 模板）：
+    # 从本次 Release 已上传的 Windows 完整包里把 <APPID>.json 解出来注入 config/。
+    # 配置只以「发布包内容」形式存在，CI 不需要、也拿不到仓库里的配置数据。
+    # 顺序依赖：release.py 先 upload_package 上传 7z，再 ensure_tag 建 tag 触发本 job。
+    - |
+      set -e
+      VERSION=$(sed -n 's/^APP_VERSION=//p' version.env | tr -d '\r\n')
+      PKG="SteamPatchLibrary-windows-x64-v${VERSION}.7z"
+      URL="https://gitlab.com/api/v4/projects/${CI_PROJECT_ID}/packages/generic/steampatchlibrary/${VERSION}/${PKG}"
+      echo "注入配置来源：${URL}"
+      rm -rf /tmp/spl-config && mkdir -p /tmp/spl-config && cd /tmp/spl-config
+      if ! curl -fSL --retry 2 --max-time 300 \
+        -H "JOB-TOKEN: ${CI_JOB_TOKEN}" -o pkg.7z "$URL"; then
+        echo "带 JOB-TOKEN 下载失败，改用匿名直连重试 …"
+        curl -fSL --retry 3 --max-time 300 -o pkg.7z "$URL"
+      fi
+      7z e -y -o. pkg.7z '*.json' -r >/dev/null
+      mkdir -p "$CI_PROJECT_DIR/config"
+      find . -maxdepth 1 -type f -name '[0-9]*.json' \
+        -exec cp {} "$CI_PROJECT_DIR/config/" \;
+      n=$(find "$CI_PROJECT_DIR/config" -maxdepth 1 -type f -name '[0-9]*.json' | wc -l)
+      echo "注入配置：${n} 份"
+      [ "$n" -ge 600 ] || { echo "配置数量异常：${n}，请确认 Windows 完整包已先上传" >&2; exit 1; }
+      cd "$CI_PROJECT_DIR"
+
     # 编译后自动打 tar.gz + AppImage
     - python steamos/build_steamos.py --package --appimage
 

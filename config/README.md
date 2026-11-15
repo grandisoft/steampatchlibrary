@@ -1,0 +1,40 @@
+# 配置目录说明
+
+## 配置数据不进仓库
+
+本目录里以数字命名的 `<APPID>.json` 是补丁库实际数据，**不纳入 git 仓库**。
+它们只由维护者在本机保存，并在每次发版时随安装包一起分发：
+
+- Windows：`SteamPatchLibrary-windows-x64-v<版本>.7z` 完整包、`dist/SteamPatchLibrary.exe`
+  同级的 `config/` 目录；
+- SteamOS / Linux：`tar.gz` 与 `AppImage` 内的 `usr/share/steampatchlibrary/config/`。
+
+客户端**不再从代码仓库远程同步配置**。程序只读安装位置旁/数据目录里的 `config/`，
+想增删补丁直接改本机对应文件即可，改完在设置里点「重新扫描游戏库」生效。
+
+## 仓库里保留什么
+
+- `_template.json`：字段写法与完整示例（占位地址，不会被程序当作游戏加载，
+  文件名以下划线开头，`ConfigStore` 会跳过）；
+- `README.md`：本说明。
+
+`.gitignore` 里的 `config/[0-9]*.json` 保证实际数据不会被误提交；模板与说明不受影响。
+
+## 维护流程
+
+1. 在本机 `config/` 新增或编辑 `<APPID>.json`，字段照 `_template.json` 写；
+   本地可先用 `tools/e2e_test.py` / `tools/smoke_test.py` 做校验。
+2. 发版时由打包脚本自动把本机 `config/` 注入产物：
+   - `python build.py` → `dist/config/`
+   - `python tools/make_win_package.py` → 7z 完整包
+   - `python steamos/build_steamos.py --package --appimage` → Linux 包
+3. Windows 完整包上传后，GitLab CI 的 `build-steamos` 会从该发布包中解出配置，
+   注入 SteamOS 产物后再打包（CI 不依赖仓库里的配置文件）。
+
+> 注意：git **历史提交**里仍留有早期版本的配置数据，本说明只保证当前分支不再包含。
+> 如需从历史中彻底清除，需要单独做历史重写（会影响 tag、Release 与已发布资产）。
+
+## 备份
+
+实际配置只在维护者本机，请自行定期备份整个 `config/` 目录。
+本机快照示例：`build_cache/config-backup-<日期>.7z`（被 gitignore 忽略，不入库）。

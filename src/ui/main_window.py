@@ -470,10 +470,10 @@ class SteamPatchWindow(QMainWindow):
     # --------------------------------------------------------- 配置库同步
     def _schedule_auto_sync(self) -> None:
         """启动后稍等一下再同步：先把窗口画出来、首屏头图跑起来，再占带宽下配置。"""
-        # 全局开关优先于用户设置：源维护期间谁都不去拉取，手动按钮仍可单独触发。
+        # 配置已改为随安装包分发：任何情况下都不再从代码仓库拉取。
         if CONFIG_SYNC_PAUSED:
             self.log(
-                f"[配置同步] 配置同步已暂停（{CONFIG_SYNC_PAUSE_REASON}），"
+                f"[配置同步] 配置同步已停用（{CONFIG_SYNC_PAUSE_REASON}），"
                 "启动期不拉取配置；程序内的手动同步入口也已隐藏。"
             )
             return
@@ -483,10 +483,14 @@ class SteamPatchWindow(QMainWindow):
         QTimer.singleShot(1200, lambda: self._start_repo_sync(manual=False))
 
     def _start_repo_sync(self, manual: bool = False) -> None:
-        """后台跑一次「补齐本地缺失配置」。manual=True 由设置里的按钮触发。"""
-        # 双保险：万一以后还有别的自动入口，也统一挡在这里；manual 不受影响。
+        """后台跑一次「补齐本地缺失配置」（历史入口，现已永久停用）。
+
+        manual=True 曾由设置里的按钮触发；配置改为随安装包分发后按钮已隐藏，
+        这里保留接线只为兼容旧调用，实际由 config_sync_allowed 一律挡下。
+        """
+        # 双保险：配置同步已永久停用，自动与手动入口都统一挡在这里（网络层硬闸）。
         if not config_sync_allowed(manual=manual):
-            self.log(f"[配置同步] 启动自动同步已暂停（{CONFIG_SYNC_PAUSE_REASON}），跳过。")
+            self.log(f"[配置同步] 已停用（{CONFIG_SYNC_PAUSE_REASON}），跳过。")
             return
         worker = self._repo_sync
         if worker is not None and worker.isRunning():

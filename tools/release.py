@@ -13,6 +13,12 @@
 `--attach <tag>` 是增量模式：Release 已发过 Windows 包后，用它把 CI 回拷的 Linux 产物补挂上去。
 同名资产不会重传（Generic Package Registry 拒绝同版本同名覆盖），SPL_META 主包校验值原样保留。
 
+配置库自 2026-11-15 起**不进 git 仓库**，只随完整包分发（仓库仅留 `config/_template.json`）。
+本脚本先 `upload_package` 上传 7z，再 `ensure_tag` 建 tag；tag 会触发 CI 的 `build-steamos`，
+该 job 从刚上传的 7z 里解出 `<APPID>.json` 注入 `config/` 后才打 Linux 包。
+**所以顺序不能反**：7z 未上传就建 tag，CI 会因配置数量不足直接失败，不会产出空配置包。
+发版流程与回拷 Linux 产物的步骤见根目录 README「发布（维护者）」。
+
 与 GitHub 版的区别
   - GitLab 不会随 Release 自动建 tag，脚本先调 Repository Tags API 确保 tag 存在；
   - 资产不是上传成二进制，而是传到 Generic Package Registry（失败则退回 project uploads），
