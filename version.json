@@ -1,14 +1,12 @@
 {
-  "version": "1.1.6",
-  "tag": "v1.1.6",
-  "title": "v1.1.6",
-  "date": "2026-11-14",
-  "notes": "### SteamPatchLibrary v1.1.6\n\n**只提供 Windows 完整包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.6.7z`（62,927,212 字节 / 60.0 MB）：\n  主程序 + 1711 份配置（去重 1710 款 / 2565 条补丁）+ README，7z 极限压缩。\n  解压即用，包内本体固定叫 `SteamPatchLibrary.exe`。\n- AppImage / tar.gz **不随 Release 发布**，到 GitLab CI 的 **build-steamos** 流水线产物取；\n  Deck 上先 `chmod +x *.AppImage`（下载会丢可执行位）。\n\n### 本版改动\n\n**自动更新：只认本平台的包，只在本平台真有新版时才提示**\n\n- 挑包规则：「**文件名带平台标识以标识为准，没带再按扩展名**」；\n  `windows / win64` 与 `linux / steamos / appimage` 优先，裸 `.exe` 只给 Windows。\n- **双层把关**：版本号更新 **且** 该版本有本平台可下载的包才弹提示。Release\n  只有 Windows 包时，SteamOS / Linux 只写日志，不再被装不上的新版打扰，\n  也不误记「跳过此版本」。手动检查会给出真实原因，不报失败。\n\n**SteamOS / Steam Deck 实测问题修复**\n\n- **简繁开关与设置菜单错位**：通用按钮样式不再污染小开关与对话框，胶囊按屏幕\n  画像定尺寸（开关 42px → 24px，对话框 841px → 643~708px）。\n- **数据目录 `[Errno 13]`**：`sudo` 启动会让数据目录属了 root，旧版崩在\n  `pathlib.py` 的 `Path.stat()`，只留 `[PYI-xxx:ERROR]`。现在启动做写入探针，\n  不可用自动回退到 `~/SteamPatchLibrary-data` → 临时目录并写日志；全不可用弹\n  中文指引。附 `steamos/fix_deck_permissions.sh` 一键诊断（默认只读）。\n- **root 挂载的 SD 卡库**（`/run/media/root/SteamLibrary`）：扫描时 `stat` 抛\n  EACCES 同样会在窗口显示前退出。现在用「可 stat + 可列目录」探针过滤，\n  跳过并写 `[Steam] 已跳过不可访问的游戏库：…`。要正常识别仍需\n  `sudo chown -R deck:deck /run/media/root/SteamLibrary`。\n\n**补丁库**：新增《Lost Dimension》（APPID 626600）日语语音包（夸克网盘手动下载，\n约 637 MB，归「其他补丁」）；当前 **1710 款 / 2565 条**。\n\n### 升级方式\n\n「检查更新」或启动自动检查 → 下载、校验（体积 + SHA256）、替换并重启；也可直接\n下载 7z 解压覆盖。v1.1.0 及更早客户端需手动覆盖一次。SteamOS / Linux 不参与\n自动更新，请到 GitLab CI 流水线产物取包。\n\n### 校验值\n\n```\nsha256: 6841faf7945ac79851c9d8f4d9f1f35422ae344c46bdd044187478a021a9fd4e\n```\n\n> 本程序不",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases",
-  "package_name": "",
-  "package": "",
-  "package_size": 0,
-  "package_sha256": "",
-  "package_pending": true,
-  "note": "仓库已迁到 GitLab。安装包尚未上传，故不提供下载地址：客户端读到本文件也不会弹出可用的升级提示。发布后由 tools/release.py 重写以上包字段。"
+  "version": "1.1.7",
+  "tag": "v1.1.7",
+  "title": "v1.1.7",
+  "date": "2026-11-15",
+  "notes": "### SteamPatchLibrary v1.1.7\n\n**本版起，主仓库、更新源与 CI 全部迁到 GitLab**：\n`https://gitlab.com/wknet1988/steampatchlibrary`（原 GitHub 账号已停用，Release / raw / API 不再可用）。\n\n**只提供 Windows 完整包**：\n\n- `SteamPatchLibrary-windows-x64-v1.1.7.7z`：主程序 + 1711 份配置\n  （去重 1710 款 / 2565 条补丁）+ README，7z 极限压缩；解压即用，包内本体固定叫 `SteamPatchLibrary.exe`。\n- AppImage / tar.gz **不随 Release 发布**，到 GitLab CI 的 **build-steamos** 流水线产物取；\n  Deck 上先 `chmod +x *.AppImage`（下载会丢可执行位）。\n\n### 本版改动\n\n**仓库迁移与更新链路**\n\n- 更新检查三源改为 GitLab Releases → 仓库 `version.json` → Files API raw；\n  配置库同步改走 GitLab Tree / raw / Files API，仍只补缺、不覆盖本地已有配置。\n- 关于页项目地址、设置里的同步说明、README 等残留的 GitHub 项目链接统一改为 GitLab；\n  官方来源识别同时兼容 GitHub 与 GitLab，历史配置不会失效。\n- 发布脚本改为 GitLab Release + asset link，体积与 SHA256 由发布说明末尾的\n  `SPL_META` 块承载，客户端的体积 + SHA256 双校验不降级。\n- 发布说明里提到的 Linux 包来源从 GitHub Actions 改为 GitLab CI。\n\n**GitLab CI 首次真实编译 SteamOS 包**\n\n- `.gitlab-ci.yml` 替代旧的 GitHub workflow，改用 Debian bookworm 基础镜像\n  （bullseye 的 security 源已归档，apt 拉包 404）。\n- 补齐 slim 镜像缺失的依赖：`binutils`（PyInstaller 分析 ELF 需要 objdump）、\n  `libglib2.0-0` 与 Qt/xcb 运行库（缺了会漏打 Qt 库，产物只剩几 MB 且起不来）、\n  `curl`（下载 appimagetool 与静态 runtime）。\n- 已实测：ELF 离屏驻留 25 秒、AppImage 离屏 45 秒通过，包内含 1711 份配置与完整 Qt6 库。\n\n**其它**\n\n- 配置自动同步目前仍处于暂停状态（含手动入口），不影响补丁下载与安装。\n\n### 升级方式\n\n「检查更新」或启动自动检查 → 下载、校验（体积 + SHA256）、替换并重启；也可直接下载 7z\n解压覆盖。v1.1.0 及更早客户端需手动覆盖一次。SteamOS / Linux 不参与自更新，请到 GitLab CI 取包。\n\n### 校验值\n\n```\nsha256: d77bdd9bfd4de6d99bd1d22fca1a84351abc58f61fce6a3699c33845f3ebf522\n```\n\n> 本程序不提供补丁文件，只按配置下载、解压、备份与安装。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.7",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.7.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.7/SteamPatchLibrary-windows-x64-v1.1.7.7z",
+  "package_size": 62931899,
+  "package_sha256": "d77bdd9bfd4de6d99bd1d22fca1a84351abc58f61fce6a3699c33845f3ebf522"
 }
