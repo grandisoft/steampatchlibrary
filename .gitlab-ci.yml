@@ -43,7 +43,7 @@ cache:
       libxrender1 libxext6 libxi6 libxrandr2 libxcursor1
       libnss3 libxcomposite1 libxdamage1 libxfixes3 libasound2
       libatk-bridge2.0-0 libcups2 libdrm2 libgbm1 libpango-1.0-0 libcairo2
-      libfuse2 p7zip-full squashfs-tools file
+      libfuse2 p7zip-full squashfs-tools file liblzma5 libbz2-1.0
     - python -m pip install --upgrade pip
     - python -m pip install -r steamos/requirements.txt
 

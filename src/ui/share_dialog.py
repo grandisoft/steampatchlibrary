@@ -58,7 +58,7 @@ def _text_box(parent, read_only: bool) -> QTextEdit:
     box = QTextEdit(parent)
     box.setObjectName("shareText")
     box.setReadOnly(read_only)
-    # 一行几百字符的 base64 默认不折行，强行按任意字符换行才看得全
+    # 一行几百字符的混淆串默认不折行，强行按任意字符换行才看得全
     box.setWordWrapMode(QTextOption.WrapAnywhere)
     box.setMinimumHeight(150)
     return box
@@ -177,6 +177,6 @@ class ImportShareDialog(QDialog):
 
     def _accept(self) -> None:
         if not self.text().strip():
-            self.set_status("请先粘贴以 SPL1. 开头的分享字符串。")
+            self.set_status("请先粘贴以 SPL2. 开头的分享字符串。")
             return
         self.accept()

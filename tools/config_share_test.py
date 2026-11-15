@@ -1,4 +1,4 @@
-"""配置分享码（混淆字符串 / 纯白图标 / 小窗口 / 同 APPID 并集）离线回归测试。
+"""配置分享码（SPL2 专属混淆 / 可逆压缩 / 纯白图标 / 小窗口 / 同 APPID 并集）离线回归测试。
 
 运行： QT_QPA_PLATFORM=offscreen python tools/config_share_test.py
 """
@@ -61,11 +61,37 @@ def read(cfg: Path, appid: str) -> dict:
 
 
 def crafted_token(envelope: dict) -> str:
-    """绕过 encode_game 直接造 token，用于测试校验 / 解压防护分支。"""
+    """绕过 encode_game 直接造 **v1** token，用于测试旧格式兼容与防护分支。"""
     plain = json.dumps(envelope, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     packed = hashlib.sha256(plain).digest()[:4] + zlib.compress(plain, 9)
     masked = cs._mask(packed)
     return f"SPL1.{hashlib.sha256(masked).hexdigest()[:8]}.{cs._b64encode(masked)}"
+
+
+def old_v1_token(appid: str, config: dict) -> str:
+    """复刻上一版格式，用来量化新格式到底短了多少。"""
+    plain = json.dumps({"v": 1, "appid": appid, "config": config},
+                       ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    masked = cs._mask(hashlib.sha256(plain).digest()[:4] + zlib.compress(plain, 9))
+    return f"SPL1.{hashlib.sha256(masked).hexdigest()[:8]}.{cs._b64encode(masked)}"
+
+
+def crafted_v2(envelope: dict, algo: int | None = None) -> str:
+    """绕过 encode_game 直接造 **v2** token（可指定压缩算法），测异常载荷。"""
+    packed = cs._pack(envelope)
+    if algo == 0:
+        blob = b"\x00" + zlib.compress(packed, 9)
+    elif algo == 1:
+        blob = b"\x01" + cs._bz2.compress(packed, 9)
+    elif algo == 2:
+        blob = b"\x02" + cs._lzma.compress(
+            packed, format=cs._lzma.FORMAT_RAW,
+            filters=[{"id": cs._lzma.FILTER_LZMA2, "preset": 6}],
+        )
+    else:
+        blob = cs._compress(packed)
+    checksum = hashlib.sha256(cs._DIGEST_SALT + blob).hexdigest()[:8]
+    return f"SPL2.{checksum}.{cs._to_digits(cs._scramble(blob, checksum))}"
 
 
 def expect_error(label: str, text: str, keyword: str = "") -> None:
@@ -85,8 +111,8 @@ def main() -> int:
     token = cs.encode_game("367520", src)
 
     # -------------------------------------------------------------- 编解码
-    check("分享串以 SPL1 开头且为单行纯 ASCII",
-          token.startswith("SPL1.") and token.isascii() and "\n" not in token)
+    check("分享串以 SPL2 开头且为单行纯 ASCII",
+          token.startswith("SPL2.") and token.isascii() and "\n" not in token)
     check("分享串含 8 位校验位", len(token.split(".")) == 3
           and len(token.split(".")[1]) == 8)
     check("明文网址 / 字段名不可见",
@@ -97,6 +123,52 @@ def main() -> int:
           len(items) == 1 and items[0][0] == "367520" and items[0][1] == src)
     check("从本机文件编码也一致",
           cs.decode_share(cs.encode_game("367520", json.dumps(src, ensure_ascii=False))) == items)
+
+    # ------------------------------------------- 专属格式：更短 / 非标准编码
+    body = token.split(".")[2]
+    b64_chars = set(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_+/="
+    )
+    check("密文全部来自专属字符表", all(c in cs.ALPHABET for c in body))
+    check("密文里含标准 base64 字符表之外的符号（在线解码器解不出）",
+          any(c not in b64_chars for c in body))
+    check("专属字符表 83 位、无重复、不含句点与空白",
+          cs._BASE == 83 and len(set(cs.ALPHABET)) == 83
+          and not (set(cs.ALPHABET) & set(". \t\r\n:;,'\"\\/")))
+    check("字符串池 / 字段字典覆盖真实高频键名",
+          all(k in cs._KEY_INDEX for k in
+              ("appid", "name", "patches", "id", "url", "category", "localFile", "notes"))
+          and "" in cs._POOL_SEED and "archive" in cs._POOL_SEED)
+    old = old_v1_token("367520", src)
+    check("比旧 SPL1 分享串至少短 15%",
+          len(token) < len(old) * 0.85 and len(old) > len(token))
+    check("压缩算法自适应且编号写在载荷首字节",
+          cs._compress(cs._pack({"v": 2, "appid": "367520", "config": src}))[0] in (0, 1, 2))
+    blob = b"\x00\x01\x02SPL2-scramble-probe" * 7
+    checksum = hashlib.sha256(cs._DIGEST_SALT + blob).hexdigest()[:8]
+    check("校验和派生的扰乱层（异或 + 位置置换）可逆",
+          cs._unscramble(cs._scramble(blob, checksum), checksum) == blob)
+    for algo in (0, 1, 2):
+        if algo == 1 and cs._bz2 is None:
+            continue
+        if algo == 2 and cs._lzma is None:
+            continue
+        forced = crafted_v2({"v": 2, "appid": "367520", "config": src}, algo=algo)
+        check(f"压缩算法 {algo} 生成的分享串可还原",
+              cs.decode_share(forced) == items)
+    complex_cfg = {
+        "appid": "999001", "name": "复杂字段测试", "patches": [],
+        "weirdField": {"嵌套": [1, -2, 3.5, None, True, "🚀", ""]},
+        "bigInt": 2 ** 70, "neg": -(2 ** 60), "zero": 0,
+        "emptyList": [], "emptyDict": {}, "float": 1.25,
+    }
+    check("嵌套 / 非 BMP 字符 / 大整数 / 浮点 / 空值 / 字典外键名可完整往返",
+          cs.decode_share(cs.encode_game("999001", complex_cfg))[0][1] == complex_cfg)
+    check("结构化序列化本身可逆", cs._unpack(cs._pack(complex_cfg)) == complex_cfg)
+    legacy = crafted_token({"v": 1, "appid": "367520", "config": src})
+    check("旧 SPL1 分享串仍可导入（只读兼容）", cs.decode_share(legacy) == items)
+    check("v1 / v2 混贴一次全部识别",
+          len(cs.decode_share(legacy + "\n" + token)) == 2)
 
     # --------------------------------------------------- 容错 / 反篡改 / 安全
     broken = token[:60] + "\n  " + token[60:200] + "\r\n" + token[200:]
@@ -110,27 +182,42 @@ def main() -> int:
     check("一次粘贴多段（含相邻无分隔）可全部解出",
           len(cs.decode_share(token + "\n" + token2 + " 另一份：" + token3)) == 3)
     check("完全相同的分享串去重", len(cs.decode_share(token + " " + token)) == 1)
-    expect_error("没有 SPL1 前缀时明确报错", "这是一段普通文字", "没有识别到")
-    expect_error("校验位不符被拒绝", "SPL1.00000000." + token.split(".")[2], "校验")
+    check("尾部跟中文说明文字也能自动截断",
+          cs.decode_share(token + " 另一份：这是给朋友的说明，可以直接粘贴。") == items)
+    expect_error("没有 SPL2 前缀时明确报错", "这是一段普通文字", "没有识别到")
+    expect_error("校验位不符被拒绝", "SPL2.00000000." + token.split(".")[2], "校验")
     head, digest, body = token.split(".")
-    changed = body[:20] + ("A" if body[20] != "A" else "B") + body[21:]
+    changed = body[:20] + (cs.ALPHABET[0] if body[20] != cs.ALPHABET[0]
+                           else cs.ALPHABET[1]) + body[21:]
     expect_error("内容被改一个字符被拒绝", f"{head}.{digest}.{changed}", "校验")
+    expect_error("密文里混入中文被拒绝", token[:30] + "中" + token[30:], "")
     expect_error("截断的分享串被拒绝", token[: len(token) // 2], "")
-    expect_error("不完整的分享串被拒绝", "SPL1.deadbeef.abc", "不完整")
+    expect_error("不完整的分享串被拒绝", "SPL2.deadbeef.abc", "不完整")
     expect_error("超大文本被拒绝", "x" * (cs.MAX_TEXT_CHARS + 1), "过长")
     expect_error("超过份数上限被拒绝", " ".join([token] * (cs.MAX_TOKENS + 1)), "最多")
     bad_cfg = game("888888", "坏配置", [
         {"id": "x", "name": "x", "url": "ftp://not-http"}
     ])
-    expect_error("非法字段配置在解码阶段被挡下",
+    expect_error("v1 非法字段配置在解码阶段被挡下",
                  crafted_token({"v": 1, "appid": "888888", "config": bad_cfg}), "不合法")
-    expect_error("不支持的版本被拒绝",
+    expect_error("v1 不支持的版本被拒绝",
                  crafted_token({"v": 99, "appid": "888888", "config": src}), "版本")
-    expect_error("解压炸弹被拒绝",
+    expect_error("v1 解压炸弹被拒绝",
                  crafted_token({"v": 1, "appid": "888888",
                                 "config": {"appid": "888888", "name": "x" *
                                            (cs.MAX_JSON_BYTES + 64), "patches": []}}),
                  "过大")
+    expect_error("v2 非法字段配置在解码阶段被挡下",
+                 crafted_v2({"v": 2, "appid": "888888", "config": bad_cfg}), "不合法")
+    expect_error("v2 不支持的版本被拒绝",
+                 crafted_v2({"v": 99, "appid": "888888", "config": src}), "版本")
+    expect_error("v2 解压炸弹被拒绝",
+                 crafted_v2({"v": 2, "appid": "888888",
+                             "config": {"appid": "888888", "name": "x" *
+                                        (cs.MAX_JSON_BYTES + 64), "patches": []}}),
+                 "过大")
+    expect_error("v2 非法 APPID 被拒绝",
+                 crafted_v2({"v": 2, "appid": "abc", "config": src}), "APPID")
 
     with tempfile.TemporaryDirectory(prefix="spl-share-") as td:
         work = Path(td)
