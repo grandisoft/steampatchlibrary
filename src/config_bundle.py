@@ -37,9 +37,9 @@ from pathlib import Path
 from typing import Iterable
 from urllib.parse import urlsplit
 
+from . import sevenzip
 from .models import GameConfig
 from .proc import silent_kwargs
-from .sevenzip import find_7zip
 
 BUNDLE_FORMAT = "steampatchlibrary-config-bundle"
 FORMAT_VERSION = 1
@@ -182,7 +182,9 @@ def _read_tar(path: Path) -> list[tuple[str, bytes]]:
 
 def _read_with_7zip(path: Path) -> list[tuple[str, bytes]]:
     """7z / RAR：用外部 7-Zip 把 *.json 平铺解到临时目录再读，不留路径、不落盘到 config/。"""
-    exe = find_7zip()
+    # 走模块属性而不是 from-import：SteamOS 的 platform_shim 会在启动期替换
+    # sevenzip.find_7zip（Linux 静态版 7zzs），这样导入 7z/RAR 配置包也能吃到替换。
+    exe = sevenzip.find_7zip()
     if exe is None:
         raise BundleError(
             "读取 7z / RAR 配置包需要 7-Zip，但本机没有找到。请改用 ZIP 或 tar.gz 格式的配置包。"

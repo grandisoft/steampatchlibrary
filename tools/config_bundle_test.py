@@ -304,10 +304,15 @@ def main() -> int:
               and r8.added_patches == 0)
 
         # ---------------------------------------------------------- UI 接线
+        from unittest import mock  # noqa: E402
         from PySide6.QtWidgets import QApplication  # noqa: E402
         from src.ui.settings_dialog import SettingsDialog  # noqa: E402
         app = QApplication.instance() or QApplication(sys.argv)
-        dialog = SettingsDialog(work, None, tools={})
+        called: list[str] = []
+        dialog = SettingsDialog(work, None, tools={
+            "import_bundle": lambda: called.append("import"),
+            "export_bundle": lambda: called.append("export"),
+        })
         check("设置里有导入 / 导出两个按钮",
               "import_bundle" in dialog.tool_buttons and "export_bundle" in dialog.tool_buttons
               and dialog.tool_buttons["import_bundle"].text() == "导入配置包"
@@ -316,6 +321,13 @@ def main() -> int:
               {"import_bundle", "export_bundle"} <= dialog._CLOSE_FIRST)
         check("同步停用时手动同步入口仍隐藏",
               "sync_repo" not in dialog.tool_buttons)
+        # 点击按钮 → 先关设置 → 调度对应回调（用 side_effect 同步跑掉 QTimer.singleShot）
+        with mock.patch("src.ui.settings_dialog.QTimer.singleShot",
+                        side_effect=lambda _ms, fn: fn()):
+            dialog.tool_buttons["import_bundle"].click()
+            dialog.tool_buttons["export_bundle"].click()
+        check("两个按钮各自接到主窗口注入的回调",
+              called == ["import", "export"])
         dialog.deleteLater()
         app.processEvents()
 
