@@ -253,7 +253,10 @@ def main() -> int:
 
         # 用真实 7-Zip 造一个 7z 包再导入（没有 7-Zip 时跳过这一项）
         exe = find_7zip()
-        if exe and exe.suffix.lower() == ".exe" or (exe and os.name != "nt"):
+        # Linux 上 assets/bin/7z.exe 是 Windows 二进制，直接执行会 EACCES；
+        # 只有 Windows 原生 exe，或 PATH 上的 7z/7zzs 才拿来跑打包断言。
+        can_run = exe is not None and (os.name == "nt" or exe.suffix.lower() != ".exe")
+        if can_run:
             src = work / "sevenzip_src"
             (src / "config").mkdir(parents=True, exist_ok=True)
             (src / "config" / "444444.json").write_bytes(payload(game(
