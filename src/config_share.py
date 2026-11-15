@@ -104,7 +104,7 @@ _MAX_VARINT_BYTES = 16       # 最多 112 bit，足够覆盖配置里可能出�
 MAX_TEXT_CHARS = 4 * 1024 * 1024   # 粘贴框里允许的文本长度
 MAX_TOKENS = 64                   # 一次最多导入多少份分享配置
 MAX_JSON_BYTES = 4 * 1024 * 1024  # 解压后的载荷上限（挡压缩炸弹）
-MAX_CIPHER_BYTES = 1 * 1024 * 1024  # 单份密文上限（挡超大整数转换）
+MAX_CIPHER_BYTES = 256 * 1024  # 单份密文上限（挡超大整数转换 / keystream 展开）
 
 _TOKEN_HEAD_RE = re.compile(r"^(SPL[12])\.([0-9a-fA-F]{8})\.(.+)$")
 _SPLIT_RE = re.compile(r"(?=SPL[12]\.)")
@@ -424,6 +424,8 @@ def _decode_token_v2(checksum: str, body: str) -> tuple[str, dict]:
     body = body[:cut]
     if len(body) < 16:
         raise ShareError("分享字符串不完整（缺少校验位或内容），请重新复制。")
+    if len(body) > MAX_CIPHER_BYTES * 2:
+        raise ShareError("分享字符串过长，已拒绝导入。")
 
     last_error = "校验失败"
     for trim in range(0, min(97, len(body) - 15)):
