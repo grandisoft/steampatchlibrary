@@ -28,16 +28,21 @@ cache:
   image: python:3.11-slim-bookworm
   before_script:
     - apt-get update -qq
-    # binutils（objdump）是 PyInstaller 在 Linux 上分析 ELF 依赖的硬依赖：
-    # slim 镜像不预装，缺了会在编译一开始就报 "On Linux, objdump is required"。
-    # xcb 系列是 PySide6 离屏启动所需（Ubuntu hosted runner 自带，slim 镜像没有）。
+    # slim 镜像不带桌面运行库，Ubuntu hosted runner 预装的那些这里都得显式装：
+    # - binutils（objdump）：PyInstaller 在 Linux 上分析 ELF 依赖的硬依赖；
+    # - libglib2.0-0 等：PySide6/Qt 的运行时依赖，缺了 PyInstaller 会报
+    #   "could not resolve libglib-2.0.so.0" 并漏打 Qt 库，产物体积骤减且起不来；
+    # - curl：build_appimage.sh 下载 appimagetool / 静态 runtime 用；
+    # - xcb / GL / 字体等：离屏（QT_QPA_PLATFORM=offscreen）启动所需。
     - >
       apt-get install -y --no-install-recommends
-      binutils patchelf
+      binutils patchelf curl libglib2.0-0
       libegl1 libgl1 libxkbcommon-x11-0 libxcb-cursor0 libxcb-icccm4
       libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0
       libxcb-xinerama0 libxcb-xkb1 libdbus-1-3 libfontconfig1
       libxrender1 libxext6 libxi6 libxrandr2 libxcursor1
+      libnss3 libxcomposite1 libxdamage1 libxfixes3 libasound2
+      libatk-bridge2.0-0 libcups2 libdrm2 libgbm1 libpango-1.0-0 libcairo2
       libfuse2 p7zip-full squashfs-tools file
     - python -m pip install --upgrade pip
     - python -m pip install -r steamos/requirements.txt
