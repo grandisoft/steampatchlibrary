@@ -1,0 +1,86 @@
+{
+  "appid": "4145350",
+  "name": "爱丽丝与恶魔的牢狱",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/4145350/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/4145350（英文原名：Alice and the Devil's Prison）。\n站点 PATCH 区块提供的补丁按用户要求统一归类为 R18；因本配置内补丁全部为 R18 分类，程序会把整款游戏视为 R18 游戏，在「一般向」模式下隐藏。\n所有下载地址均为 Google Drive / Dropbox 海外网盘，国内建议挂代理；如需手动下载，复制补丁 description 里的原始分享页到浏览器，下载后用「选择文件并安装」选中补丁包。\n本配置含 4 个补丁条目（英文 / 繁体中文）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "otaku-en-patch",
+      "name": "官方英文补丁",
+      "type": "installer",
+      "category": "r18",
+      "url": "https://drive.usercontent.google.com/download?id=1x-ayr7xQRsKLhtfiQjV0JZ-1lf7B4CsX&export=download&confirm=t",
+      "altUrls": [
+        "https://drive.usercontent.google.com/download?id=1VMue5-QWVrr4NNBYFcl8JKRM4Jga3IT9&export=download&confirm=t"
+      ],
+      "localFile": "",
+      "version": "",
+      "description": "来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/4145350 的 PATCH 区块（英文补丁）。补丁文件：Alice and the Devil's Prison EN patch.exe。已内置 2 个下载地址，主地址优先，失败自动切换备用地址。\n资源托管在 Google Drive / Dropbox，国内直连通常需要代理（已标注地球徽标）；若自动下载提示「返回的是网页」，请把下面的原始分享页复制到浏览器手动下载，再用「选择文件并安装」选中补丁包：\n  · https://drive.google.com/file/d/1x-ayr7xQRsKLhtfiQjV0JZ-1lf7B4CsX/view?usp=sharing\n  · https://drive.google.com/file/d/1VMue5-QWVrr4NNBYFcl8JKRM4Jga3IT9/view?usp=sharing",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    },
+    {
+      "id": "otaku-en-patch-2",
+      "name": "官方英文补丁 2",
+      "type": "installer",
+      "category": "r18",
+      "url": "https://www.dropbox.com/scl/fi/rnpbl40j831ck04z5voaf/Alice-and-the-Devil-s-Prison-EN-patch.exe?rlkey=z52l2om7619r1fgka04sb0tju&st=hofcjwol&dl=1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/4145350 的 PATCH 区块（英文补丁）。补丁文件：Alice-and-the-Devil-s-Prison-EN-patch.exe。已内置 1 个下载地址，主地址优先，失败自动切换备用地址。\n资源托管在 Google Drive / Dropbox，国内直连通常需要代理（已标注地球徽标）；若自动下载提示「返回的是网页」，请把下面的原始分享页复制到浏览器手动下载，再用「选择文件并安装」选中补丁包：\n  · https://www.dropbox.com/scl/fi/rnpbl40j831ck04z5voaf/Alice-and-the-Devil-s-Prison-EN-patch.exe?rlkey=z52l2om7619r1fgka04sb0tju&st=hofcjwol&dl=0",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    },
+    {
+      "id": "otaku-tc-patch",
+      "name": "官方繁体中文补丁",
+      "type": "installer",
+      "category": "r18",
+      "url": "https://drive.usercontent.google.com/download?id=1cyDwFb-auGz4AFzJWE9_TvgtS1ruMDh0&export=download&confirm=t",
+      "altUrls": [
+        "https://drive.usercontent.google.com/download?id=1DVxsfuv3Coq1mai2eDUWymkak3hl4F83&export=download&confirm=t"
+      ],
+      "localFile": "",
+      "version": "",
+      "description": "来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/4145350 的 PATCH 区块（繁体中文补丁）。补丁文件：Alice and the Devil's Prison TCN patch.exe。已内置 2 个下载地址，主地址优先，失败自动切换备用地址。\n资源托管在 Google Drive / Dropbox，国内直连通常需要代理（已标注地球徽标）；若自动下载提示「返回的是网页」，请把下面的原始分享页复制到浏览器手动下载，再用「选择文件并安装」选中补丁包：\n  · https://drive.google.com/file/d/1cyDwFb-auGz4AFzJWE9_TvgtS1ruMDh0/view?usp=sharing\n  · https://drive.google.com/file/d/1DVxsfuv3Coq1mai2eDUWymkak3hl4F83/view?usp=sharing",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    },
+    {
+      "id": "otaku-tc-patch-2",
+      "name": "官方繁体中文补丁 2",
+      "type": "installer",
+      "category": "r18",
+      "url": "https://www.dropbox.com/scl/fi/9hf6ojai9ddm6hnwigavi/Alice-and-the-Devil-s-Prison-TCN-patch.exe?rlkey=s7s7rrbcq5bpq1lypn0bg1ncz&st=vgx2euij&dl=1",
+      "altUrls": [],
+      "localFile": "",
+      "version": "",
+      "description": "来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/4145350 的 PATCH 区块（繁体中文补丁）。补丁文件：Alice-and-the-Devil-s-Prison-TCN-patch.exe。已内置 1 个下载地址，主地址优先，失败自动切换备用地址。\n资源托管在 Google Drive / Dropbox，国内直连通常需要代理（已标注地球徽标）；若自动下载提示「返回的是网页」，请把下面的原始分享页复制到浏览器手动下载，再用「选择文件并安装」选中补丁包：\n  · https://www.dropbox.com/scl/fi/9hf6ojai9ddm6hnwigavi/Alice-and-the-Devil-s-Prison-TCN-patch.exe?rlkey=s7s7rrbcq5bpq1lypn0bg1ncz&st=vgx2euij&dl=0",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    }
+  ]
+}

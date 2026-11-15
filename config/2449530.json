@@ -1,0 +1,31 @@
+{
+  "appid": "2449530",
+  "name": "永恒的黄昏",
+  "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2449530/header.jpg",
+  "installDir": "",
+  "notes": "补丁来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/2449530（英文原名：Gehenna）。\n站点 PATCH 区块提供的补丁按用户要求统一归类为 R18；因本配置内补丁全部为 R18 分类，程序会把整款游戏视为 R18 游戏，在「一般向」模式下隐藏。\n所有下载地址均为 Google Drive / Dropbox 海外网盘，国内建议挂代理；如需手动下载，复制补丁 description 里的原始分享页到浏览器，下载后用「选择文件并安装」选中补丁包。\n本配置含 1 个补丁条目（英文）。",
+  "r18": false,
+  "patches": [
+    {
+      "id": "otaku-en-patch",
+      "name": "官方英文补丁",
+      "type": "installer",
+      "category": "r18",
+      "url": "https://www.dropbox.com/scl/fi/ua3z23rm3r4hmeyi4y6zt/Gehenna-EN-patch.exe?rlkey=rhvkx592kg80y5250bmpoypfm&e=1&st=4pdru3an&dl=1",
+      "altUrls": [
+        "https://drive.usercontent.google.com/download?id=1z0lkyIJ5LW8LkCnB9z3Qp3CN5bKKyzR8&export=download&confirm=t",
+        "https://drive.usercontent.google.com/download?id=1WhRM13_lL_sYxiNOsdkPqs9yYp8oR9JD&export=download&confirm=t"
+      ],
+      "localFile": "",
+      "version": "",
+      "description": "来源：OTAKU Plan 官方游戏页 https://otaku-plan.net/games/2449530 的 PATCH 区块（英文补丁）。补丁文件：Gehenna EN patch.exe。已内置 3 个下载地址，主地址优先，失败自动切换备用地址。\n资源托管在 Google Drive / Dropbox，国内直连通常需要代理（已标注地球徽标）；若自动下载提示「返回的是网页」，请把下面的原始分享页复制到浏览器手动下载，再用「选择文件并安装」选中补丁包：\n  · https://www.dropbox.com/scl/fi/ua3z23rm3r4hmeyi4y6zt/Gehenna-EN-patch.exe?rlkey=rhvkx592kg80y5250bmpoypfm&e=1&st=4pdru3an&dl=0\n  · https://drive.google.com/file/d/1z0lkyIJ5LW8LkCnB9z3Qp3CN5bKKyzR8/view?usp=sharing\n  · https://drive.google.com/file/d/1WhRM13_lL_sYxiNOsdkPqs9yYp8oR9JD/view?usp=sharing",
+      "target": "",
+      "archiveFormat": "auto",
+      "stripRoot": true,
+      "backup": true,
+      "verified": false,
+      "enabled": true,
+      "needsProxy": true
+    }
+  ]
+}

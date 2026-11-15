@@ -1,0 +1,2456 @@
+[
+  {
+    "appid": "1346770",
+    "name": "YAKIMOCHI STREAM",
+    "status": "released",
+    "detail_name": "YAKIMOCHI STREAM",
+    "sections": [],
+    "patches": [],
+    "steam_appids": [
+      "1346770"
+    ],
+    "page_url": "https://otaku-plan.net/games/1346770",
+    "name_zh": "醋意乱流"
+  },
+  {
+    "appid": "1348180",
+    "name": "From Frontier",
+    "status": "released",
+    "detail_name": "From Frontier",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1dyv4Tbr815fD1V-x_Ic6cFAFXWoCZIdu/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1348180"
+    ],
+    "page_url": "https://otaku-plan.net/games/1348180",
+    "name_zh": "来自边境"
+  },
+  {
+    "appid": "1379900",
+    "name": "Shikokushi ~food and sightseeing and beauties~",
+    "status": "released",
+    "detail_name": "Shikokushi ~food and sightseeing and beauties~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1sYHv4KQBzwsJPyTcE4zBoH-a7Q9XpJEe/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1ZYUT0xrN8P2Kq5UBMEZryoFzyDbYw2nn/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1MAZb--Sv4XlNz7RHv6gdH07fd15Vmc6D/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1_njK4M73SS7yfRoVsO9BspbQy-39Clsb/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "1379900"
+    ],
+    "page_url": "https://otaku-plan.net/games/1379900",
+    "name_zh": "四国志 ～酒池肉面战记～"
+  },
+  {
+    "appid": "1395850",
+    "name": "Home and Dungeon",
+    "status": "released",
+    "detail_name": "Home and Dungeon",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/emqxkfvg5g46m06f1o4i5/Home-and-Dungeon-EN-patch.exe?rlkey=fmyz6mhl6r3v24nt8owmorgmq&st=l122g21s&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1395850"
+    ],
+    "page_url": "https://otaku-plan.net/games/1395850",
+    "name_zh": "美好家园与地下城"
+  },
+  {
+    "appid": "1421700",
+    "name": "BegieAde ~a lyric of lie and retribution~",
+    "status": "released",
+    "detail_name": "BegieAde ~a lyric of lie and retribution~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1T2quzO63tfqIcdHpMxEr4bi5-Nxj7nDj/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1421700"
+    ],
+    "page_url": "https://otaku-plan.net/games/1421700",
+    "name_zh": "噬欲之书 ~谎言与复仇的抒情诗~"
+  },
+  {
+    "appid": "1441840",
+    "name": "FALL IN LABYRINTH",
+    "status": "released",
+    "detail_name": "FALL IN LABYRINTH",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1BT92Oxsr5xBjXdX4-o8AipyNEzj1y7S2/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/750xbvu8icdn7p4mxk2fa/Fall_in_Labyrinth-full-version-EN-update1.2.zip?rlkey=vowthk2w6mg2bc43wsiqhkbrq&e=1&st=yean83yj&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1441840"
+    ],
+    "page_url": "https://otaku-plan.net/games/1441840",
+    "name_zh": "迷宫物语 - FALL IN LABYRINTH"
+  },
+  {
+    "appid": "1462650",
+    "name": "LAST EMBRYO -EITHER OF BRAVE TO STORY-",
+    "status": "released",
+    "detail_name": "LAST EMBRYO -EITHER OF BRAVE TO STORY-",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/6scasgxnu6sezjztlsj61/LastEnbryo-full-version-EN-update.zip?rlkey=ni8oor32hdv1dvjnxfzpqv9ch&e=1&st=n05te5uv&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1462650"
+    ],
+    "page_url": "https://otaku-plan.net/games/1462650",
+    "name_zh": "终末之子 -起源物语-"
+  },
+  {
+    "appid": "1490410",
+    "name": "The fairy tale you don't know",
+    "status": "released",
+    "detail_name": "The fairy tale you don't know",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/zvpxa7za0az7jg1vkxsy6/Thefairytaleyoudon-tknow-EN-update-v1.1.zip?rlkey=j7okhqzhhb2535jqaa1iuytre&st=4u0cxjyf&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1490410"
+    ],
+    "page_url": "https://otaku-plan.net/games/1490410",
+    "name_zh": "你所不知道的童话故事"
+  },
+  {
+    "appid": "1515820",
+    "name": "Guns of Succubus",
+    "status": "released",
+    "detail_name": "Guns of Succubus",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/16aa931fbsxjnp6lsghg8/Guns-of-Succubus-EN-update-v1.3.exe?rlkey=viplya3bs1cjfrb6yxqrea8uq&e=1&st=04kvnpot&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1515820"
+    ],
+    "page_url": "https://otaku-plan.net/games/1515820",
+    "name_zh": "梦魔之枪"
+  },
+  {
+    "appid": "1516080",
+    "name": "That Time I Got Reincarnated as an Orc",
+    "status": "released",
+    "detail_name": "That Time I Got Reincarnated as an Orc",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1ZdPoQteAH5UMrHFIcy71R0Vn8VcZMUm6/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1516080"
+    ],
+    "page_url": "https://otaku-plan.net/games/1516080",
+    "name_zh": "关于我转生变成兽人这档事"
+  },
+  {
+    "appid": "1558510",
+    "name": "MECHANICA: A Ballad of the Rabbit and Mercury",
+    "status": "released",
+    "detail_name": "MECHANICA: A Ballad of the Rabbit and Mercury",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1nD0v8WKGa9MpRAAmWNPIhUiBPufgSD1T/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1558510"
+    ],
+    "page_url": "https://otaku-plan.net/games/1558510",
+    "name_zh": "梅卡妮可 -兔子与水星之谣-"
+  },
+  {
+    "appid": "1572330",
+    "name": "Hero of the Demon",
+    "status": "released",
+    "detail_name": "Hero of the Demon",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/5hlrv9fqeyjnn43uslrvl/Hero-of-the-Demon-EN-update-ver1.62.exe?rlkey=9elqr990p45he939lnq46xhtw&st=xnxzgtza&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1572330"
+    ],
+    "page_url": "https://otaku-plan.net/games/1572330",
+    "name_zh": "魔兽英雄"
+  },
+  {
+    "appid": "1572340",
+    "name": "Ark of Artemis",
+    "status": "released",
+    "detail_name": "Ark of Artemis",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/usr0rvotzh0ks3u590erw/Ark_of_Artemis-EN-patch-v2.10.exe?rlkey=mobqytdr6sq3jtboa6fwogmcz&e=1&st=ssuwvngs&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1572340"
+    ],
+    "page_url": "https://otaku-plan.net/games/1572340",
+    "name_zh": "乐园的阿尔忒弥斯"
+  },
+  {
+    "appid": "1588410",
+    "name": "Hot Spring Hero",
+    "status": "released",
+    "detail_name": "Hot Spring Hero",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/5r5jgid5eo27vazzj7loh/Hot-Spring-Hero-EN-patch1.2.exe?rlkey=q29697z9oea3rusla9k5y79nt&st=daj0e245&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1588410"
+    ],
+    "page_url": "https://otaku-plan.net/games/1588410",
+    "name_zh": "温泉勇者"
+  },
+  {
+    "appid": "1648560",
+    "name": "Nursery Slime",
+    "status": "released",
+    "detail_name": "Nursery Slime",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1I6fdWzOO22XblSI08OOhRiLncO7AyYb2/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1648560"
+    ],
+    "page_url": "https://otaku-plan.net/games/1648560",
+    "name_zh": "与史莱姆少女的奇妙日常"
+  },
+  {
+    "appid": "1648590",
+    "name": "UndercoverAgent",
+    "status": "released",
+    "detail_name": "UndercoverAgent",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1pw0qexaD-teDFr0NeLp2Su_bIDAnUko2/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1648590"
+    ],
+    "page_url": "https://otaku-plan.net/games/1648590",
+    "name_zh": "卧底女特工"
+  },
+  {
+    "appid": "1658930",
+    "name": "Blazing Aries",
+    "status": "released",
+    "detail_name": "Blazing Aries",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/kw25ssx1y6r3l2pt7klbl/Blazing-Aries-EN-patch.exe?rlkey=eim8g2luq031197dss7fsvjzi&e=1&st=dzzmd1t4&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1658930"
+    ],
+    "page_url": "https://otaku-plan.net/games/1658930",
+    "name_zh": "闪红的艾丽丝"
+  },
+  {
+    "appid": "1731200",
+    "name": "TRATRITLE",
+    "status": "released",
+    "detail_name": "TRATRITLE",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/xrzs0xqqn05urtl02wrtz/TRATRITLE-EN-patch.exe?rlkey=mpya7sez0ctcvm0cttt1v9h7o&st=wecdydxl&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1731200"
+    ],
+    "page_url": "https://otaku-plan.net/games/1731200",
+    "name_zh": "调皮主人俏女仆"
+  },
+  {
+    "appid": "1738520",
+    "name": "Bikini Armour Explorers",
+    "status": "released",
+    "detail_name": "Bikini Armour Explorers",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1IR2HmLcFHC9wQ9NW1dwCbrr7f60wTR67/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1SjLJQNJQrQOzepsCulsTi3BMuxSdkS6k/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "1738520"
+    ],
+    "page_url": "https://otaku-plan.net/games/1738520",
+    "name_zh": "比基尼铠甲探险队"
+  },
+  {
+    "appid": "1767310",
+    "name": "Midnight Mahjong",
+    "status": "released",
+    "detail_name": "Midnight Mahjong",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/qpkg22d1ox7ooyfj41c46/Midnight-Mahjong-full-ver-patch-EN-ver.1.2.2.exe?rlkey=41iyak637r5t8kt03xjq2hwja&st=iialbddk&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1767310"
+    ],
+    "page_url": "https://otaku-plan.net/games/1767310",
+    "name_zh": "深夜麻将"
+  },
+  {
+    "appid": "1767740",
+    "name": "Lust&Magic -Chisalla in a Flower Basket-",
+    "status": "released",
+    "detail_name": "Lust&Magic -Chisalla in a Flower Basket-",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/a6vmbut12tku8nq7icvfd/Lust-Magic-Chisalla-in-a-Flower-Basket-EN-patch.exe?rlkey=f5la0guonsivhlduz4eolg6cn&st=b8jp3zuz&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1767740"
+    ],
+    "page_url": "https://otaku-plan.net/games/1767740",
+    "name_zh": "Lust&Magic -花篮中的琪莎拉-"
+  },
+  {
+    "appid": "1802850",
+    "name": "Yes My Lord",
+    "status": "released",
+    "detail_name": "Yes My Lord",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1VqmMWQX1dNV6i5iBDaZiqVRgnYFgeXUp/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1802850"
+    ],
+    "page_url": "https://otaku-plan.net/games/1802850",
+    "name_zh": "Yes My Lord"
+  },
+  {
+    "appid": "1804020",
+    "name": "HERO'S PARTY R",
+    "status": "released",
+    "detail_name": "HERO'S PARTY R",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/19UwXdd15zaDRzw93tUG28_ahWcgGbO7h/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1804020"
+    ],
+    "page_url": "https://otaku-plan.net/games/1804020",
+    "name_zh": "HERO'S PARTY R"
+  },
+  {
+    "appid": "1815010",
+    "name": "Maid Knight Alicia",
+    "status": "released",
+    "detail_name": "Maid Knight Alicia",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1zCdLsKVo4gnY8p9N7Hf3-hneHBDa1o26/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1815010"
+    ],
+    "page_url": "https://otaku-plan.net/games/1815010",
+    "name_zh": "女仆骑士艾莉西亚"
+  },
+  {
+    "appid": "1826160",
+    "name": "The Asmodian Princesses and the Witch in the Forest",
+    "status": "released",
+    "detail_name": "The Asmodian Princesses and the Witch in the Forest",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1zP97MM4dtUNrxMfDCAP9etVKpb8NBbHo/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1826160"
+    ],
+    "page_url": "https://otaku-plan.net/games/1826160",
+    "name_zh": "魔界公主与森林魔女"
+  },
+  {
+    "appid": "1934990",
+    "name": "Senpai and the Mysterious Dungeon",
+    "status": "released",
+    "detail_name": "Senpai and the Mysterious Dungeon",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/rvfzxnxkxon4jg8gj924z/S-MD-EN-patch1.1.exe?rlkey=6twwdybctmwzudbd4wmsrnt34&e=1&st=qgz6ubtm&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1934990"
+    ],
+    "page_url": "https://otaku-plan.net/games/1934990",
+    "name_zh": "前辈与不可思议迷宫"
+  },
+  {
+    "appid": "1973730",
+    "name": "Sheep in Dreams",
+    "status": "released",
+    "detail_name": "Sheep in Dreams",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1lEIb7y81KGVfPTXqJEDbp6O9TRjquVQl/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1T21qM8HwVWm29D6mpVW-DLinZm20pkXZ/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "1973730"
+    ],
+    "page_url": "https://otaku-plan.net/games/1973730",
+    "name_zh": "魔法少女小羊"
+  },
+  {
+    "appid": "1975340",
+    "name": "HAITENAI RPG",
+    "status": "released",
+    "detail_name": "HAITENAI RPG",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/d8d88l0j68rg1ypvl4ykk/HAITENAI-RPG-EN-patch-ver1.10e.exe?rlkey=mabzz690qw040vn9xadl9b2hx&st=aseepfz9&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "1975340"
+    ],
+    "page_url": "https://otaku-plan.net/games/1975340",
+    "name_zh": "传承勇者成名录~不穿胖次的世界"
+  },
+  {
+    "appid": "1981500",
+    "name": "Archmage Ricka",
+    "status": "released",
+    "detail_name": "Archmage Ricka",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1eR_teycxn3hYwZJaIpws8-RdUSExZyMa/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "1981500"
+    ],
+    "page_url": "https://otaku-plan.net/games/1981500",
+    "name_zh": "大魔法师立花"
+  },
+  {
+    "appid": "1987220",
+    "name": "Enatus Radi",
+    "status": "released",
+    "detail_name": "Enatus Radi",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/11nZoMZl0bFqsX32xQ4RhGhc-lgLYCOIv/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/18LHwYDd740fojP9-v5sgF3xAzmw_BQLM/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "1987220"
+    ],
+    "page_url": "https://otaku-plan.net/games/1987220",
+    "name_zh": "埃那托斯 -转世英雄与失忆少女-"
+  },
+  {
+    "appid": "1990590",
+    "name": "Nightmare Hunter",
+    "status": "released",
+    "detail_name": "Nightmare Hunter",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1sXGD17_uDEpruXOUEPX7DrjmHPvofxsU/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1OJiIGn1_OjI84q7CFKlbZqaKsh6G9N7r/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1mSqxf9_syDSbzCW33aAbDYOyJd9GymGX/view?usp=sharing",
+        "label": "GOOGLE DRIVE 3"
+      }
+    ],
+    "steam_appids": [
+      "1990590"
+    ],
+    "page_url": "https://otaku-plan.net/games/1990590",
+    "name_zh": "梦魔猎手"
+  },
+  {
+    "appid": "2007930",
+    "name": "Fallen Bride Mege",
+    "status": "released",
+    "detail_name": "Fallen Bride Mege",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1Lpus_fOGsVzbo-ccpr_FLIVCbAJwWqHX/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/17bPLMpzG-LnrjGjTVFlwmtrMgqDTQdMK/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2007930"
+    ],
+    "page_url": "https://otaku-plan.net/games/2007930",
+    "name_zh": "新婚妻子小惠的堕落"
+  },
+  {
+    "appid": "2007980",
+    "name": "Misty's Shining Blacksmithing",
+    "status": "released",
+    "detail_name": "Misty's Shining Blacksmithing",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/13Mt37Py54tXq_73-Xt17jI-qvabssvIT/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1K-TBFh_qzpgTNOyFn2UgajvnJOPiq0MD/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2007980"
+    ],
+    "page_url": "https://otaku-plan.net/games/2007980",
+    "name_zh": "米斯蒂闪耀繁盛记"
+  },
+  {
+    "appid": "2074940",
+    "name": "Phantom Alchemy ~Silvia's Dynamic Urban Planning~",
+    "status": "released",
+    "detail_name": "Phantom Alchemy ~Silvia's Dynamic Urban Planning~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1ACsVCBQOKTsxN7r49TaZ8FQ1wchznU9-/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "2074940"
+    ],
+    "page_url": "https://otaku-plan.net/games/2074940",
+    "name_zh": "魅影炼金 ~西尔维娅的心跳都市计划~"
+  },
+  {
+    "appid": "2097770",
+    "name": "Slave Princess Finne, why did she sell out her own kingdom?",
+    "status": "released",
+    "detail_name": "Slave Princess Finne, why did she sell out her own kingdom?",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/14IkUuD_JYS2KHjZpC9xfYwVjAD_ZuYyS/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1GW5B7i8ZhOHwN5WmtopBwnSwbFYvvHJ4/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2097770"
+    ],
+    "page_url": "https://otaku-plan.net/games/2097770",
+    "name_zh": "奴隶皇女菲妮"
+  },
+  {
+    "appid": "2099790",
+    "name": "The Monstrous Horror Show",
+    "status": "released",
+    "detail_name": "The Monstrous Horror Show",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1o_OCKyv7or3vA75GAgZUAzK8fEYleMjD/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1FRNy9rmYzt24KwwxS-W-rh6Ts3scDaud/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2099790"
+    ],
+    "page_url": "https://otaku-plan.net/games/2099790",
+    "name_zh": "怪异恐剧院"
+  },
+  {
+    "appid": "2114350",
+    "name": "Is It Wrong to Repay the Debt in a Dungeon?",
+    "status": "released",
+    "detail_name": "Is It Wrong to Repay the Debt in a Dungeon?",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1UXs7rdN0miTQnYJN4JjAENC7blMRH7a4/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1mvGpjiBsnNrXns5KLxO0YUlJp_BoYFBB/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2114350"
+    ],
+    "page_url": "https://otaku-plan.net/games/2114350",
+    "name_zh": "在地下城赚钱还债是否搞错了什么"
+  },
+  {
+    "appid": "2162790",
+    "name": "Pricia Defense",
+    "status": "released",
+    "detail_name": "Pricia Defense",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1R82IgS4sNdKzN1Rf7Jr3iQPtefSdirgd/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "2162790"
+    ],
+    "page_url": "https://otaku-plan.net/games/2162790",
+    "name_zh": "普莉西亚公主塔防"
+  },
+  {
+    "appid": "2162810",
+    "name": "Abnormal Status ~Tattoo / Prohibited Books / Parasites~",
+    "status": "released",
+    "detail_name": "Abnormal Status ~Tattoo / Prohibited Books / Parasites~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/1fbwgabahdq9uc80e4c5g/Abnormal-Status-EN-patch.exe?rlkey=kra5vsd50g2wnb6ttccmuxtkf&st=fs0fvlwv&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2162810"
+    ],
+    "page_url": "https://otaku-plan.net/games/2162810",
+    "name_zh": "异常状态少女 ~魔纹/禁书/寄生篇~"
+  },
+  {
+    "appid": "2169830",
+    "name": "How a Retired Strategist Saved the Country",
+    "status": "released",
+    "detail_name": "How a Retired Strategist Saved the Country",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://www.dropbox.com/scl/fi/typpiav8zsscqiwf7s43f/How-a-Retired-Strategist-Saved-the-Country-patch.exe?rlkey=5zt1egamtzhp2cggayds0f669&e=1&st=vtn0jbiv&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2169830"
+    ],
+    "page_url": "https://otaku-plan.net/games/2169830",
+    "name_zh": "隐居军师的救国战略"
+  },
+  {
+    "appid": "2180550",
+    "name": "Dragon Princess is Hungry",
+    "status": "released",
+    "detail_name": "Dragon Princess is Hungry",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1xcx0X8F3QM837TeDLL7XwHexTBjRTL48/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1ICApBsCNIBzv9scbAMcaSgydsZqCIX2b/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2180550"
+    ],
+    "page_url": "https://otaku-plan.net/games/2180550",
+    "name_zh": "龙姬饿坏了"
+  },
+  {
+    "appid": "2244080",
+    "name": "erozld",
+    "status": "released",
+    "detail_name": "erozld",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1CZZ6t-6hFK0jHC3SLZVsMUoFCSDzhUvY/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1vEvoSXCZf8FUxGTaS7-ZxTtl-0p-QzW6/view?usp=sharing",
+        "label": "GOOGLE DRIVE（DLL）"
+      }
+    ],
+    "steam_appids": [
+      "2244080"
+    ],
+    "page_url": "https://otaku-plan.net/games/2244080",
+    "name_zh": "涩尔达传说"
+  },
+  {
+    "appid": "2274530",
+    "name": "GOMA AYAKAZE",
+    "status": "released",
+    "detail_name": "GOMA AYAKAZE",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/11ejaj8MEfN_Wzk2i8KIg1W9dWtwqmYkz/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1YOw_B50pKLwU1T3b8n1R5zKRi915ic12/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2274530"
+    ],
+    "page_url": "https://otaku-plan.net/games/2274530",
+    "name_zh": "降魔彩风"
+  },
+  {
+    "appid": "2288080",
+    "name": "Maumau and the Labyrinth",
+    "status": "released",
+    "detail_name": "Maumau and the Labyrinth",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/130jgm-8N2_iHcgtV-b5zD08zBkNGnKlP/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/10nGjtO_89hNgmiYA8Bwv0-U_xi_lfCJU/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ayz37g6i4yktdm68o0lc3/MaoMao2-EN-patch.exe?rlkey=junqhcbs94f2wkskhdd700v6l&e=1&st=ju711cu0&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1XLgBD3LICAv-ZOK0mA4qa8hBAQsrQmwV/view?usp=sharing",
+        "label": "雲端硬碟1（繁体中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1Qrp5qTDC-2S1N78LaCZ5skwT-7WVcZsG/view?usp=sharing",
+        "label": "雲端硬碟2（繁体中文）"
+      }
+    ],
+    "steam_appids": [
+      "2288080"
+    ],
+    "page_url": "https://otaku-plan.net/games/2288080",
+    "name_zh": "猫猫迷宫记~禁忌的魔族法典~"
+  },
+  {
+    "appid": "2307300",
+    "name": "Kurone's Feelings",
+    "status": "released",
+    "detail_name": "Kurone's Feelings",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1T8Yst72GZUv0JSUTwXaN9X18xV9bHWa6/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1Hp0Og9-xMQ612tBsqQapgyvIk6vNRyj_/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2307300"
+    ],
+    "page_url": "https://otaku-plan.net/games/2307300",
+    "name_zh": "纯情的可洛妮 ~星降之村的见习魔女~"
+  },
+  {
+    "appid": "2337090",
+    "name": "Real Dive World",
+    "status": "released",
+    "detail_name": "Real Dive World",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1YQWQHfFPmAWI_24mqUkv8FwTKDTZnvYc/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/19ZsZJmSan2NXvm1VpfAVlIXJWWZsMiIi/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      }
+    ],
+    "steam_appids": [
+      "2337090"
+    ],
+    "page_url": "https://otaku-plan.net/games/2337090",
+    "name_zh": "超潜视界"
+  },
+  {
+    "appid": "2346500",
+    "name": "Desert Island in Summer?",
+    "status": "released",
+    "detail_name": "Desert Island in Summer?",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 7
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1s4pY01AZL_pcSOeMl_CVTgkm-VyPQk-t/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1SNpth2uIHUF5HyTQaCkpLTN2A-szS_Ci/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/5tq7gzcl1j2pxumk1ffr3/Desert-Island-in-Summer-EN-patch.exe?rlkey=qtky6fcuicax5bpkid04v8t48&e=1&st=rgpgci9h&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1Ei0ebg_13-89B9gPLIucDU8nn-SQ5Kxe/view?usp=sharing",
+        "label": "GOOGLE DRIVE（KR）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1q2lEHDDVkjzC8O_-JdsvO0uIJVzI2QMv/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1NOW7U5PPA-mOA0wplFcyNh6FMOhK9kBN/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/irgj7styakc18hkdrfx1i/Desert-Island-in-Summer-TCN-patch.exe?rlkey=j8rrpfto6ieugxsw05mponufa&e=1&st=i2l3gt4l&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2346500"
+    ],
+    "page_url": "https://otaku-plan.net/games/2346500",
+    "name_zh": "那个夏天的小岛"
+  },
+  {
+    "appid": "2398590",
+    "name": "Azure Orphanage",
+    "status": "released",
+    "detail_name": "Azure Orphanage",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1-2I5o2vDmc77om22ywnoQm_UY-Hw93du/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "2398590"
+    ],
+    "page_url": "https://otaku-plan.net/games/2398590",
+    "name_zh": "群青孤儿战记~堕落的无垢少女~"
+  },
+  {
+    "appid": "2415480",
+    "name": "Dungeon And Darkness",
+    "status": "released",
+    "detail_name": "Dungeon And Darkness",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1FKMSU5dQkchNJ0F9puns6OrLK1zQyLb0/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/l5vcq39487fwfad6mj0pq/Dungeon-And-Darkness-EN-patch.exe?rlkey=jzk6zbcicyyfjnu2946ifyzna&st=z2q6z0q6&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1E4JXwwx4kSMqllTWkY5q11cU19I7pxDa/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/pbfeir2i9of20x1fvkgie/Dungeon-And-Darkness-TCN-patch.exe?rlkey=3n3ma32bwxldce778njazlf6m&e=1&st=m07ja6u5&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2415480"
+    ],
+    "page_url": "https://otaku-plan.net/games/2415480",
+    "name_zh": "暗黑地下城"
+  },
+  {
+    "appid": "2445430",
+    "name": "Tensei Brave",
+    "status": "released",
+    "detail_name": "Tensei Brave",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1nmHCk-UfrvBC-K0rxK0rFMjqjWXbEoR6/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/nhtq9837ff55n5zi8984u/Tensei-Brave-Patch.zip?rlkey=axmyx6uxw72sh05uxlyfz7htx&st=ynqd7owp&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2445430"
+    ],
+    "page_url": "https://otaku-plan.net/games/2445430",
+    "name_zh": "转生勇者传说"
+  },
+  {
+    "appid": "2449530",
+    "name": "Gehenna",
+    "status": "released",
+    "detail_name": "Gehenna",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1z0lkyIJ5LW8LkCnB9z3Qp3CN5bKKyzR8/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1WhRM13_lL_sYxiNOsdkPqs9yYp8oR9JD/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ua3z23rm3r4hmeyi4y6zt/Gehenna-EN-patch.exe?rlkey=rhvkx592kg80y5250bmpoypfm&e=1&st=4pdru3an&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2449530"
+    ],
+    "page_url": "https://otaku-plan.net/games/2449530",
+    "name_zh": "永恒的黄昏"
+  },
+  {
+    "appid": "2474830",
+    "name": "Guns of Succubus 2",
+    "status": "released",
+    "detail_name": "Guns of Succubus 2",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1sY2ftQcqwkuQNrkycVcNHtWUE7cFFz37/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/rzku1alkhm5lvrzgxxnx9/Guns-of-Succubus-2-EN-patch.exe?rlkey=im9j7s4qgrh4brme9mn2eptgo&e=1&st=4fbdmw8r&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2474830"
+    ],
+    "page_url": "https://otaku-plan.net/games/2474830",
+    "name_zh": "梦魔之枪2"
+  },
+  {
+    "appid": "2488050",
+    "name": "The Winning Secret of the Newbie Strategist Princess",
+    "status": "released",
+    "detail_name": "The Winning Secret of the Newbie Strategist Princess",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 1
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1wHw3AhHiYO1jNI9tsPcKTGP6sDS0QYkG/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      }
+    ],
+    "steam_appids": [
+      "2488050"
+    ],
+    "page_url": "https://otaku-plan.net/games/2488050",
+    "name_zh": "新人军师公主大人的制胜秘诀"
+  },
+  {
+    "appid": "2497170",
+    "name": "Laura of Reigetsu",
+    "status": "released",
+    "detail_name": "Laura of Reigetsu",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1xoSRzqde_F6zS_veWi8JasAIuqOD336V/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/1wtdvc6bdt9tye8f56f1o/Laura-of-Reigetsu-EN-patch.exe?rlkey=dhb06cf3m4bcqqgfjladtk4m8&e=1&st=zv9hxeuj&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2497170"
+    ],
+    "page_url": "https://otaku-plan.net/games/2497170",
+    "name_zh": "零月的拉芙拉"
+  },
+  {
+    "appid": "2529520",
+    "name": "Magical Girl Konoha",
+    "status": "released",
+    "detail_name": "Magical Girl Konoha",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1W4WkGxRcEoFQ1TsJmR0fmV2tfW6qKmCB/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1mxXvp4TrA1K_vteooAKEaw2U4i4cHEqW/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/tp012awh1g9uzh7umkcog/Magical-Girl-Konoha-EN-patch.exe?rlkey=lqd9m7hp28lxgkkpb6kn7wzov&e=1&st=94599wes&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2529520"
+    ],
+    "page_url": "https://otaku-plan.net/games/2529520",
+    "name_zh": "魔法少女木叶"
+  },
+  {
+    "appid": "2566350",
+    "name": "I Got Trapped in the Succubus's Dream!",
+    "status": "released",
+    "detail_name": "I Got Trapped in the Succubus's Dream!",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1OXqM3HKcujfIbx0sfrrzwu-otNmRkBmQ/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1RVNvxUE0sEbIQDNV2fYZHKDlaQyqCUqa/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1Xpkhdv-vfneZwX-u99mIr3BHhJSezrm7/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1w0kdQMe3mUjwIivN5VAO91IRvJAEfdkS/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2566350"
+    ],
+    "page_url": "https://otaku-plan.net/games/2566350",
+    "name_zh": "囚于魅魔梦乡"
+  },
+  {
+    "appid": "2583430",
+    "name": "Alice in the Nightmare Land",
+    "status": "released",
+    "detail_name": "Alice in the Nightmare Land",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1Lc9dITHxy-Fou4M46KD7COeJpWWU_oY8/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1WgpRO2hDB8aQVObQIy-WVa_R2nPXexC6/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ddtew82gb1x6251ami5vp/Alice-in-the-Nightmare-Land-EN-patch.exe?rlkey=q32e9r2c4ue25lukq1acss53i&e=1&st=1ptwbw8r&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1V299GyvymYt_IQIympiTx4T1GLacArLO/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1QItd9J9elAFpNfiz8CA3uHQQHues8N7s/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2583430"
+    ],
+    "page_url": "https://otaku-plan.net/games/2583430",
+    "name_zh": "梦狱之国的爱丽丝 ~猎奇密室逃脱游戏~"
+  },
+  {
+    "appid": "2607320",
+    "name": "Illegal Mahjong",
+    "status": "released",
+    "detail_name": "Illegal Mahjong",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1rYjo36gmFaSydFsDlzALZj6ZqBzpsvJ2/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://drive.google.com/file/d/11BiTAjqU5mUbySB6E-NwG96q9e_uQZoi/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2607320"
+    ],
+    "page_url": "https://otaku-plan.net/games/2607320",
+    "name_zh": "黑道麻将"
+  },
+  {
+    "appid": "2630020",
+    "name": "Nightmare Knight ~Sacred Maiden & Fallen Magic~",
+    "status": "released",
+    "detail_name": "Nightmare Knight ~Sacred Maiden & Fallen Magic~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/16oNnBiUlaSUPpAuN11a8YSi-2FNG-o3G/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1lhDdAc50gRdWlJobOnXBh3MqxwRWSPQM/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/25ohaiefm9axil0kyg5so/Nightmare-Knight-EN-patch.exe?rlkey=wbot51nujemt1ul4rfi23ldgl&e=1&st=c78nmdts&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2630020"
+    ],
+    "page_url": "https://otaku-plan.net/games/2630020",
+    "name_zh": "梦魇骑士 ~圣洁少女与堕落魔法~"
+  },
+  {
+    "appid": "2659960",
+    "name": "Let's Go! My Harem Farm",
+    "status": "released",
+    "detail_name": "Let's Go! My Harem Farm",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1xEMpQ3ClzEHqTMapMOYVhNFvoLcQ35U-/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/18_msSsXVoGWELHQgwSapZAFtcW_nkD7G/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/n9fv8cu5t964zcz2klfzu/Let-s-Go-My-Harem-Farm-EN-patch.exe?rlkey=oa7xgr7zz7d5l97596ig417j4&st=dtvu9xr8&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1L25NLaUa2SEym6WFQ2DvuU4IdFApdwSg/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/17rC8gcA809JQVxy-u7MwC8LFv7tG-Zwn/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "2659960"
+    ],
+    "page_url": "https://otaku-plan.net/games/2659960",
+    "name_zh": "奋斗吧！播种牧场"
+  },
+  {
+    "appid": "2752520",
+    "name": "Warrior Maiden Lecia and the Lost Fortress",
+    "status": "released",
+    "detail_name": "Warrior Maiden Lecia and the Lost Fortress",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1MvXmGEdCgSMckPZzgRX8zpYmbXf3zWW-/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1TQa9xJ5VXWNlcKPozvcy2LCZEN6ElAE5/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/5yhf1tusxojpxwaaqfzmc/Warrior-Maiden-Lecia-and-the-Lost-Fortress-EN-patch.exe?rlkey=doxsz82pbnjizc22213yjwuy2&e=1&st=rdxiasat&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2752520"
+    ],
+    "page_url": "https://otaku-plan.net/games/2752520",
+    "name_zh": "战令姬蕾西娅与失落的要塞"
+  },
+  {
+    "appid": "2795550",
+    "name": "Akizora no Memories",
+    "status": "released",
+    "detail_name": "Akizora no Memories",
+    "sections": [],
+    "patches": [],
+    "steam_appids": [
+      "2795550"
+    ],
+    "page_url": "https://otaku-plan.net/games/2795550",
+    "name_zh": "秋空回忆 -命运的地平线-"
+  },
+  {
+    "appid": "2804550",
+    "name": "Strongest Angel Zerachiel",
+    "status": "released",
+    "detail_name": "Strongest Angel Zerachiel",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1BUy0rzd7SoGYbpYcsVE3neWw-th3jTCh/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1TS6Ixq2J3Ua7W5LhRPLHfRclSSx-RaOR/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/o5i4zcfhm4ltngkiw0ljr/Strongest-Angel-Zerachiel-EN-patch.exe?rlkey=r6peg18pc7bqtxy0z5z2jknwh&e=1&st=f35yeyiz&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2804550"
+    ],
+    "page_url": "https://otaku-plan.net/games/2804550",
+    "name_zh": "最强☆天使 沙利叶！"
+  },
+  {
+    "appid": "2817390",
+    "name": "FALLEN GF",
+    "status": "released",
+    "detail_name": "FALLEN GF",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1MTzDGwF8UuBpX_DCDDa-UxA9LpFSB6su/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ihanq5vyet2d85hk0lh6y/FALLEN-GF-EN-PATCH.exe?rlkey=hpblgauyxjui50m4z4ywyjt8u&e=1&st=8jph71c1&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "2817390"
+    ],
+    "page_url": "https://otaku-plan.net/games/2817390",
+    "name_zh": "失足女友"
+  },
+  {
+    "appid": "3028010",
+    "name": "The Lazy Demon Lord and the Four Stones of Dispel",
+    "status": "released",
+    "detail_name": "The Lazy Demon Lord and the Four Stones of Dispel",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1_ZKZhzltOAbVDIUi_vp_gHQLyq1_k6Kk/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/sx5vk66yo660z9ae46520/The-Lazy-Demon-Lord-and-the-Four-Stones-of-Dispel-EN-patch.exe?rlkey=16aklwb7dznamcutz2had0gf6&e=1&st=ogkhsiq6&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3028010"
+    ],
+    "page_url": "https://otaku-plan.net/games/3028010",
+    "name_zh": "怠惰魔王与解咒石"
+  },
+  {
+    "appid": "3075150",
+    "name": "The Cuniculus of Paradise",
+    "status": "released",
+    "detail_name": "The Cuniculus of Paradise",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1YHW1swHX9QSNq_4V6NQZxHdrwIcA2HUp/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/k7diniz6qzsc24ls9pozq/The-Cuniculus-of-Paradise-EN-patch.exe?rlkey=q9xsuuys1pwepd61swe732wqf&e=1&st=ynu8e70u&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/13IaHnrA7sohT8L1VQUzQ1Xn78K_MPss2/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/o5y5fk94hteuvcse3l03h/The-Cuniculus-of-Paradise-SCN-patch-for-Traditional.exe?rlkey=enl4vpsfubsuihwljdvdmr98t&st=2ttmgj1v&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      }
+    ],
+    "steam_appids": [
+      "3075150"
+    ],
+    "page_url": "https://otaku-plan.net/games/3075150",
+    "name_zh": "乐园的克尼库斯"
+  },
+  {
+    "appid": "3364970",
+    "name": "Alisa's Grimoire",
+    "status": "released",
+    "detail_name": "Alisa's Grimoire",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1i29qQoOAla7M5ieW1YJh9vol4LsaU7Gq/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/rwq0sr4my4pygh14z3szk/Alisa-s-Grimoire-SCN-patch-for-Traditional.exe?rlkey=nc9d5tq2hstm92kj52y8wodbu&st=shyqk09g&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/14xAjBaHCDR-Fi59p-ElvKjN5YzyYB7ZU/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/nme66rpt2kdd2jbum43tn/Alisa-s-Grimoire-EN-Patch.exe?rlkey=icdftvkl0cy4e74cu11cfcoeo&st=smxm6c5u&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3364970"
+    ],
+    "page_url": "https://otaku-plan.net/games/3364970",
+    "name_zh": "亚里莎的魔法书"
+  },
+  {
+    "appid": "3470170",
+    "name": "Queens Casino",
+    "status": "released",
+    "detail_name": "Queens Casino",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/177e-2QMIrGTQNelVJT-tqkKJzVuPNaPk/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ssnn81vhw0dxhwpzmo8am/Queens-Casino-patch.exe?rlkey=md0omk571rmuc1e9ib6qdk88p&e=1&st=z0hk6ct5&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/177e-2QMIrGTQNelVJT-tqkKJzVuPNaPk/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ssnn81vhw0dxhwpzmo8am/Queens-Casino-patch.exe?rlkey=md0omk571rmuc1e9ib6qdk88p&e=1&st=z0hk6ct5&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "3470170"
+    ],
+    "page_url": "https://otaku-plan.net/games/3470170",
+    "name_zh": "女王游戏"
+  },
+  {
+    "appid": "3561800",
+    "name": "Hero in an All-Forgiving Fantasy World RPG",
+    "status": "released",
+    "detail_name": "Hero in an All-Forgiving Fantasy World RPG",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1GQTmBWXMv-D4_7Fz7GkRXwGTGMWd3GcT/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1LWwTrw9CH0zrj6so_o6EdxabLjvHQYqR/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/nkh65lueky4vkuveixkx2/Hero-in-an-All-Forgiving-Fantasy-World-RPG-EN-Patch.exe?rlkey=62rz072gqjqpqru5owrkmnqnu&e=1&st=qct0mq74&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3561800"
+    ],
+    "page_url": "https://otaku-plan.net/games/3561800",
+    "name_zh": "勇者被宠坏的奇幻世界RPG"
+  },
+  {
+    "appid": "3586200",
+    "name": "Life with a Homunculus",
+    "status": "released",
+    "detail_name": "Life with a Homunculus",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1C1zPJmPXpRitCGgl1951SNZDMVI8sEvL/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1ReElnisNTXEJlCDL0Nne6W2udhBMoBB7/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/srw1kfmd6vnwgg2fjziky/Life-with-a-Homunculus-EN-patch.exe?rlkey=snpj9c6i6olbe81adgk4a35r3&e=1&st=3agxrmuy&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3586200"
+    ],
+    "page_url": "https://otaku-plan.net/games/3586200",
+    "name_zh": "我与人造少女的日常"
+  },
+  {
+    "appid": "3586450",
+    "name": "World Tree Ranch: Elven Legacy",
+    "status": "released",
+    "detail_name": "World Tree Ranch: Elven Legacy",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1dcuCu6XG5M4l6EzEuEAx8hUoxerZyUkE/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1g_ZSQngi1GXZgSuHowjNDA2Bk0TIMXhs/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/2o8bzc6iqbeszkeixljvx/World-Tree-Ranch-EN-Patch.exe?rlkey=0qmajz3uczt6oslateod4lerx&st=5pqeiu7r&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3586450"
+    ],
+    "page_url": "https://otaku-plan.net/games/3586450",
+    "name_zh": "世界树牧场：精灵传承"
+  },
+  {
+    "appid": "3675160",
+    "name": "TAIMA MIKO",
+    "status": "released",
+    "detail_name": "TAIMA MIKO",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1iAJJPVw04knHkPpF8CKv5GDLfszYDlMk/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1mU5MbB0NjX_11Rf51_mi58olIAYgEv4L/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/th4vyurbj5o2b1f0rzckk/TAIMA-MIKO-EN-PATCH.exe?rlkey=6f5ti5m7g9p0w6zye5kcovaej&e=1&st=nyavzc4g&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3675160"
+    ],
+    "page_url": "https://otaku-plan.net/games/3675160",
+    "name_zh": "TAIMA MIKO"
+  },
+  {
+    "appid": "3713480",
+    "name": "How to create a witch",
+    "status": "released",
+    "detail_name": "How to create a witch",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1WGBn35Vm41dxPsBr7oi3POKmK-ptlK1x/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/zkgheau7bk7wpzxrwgs5q/How-to-create-a-witch-EN-Patch.exe?rlkey=5dfy4tvh2mzcr5mvlkjw0dq3g&st=jpkdzo01&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1DkaJLBy8U-_wdOEJag8moZGN8vjyChbS/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/g99tgnfv3tb0q27vpvg9n/How-to-create-a-witch-SCN-patch-for-Traditional.exe?rlkey=0f5pil76io26lolr54cs7tanr&st=gktz6reh&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      }
+    ],
+    "steam_appids": [
+      "3713480"
+    ],
+    "page_url": "https://otaku-plan.net/games/3713480",
+    "name_zh": "魔女改造计划"
+  },
+  {
+    "appid": "3755860",
+    "name": "BLACK SOULS",
+    "status": "released",
+    "detail_name": "BLACK SOULS",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 7
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1xGpCJlQjTq_CZ4f1-ClQy-0CK1OU21SI/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/17b37vHd4MYD1PpW_111r1D737dxb3JPG/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1IF0V2MLwIRfxTnN-UmN-iU9YCcNczK0r/view?usp=sharing",
+        "label": "GOOGLE DRIVE 3"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/qplfwsfr6y9bki4dwm9mq/BLACK-SOULS-ENG-patch.exe?rlkey=izp9a89s9109p0p2mcekqfx2f&e=1&st=npdpk4p9&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1y1PAIYI9Wzx9zRS3Svjf5k4cOVFH91G6/view?usp=sharing",
+        "label": "GOOGLE DRIVE（한국어）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/19OZLxFQNo9q7FOo1VYHo7alTRE4BINjK/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/rxr4rwhgxtqbnutrh1bxr/BLACK-SOULS-TCN-patch.exe?rlkey=13gyln7peajj9coqfx9vsrej9&st=zdf1ipjt&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "3755860"
+    ],
+    "page_url": "https://otaku-plan.net/games/3755860",
+    "name_zh": "BLACK SOULS"
+  },
+  {
+    "appid": "3800850",
+    "name": "Sakura Gozen",
+    "status": "released",
+    "detail_name": "Sakura Gozen",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/10Gd7edlqJUgmpk3uoa7geVLLsNlAf8y2/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/10oqPAy5P4BHADIyQu9Od_AC7emoqvn1d/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/hxliesp1tyg2n2oh5kbni/Sakura-Gozen-EN-patch.exe?rlkey=1jgzvghr3mil6jnm5tvad3g0y&st=bo0q061s&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/11lLSc1lxrSsXxdp96Zu6vqKFojkvJ5ms/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/f1lh4pl0wqzdw7mxxcb1q/Sakura-Gozen-SCN-patch-for-Traditional.exe?rlkey=7i6cgat1bbazu4qyyye8192nu&st=rd8ol8o0&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      }
+    ],
+    "steam_appids": [
+      "3800850"
+    ],
+    "page_url": "https://otaku-plan.net/games/3800850",
+    "name_zh": "樱御前"
+  },
+  {
+    "appid": "3803780",
+    "name": "Lost in the World of Succubi",
+    "status": "released",
+    "detail_name": "Lost in the World of Succubi",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 6
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1cZB5AcZyPSwhTu8X2pPWBCcuT78GeHi2/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1UeTvFsRunt7iSsLF8FQ631QV_Fl6Gpuc/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/saadz91ofmhzujymimssk/Lost-in-the-World-of-Succubi-patch.exe?rlkey=br1xf5xrphwrtgv4fyru4rq6p&e=1&st=6hyaxh9x&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1cZB5AcZyPSwhTu8X2pPWBCcuT78GeHi2/view?usp=sharing",
+        "label": "雲端硬碟1（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1UeTvFsRunt7iSsLF8FQ631QV_Fl6Gpuc/view?usp=sharing",
+        "label": "雲端硬碟2（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/saadz91ofmhzujymimssk/Lost-in-the-World-of-Succubi-patch.exe?rlkey=br1xf5xrphwrtgv4fyru4rq6p&e=1&st=6hyaxh9x&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "3803780"
+    ],
+    "page_url": "https://otaku-plan.net/games/3803780",
+    "name_zh": "沉沦梦魔世界"
+  },
+  {
+    "appid": "3855540",
+    "name": "BLACK SOULS II",
+    "status": "released",
+    "detail_name": "BLACK SOULS II",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 7
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1rrDj0hhKJSw7tAd-rlDNpxR8dI2XPHqV/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1lUCiRzBn-fbfXdWpNo6CU_uCaZ0weUDj/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1yemxWeJ_EguBMjldwxdGQQw5dgNmBhDu/view?usp=sharing",
+        "label": "GOOGLE DRIVE 3"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/lg52o9cbsj30pxpynxdyv/BLACK-SOULS-II-EN-patch.exe?rlkey=cmip0xoge6sd4yu4x70nxgdvl&st=4q9mejun&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1Spnd9vRC1PmpsZwq9u5jkAr42WfRRjiz/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/leqmwilt7jsfu5lhnl3ju/BLACK-SOULS-II-TCN-patch.exe?rlkey=m89xuwidz5yst8p920qjt6b2p&st=dpfdg87v&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      },
+      {
+        "url": "https://drive.google.com/file/d/11s6uvkD8q87VenZdyoaX7lQzMGzqSMIm/view?usp=sharing",
+        "label": "GOOGLE DRIVE（한국어）"
+      }
+    ],
+    "steam_appids": [
+      "3855540"
+    ],
+    "page_url": "https://otaku-plan.net/games/3855540",
+    "name_zh": "BLACK SOULS II"
+  },
+  {
+    "appid": "3941770",
+    "name": "Mizuki: Demon-Slaying Housewife",
+    "status": "released",
+    "detail_name": "Mizuki: Demon-Slaying Housewife",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1Q0aYwg_ZJljnI-0LNQvqdWbnmaxpLFde/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/jcch5whahdoumwqcfps9l/Mizuki-Demon-Slaying-Housewife-EN-Patch.exe?rlkey=turqba5b63lprez0kad6kba7h&st=odqjrfgj&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "3941770"
+    ],
+    "page_url": "https://otaku-plan.net/games/3941770",
+    "name_zh": "人妻对魔战士美月"
+  },
+  {
+    "appid": "3956070",
+    "name": "The Succubus Trap Island",
+    "status": "released",
+    "detail_name": "The Succubus Trap Island",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/12NORAuO_nsuhd_ZRu-bIK5OpNOpifCNA/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1gqd54y1uYz1bVI-mVgXV3sx9C8kGJoWE/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/80xh45cr0rka35kebmif2/The-Succubus-Trap-Island-EN-patch.exe?rlkey=58i82a1thn81k356lvvrexiyd&st=fxog29dz&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/11KMRCRWGCVOSGrfghGdCRj-0KUlbSzTW/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/702g0abe7mvpoena9ihah/The-Succubus-Trap-Island-SCN-patch-for-Traditional.exe?rlkey=whidyrz3tzakmozry7pg5bpi3&st=23vjuouw&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      }
+    ],
+    "steam_appids": [
+      "3956070"
+    ],
+    "page_url": "https://otaku-plan.net/games/3956070",
+    "name_zh": "梦魔陷阱岛"
+  },
+  {
+    "appid": "3975500",
+    "name": "Poem of the Starherd",
+    "status": "released",
+    "detail_name": "Poem of the Starherd",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 5
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1HZNCtCkqOtvlS_nkqf1s-aw_B-lVBrT3/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1yQMy4ZqAI3suEpoUA4BBIyXuLDKLVYo8/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/yd8stl406tmed4bytib02/Poem-of-the-Starherd-en-patch.exe?rlkey=08x7r62g66h9u9fcbo3pw2t33&st=h30lb2ue&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1vhDqKAMwyEiTvrkhvb-aQuUQ46Syypn9/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文系統使用）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/t9gyxiaprpxwtjzlunkgp/Poem-of-the-Starherd-SCN-patch-for-Traditional.exe?rlkey=s58xlnnfu967dydfapzuregm2&st=vc5xnwj4&dl=0",
+        "label": "DROPBOX（繁體中文系統使用）"
+      }
+    ],
+    "steam_appids": [
+      "3975500"
+    ],
+    "page_url": "https://otaku-plan.net/games/3975500",
+    "name_zh": "星之牧歌"
+  },
+  {
+    "appid": "4145350",
+    "name": "Alice and the Devil's Prison",
+    "status": "released",
+    "detail_name": "Alice and the Devil's Prison",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 6
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1x-ayr7xQRsKLhtfiQjV0JZ-1lf7B4CsX/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1VMue5-QWVrr4NNBYFcl8JKRM4Jga3IT9/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/rnpbl40j831ck04z5voaf/Alice-and-the-Devil-s-Prison-EN-patch.exe?rlkey=z52l2om7619r1fgka04sb0tju&st=hofcjwol&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1cyDwFb-auGz4AFzJWE9_TvgtS1ruMDh0/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1DVxsfuv3Coq1mai2eDUWymkak3hl4F83/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/9hf6ojai9ddm6hnwigavi/Alice-and-the-Devil-s-Prison-TCN-patch.exe?rlkey=s7s7rrbcq5bpq1lypn0bg1ncz&st=vgx2euij&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "4145350"
+    ],
+    "page_url": "https://otaku-plan.net/games/4145350",
+    "name_zh": "爱丽丝与恶魔的牢狱"
+  },
+  {
+    "appid": "4148100",
+    "name": "Splash Shot Golf Legend",
+    "status": "released",
+    "detail_name": "Splash Shot Golf Legend",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1n1EfbEcxuRiDfMsy-e4s1jQfOkk5A9ll/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/npcvrnn4h2bkijpcgkdr3/Splash-Shot-Golf-Legend-EN-Patch.exe?rlkey=sowszsa9onj8swndlxjsn7q2t&st=3uek6lh6&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "4148100"
+    ],
+    "page_url": "https://otaku-plan.net/games/4148100",
+    "name_zh": "激情四射高尔夫传奇"
+  },
+  {
+    "appid": "4223590",
+    "name": "Succubus Survivors",
+    "status": "released",
+    "detail_name": "Succubus Survivors",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 4
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1weo649QBUN12yMD4iE5eSRQawoZeCRfg/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/es52dpnvoclanlwckpsb9/Succubus-Survivors-en-patch.exe?rlkey=di7o0ofjcv4erfu3b5grh7k6a&st=i3vvqt6o&dl=0",
+        "label": "DROPBOX"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1S3HoRPjkNv-ZEf4gw4z58LL1BewSsms6/view?usp=sharing",
+        "label": "雲端硬碟（繁體中文）"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/qmmh1hfm4zqhlndv5g2z9/Succubus-Survivors-tc-patch.exe?rlkey=tvhke6olxi2mlzicic5luecmo&st=cg037rh9&dl=0",
+        "label": "DROPBOX（繁體中文）"
+      }
+    ],
+    "steam_appids": [
+      "4223590"
+    ],
+    "page_url": "https://otaku-plan.net/games/4223590",
+    "name_zh": "魅魔幸存者"
+  },
+  {
+    "appid": "4330940",
+    "name": "Lord Liberty Quest II ~Pure White~",
+    "status": "released",
+    "detail_name": "Lord Liberty Quest II ~Pure White~",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1-agfUS-QrDBspFD9uIqY9qFrc4VhyJ6X/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/9ncthtdfuo7x0zr68dfah/Lord-Liberty-Quest-II-EN-Patch.exe?rlkey=chrbqlurl36ejybzrutvauxs9&st=1lzy8msn&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "4330940"
+    ],
+    "page_url": "https://otaku-plan.net/games/4330940",
+    "name_zh": "神官木叶之自由征程2 ~纯白~"
+  },
+  {
+    "appid": "4382510",
+    "name": "Monster Girls Dice Board",
+    "status": "released",
+    "detail_name": "Monster Girls Dice Board",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1hbSgqygYb3rloTIEAuji7VteGAMay2ay/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/ee4v7f12fccjm0nwkw90w/Monster-Girls-Dice-Board-EN-Patch.exe?rlkey=w3w4yzoish7up1smra9tuv2r4&st=u17ugqv8&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "4382510"
+    ],
+    "page_url": "https://otaku-plan.net/games/4382510",
+    "name_zh": "魔物娘大富翁"
+  },
+  {
+    "appid": "4442130",
+    "name": "Kawashima Internship ~A Boy's Isolated Island Life~",
+    "status": "coming-soon",
+    "detail_name": "Kawashima Internship ~A Boy's Isolated Island Life~",
+    "sections": [],
+    "patches": [],
+    "steam_appids": [
+      "4442130"
+    ],
+    "page_url": "https://otaku-plan.net/games/4442130",
+    "name_zh": "交岛实习 ~稀少男子的小岛生活~"
+  },
+  {
+    "appid": "4459420",
+    "name": "Moonlight Cornelia",
+    "status": "coming-soon",
+    "detail_name": "Moonlight Cornelia",
+    "sections": [],
+    "patches": [],
+    "steam_appids": [
+      "4459420"
+    ],
+    "page_url": "https://otaku-plan.net/games/4459420",
+    "name_zh": "月红神姬柯妮莉亚"
+  },
+  {
+    "appid": "4532460",
+    "name": "Labyrinth City Asylum",
+    "status": "coming-soon",
+    "detail_name": "Labyrinth City Asylum",
+    "sections": [],
+    "patches": [],
+    "steam_appids": [
+      "4532460"
+    ],
+    "page_url": "https://otaku-plan.net/games/4532460",
+    "name_zh": "迷宫都市阿萨伊拉姆"
+  }
+]
