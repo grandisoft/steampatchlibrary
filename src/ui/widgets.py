@@ -29,7 +29,6 @@ from ..settings import (
     VALID_CONTENT_MODES, VALID_LANGUAGES,
 )
 from .i18n import LANG_LABELS
-from .icons import share_icon
 from .theme import ACCENT, fitted_pixmap, placeholder_background, placeholder_header
 
 # 认证徽标配色：绿底=Grandisoft 官方仓库认证，蓝底=游戏厂商官方认证
@@ -534,7 +533,6 @@ class GameItemWidget(QWidget):
     """左侧列表的一行：缩略头图 + 游戏名 + APPID + 补丁数量/分类。"""
 
     clicked = Signal(str)
-    shareClicked = Signal(str)   # 最右侧纯白 📤：分享这一款游戏的配置
 
     THUMB_W, THUMB_H = 92, 43
 
@@ -574,19 +572,6 @@ class GameItemWidget(QWidget):
         info.addWidget(self.meta_label)
         layout.addLayout(info, 1)
 
-        # 纯白 📤：不写文字，图标本身保证白色（QSS 不参与图标着色）；
-        # 按钮自己吃掉鼠标事件，点它不会顺带触发整行的 clicked 选中。
-        self.share_button = QPushButton(self)
-        self.share_button.setObjectName("gameShare")
-        self.share_button.setIcon(share_icon(18))
-        self.share_button.setIconSize(QSize(18, 18))
-        self.share_button.setToolTip("📤 分享配置")
-        self.share_button.setAccessibleName("分享配置")
-        self.share_button.setCursor(Qt.PointingHandCursor)
-        self.share_button.clicked.connect(
-            lambda _=False: self.shareClicked.emit(self.game.appid)
-        )
-        layout.addWidget(self.share_button, 0, Qt.AlignVCenter)
         self.set_content_mode(True)
 
     def set_content_mode(self, show_r18: bool) -> None:

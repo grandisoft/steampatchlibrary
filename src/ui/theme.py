@@ -79,13 +79,6 @@ QPushButton#libraryRefresh {{
 QPushButton#libraryRefresh:hover {{ background-color: #233c53; }}
 QPushButton#libraryRefresh:pressed {{ background-color: #2f5170; }}
 QPushButton#libraryRefresh:disabled {{ background: transparent; }}
-/* 每个游戏条目最右侧的纯白 📤 分享按钮，透明底不抢行内容 */
-QPushButton#gameShare {{
-    background: transparent; border: none; border-radius: 4px; padding: 0;
-    min-width: 24px; max-width: 24px; min-height: 24px; max-height: 24px;
-}}
-QPushButton#gameShare:hover {{ background-color: #3b6383; }}
-QPushButton#gameShare:pressed {{ background-color: #2f5170; }}
 QLineEdit#searchBox {{
     background-color: #101822; border: 1px solid #26394d; border-radius: 3px;
     padding: 7px 10px; color: {TEXT}; selection-background-color: {ACCENT_DEEP};

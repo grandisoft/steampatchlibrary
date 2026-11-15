@@ -322,7 +322,7 @@ def main() -> int:
 
     # ------------------------------------------------------------ UI / 图标
     from PySide6.QtGui import QImage  # noqa: E402
-    from PySide6.QtWidgets import QApplication, QDialog  # noqa: E402
+    from PySide6.QtWidgets import QApplication, QDialog, QPushButton  # noqa: E402
 
     app = QApplication.instance() or QApplication(sys.argv)
     from src.ui.icons import share_icon  # noqa: E402
@@ -366,12 +366,9 @@ def main() -> int:
 
     cfg_obj = GameConfig.from_dict(src, Path("367520.json"))
     item = GameItemWidget(cfg_obj)
-    seen: list[str] = []
-    item.shareClicked.connect(seen.append)
-    item.share_button.click()
-    check("列表行里的 📤 按钮发出该游戏 APPID",
-          seen == ["367520"] and item.share_button.toolTip() == "📤 分享配置")
-    check("列表行分享按钮用的是纯白图标", not item.share_button.icon().isNull())
+    check("列表行不再显示分享按钮（分享入口只在详情区）",
+          not hasattr(item, "share_button")
+          and not any(b.objectName() == "gameShare" for b in item.findChildren(QPushButton)))
     item.deleteLater()
 
     # 主窗口两个回调的接线（用哑对象调未绑定方法，避免为这点逻辑建整库窗口）

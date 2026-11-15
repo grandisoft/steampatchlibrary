@@ -826,7 +826,6 @@ class SteamPatchWindow(QMainWindow):
         item = GameItemWidget(game, self.list_host)
         item.set_content_mode(self._show_r18_patches)
         item.clicked.connect(self.select_game)
-        item.shareClicked.connect(self._share_game)
         pos = bisect.bisect_left(self._built_indices, index)
         self.list_layout.insertWidget(pos, item)
         bisect.insort(self._built_indices, index)
