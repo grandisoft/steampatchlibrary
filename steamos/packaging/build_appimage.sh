@@ -46,7 +46,7 @@ done
 if [ "$(uname -s)" != "Linux" ]; then
     echo "AppImage 必须在 Linux / SteamOS 上构建（PyInstaller 不支持跨平台编译）。" >&2
     echo "请在 Steam Deck 桌面模式或 Linux x86_64 机器上执行本脚本，" >&2
-    echo "或用 GitHub Actions 的 Build SteamOS workflow 产出 AppImage。" >&2
+    echo "或用仓库的 .gitlab-ci.yml 流水线产出 AppImage。" >&2
     exit 1
 fi
 

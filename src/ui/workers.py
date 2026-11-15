@@ -154,8 +154,9 @@ class PatchWorker(QThread):
             urls = list(dict.fromkeys(
                 archive_urls + [u for u in urls if u != patch.url]
             ))
-        # 官方仓库的补丁托管在 GitHub Releases：直连在部分网络下会被重置，
-        # 追加镜像作为最后一道兜底，用户不必专程去设置里配代理。
+        # 历史配置里仍有大量 GitHub Releases 直链：直连在部分网络下会被重置，
+        # 追加镜像作为最后一道兜底（GitLab 链接不会套 GitHub 镜像），
+        # 用户不必专程去设置里配代理。
         if patch.is_official:
             for original in list(urls):
                 for mirrored in mirror_urls(original):

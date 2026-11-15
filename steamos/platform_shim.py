@@ -119,8 +119,8 @@ def _launch_installer(patch, game_dir: Path, executable: Path, log: LogFn) -> st
     return f"已启动 {executable.name}，请在安装向导中把目标目录设为：{game_dir}"
 
 
-STEAMOS_ACTIONS_URL = (
-    "https://github.com/wknet1988/SteamPatchLibrary/actions/workflows/build-steamos.yml"
+STEAMOS_PIPELINES_URL = (
+    "https://gitlab.com/wknet1988/steampatchlibrary/-/pipelines"
 )
 
 
@@ -128,14 +128,15 @@ def _can_self_update() -> tuple[bool, str]:
     """Linux 端不做自动替换：产物是 AppImage / tar.gz，替换方式与 Windows 的 ps1 不同。
 
     版本检查照旧可用，但 ``updater`` 只在「检测到本平台的新版本」时才提示升级；
-    Linux 构建目前只发在 Actions 产物里，Release / version.json 里都是 Windows 包，
-    所以 SteamOS 端不会被一个装不上的新版本反复打扰。万一将来 Linux 包也进了
-    Release，提示里直接给出构建页地址，省得用户去 Release 页找不到东西。
+    Linux 构建目前只发在 GitLab CI 的 job artifacts 里，Release / version.json
+    里都是 Windows 包，所以 SteamOS 端不会被一个装不上的新版本反复打扰。
+    万一将来 Linux 包也进了 Release，提示里直接给出流水线地址，
+    省得用户去 Release 页找不到东西。
     """
     return False, (
         "SteamOS / Linux 版不支持自动替换主程序。"
-        "请到仓库 Actions 的构建产物里下载最新的 Linux 包，解压覆盖即可"
-        f"：{STEAMOS_ACTIONS_URL}"
+        "请到仓库 GitLab CI 的流水线产物里下载最新的 Linux 包，解压覆盖即可"
+        f"：{STEAMOS_PIPELINES_URL}"
     )
 
 

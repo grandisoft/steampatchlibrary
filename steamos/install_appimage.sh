@@ -51,7 +51,7 @@ echo
 if [ "$(uname -s)" != "Linux" ]; then
     echo "本脚本只能在 Linux / SteamOS 上运行。" >&2
     echo "当前开发机是 Windows，PyInstaller 不支持跨平台编译；" >&2
-    echo "请用 Steam Deck 桌面模式、Linux 机器，或 GitHub Actions 的 Build SteamOS workflow。" >&2
+    echo "请用 Steam Deck 桌面模式、Linux 机器，或仓库的 .gitlab-ci.yml 流水线。" >&2
     exit 1
 fi
 

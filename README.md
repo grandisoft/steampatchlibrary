@@ -8,10 +8,16 @@
 
 ## 下载
 
-到 [Releases](https://github.com/wknet1988/SteamPatchLibrary/releases/latest) 下载 `SteamPatchLibrary-windows-x64-v<版本>.7z`（约 56 MB），
+项目主仓库：**https://gitlab.com/wknet1988/steampatchlibrary**
+
+到 [Releases](https://gitlab.com/wknet1988/steampatchlibrary/-/releases) 下载 `SteamPatchLibrary-windows-x64-v<版本>.7z`（约 56 MB），
 解压到任意目录即可运行，免安装。
 
-包里是**主程序 + 全部 680 份游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
+> 2026-11 起仓库由 GitHub 迁到 GitLab，客户端的版本检查、配置同步、发布脚本都改走 GitLab。
+> 迁移过渡期 GitLab 上**尚未上传安装包**，新版客户端因此不会弹可用的升级提示，
+> 需要手动分发本地产物；发布流程见下方「发布」。
+
+包里是**主程序 + 全部 1710 款游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
 开箱就是完整补丁库，离线也能直接用；程序启动时照样会核对配置库，只补本地缺的 APPID，不会覆盖你改过的文件。
 
 除 Windows 主程序 exe 外，发布产物文件名统一带平台与版本：
@@ -34,11 +40,11 @@
 - **关于与赞助**：「关于」页展示版本、项目地址与 Gamediso 宣传位，右下角「赞助」按钮打开赞助页 —— 支付宝 / 微信收款码（只保留二维码本体，无广告、不强制）与 PayPal 链接。
 - **本地添加向导**：选补丁文件 + 自动识别 APPID / 游戏名 / 头图，生成或追加配置文件。
 - **启动自动同步配置（当前已临时暂停）**：正常行为是每次启动向本仓库核对一遍 `config/`，把本地缺的配置下载补齐（只补缺、不覆盖已有文件），可在设置里关闭或手动触发。远程配置源维护期间由 `src/settings.py::CONFIG_SYNC_PAUSED` 全局跳过启动同步，设置里的「立即同步配置」按钮也一并隐藏，详见下方「配置库」。
-- **版本检查与自我更新**：启动时查询 GitHub Release，发现新版本弹窗提示（含更新说明），确认后自动下载 → 校验体积与 SHA256 → 替换程序 → 自动重启；可「跳过此版本」，也可在设置里关掉自动检查或手动「检查更新」。
+- **版本检查与自我更新**：启动时查询 GitLab Release，发现新版本弹窗提示（含更新说明），确认后自动下载 → 校验体积与 SHA256 → 替换程序 → 自动重启；可「跳过此版本」，也可在设置里关掉自动检查或手动「检查更新」。
 
 ## 配置库
 
-仓库自带一份已收录维护的补丁库：**1710 款 Steam 游戏、2561 条补丁条目**，全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+仓库自带一份已收录维护的补丁库：**1710 款 Steam 游戏、2565 条补丁条目**，全部实拍建档。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
 
 > 从 [moyu.moe](https://www.moyu.moe/galgame) 收录的条目用 VNDB 发行版的 Steam 外链反查 APPID：只在 VNDB 明确挂了 Steam 版、且 APPID 通过商店接口复核后才收；映射不到的（纯日文原版 PC 游戏）一律跳过。
 
@@ -56,20 +62,40 @@
   （只需改这一处），勾选框与按钮会自动恢复，再重建 Windows 与 SteamOS 两个平台的产物即可。
   正常行为：启动时程序会拉取本仓库的配置清单，只下载本地没有的 APPID，补完自动刷新游戏库。
   已有文件（包括你自己改过的）一律不覆盖；网络不通时静默跳过，不影响使用。
-  索引走 GitHub API，失败时退到 jsDelivr；下载先试 `raw.githubusercontent.com`，
-  再退 `cdn.jsdelivr.net`，最后用 Git Blob API，三者任一可用即可。
+  索引走 GitLab Repository Tree API（numeric project id 与项目路径两条 URL 互为备份，
+  按 `X-Next-Page` 翻页）；下载先试 GitLab raw（`/-/raw/main/config/`），
+  再退 Repository Files API。jsDelivr 不支持 GitLab（`/gl/` 返回 404），
+  迁库后已不再作为配置源。
   代理设置同样作用于同步；恢复自动同步后可在「设置 → 工具与目录」关掉它，
   暂停期间该勾选框不可改，手动同步按钮也不显示。
 
 ## 自动更新
 
-- 启动后会查一次 Release 频道（`/releases/latest`）；失败时退到仓库根的 `version.json`，再退到 jsDelivr 上的同一份文件，全部不可达就安静跳过。
+- 启动后先查一次 GitLab Releases API（`?order_by=released_at&sort=desc&per_page=1`）；失败时退到仓库根的 `version.json`（`/-/raw/main/`），再退 Repository Files API 读同一份文件，全部不可达就安静跳过。仓库还没有任何 Release 时视为「暂无新版本」，不报错、不弹窗。
 - **只有检测到「对应平台」的新版本才提示**：版本号要大于当前版本，且该版本必须发布有本平台可下载的安装包，两个条件缺一不可。别的平台发了新版（哪怕版本号更高）只写一行日志，不弹窗、不记「跳过此版本」。对话框显示更新说明，并提供「打开发布页」「稍后提醒」「跳过此版本」「立即更新」。
 - 安装包按**平台**挑：资产名里带 `windows` / `win64` / `linux` / `appimage` 之类的标识时以标识为准，别的平台直接跳过；没带标识的老资产退回按扩展名判定（`.7z` 优于 `.exe`，而裸 `.exe` 只给 Windows）。所以 Release 上同时挂 Windows 与 Linux 产物时，不会因为资产在列表里的先后顺序挑错包。
-- 「立即更新」优先下载 Release 里的 **7z 完整包**（`SteamPatchLibrary-windows-x64-v<版本>.7z`，优先，体积更小），就地解出主程序后再走替换流程；Release 里没有 7z 时退回裸 `SteamPatchLibrary.exe`。下载文件会核对体积、SHA256（资产带 `digest` 时）与文件头（exe 认 `MZ`、7z 认自己的魔数），解出来的 exe 再核一次 `MZ`，全部通过才动手。解包只取主程序，配置不会被整包覆盖。
-- 下载源按 **官方直链 → 加速镜像**（`gh-proxy.com` / `ghproxy.net` / `ghfast.top`）依次回退，并支持断点续传：官方直链被墙或中途断开时自动接着下，任何一个源拿到的都是同一个文件，校验不过一律丢弃。
+- 「立即更新」优先下载 Release 里的 **7z 完整包**（`SteamPatchLibrary-windows-x64-v<版本>.7z`，优先，体积更小），就地解出主程序后再走替换流程；Release 里没有 7z 时退回裸 `SteamPatchLibrary.exe`。下载文件会核对体积、SHA256（GitHub 资产读 `digest`，GitLab 资产读发布说明里的 `SPL_META` 块，由 `tools/release.py` 写入）与文件头（exe 认 `MZ`、7z 认自己的魔数），解出来的 exe 再核一次 `MZ`，全部通过才动手。解包只取主程序，配置不会被整包覆盖。
+- 下载支持断点续传，任何一个源拿到的都是同一个文件，校验不过一律丢弃。
+  GitLab 直链直接下载；只有仍指向 GitHub 的历史资产才按 **官方直链 → 加速镜像**
+  （`gh-proxy.com` / `ghproxy.net` / `ghfast.top`）回退 —— 这些是 GitHub 专用镜像，
+  套在 `gitlab.com` 地址上只会 404。
 - 替换由一个临时系统脚本完成：**等当前进程退出 → 覆盖 exe（带重试）→ 启动新版本 → 清理临时文件**。脚本按 UTF-8 BOM 写盘，安装路径含中文也不会乱码；失败时日志留在 `%TEMP%\SteamPatchLibrary-update-*\update.log`。
 - 只对**单文件 exe** 生效；源码运行与 `--onedir` 目录形态只提示去发布页手动下载。配置文件、`downloads/`、`backups/` 均不受影响。
+
+### 发布（维护者）
+
+1. `python tools/bump_version.py --patch` 升版本 → `python build.py` 重建 exe →
+   `python tools/make_win_package.py` 生成 7z（必须 `-m0=BCJ`，py7zr 才能解）。
+2. **先 commit + push**，保证 Release 的 tag 落在含新版本号的提交上。
+3. `python tools/release.py --package dist/xxx.7z --notes 说明.md`：
+   需要 GitLab Personal Access Token（scope `api` + `write_repository`），
+   经 `--token` 或环境变量 `GITLAB_TOKEN` 传入。脚本把包上传到 Generic Package Registry、
+   创建 Release 并挂 asset link，同时重写 `version.json`。
+4. 提交推送脚本改写的 `version.json`。
+
+> Git 凭据管理器里那份 `oauth2` 令牌**只能用于 `git push`**，调 API 会返回
+> `403 insufficient_scope`；发版必须另建 PAT。若选择「暂不上包」，`version.json`
+> 里的包地址留空，客户端不会弹可用的升级提示，也不会误下载 404 页面。
 - 「跳过此版本」记在 `settings.json` 的 `skipped_version`，同一版本不再弹窗，出更高版本时照常提示。
 
 ## 快速开始
@@ -185,7 +211,8 @@ chmod -R u+rwX /run/media/root/SteamLibrary
 `/mnt` 下的所有游戏库），或只查一个库：
 `bash steamos/fix_deck_permissions.sh --game-dir /run/media/root/SteamLibrary`。
 
-产物在 Actions 的 **Build SteamOS** workflow → Artifacts 下载；打 `v*` tag 时会自动挂到 Release。
+产物在 GitLab **CI/CD → Pipelines** 的 `build-steamos` 任务里下载（`.gitlab-ci.yml`）；
+按规则 Release 只挂 Windows 包，Linux 产物留在 Job artifacts，不进 Release。
 想自己编译：`bash steamos/install_appimage.sh`（Linux / Deck 桌面模式，一条命令出 AppImage 并装好启动器）。
 
 Windows 版保持原样，SteamOS 版是**另外一份构建**：主要业务代码仍共用 `src/`，
@@ -212,6 +239,8 @@ python -m steamos.deps --check             # 只读检查依赖与当前 Linux �
 python tools/verify_steamos.py             # 构建链自检（Windows/Linux 都能跑，38 项）
 ```
 
-也可以推送 `steamos/` 或 `src/` 的改动触发 `.github/workflows/build-steamos.yml`，
-或在 Actions 页面手动运行，从 Artifacts 下载 `SteamPatchLibrary-linux-x64-v<版本>`。
+也可以推送 `steamos/` 或 `src/` 的改动触发 `.gitlab-ci.yml` 里的 `build-steamos` 任务，
+或在 GitLab **CI/CD → Pipelines** 手动运行，从 Job artifacts 下载
+`SteamPatchLibrary-linux-x64-v<版本>`。`.github/workflows/build-steamos.yml`
+作为旧构建配方保留在仓库里，GitHub 上已不再执行。
 详见 [`steamos/README.md`](steamos/README.md)。

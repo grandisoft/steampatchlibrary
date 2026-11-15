@@ -10,7 +10,7 @@
 
 PyInstaller 不支持跨平台编译：本脚本必须在 Linux 上运行。
 本机是 Windows 时请用 ``build_linux.sh`` 在 Deck / Linux 机器上跑，
-或用 GitHub Actions 的 ``Build SteamOS`` workflow 产出二进制。
+或用仓库里的 ``.gitlab-ci.yml`` 流水线产出二进制。
 """
 from __future__ import annotations
 
@@ -81,7 +81,7 @@ def build(onedir: bool, package: bool, appimage: bool = False) -> Path:
         raise SystemExit(
             "SteamOS 版必须在 Linux / SteamOS 上构建：PyInstaller 不支持跨平台编译。\n"
             "请在 Steam Deck 桌面模式或 Linux 机器上执行 steamos/build_linux.sh，\n"
-            "或用仓库里的 Build SteamOS GitHub Actions workflow 产出二进制。"
+            "或用仓库里的 .gitlab-ci.yml 流水线产出二进制。"
         )
 
     os.environ.pop("PYTHONPATH", None)  # 避免宿主注入的 sitecustomize 干扰打包

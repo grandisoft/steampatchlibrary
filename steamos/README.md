@@ -13,7 +13,7 @@
 | **Linux 体系内画像** | `ui/linux_profile.py` | 只适配 Linux 内部差异，**不兼容也不判断 Windows**（Windows UI 是单独一套） |
 | **依赖自动安装** | `deps.py` | 缺 Python 包 / 7-Zip / 字体 / 系统工具时自动补齐，失败给提示且不阻塞启动 |
 | **AppImage 一键安装** | `install_appimage.sh` + `packaging/build_appimage.sh` + `packaging/AppRun` | 安装时自动编译：依赖 → ELF → AppImage → 桌面启动器 |
-| 构建链 | `build_steamos.py` / `build_linux.sh` / `../.github/workflows/build-steamos.yml` | 在 Linux 上产出 ELF + tar.gz + AppImage |
+| 构建链 | `build_steamos.py` / `build_linux.sh` / `../.gitlab-ci.yml` | 在 Linux 上产出 ELF + tar.gz + AppImage（旧配方 `../.github/workflows/build-steamos.yml` 仅作参考） |
 
 `steamos/` 下**没有** `src/` 副本。`main.py` 把仓库根加进 `sys.path` 后直接 `import src.*`，所以两个版本共用一份逻辑；改了共享代码，两边一起受益。
 
@@ -107,10 +107,11 @@ bash steamos/install_appimage.sh --rebuild       # 强制重新编译
 bash steamos/build_linux.sh --package
 python steamos/build_steamos.py --package --appimage   # 依赖已装好时一次出全部产物
 
-# 方式 B：GitHub Actions（不用自己准备 Linux 机器）
-# 推送 steamos/ 或 src/ 的改动会自动触发 Build SteamOS workflow；
-# 也可在 Actions 页面手动 workflow_dispatch，构建完从 Artifacts 下载 .AppImage 与 .tar.gz。
-# 打 v* tag 时会把 Linux 包自动挂到对应 Release。
+# 方式 B：GitLab CI（不用自己准备 Linux 机器）
+# 推送 steamos/ 或 src/ 的改动会自动触发 .gitlab-ci.yml 的 build-steamos 任务；
+# 也可在 CI/CD → Pipelines 手动运行，构建完从 Job artifacts 下载 .AppImage 与 .tar.gz。
+# Linux 包按规则不进 Release，只留在 artifacts；Release 只挂 Windows 7z。
+# .github/workflows/build-steamos.yml 是旧 GitHub 配方，保留作参考，已不再执行。
 ```
 
 `build_linux.sh` 会在 `steamos/.venv` 建虚拟环境、装 `requirements.txt`，再调 PyInstaller。

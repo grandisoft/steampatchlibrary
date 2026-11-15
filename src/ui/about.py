@@ -20,11 +20,11 @@ from PySide6.QtWidgets import (
 from .. import __version__
 from .sponsor import SponsorDialog
 
-# Gamediso 宣传位：附带的项目链接
+# Gamediso 宣传位：附带的项目链接（另一个项目，GitLab 上没有对应仓库，保持原样）
 GITHUB_URL = "https://github.com/wknet1988/Gamediso"
 
-# SteamPatchLibrary 项目自身地址
-PROJECT_URL = "https://github.com/wknet1988/SteamPatchLibrary"
+# SteamPatchLibrary 项目自身地址：2026-11 起主仓库在 GitLab
+PROJECT_URL = "https://gitlab.com/wknet1988/steampatchlibrary"
 
 # 与主题保持一致的 Steam 风格样式
 ABOUT_QSS = """

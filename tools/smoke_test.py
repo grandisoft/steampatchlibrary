@@ -243,7 +243,8 @@ def main() -> int:
     with tempfile.TemporaryDirectory() as td:
         # 两个索引源都不通：安静失败，只给可读原因，不抛异常
         with mock.patch.object(repo_sync, "fetch_remote_index",
-                               side_effect=repo_sync.SyncError("GitHub API：超时；jsDelivr：超时")):
+                               side_effect=repo_sync.SyncError(
+                                   "GitLab API：超时；GitLab API（路径）：超时")):
             offline = repo_sync.sync_missing(Path(td))
         assert offline.ok is False and "无法获取仓库配置清单" in offline.message, offline.message
         assert not list(Path(td).glob("*.json")), "离线时不应写出任何文件"
@@ -388,6 +389,95 @@ def main() -> int:
     assert updater.parse_version_file(legacy_exe, platform="windows").has_asset
     assert not updater.parse_version_file(legacy_exe, platform="linux").has_asset
 
+    # ---- 仓库迁到 GitLab 后：源地址、Release 格式、镜像策略 ----
+    import json  # noqa: E402
+    from src import repo_sync as rs  # noqa: E402
+    assert rs.REPO_URL == "https://gitlab.com/wknet1988/steampatchlibrary"
+    assert "/api/v4/projects/" in rs._API_TREE and "/api/v4/projects/" in rs._API_TREE_ALT
+    assert "jsdelivr" not in (rs._RAW_BASE + rs._API_RAW_BASE).lower()
+    assert updater.PAGE_URL.startswith("https://gitlab.com/")
+    assert "gitlab.com" in updater._RAW_VERSION and "gitlab.com" in updater._API_VERSION
+    assert "/api/v4/projects/" in updater._API_RELEASES
+    assert "jsdelivr" not in (updater._RAW_VERSION + updater._API_VERSION).lower()
+    # GitLab Tree API 直接返回数组，不是 GitHub 的 {"tree": [...]}
+    assert rs.parse_tree_index([
+        {"path": "config/10.json", "name": "10.json", "type": "blob", "id": "abc"},
+        {"path": "config", "name": "config", "type": "tree", "id": "x"},
+    ]) == {"10": "abc"}
+    # GitLab Release：assets.links + description 里的 SPL_META 提供体积与 sha256
+    sha = "a" * 64
+    gl_desc = ("更新说明\n\n<!-- SPL_META\n"
+               "package: SteamPatchLibrary-windows-x64-v9.9.8.7z\n"
+               "size: 123456\n"
+               f"sha256: {sha}\n-->")
+    gl_payload = {
+        "tag_name": "v9.9.8", "name": "v9.9.8", "description": gl_desc,
+        "released_at": "2026-11-15T00:00:00Z",
+        "assets": {"count": 1, "sources": [], "links": [{
+            "name": "SteamPatchLibrary-windows-x64-v9.9.8.7z",
+            "url": "https://gitlab.com/example/packages/generic/a.7z",
+            "direct_asset_url": "https://gitlab.com/example/-/download/a.7z",
+        }]},
+    }
+    gl_info = updater.parse_release(gl_payload, platform="windows")
+    assert gl_info and gl_info.version == "9.9.8" and gl_info.has_asset, gl_info
+    assert gl_info.asset_size == 123456 and gl_info.asset_sha256 == sha, gl_info
+    assert gl_info.page_url.endswith("/-/releases/v9.9.8"), gl_info.page_url
+    assert updater.parse_release(gl_payload, platform="linux") is None, \
+        "GitLab Release 里只有 Windows 包时，Linux 端不该挑到资产"
+    # 多资产：SPL_META 只描述主包，别的资产不能串走主包的校验值
+    gl_payload["assets"]["links"].append({
+        "name": "SteamPatchLibrary-linux-x64-v9.9.8.7z",
+        "url": "https://gitlab.com/example/linux.7z",
+        "direct_asset_url": "https://gitlab.com/example/linux.7z",
+    })
+    gl_multi = updater.parse_release(gl_payload, platform="linux")
+    assert gl_multi and gl_multi.asset_sha256 == "" and gl_multi.asset_size == 0, \
+        "非主资产不该继承 SPL_META 的体积与摘要"
+    # GitLab 直链不套 GitHub 专用加速镜像
+    assert len(updater.candidate_urls(gl_info)) == 1, "GitLab 直链不该追加 GitHub 镜像"
+    legacy_gh = updater.ReleaseInfo(
+        version="9.9.9", asset_url="https://github.com/x/y/releases/download/v1/a.7z")
+    assert len(updater.candidate_urls(legacy_gh)) == len(updater.MIRRORS) + 1, \
+        "历史 GitHub 资产仍应保留加速镜像回退"
+    # 迁库过渡期：version.json 里包地址为空，不产生可提示的更新
+    pending = updater.parse_version_file(
+        json.loads((ROOT / "version.json").read_text(encoding="utf-8")),
+        platform="windows")
+    assert pending and pending.version == "1.1.6" and not pending.has_asset, \
+        "暂不上包时不应给出可下载地址"
+
+    # 三源回退：GitLab 还没有 Release（API 返回 []）时不能提前收工，
+    # 必须继续读 version.json；否则「只发 version.json 不发 Release」的发布会失效。
+    class _EmptyReleaseSession:
+        def get(self, url, **_kw):
+            class _R:
+                status_code = 200
+
+                def raise_for_status(inner):
+                    return None
+
+                def json(inner):
+                    if "/releases" in url:
+                        return []
+                    return {
+                        "version": "9.9.9",
+                        "package_name": "SteamPatchLibrary-windows-x64-v9.9.9.7z",
+                        "package": "https://gitlab.com/example/"
+                                   "SteamPatchLibrary-windows-x64-v9.9.9.7z",
+                    }
+            return _R()
+
+        def close(self):
+            return None
+
+    with mock.patch.object(updater, "make_session", return_value=_EmptyReleaseSession()), \
+            mock.patch.object(updater, "current_platform", return_value="windows"):
+        fallback = updater.fetch_latest()
+    assert fallback.ok and fallback.info and fallback.info.version == "9.9.9", \
+        "Release 为空时仍应读到 version.json 里的新版本"
+    assert fallback.info.has_asset, fallback.info
+
     # 版本检测的唯一判据：版本号更新 + 有本平台可下载的安装包，缺一不可
     applicable = updater.ReleaseInfo(
         version="9.9.9", asset_name=win_pkg,
@@ -428,7 +518,7 @@ def main() -> int:
 
     def _payload_for(pkg_name):
         def make(url):
-            if "api.github.com" in url:
+            if "/api/v4/" in url or "api.github.com" in url:
                 return {"tag_name": "v9.9.9", "assets": [
                     {"name": pkg_name,
                      "browser_download_url": "https://example.com/" + pkg_name}]}
@@ -548,10 +638,16 @@ def main() -> int:
     assert "不提示升级" in window.log_view.toPlainText(), "未记录不提示的原因"
     print("版本更新：解析 / 平台判定 / 弹窗决策 / 非打包环境降级 验证通过")
 
-    # 下载：官方 → 镜像的顺序，前一个源失败就换下一个；全部失败才报错
+    # 下载：官方优先。仓库迁到 GitLab 后直链不再套 GitHub 专用镜像，
+    # 只有历史 GitHub Release 链接才追加加速镜像（换源回退仍要覆盖）。
     cands = updater.candidate_urls(new_info)
-    assert cands[0][0] == "官方" and len(cands) == 1 + len(updater.MIRRORS), cands
-    assert all(url.endswith("a.exe") for _name, url in cands), cands[1:]
+    assert cands[0][0] == "官方" and len(cands) == 1, cands
+    legacy_url = ("https://github.com/wknet1988/SteamPatchLibrary"
+                  "/releases/download/v9.9.9/a.exe")
+    gh_cands = updater.candidate_urls(
+        updater.ReleaseInfo(version="9.9.9", asset_url=legacy_url))
+    assert gh_cands[0][0] == "官方" and len(gh_cands) == 1 + len(updater.MIRRORS), gh_cands
+    assert all(url.endswith("a.exe") for _name, url in gh_cands), gh_cands[1:]
 
     with tempfile.TemporaryDirectory() as td:
         target = Path(td) / "SteamPatchLibrary.exe"
@@ -569,7 +665,7 @@ def main() -> int:
         logs: list = []
         # 体积与假安装包对齐，且不带 sha256（走「无摘要」分支）
         dl_info = updater.ReleaseInfo(
-            version="9.9.9", asset_url="https://example.com/a.exe", asset_size=len(blob),
+            version="9.9.9", asset_url=legacy_url, asset_size=len(blob),
         )
         with mock.patch.object(updater, "_fetch_into", side_effect=fake_fetch):
             got_path = updater.download_asset(

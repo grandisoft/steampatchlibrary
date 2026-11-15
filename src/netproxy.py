@@ -83,8 +83,9 @@ GITHUB_MIRROR_PREFIXES = ("https://gh-proxy.com/",)
 def mirror_urls(url: str) -> list[str]:
     """给 GitHub 直链生成镜像地址；不是 GitHub 地址就返回空列表。
 
-    GitHub Releases 的下载在部分网络下会被重置/限速，本程序自建的补丁包都托管在
-    官方仓库，所以失败时用镜像兜一层，用户不用为此专门开代理。
+    GitHub Releases 的下载在部分网络下会被重置/限速。历史配置里仍有大量
+    GitHub 直链，失败时用镜像兜一层；仓库已迁 GitLab，新链接不是 GitHub 域名，
+    本函数会原样返回空列表，不会误套镜像。
     """
     text = (url or "").strip()
     if not text.startswith(("http://", "https://")) or "github.com/" not in text:

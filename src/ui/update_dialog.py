@@ -164,7 +164,9 @@ class UpdateDialog(QDialog):
             self.btn_update.setToolTip("该版本没有适用于本平台的安装包")
 
     def _open_page(self) -> None:
-        QDesktopServices.openUrl(QUrl(self.info.page_url or "https://github.com"))
+        QDesktopServices.openUrl(QUrl(
+            self.info.page_url or "https://gitlab.com/wknet1988/steampatchlibrary/-/releases"
+        ))
 
     def _skip(self) -> None:
         self.choice = "skip"

@@ -1,9 +1,14 @@
 """版本检查与自我更新。
 
 检查（三源回退，任一可用即可）
-  1. GitHub Releases API：拿到 tag、更新说明、安装包直链、体积与 sha256；
-  2. 仓库里的 version.json（raw.githubusercontent.com）：API 被限流时的兜底；
-  3. 同一份 version.json 走 jsDelivr：国内常能直连。
+  1. GitLab Releases API：拿到 tag、更新说明、安装包直链、体积与 sha256；
+  2. 仓库里的 version.json（GitLab raw）：API 不可用时的兜底；
+  3. 同一份 version.json 走 Repository Files API：换一条 URL 再试。
+
+  仓库已从 GitHub 迁到 GitLab；jsDelivr 不支持 GitLab（/gl/ 返回 404），
+  所以第三条源换成 GitLab 自家的文件 API。Release JSON 两种格式都认：
+  GitLab 的 ``assets.links`` / ``description``，以及旧 GitHub 的 ``assets[]`` / ``body``，
+  迁移期与历史数据都不会解析失败。
 
 更新（Windows 单文件 exe）
   程序自己占着 exe，没法就地覆盖，所以下载到临时目录后交给一个 PowerShell 脚本：
@@ -49,14 +54,17 @@ from typing import Callable
 import requests
 
 from . import __version__
-from .repo_sync import OWNER, REPO, REPO_URL, make_session
+from .repo_sync import GL_API, PROJECT_ID, REPO, REPO_URL, make_session
 from .version import PLATFORM_TAGS
 
-_API_LATEST = f"https://api.github.com/repos/{OWNER}/{REPO}/releases/latest"
-_RAW_VERSION = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/main/version.json"
-_CDN_VERSION = f"https://cdn.jsdelivr.net/gh/{OWNER}/{REPO}@main/version.json"
+#: GitLab 没有 /releases/latest，用「按发布时间倒序取一条」达到同样效果
+_API_RELEASES = (f"{GL_API}/projects/{PROJECT_ID}/releases"
+                 "?order_by=released_at&sort=desc&per_page=1")
+_RAW_VERSION = f"{REPO_URL}/-/raw/main/version.json"
+_API_VERSION = (f"{GL_API}/projects/{PROJECT_ID}"
+                "/repository/files/version.json/raw?ref=main")
 
-PAGE_URL = f"{REPO_URL}/releases/latest"
+PAGE_URL = f"{REPO_URL}/-/releases"
 CHECK_TIMEOUT = (6, 15)
 DOWNLOAD_TIMEOUT = (10, 90)
 CHUNK = 128 * 1024
@@ -206,8 +214,70 @@ def _asset_rank(name: str, platform: str) -> int:
     return rank
 
 
+#: GitLab 的 Release asset link 不带体积与摘要；发布脚本会把它们写进说明里的
+#: SPL_META 块，客户端据此维持「体积 + SHA256」两道校验，不因迁移而降级。
+_META_BLOCK = re.compile(r"<!--\s*SPL_META\s*(.*?)-->", re.S | re.I)
+_SHA_TEXT = re.compile(r"\bsha256:\s*([0-9a-fA-F]{64})\b")
+
+
+def _description_meta(text: str) -> dict[str, str]:
+    """从发布说明里取 ``key: value`` 形式的元数据（优先 SPL_META 块）。"""
+    meta: dict[str, str] = {}
+    block = _META_BLOCK.search(text or "")
+    body = block.group(1) if block else (text or "")
+    for line in body.splitlines():
+        if ":" in line:
+            key, value = line.split(":", 1)
+            meta.setdefault(key.strip().lower(), value.strip())
+    return meta
+
+
+def _release_candidates(payload: dict) -> list[dict]:
+    """把 GitLab / GitHub 两种 Release JSON 归一成资产候选列表。"""
+    notes = str(payload.get("description") or payload.get("body") or "")
+    meta = _description_meta(notes)
+    raw_size = str(meta.get("size") or "")
+    meta_size = int(raw_size) if raw_size.isdigit() else 0
+    meta_sha = str(meta.get("sha256") or "")
+    if not meta_sha:
+        found = _SHA_TEXT.search(notes)
+        meta_sha = found.group(1) if found else ""
+    meta_name = str(meta.get("package") or "")
+
+    raw = payload.get("assets")
+    out: list[dict] = []
+    if isinstance(raw, dict):                 # GitLab: {"count", "sources", "links"}
+        for link in raw.get("links") or []:
+            if not isinstance(link, dict):
+                continue
+            name = str(link.get("name") or "")
+            # SPL_META 只描述主包；挂了多个资产时别把主包的体积/摘要串给别的包
+            use_meta = not meta_name or name == meta_name
+            out.append({
+                "name": name,
+                "url": str(link.get("direct_asset_url") or link.get("url") or ""),
+                "size": int(link.get("size") or (meta_size if use_meta else 0) or 0),
+                "sha": str(link.get("sha256") or (meta_sha if use_meta else "")),
+            })
+        # sources 是 GitLab 自动生成的源码归档（tar.gz / zip），
+        # _asset_rank 本来就会排除，不必混进来。
+    elif isinstance(raw, list):               # 旧 GitHub: [{"name", ...}]
+        for asset in raw:
+            if not isinstance(asset, dict):
+                continue
+            digest = str(asset.get("digest") or "")
+            sha = digest.split(":", 1)[1] if digest.lower().startswith("sha256:") else ""
+            out.append({
+                "name": str(asset.get("name") or ""),
+                "url": str(asset.get("browser_download_url") or ""),
+                "size": int(asset.get("size") or 0),
+                "sha": sha or meta_sha,
+            })
+    return out
+
+
 def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | None:
-    """解析 GitHub Release JSON。
+    """解析 Release JSON（GitLab ``assets.links`` 与旧 GitHub ``assets[]`` 都认）。
 
     先按资产名里的平台标识筛掉别的平台，再挑完整包 `.7z`（主程序 + 配置，
     体积更小），没有才退回裸 `.exe`。``platform`` 缺省取当前运行平台。
@@ -222,11 +292,8 @@ def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | N
     target = (platform or current_platform()).lower()
     best: dict | None = None
     best_rank = -1
-    for asset in payload.get("assets") or []:
-        if not isinstance(asset, dict):
-            continue
-        name = str(asset.get("name") or "")
-        rank = _asset_rank(name, target)
+    for asset in _release_candidates(payload):
+        rank = _asset_rank(asset["name"], target)
         if rank < 0:
             continue
         if rank > best_rank:
@@ -234,19 +301,18 @@ def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | N
     if best is None:
         return None
 
-    digest = str(best.get("digest") or "")
-    sha256 = digest.split(":", 1)[1] if digest.lower().startswith("sha256:") else ""
+    notes = str(payload.get("description") or payload.get("body") or "")
     return ReleaseInfo(
         version=version,
         tag=tag,
         title=str(payload.get("name") or tag),
-        notes=str(payload.get("body") or ""),
-        published_at=str(payload.get("published_at") or ""),
-        page_url=str(payload.get("html_url") or PAGE_URL),
-        asset_name=str(best.get("name") or "SteamPatchLibrary.exe"),
-        asset_url=str(best.get("browser_download_url") or ""),
-        asset_size=int(best.get("size") or 0),
-        asset_sha256=sha256,
+        notes=notes,
+        published_at=str(payload.get("released_at") or payload.get("published_at") or ""),
+        page_url=str(payload.get("html_url") or (f"{PAGE_URL}/{tag}" if tag else PAGE_URL)),
+        asset_name=str(best["name"] or "SteamPatchLibrary.exe"),
+        asset_url=str(best["url"] or ""),
+        asset_size=int(best["size"] or 0),
+        asset_sha256=str(best["sha"] or ""),
     )
 
 
@@ -300,7 +366,7 @@ def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInf
 
 # ------------------------------------------------------------------ 检查
 def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> CheckResult:
-    """查最新版本：API → 仓库 version.json → jsDelivr，全部失败才算失败。
+    """查最新版本：GitLab API → 仓库 version.json → 文件 API，全部失败才算失败。
 
     只把「带本平台可下载安装包」的版本当成检测结果返回。若所有来源都只发布了
     别的平台的包，返回 ``ok=True, info=None`` 并说明原因：这不算检查失败，也
@@ -312,42 +378,58 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
     platform = current_platform()
     platform_name = platform_label(platform)
     other_platform: list[tuple[str, str]] = []     # [(来源, 远端版本号)]
+    no_release = False          # API 明确表示仓库还没有任何 Release
+    no_download = 0             # 有版本信息、但没给可下载地址的来源数
 
     def accept(info: ReleaseInfo | None, source: str) -> bool:
         """本平台有包才算有效结果；别平台的版本只记下来用于日志。"""
+        nonlocal no_download
         if info is None:
             problems.append(f"{source}：没有适用于 {platform_name} 的安装包")
             return False
         if not info.has_asset:
-            other_platform.append((source, info.version))
-            problems.append(
-                f"{source}：v{info.version} 没有适用于 {platform_name} 的安装包")
+            tagged = (detect_platform_in_name(info.asset_name)
+                      or detect_platform_in_name(info.asset_url))
+            if tagged and tagged != platform:
+                other_platform.append((source, info.version))
+                problems.append(
+                    f"{source}：v{info.version} 没有适用于 {platform_name} 的安装包")
+            else:
+                no_download += 1
+                problems.append(f"{source}：v{info.version} 暂未提供可下载的安装包")
             return False
         return True
 
     try:
         try:
-            resp = session.get(
-                _API_LATEST, timeout=CHECK_TIMEOUT,
-                headers={"Accept": "application/vnd.github+json"},
-            )
+            resp = session.get(_API_RELEASES, timeout=CHECK_TIMEOUT)
             if resp.status_code == 404:
-                # 仓库还没有任何 Release：不是错误，就是没得更新
-                return CheckResult(ok=True, info=None, source="GitHub API",
-                                   message="仓库尚未发布任何版本。")
-            if resp.status_code in (403, 429):
-                problems.append(f"GitHub API 限流（HTTP {resp.status_code}）")
+                # 仓库没有 Release 不等于「没得更新」：version.json 可能已经指向新包，
+                # 必须继续走完兜底源，不能在这里提前收工。
+                no_release = True
+                problems.append("GitLab API：仓库尚未发布任何版本")
+            elif resp.status_code in (403, 429):
+                problems.append(f"GitLab API 限流（HTTP {resp.status_code}）")
             else:
                 resp.raise_for_status()
-                info = parse_release(resp.json(), platform=platform)
-                if accept(info, "GitHub API"):
-                    return CheckResult(ok=True, info=info, source="GitHub API")
+                data = resp.json()
+                # GitLab 返回按发布时间倒序的数组；也兼容单个对象的旧格式
+                payload = data[0] if isinstance(data, list) and data else (
+                    data if isinstance(data, dict) else {})
+                if not payload:
+                    no_release = True
+                    problems.append("GitLab API：仓库尚未发布任何版本")
+                else:
+                    info = parse_release(payload, platform=platform)
+                    if accept(info, "GitLab API"):
+                        return CheckResult(ok=True, info=info, source="GitLab API")
         except requests.RequestException as exc:
-            problems.append(f"GitHub API：{type(exc).__name__}")
+            problems.append(f"GitLab API：{type(exc).__name__}")
         except ValueError:
-            problems.append("GitHub API 返回的不是 JSON")
+            problems.append("GitLab API 返回的不是 JSON")
 
-        for url, label in ((_RAW_VERSION, "version.json"), (_CDN_VERSION, "jsDelivr")):
+        for url, label in ((_RAW_VERSION, "version.json"),
+                           (_API_VERSION, "Repository Files API")):
             try:
                 resp = session.get(url, timeout=CHECK_TIMEOUT)
                 if resp.status_code != 200:
@@ -368,6 +450,12 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                    "暂不提示升级。")
         say("[更新] " + message + "（" + "；".join(problems) + "）")
         return CheckResult(ok=True, info=None, source=source, message=message)
+    if no_release or no_download:
+        # 三源都明确说「没有可下载的本平台包」：这是正常的空结果，不是检查失败。
+        message = ("仓库尚未发布任何版本。" if no_release
+                   else "远端版本暂未提供可下载的安装包，暂不提示升级。")
+        say("[更新] " + message + "（" + "；".join(problems) + "）")
+        return CheckResult(ok=True, info=None, source="GitLab", message=message)
     say("[更新] " + "；".join(problems))
     return CheckResult(ok=False, message="；".join(problems) or "检查更新失败")
 
@@ -380,8 +468,9 @@ def make_update_dir() -> Path:
     return path
 
 
-# 官方直链在部分网络下会被重置（github.com 通、release-assets.githubusercontent.com 不通），
-# 所以按「官方 → 加速镜像」的顺序换源，镜像拿到的是同一个文件，最后照样要过体积与 sha256 校验。
+# 这些是 GitHub 专用加速镜像（部分网络下 release-assets.githubusercontent.com 会被重置）。
+# 迁到 GitLab 后资产直链是 gitlab.com，套上去只会 404；仅当地址仍指向 GitHub
+# （历史 Release、备用源）时才追加。换源拿到的仍是同一个文件，照样过体积与 sha256 校验。
 MIRRORS: tuple[tuple[str, str], ...] = (
     ("gh-proxy", "https://gh-proxy.com/"),
     ("ghproxy", "https://ghproxy.net/"),
@@ -390,12 +479,13 @@ MIRRORS: tuple[tuple[str, str], ...] = (
 
 
 def candidate_urls(info: ReleaseInfo) -> list[tuple[str, str]]:
-    """[(来源名, 下载地址)]，官方优先，其后依次是镜像。"""
+    """[(来源名, 下载地址)]，官方优先；GitHub 链接再追加加速镜像。"""
     if not info.asset_url:
         return []
     out = [("官方", info.asset_url)]
-    for name, prefix in MIRRORS:
-        out.append((name, prefix + info.asset_url))
+    if "github.com" in info.asset_url.lower():
+        for name, prefix in MIRRORS:
+            out.append((name, prefix + info.asset_url))
     return out
 
 

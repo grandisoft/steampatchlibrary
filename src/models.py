@@ -7,9 +7,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
-# 官方仓库：来自该来源的下载项统一打上「认证标识」（绿底白勾）
+# 官方仓库：来自该来源的下载项统一打上「认证标识」（绿底白勾）。
+# 2026-11 起主仓库迁到 GitLab，但历史配置里仍有大量 github.com/wknet1988 链接，
+# 两个域必须并列识别，否则旧补丁会平白丢掉官方徽标。
+OFFICIAL_HOSTS = ("github.com", "gitlab.com")
+OFFICIAL_OWNER = "wknet1988"
+# 兼容旧引用（外部脚本 / 旧测试可能按名字取）
 OFFICIAL_GITHUB_HOST = "github.com"
-OFFICIAL_GITHUB_OWNER = "wknet1988"
+OFFICIAL_GITHUB_OWNER = OFFICIAL_OWNER
 CERTIFIED_LABEL = "官方认证"
 VENDOR_LABEL = "厂商认证"
 
@@ -154,7 +159,7 @@ class PatchEntry:
 
     @property
     def is_official(self) -> bool:
-        """补丁是否来自官方仓库（github.com/wknet1988）—— 自动识别，无需手动标记。"""
+        """补丁是否来自官方仓库（github.com 或 gitlab.com 的 wknet1988）。"""
         if not self.url:
             return False
         try:
@@ -164,10 +169,10 @@ class PatchEntry:
         if parsed.scheme not in ("http", "https"):
             return False
         host = (parsed.netloc or "").lower()
-        if host != OFFICIAL_GITHUB_HOST and not host.endswith("." + OFFICIAL_GITHUB_HOST):
+        if not any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS):
             return False
         segments = [s for s in parsed.path.split("/") if s]
-        return bool(segments) and segments[0].lower() == OFFICIAL_GITHUB_OWNER
+        return bool(segments) and segments[0].lower() == OFFICIAL_OWNER
 
     @property
     def all_urls(self) -> list[str]:

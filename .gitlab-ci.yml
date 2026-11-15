@@ -1,0 +1,104 @@
+# SteamPatchLibrary · GitLab CI
+#
+# 主仓库 2026-11 从 GitHub 迁到 GitLab，本文件替代
+# .github/workflows/build-steamos.yml（旧配方保留在仓库里，GitHub 上已不再执行）。
+#
+# gitlab.com 免费共享 runner 只有 Linux，所以这里只产出 SteamOS / Linux 包；
+# Windows 单文件 exe 仍在本机 `python build.py` 构建。
+# 镜像选 Debian bullseye（glibc 2.31）：在较旧的 glibc 上编译，产物可跑在
+# glibc 更新的 SteamOS 3 上，反过来不行。
+
+stages:
+  - verify
+  - build
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHONDONTWRITEBYTECODE: "1"
+  QT_QPA_PLATFORM: "offscreen"
+  GIT_DEPTH: "20"
+
+cache:
+  key: "$CI_JOB_NAME"
+  paths:
+    - .cache/pip
+
+.linux_setup: &linux_setup
+  image: python:3.11-slim-bullseye
+  before_script:
+    - apt-get update -qq
+    - >
+      apt-get install -y --no-install-recommends
+      libegl1 libgl1 libxkbcommon-x11-0 libdbus-1-3 libfontconfig1
+      libxrender1 libxext6 libxi6 libxrandr2 libxcursor1
+      libfuse2 p7zip-full squashfs-tools file
+    - python -m pip install --upgrade pip
+    - python -m pip install -r steamos/requirements.txt
+
+verify:
+  <<: *linux_setup
+  stage: verify
+  script:
+    - python -m steamos.deps --check || echo "依赖只读检查有告警，继续静态自检"
+    - python tools/verify_steamos.py
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_TAG'
+    - when: manual
+      allow_failure: true
+
+build-steamos:
+  <<: *linux_setup
+  stage: build
+  script:
+    # 编译后自动打 tar.gz + AppImage
+    - python steamos/build_steamos.py --package --appimage
+
+    # 只编译不执行的话，产出一个起不来的 ELF 也发现不了：离屏启动 25 秒，
+    # 被 timeout 杀掉（124）才算正常驻留。
+    - |
+      set +e
+      QT_QPA_PLATFORM=offscreen timeout 25 ./steamos/dist/SteamPatchLibrary/SteamPatchLibrary
+      rc=$?
+      set -e
+      if [ "$rc" -ne 124 ]; then
+        echo "ELF 启动异常（退出码 $rc）；只有 124（驻留到超时）才算通过" >&2
+        exit 1
+      fi
+      echo "ELF 已正常驻留 25 秒"
+
+    # AppImage 本身也要真跑一次：AppRun 可执行位、包内配置、静态 runtime
+    # 任何一处不对，都只会在 Deck 上才暴露。
+    - |
+      set -e
+      APP=$(realpath steamos/dist/*.AppImage)
+      echo "AppImage：$APP"
+      rm -rf /tmp/appimage-check && mkdir -p /tmp/appimage-check && cd /tmp/appimage-check
+      "$APP" --appimage-extract 'usr/share/steampatchlibrary/config/*.json' >/dev/null
+      n=$(ls squashfs-root/usr/share/steampatchlibrary/config/*.json | wc -l)
+      echo "包内配置：$n 份"
+      [ "$n" -ge 600 ] || { echo "配置数量异常：$n" >&2; exit 1; }
+      "$APP" --appimage-extract AppRun >/dev/null
+      test -x squashfs-root/AppRun || { echo "AppRun 缺少可执行位" >&2; exit 1; }
+      cd "$CI_PROJECT_DIR"
+      set +e
+      QT_QPA_PLATFORM=offscreen timeout 45 "$APP" --appimage-extract-and-run
+      rc=$?
+      set -e
+      if [ "$rc" -ne 124 ]; then
+        echo "AppImage 启动异常（退出码 $rc）；只有 124 才算通过" >&2
+        exit 1
+      fi
+      echo "AppImage 已正常驻留 45 秒"
+  artifacts:
+    name: "SteamPatchLibrary-linux-x64-${CI_COMMIT_TAG:-$CI_COMMIT_SHORT_SHA}"
+    paths:
+      - steamos/dist/*.tar.gz
+      - steamos/dist/*.AppImage
+    expire_in: 30 days
+  rules:
+    - if: '$CI_COMMIT_TAG'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - when: manual
+      allow_failure: true

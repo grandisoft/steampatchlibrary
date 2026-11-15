@@ -1,26 +1,23 @@
-"""配置库同步：从 GitHub 仓库补齐本地缺失的 config/<APPID>.json。
+"""配置库同步：从 GitLab 仓库补齐本地缺失的 config/<APPID>.json。
 
 只「补缺」，不动已有文件 —— 本地的配置可能被用户改过、指向自己的网盘，
 覆盖会直接毁掉使用者的改动，所以永远只写本地不存在的 APPID。
 
-三类网络端点，按顺序回退，任何一类能用即可完成同步：
+两类网络端点，各自有主备两条路径（jsDelivr 不支持 GitLab，不再作为源）：
 
 索引（远端有哪些配置）
-  1. GitHub Git Tree API：一次请求拿到全量清单，附带每个文件的 blob sha；
-  2. jsDelivr 的 flat 文件列表：不占 GitHub 的 60 次/小时匿名配额，
-     在 API 被限流时的兜底。
+  1. GitLab Repository Tree API，按 numeric project id 分页取 config/ 下全部文件；
+  2. 同一个 API 改走 URL-encoded project path，绕开 id 路由或缓存异常。
 
 下载（拿单个文件内容）
-  1. raw.githubusercontent.com（最快，不计配额）；
-  2. cdn.jsdelivr.net（国内通常可直连）；
-  3. Git Blob API（base64，两次尝试都失败时才用，占配额）。
+  1. GitLab raw（/-/raw/main/config/<APPID>.json）；
+  2. GitLab Repository Files API（/repository/files/config%2F<APPID>.json/raw）。
 
 每个下载到的文件都要过 JSON 校验（能解析、appid 与文件名一致、patches 是列表），
 不合格的直接丢弃，避免把 404 页面或半截内容写进配置目录。
 """
 from __future__ import annotations
 
-import base64
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -31,21 +28,27 @@ from typing import Callable
 import requests
 
 OWNER = "wknet1988"
-REPO = "SteamPatchLibrary"
+REPO = "steampatchlibrary"
 BRANCH = "main"
 CONFIG_DIR = "config"
 
-REPO_URL = f"https://github.com/{OWNER}/{REPO}"
+#: 数字 id 最稳：项目改名 / 换 namespace 也不会让客户端失效
+PROJECT_ID = "88943995"
+PROJECT_PATH = f"{OWNER}%2F{REPO}"
 
-_API_TREE = f"https://api.github.com/repos/{OWNER}/{REPO}/git/trees/{BRANCH}?recursive=1"
-_API_BLOB = f"https://api.github.com/repos/{OWNER}/{REPO}/git/blobs/{{sha}}"
-_RAW_BASE = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/{CONFIG_DIR}"
-_CDN_LIST = f"https://data.jsdelivr.com/v1/packages/gh/{OWNER}/{REPO}@{BRANCH}?structure=flat"
-_CDN_BASE = f"https://cdn.jsdelivr.net/gh/{OWNER}/{REPO}@{BRANCH}/{CONFIG_DIR}"
+REPO_URL = f"https://gitlab.com/{OWNER}/{REPO}"
+GL_API = "https://gitlab.com/api/v4"
+
+_TREE_QUERY = f"path={CONFIG_DIR}&ref={BRANCH}&per_page=100"
+_API_TREE = f"{GL_API}/projects/{PROJECT_ID}/repository/tree?{_TREE_QUERY}"
+_API_TREE_ALT = f"{GL_API}/projects/{PROJECT_PATH}/repository/tree?{_TREE_QUERY}"
+_RAW_BASE = f"{REPO_URL}/-/raw/{BRANCH}/{CONFIG_DIR}"
+_API_RAW_BASE = f"{GL_API}/projects/{PROJECT_ID}/repository/files/{CONFIG_DIR}%2F"
 
 USER_AGENT = f"SteamPatchLibrary/1.0 (+{REPO_URL})"
 TIMEOUT = (8, 25)          # (连接, 读取) 秒
 MAX_WORKERS = 8
+MAX_INDEX_PAGES = 40       # 40 * 100 = 4000 份，远超当前库规模，防服务端异常导致死循环
 MAX_BYTES = 4 * 1024 * 1024  # 单份配置不可能超过这个体积，超了当异常
 
 LogFn = Callable[[str], None]
@@ -83,20 +86,36 @@ def appid_from_path(path: str) -> str:
     return stem if stem.isdigit() else ""
 
 
-def parse_tree_index(payload: dict) -> dict[str, str]:
-    """解析 Git Tree API 的返回，得到 {appid: blob sha}。"""
+def parse_tree_index(payload) -> dict[str, str]:
+    """解析仓库文件清单，得到 {appid: blob sha}。
+
+    同时吃两种格式：GitLab Tree API 的 ``[{"path","name","type","id"}…]``，
+    以及旧 GitHub ``{"tree": [{"path","type","sha"}…]}``（迁移期的老数据/测试仍用得到）。
+    """
+    if isinstance(payload, dict):
+        items = payload.get("tree") or []
+    else:
+        items = payload or []
+    if not isinstance(items, list):
+        items = []
     out: dict[str, str] = {}
-    for item in payload.get("tree") or []:
-        if not isinstance(item, dict) or item.get("type") != "blob":
+    for item in items:
+        if not isinstance(item, dict) or str(item.get("type") or "") != "blob":
             continue
-        appid = appid_from_path(item.get("path", ""))
+        path = str(item.get("path") or "")
+        appid = appid_from_path(path) or appid_from_path(
+            f"{CONFIG_DIR}/{item.get('name', '')}")
         if appid:
-            out[appid] = str(item.get("sha") or "")
+            out[appid] = str(item.get("sha") or item.get("id") or "")
     return out
 
 
 def parse_cdn_index(payload: dict) -> dict[str, str]:
-    """解析 jsDelivr flat 列表，得到 {appid: 版本 hash}（hash 仅作参考）。"""
+    """兼容保留：解析旧 jsDelivr flat 列表，得到 {appid: 版本 hash}。
+
+    jsDelivr 不支持 GitLab（``/gl/`` 会 404），现在不再请求这个源；
+    函数留着是为了不让历史测试与第三方脚本突然失效。
+    """
     out: dict[str, str] = {}
     for item in payload.get("files") or []:
         if not isinstance(item, dict):
@@ -141,35 +160,39 @@ def make_session(proxies: dict | None = None) -> requests.Session:
 def fetch_remote_index(
     session: requests.Session, log: LogFn | None = None
 ) -> tuple[dict[str, str], str]:
-    """拿到远端配置清单，返回 ({appid: sha}, 来源说明)。两个源都失败则抛 SyncError。"""
+    """拿到远端配置清单，返回 ({appid: sha}, 来源说明)。两个源都失败则抛 SyncError。
+
+    GitLab Tree API 每页最多 100 项，靠响应头 ``X-Next-Page`` 翻页；两条 URL
+    只是 project id 与 project path 的区别，任何一条能通就能拿到全量清单。
+    """
     say = log or (lambda _m: None)
     problems: list[str] = []
 
-    try:
-        resp = session.get(
-            _API_TREE, timeout=TIMEOUT,
-            headers={"Accept": "application/vnd.github+json"},
-        )
-        if resp.status_code in (403, 429):
-            raise SyncError(f"GitHub API 限流（HTTP {resp.status_code}）")
-        resp.raise_for_status()
-        index = parse_tree_index(resp.json())
-        if index:
-            return index, "GitHub API"
-        problems.append("GitHub API 返回空清单")
-    except Exception as exc:  # noqa: BLE001 - 换下一个来源
-        problems.append(f"GitHub API：{exc}")
-
-    say(f"[配置同步] GitHub API 不可用（{problems[-1]}），改用 jsDelivr 清单 …")
-    try:
-        resp = session.get(_CDN_LIST, timeout=TIMEOUT)
-        resp.raise_for_status()
-        index = parse_cdn_index(resp.json())
-        if index:
-            return index, "jsDelivr"
-        problems.append("jsDelivr 返回空清单")
-    except Exception as exc:  # noqa: BLE001
-        problems.append(f"jsDelivr：{exc}")
+    for base_url, label in ((_API_TREE, "GitLab API"),
+                            (_API_TREE_ALT, "GitLab API（路径）")):
+        try:
+            items: list[dict] = []
+            for page in range(1, MAX_INDEX_PAGES + 1):
+                resp = session.get(f"{base_url}&page={page}", timeout=TIMEOUT)
+                if resp.status_code in (403, 429):
+                    raise SyncError(f"GitLab API 限流（HTTP {resp.status_code}）")
+                resp.raise_for_status()
+                data = resp.json()
+                if isinstance(data, dict):       # 兼容旧 GitHub 格式
+                    data = data.get("tree") or []
+                if not isinstance(data, list) or not data:
+                    break
+                items.extend(x for x in data if isinstance(x, dict))
+                if not resp.headers.get("X-Next-Page"):
+                    break
+            index = parse_tree_index(items)
+            if index:
+                return index, label
+            problems.append(f"{label} 返回空清单")
+        except Exception as exc:  # noqa: BLE001 - 换下一个来源
+            problems.append(f"{label}：{exc}")
+        if label == "GitLab API":
+            say(f"[配置同步] {label} 不可用（{problems[-1]}），换项目路径重试 …")
 
     raise SyncError("；".join(problems))
 
@@ -180,36 +203,28 @@ def _try_raw(session: requests.Session, appid: str) -> bytes:
     return resp.content
 
 
-def _try_cdn(session: requests.Session, appid: str) -> bytes:
-    resp = session.get(f"{_CDN_BASE}/{appid}.json", timeout=TIMEOUT)
+def _try_api_raw(session: requests.Session, appid: str) -> bytes:
+    url = f"{_API_RAW_BASE}{appid}.json/raw?ref={BRANCH}"
+    resp = session.get(url, timeout=TIMEOUT)
     resp.raise_for_status()
     return resp.content
-
-
-def _try_blob(session: requests.Session, sha: str) -> bytes:
-    if not sha:
-        raise SyncError("没有 blob sha")
-    resp = session.get(_API_BLOB.format(sha=sha), timeout=TIMEOUT)
-    resp.raise_for_status()
-    data = resp.json()
-    if str(data.get("encoding", "")).lower() != "base64":
-        raise SyncError("blob 编码不是 base64")
-    return base64.b64decode(data.get("content", ""), validate=False)
 
 
 def download_config(
     appid: str, sha: str = "", proxies: dict | None = None,
     session: requests.Session | None = None,
 ) -> bytes:
-    """按 raw → jsDelivr → blob 的顺序下载一份配置，全失败则抛异常。"""
+    """按 raw → Repository Files API 的顺序下载一份配置，全失败则抛异常。
+
+    ``sha`` 保留在签名里以兼容旧调用方（GitLab 的 raw 端点不需要它）。
+    """
     own = session is None
     ses = session or make_session(proxies)
     errors: list[str] = []
     try:
         for name, fn in (
             ("raw", lambda: _try_raw(ses, appid)),
-            ("jsDelivr CDN", lambda: _try_cdn(ses, appid)),
-            ("GitHub Blob", lambda: _try_blob(ses, sha)),
+            ("Repository Files API", lambda: _try_api_raw(ses, appid)),
         ):
             try:
                 raw = fn()

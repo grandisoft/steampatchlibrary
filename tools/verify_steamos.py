@@ -133,11 +133,11 @@ def check_shared_untouched() -> None:
 
 def check_files() -> None:
     missing = [p for p in REQUIRED if not (STEAMOS / p).is_file()]
-    workflow = ROOT / ".github" / "workflows" / "build-steamos.yml"
-    if not workflow.is_file():
-        missing.append(str(workflow))
+    gitlab_ci = ROOT / ".gitlab-ci.yml"
+    if not gitlab_ci.is_file():
+        missing.append(str(gitlab_ci))
     record("SteamOS 文件清单", not missing,
-           f"{len(REQUIRED)} 个文件 + CI workflow 齐全" if not missing
+           f"{len(REQUIRED)} 个文件 + GitLab CI 配置齐全" if not missing
            else f"缺少：{missing}")
 
     # steamos/ 里不允许再出现一份 src/ 副本（主要代码必须共享）
@@ -493,10 +493,10 @@ def check_appimage_chain() -> None:
            and "build_appimage.sh" in builder and "--no-build" in builder,
            "python steamos/build_steamos.py --package --appimage 一次产出 ELF + tar.gz + AppImage")
 
-    workflow = (ROOT / ".github" / "workflows" / "build-steamos.yml").read_text(encoding="utf-8")
-    record("CI 产出并上传 AppImage", "--package --appimage" in workflow
-           and "*.AppImage" in workflow,
-           "workflow 构建 AppImage，artifact 与 Release 都附带 .AppImage")
+    gitlab_ci = (ROOT / ".gitlab-ci.yml").read_text(encoding="utf-8")
+    record("CI 产出并上传 AppImage", "--package --appimage" in gitlab_ci
+           and "*.AppImage" in gitlab_ci and "artifacts:" in gitlab_ci,
+           "GitLab CI 构建 AppImage，job artifacts 留存 .AppImage 与 .tar.gz")
 
 
 def check_appimage_userdata() -> None:
@@ -809,8 +809,8 @@ ul { padding-left:20px; } li { margin:5px 0; font-size:13px; }
 bash steamos/install_appimage.sh --rebuild         #    强制重新编译再打包
 bash steamos/build_linux.sh --package               # B. 只要原生 ELF + tar.gz
 python steamos/build_steamos.py --package --appimage # C. 依赖已装好时一次出 ELF + tar.gz + AppImage
-# D. GitHub Actions：推送 steamos/ 或 src/ 改动，或在 Actions 页手动运行
-#    Build SteamOS workflow → Artifacts 下载 .AppImage 与 .tar.gz（tag 时自动挂 Release）
+# D. GitLab CI：推送到 main 或手动运行 pipeline
+#    build-steamos job → 下载 job artifacts 里的 .AppImage 与 .tar.gz
 python -m steamos.deps --check                      # E. 只读检查依赖与当前 Linux 画像（不安装）</pre>
 
 <h2>AppImage：安装时自动编译</h2>
@@ -907,7 +907,7 @@ Windows 版 UI 是单独一套，因此本层<b>不兼容 Windows、也不判断
 <li><code>steamos/install_appimage.sh</code> —— 一键「安装即自动编译」（依赖 → ELF → AppImage → 启动器）</li>
 <li><code>steamos/build_steamos.py</code> · <code>build_linux.sh</code> · <code>requirements.txt</code> —— 编译链</li>
 <li><code>steamos/packaging/</code> —— <code>build_appimage.sh</code>（缺 ELF 自动编译）、<code>AppRun</code>（只读 squashfs → 可写数据目录）、.desktop 模板、AppImage 化脚本</li>
-<li><code>.github/workflows/build-steamos.yml</code> —— Linux runner 上真实编译并上传 tar.gz + AppImage</li>
+<li><code>.gitlab-ci.yml</code> —— Linux runner 上跑静态自检、真实编译并留存 tar.gz + AppImage</li>
 <li><code>tools/verify_steamos.py</code> + <code>tools/steamos_verify.json</code> —— 自检脚本与报告</li>
 <li><code>steamos/README.md</code> —— Steam Deck 安装、Proton 前缀、只读文件系统、依赖自举说明</li>
 </ul>

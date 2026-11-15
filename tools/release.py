@@ -1,4 +1,4 @@
-"""发布 Release：上传安装包，并刷新仓库里的 version.json。
+"""发布 Release（GitLab）：上传安装包、创建 Release / asset link、刷新 version.json。
 
 默认只发完整包，产物名带平台与版本（Windows 主程序 exe 例外，固定名）：
 
@@ -8,32 +8,43 @@
 （给只认 .exe 的老客户端救急，v1.1.1 起不再发）。客户端优先下 7z 完整包
 （`parse_release` 挑 .7z，`version.json` 里读 `package`），没有 .7z 才退回 `asset`。
 
+与 GitHub 版的区别
+  - GitLab 不会随 Release 自动建 tag，脚本先调 Repository Tags API 确保 tag 存在；
+  - 资产不是上传成二进制，而是传到 Generic Package Registry（失败则退回 project uploads），
+    再把下载直链挂成 Release asset link；
+  - GitLab 的 asset link 不带体积与摘要，脚本把两者写进发布说明末尾的 `SPL_META` 块，
+    客户端 `parse_release()` 从中读取，体积 + SHA256 两道校验不降级。
+
+令牌：`--token` 或环境变量 `GITLAB_TOKEN`，scope 需要 `api` + `write_repository`。
+      git 凭据管理器里那份 `oauth2` 令牌**只能 git push**，调 API 会 403。
+
 维护者脚本（不参与打包）。用法：
 
     python tools/release.py                                    # 自动用 dist 里当前版本的 7z
     python tools/release.py --package dist/xxx.7z              # 指定完整包
     python tools/release.py --package ... --with-exe           # 完整包 + 裸 exe 一起发
-    python tools/release.py --asset dist/SteamPatchLibrary.exe    # 只发裸 exe
-    python tools/release.py --package ... --notes 更新说明.txt --proxy http://127.0.0.1:61080
+    python tools/release.py --package ... --notes 更新说明.txt --token glpat-xxx
     python tools/release.py --delete v1.2.0                    # 删掉某个标签的 Release
-
-令牌取自 Windows 凭据管理器（git credential fill），不落盘。
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
 import json
-import subprocess
+import os
 import sys
+import time
 from pathlib import Path
 
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
-OWNER, REPO = "wknet1988", "SteamPatchLibrary"
-API = "https://api.github.com"
+PROJECT_ID = "88943995"
+PROJECT_PATH = "wknet1988/steampatchlibrary"
+REPO_URL = f"https://gitlab.com/{PROJECT_PATH}"
+API = f"https://gitlab.com/api/v4/projects/{PROJECT_ID}"
+PACKAGE_NAME = "steampatchlibrary"      # Generic Package Registry 里的包名
 VERSION_FILE = ROOT / "version.json"
 APP_VERSION_FILE = ROOT / "version.env"
 
@@ -62,24 +73,23 @@ def source_version() -> str:
     return version
 
 
-def github_token() -> str:
-    out = subprocess.run(
-        ["git", "credential", "fill"], cwd=ROOT, capture_output=True, text=True,
-        input="protocol=https\nhost=github.com\n\n", check=False,
-    )
-    for line in out.stdout.splitlines():
-        if line.startswith("password="):
-            return line.split("=", 1)[1].strip()
-    raise SystemExit("没有找到 GitHub 凭据（git credential fill 无 password）")
+def gitlab_token(explicit: str = "") -> str:
+    token = (explicit or os.environ.get("GITLAB_TOKEN") or "").strip()
+    if not token:
+        raise SystemExit(
+            "需要 GitLab Personal Access Token（scope: api + write_repository）：\n"
+            "  用 --token 传入，或设置环境变量 GITLAB_TOKEN。\n"
+            "  注意 git credential fill 里那份 oauth2 令牌只能用于 git push，调 API 会 403。"
+        )
+    return token
 
 
 def make_session(token: str, proxy: str | None) -> requests.Session:
     session = requests.Session()
     session.headers.update({
-        "Authorization": f"Bearer {token}",
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": f"{REPO}-release-tool",
+        "PRIVATE-TOKEN": token,
+        "Accept": "application/json",
+        "User-Agent": "SteamPatchLibrary-release-tool",
     })
     if proxy:
         session.proxies.update({"http": proxy, "https": proxy})
@@ -103,69 +113,130 @@ def sha256_of(path: Path) -> str:
     return digest.hexdigest()
 
 
-def find_release(session, tag: str):
-    resp = session.get(f"{API}/repos/{OWNER}/{REPO}/releases/tags/{tag}", timeout=60)
+def find_release(session: requests.Session, tag: str):
+    resp = session.get(f"{API}/releases/{tag}", timeout=60)
     return resp.json() if resp.status_code == 200 else None
 
 
-def delete_release(session, tag: str) -> None:
-    release = find_release(session, tag)
-    if not release:
+def ensure_tag(session: requests.Session, tag: str) -> None:
+    """GitLab 建 Release 前 tag 必须已存在（不像 GitHub 会顺带创建）。"""
+    resp = session.get(f"{API}/repository/tags/{tag}", timeout=60)
+    if resp.status_code == 200:
+        print(f"tag {tag} 已存在")
+        return
+    api(session, "POST", "/repository/tags", json={"tag_name": tag, "ref": "main"})
+    print(f"已创建 tag {tag}（指向 main）")
+
+
+def delete_release(session: requests.Session, tag: str) -> None:
+    if not find_release(session, tag):
         print(f"没有 {tag} 这个 Release")
         return
-    api(session, "DELETE", f"/repos/{OWNER}/{REPO}/releases/{release['id']}")
+    api(session, "DELETE", f"/releases/{tag}")
     print(f"已删除 Release {tag}")
-    # 顺手删标签，避免下次重建时冲突
-    resp = session.delete(f"{API}/repos/{OWNER}/{REPO}/git/refs/tags/{tag}", timeout=60)
+    resp = session.delete(f"{API}/repository/tags/{tag}", timeout=60)
     print("标签删除：", resp.status_code)
 
 
-def upload_asset(session, release: dict, asset: Path) -> dict:
-    for old in release.get("assets") or []:
-        if old.get("name") == asset.name:
-            api(session, "DELETE",
-                f"/repos/{OWNER}/{REPO}/releases/assets/{old['id']}")
-            print("已移除同名旧资产")
-    upload_url = release["upload_url"].split("{", 1)[0]
+def _upload_project_file(session: requests.Session, asset: Path) -> dict:
+    """Generic Package Registry 不可用时的兜底：项目 uploads + 绝对直链。"""
     with open(asset, "rb") as handle:
         resp = session.post(
-            upload_url, params={"name": asset.name}, data=handle,
-            headers={"Content-Type": "application/octet-stream", "Content-Length": str(asset.stat().st_size)},
+            f"{API}/uploads",
+            files={"file": (asset.name, handle, "application/octet-stream")},
             timeout=1800,
         )
     if resp.status_code >= 300:
-        raise SystemExit(f"上传资产失败：{resp.status_code}\n{resp.text[:800]}")
-    data = resp.json()
-    print(f"已上传 {asset.name}（{asset.stat().st_size / 1048576:.1f} MB），digest={data.get('digest')}")
-    return data
+        raise SystemExit(f"项目 uploads 也失败：{resp.status_code}\n{resp.text[:800]}")
+    url = resp.json().get("url") or ""
+    if not url:
+        raise SystemExit("项目 uploads 没有返回 url")
+    return {"name": asset.name, "url": f"{REPO_URL}{url}",
+            "size": asset.stat().st_size, "sha256": sha256_of(asset)}
 
 
-def write_version_json(version: str, release: dict, exe_asset: dict | None,
+def upload_package(session: requests.Session, version: str, asset: Path) -> dict:
+    """把资产传进 Generic Package Registry，返回可直接下载的 URL 与校验值。"""
+    size = asset.stat().st_size
+    url = f"{API}/packages/generic/{PACKAGE_NAME}/{version}/{asset.name}"
+    with open(asset, "rb") as handle:
+        resp = session.put(
+            url, data=handle, timeout=1800,
+            headers={"Content-Type": "application/octet-stream",
+                     "Content-Length": str(size)},
+        )
+    if resp.status_code >= 300:
+        print(f"Generic Package Registry 返回 {resp.status_code}，改用项目 uploads …")
+        return _upload_project_file(session, asset)
+    print(f"已上传 {asset.name}（{size / 1048576:.1f} MB）")
+    return {"name": asset.name, "url": url, "size": size, "sha256": sha256_of(asset)}
+
+
+def spl_meta_block(assets: list[dict]) -> str:
+    """发布说明里的结构化元数据；客户端 parse_release() 靠它拿体积与 sha256。
+
+    只写主资产（列表第一个，正常是 7z 完整包），避免多资产时校验值串位。
+    """
+    if not assets:
+        return ""
+    main = assets[0]
+    return ("\n\n<!-- SPL_META\n"
+            f"package: {main['name']}\n"
+            f"size: {main['size']}\n"
+            f"sha256: {main['sha256']}\n"
+            "-->")
+
+
+def ensure_release(session: requests.Session, tag: str, version: str,
+                   notes: str, assets: list[dict]) -> dict:
+    description = notes.rstrip() + spl_meta_block(assets)
+    body = {"tag_name": tag, "name": f"v{version}", "description": description}
+    if find_release(session, tag):
+        print(f"Release {tag} 已存在，更新说明")
+        return api(session, "PUT", f"/releases/{tag}", json=body)
+    print(f"已创建 Release {tag}")
+    return api(session, "POST", "/releases", json=body)
+
+
+def link_assets(session: requests.Session, tag: str, assets: list[dict]) -> None:
+    """把下载直链挂成 Release asset link；同名旧链接先删，避免重复。"""
+    release = find_release(session, tag) or {}
+    existing = (release.get("assets") or {}).get("links") or []
+    for asset in assets:
+        for old in existing:
+            if old.get("name") == asset["name"]:
+                api(session, "DELETE",
+                    f"/releases/{tag}/assets/links/{old.get('id')}")
+                print(f"已移除同名旧链接：{asset['name']}")
+        api(session, "POST", f"/releases/{tag}/assets/links",
+            json={"name": asset["name"], "url": asset["url"],
+                  "link_type": "package"})
+        print(f"已挂资产链接：{asset['name']}")
+
+
+def write_version_json(version: str, tag: str, exe_asset: dict | None,
                        pkg_asset: dict | None, notes: str) -> Path:
-    def digest(asset: dict) -> str:
-        return (asset.get("digest") or "").split(":", 1)[-1]
-
     payload = {
         "version": version,
-        "tag": f"v{version}",
-        "title": release.get("name") or f"v{version}",
-        "date": (release.get("published_at") or "")[:10],
+        "tag": tag,
+        "title": f"v{version}",
+        "date": time.strftime("%Y-%m-%d"),
         "notes": notes.strip()[:1500],
-        "release": release.get("html_url"),
+        "release": f"{REPO_URL}/-/releases/{tag}",
     }
     if exe_asset:                      # 旧客户端只读这几个字段
         payload.update({
-            "asset_name": exe_asset.get("name"),
-            "asset": exe_asset.get("browser_download_url"),
-            "size": exe_asset.get("size"),
-            "sha256": digest(exe_asset),
+            "asset_name": exe_asset["name"],
+            "asset": exe_asset["url"],
+            "size": exe_asset["size"],
+            "sha256": exe_asset["sha256"],
         })
     if pkg_asset:                      # 新客户端优先用完整包
         payload.update({
-            "package_name": pkg_asset.get("name"),
-            "package": pkg_asset.get("browser_download_url"),
-            "package_size": pkg_asset.get("size"),
-            "package_sha256": digest(pkg_asset),
+            "package_name": pkg_asset["name"],
+            "package": pkg_asset["url"],
+            "package_size": pkg_asset["size"],
+            "package_sha256": pkg_asset["sha256"],
         })
     VERSION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
@@ -174,7 +245,7 @@ def write_version_json(version: str, release: dict, exe_asset: dict | None,
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="发布 SteamPatchLibrary Release")
+    parser = argparse.ArgumentParser(description="发布 SteamPatchLibrary Release（GitLab）")
     parser.add_argument("--version", default="", help="默认取 version.env")
     parser.add_argument("--asset", default="", help="裸 exe 路径（默认 dist/SteamPatchLibrary.exe）")
     parser.add_argument("--package", default="",
@@ -182,12 +253,13 @@ def main() -> None:
     parser.add_argument("--with-exe", action="store_true",
                         help="完整包之外再挂一份裸 exe（v1.1.1 起默认不发）")
     parser.add_argument("--notes", default="", help="更新说明文件路径；不填用默认模板")
+    parser.add_argument("--token", default="", help="GitLab PAT；也可设 GITLAB_TOKEN")
     parser.add_argument("--proxy", default="", help="如 http://127.0.0.1:61080")
     parser.add_argument("--delete", default="", help="删除指定 tag 的 Release 后退出")
     parser.add_argument("--no-version-json", action="store_true")
     args = parser.parse_args()
 
-    session = make_session(github_token(), args.proxy or None)
+    session = make_session(gitlab_token(args.token), args.proxy or None)
 
     if args.delete:
         delete_release(session, args.delete)
@@ -196,7 +268,6 @@ def main() -> None:
     version = (args.version or source_version()).lstrip("vV")
     tag = f"v{version}"
     default_exe, default_pkg = default_artifacts()
-    # 不给 --package 时：dist 里有当前版本的 7z 就用它，否则退回只发裸 exe
     package_arg = args.package or (str(default_pkg) if default_pkg.is_file() else "")
     include_exe = args.with_exe or not package_arg
     asset_path = Path(args.asset) if args.asset else default_exe
@@ -218,34 +289,24 @@ def main() -> None:
             "- 可在设置里关闭自动检查，或点「检查更新」手动触发\n"
         )
 
-    body = {
-        "tag_name": tag,
-        "name": f"v{version}",
-        "body": notes,
-        "draft": False,
-        "prerelease": False,
-    }
-    release = find_release(session, tag)
-    if release:
-        print(f"Release {tag} 已存在，更新说明并重传资产")
-        release = api(session, "PATCH", f"/repos/{OWNER}/{REPO}/releases/{release['id']}",
-                      json=body)
-    else:
-        release = api(session, "POST", f"/repos/{OWNER}/{REPO}/releases", json=body)
-        print(f"已创建 Release {tag}")
+    # 完整包排在前面：spl_meta_block 只取第一个资产写校验值
+    paths = [p for p in (package_path, asset_path) if p is not None]
+    assets = [upload_package(session, version, p) for p in paths]
 
-    pkg_asset = upload_asset(session, release, package_path) if package_path else None
-    exe_asset = upload_asset(session, release, asset_path) if asset_path else None
-    if asset_path:
-        print(f"本地 exe sha256 = {sha256_of(asset_path)}")
-    if package_path:
-        print(f"本地 7z sha256 = {sha256_of(package_path)}")
+    ensure_tag(session, tag)
+    ensure_release(session, tag, version, notes, assets)
+    link_assets(session, tag, assets)
+
+    pkg_asset = assets[0] if package_path else None
+    exe_asset = assets[-1] if asset_path else None
+    for p in paths:
+        print(f"本地 {p.name} sha256 = {sha256_of(p)}")
 
     if not args.no_version_json:
-        write_version_json(version, release, exe_asset, pkg_asset, notes)
-        print("记得提交 version.json：git add version.json && git commit -m \"发布 v%s\" && git push" % version)
+        write_version_json(version, tag, exe_asset, pkg_asset, notes)
+        print("记得提交 version.json：git add version.json && git commit && git push gitlab main")
 
-    print(f"发布页：{release.get('html_url')}")
+    print(f"发布页：{REPO_URL}/-/releases/{tag}")
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ if [ ! -f "$SRC/version.env" ] || [ ! -d "$SRC/steamos" ]; then
     exit 1
 fi
 
-echo "==> [1/7] 系统依赖（同 GitHub Actions 的 ubuntu-22.04 配方）"
+echo "==> [1/7] 系统依赖（同 .gitlab-ci.yml 的 Linux runner 配方）"
 sudo apt-get update -qq
 sudo apt-get install -y --no-install-recommends \
     python3 python3-venv python3-dev python3-pip curl \
