@@ -3,6 +3,9 @@
 有些补丁不提供直链下载，只通过百度网盘等云盘、金山文档（kdocs.cn）、
 论坛 / 资讯帖（如 codebay.in、keylol.com，真实下载藏在帖内的网盘）、
 或需登录领取的官网补丁页分发（例如 072project.com 的免费 R18 补丁）。
+Saikey Studios 的「Steam 去码补丁」也属于这一类：官网补丁页要在浏览器里
+选语言、由站点脚本现场组装 ZIP 后才下载，没有长期有效的静态直链，
+因此统一走「复制链接并打开下载页」+「选择文件并安装」的手动流程。
 游民星空（gamersky）的补丁也是纯网盘分发，收录时已把详情页上的
 「本地下载」通道解析成最终的网盘分享页写进配置，因此库里直接出现
 夸克 / 城通 / 百度等网盘链接，与其它来源网盘的补丁走同一套逻辑。
@@ -36,6 +39,7 @@ PROVIDERS = {
     "codebay.in": {"name": "CodeBay 汉化"},
     "keylol.com": {"name": "其乐 Keylol"},
     "072project.com": {"name": "072 Project 官网"},
+    "saikeystudios.com": {"name": "Saikey Studios 官网"},
     "archive.org": {"name": "Internet Archive"},
     "kdocs.cn": {"name": "金山文档"},
     "pan.baidu.com": {"name": "百度网盘"},

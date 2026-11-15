@@ -25,7 +25,7 @@ CERT_KINDS = (CERT_OFFICIAL, CERT_VENDOR)
 
 # 厂商官方下载域名 → 厂商名。命中任一地址即判定为「厂商认证」。
 # 网盘（pan.baidu.com / drive.google.com）不算厂商来源，需配置里显式 cert: vendor；
-# 厂商官网补丁页（如 072project.com）即使需要登录手动下载，也按官网识别为厂商认证。
+# 厂商官网补丁页（如 072project.com、saikeystudios.com）即使需要手动下载，也按官网识别为厂商认证。
 VENDOR_HOSTS = {
     "download.akaerocore.com": "akaeroCore",
     "akaerocore.com": "akaeroCore",
@@ -33,6 +33,7 @@ VENDOR_HOSTS = {
     "kagurachan.com": "Kagura Games",
     "kaguragamespatch.com": "Kagura Games",
     "072project.com": "072 Project",
+    "saikeystudios.com": "Saikey Studios",
 }
 
 # 可能需要代理网络才能访问 / 下载的海外来源域名（命中即自动打地球徽标）。

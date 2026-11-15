@@ -640,6 +640,24 @@ def main() -> int:
         check("如龙0 头图指向 Steam CDN", "steam/apps/638970/header.jpg" in g_yakuza.header_url)
         check("游民星空详情页不再登记为下载源",
               "down.gamersky.com" not in nd.PROVIDERS)
+        # --- Saikey Studios 官网补丁页（真实 config/5055990.json） ---
+        cfg_sk_path = ROOT / "config" / "5055990.json"
+        cfg_sk = json.loads(cfg_sk_path.read_text(encoding="utf-8"))
+        g_sk = GameConfig.from_dict(cfg_sk, cfg_sk_path)
+        p_sk = g_sk.patches[0]
+        check("Saikey 官网补丁页被识别为手动下载源",
+              nd.classify_url(p_sk.url) == ("netdisk", "saikeystudios.com")
+              and p_sk.is_netdisk and p_sk.source_label == "Saikey Studios 官网")
+        check("Saikey 官方补丁打厂商认证且归类 R18",
+              p_sk.cert_kind == "vendor" and p_sk.vendor_name == "Saikey Studios"
+              and p_sk.category.value == "r18")
+        check("Saikey ZIP 内安装器按脚本安装型配方处理",
+              p_sk.type.value == "archive" and p_sk.target.startswith("SaikeyPatch_")
+              and not p_sk.strip_root and not p_sk.backup
+              and ".exe" in p_sk.post_note)
+        check("Saikey 试玩补丁未混入配置",
+              all("demo" not in p.url.lower() for p in g_sk.patches)
+              and p_sk.url.startswith("https://saikeystudios.com/zh-hans/patches/?patch_product="))
         check("城通网盘只登记正牌域名，历史短域名已从库里清掉",
               nd.provider_name("https://url93.ctfile.com/fs/2014893-406461200")
               == "城通网盘"
