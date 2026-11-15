@@ -98,7 +98,7 @@
 - 导入复用 `config_bundle.import_entries()` 的备份与原子写，唯一差别是
   `match_names=False`：重复判定只用补丁 `id` / 全部下载地址 / `localFile`，**同一 APPID 取补丁并集**，
   本机游戏级字段（名称、头图、备注）保留，重复导入无任何改动；导入完自动重新扫描游戏库。
-- 回归测试 `tools/config_share_test.py`（46 项）覆盖编解码、防篡改、压缩炸弹、并集合并与 UI 断言。
+- 回归测试 `tools/config_share_test.py`（49 项）覆盖编解码、防篡改、压缩炸弹、并集合并、纯白图标与主窗口两个按钮的接线。
 
 ## 自动更新
 

@@ -286,6 +286,64 @@ def main() -> int:
           seen == ["367520"] and item.share_button.toolTip() == "📤 分享配置")
     check("列表行分享按钮用的是纯白图标", not item.share_button.icon().isNull())
     item.deleteLater()
+
+    # 主窗口两个回调的接线（用哑对象调未绑定方法，避免为这点逻辑建整库窗口）
+    from unittest.mock import patch as mock_patch  # noqa: E402
+    from src.ui import main_window as mw  # noqa: E402
+
+    class Dummy:
+        def __init__(self, cfg):
+            self._busy = False
+            self.config_dir = cfg
+            self.current_appid = "367520"
+            self.logs: list[str] = []
+            self.reloaded = 0
+
+        def log(self, message):
+            self.logs.append(message)
+
+        def reload_configurations(self, *args, **kwargs):
+            self.reloaded += 1
+
+    with tempfile.TemporaryDirectory(prefix="spl-share-ui-") as td:
+        ui_cfg = Path(td) / "config"
+        ui_cfg.mkdir()
+        ui_file = ui_cfg / "367520.json"
+        ui_file.write_text(json.dumps(src, ensure_ascii=False), encoding="utf-8")
+        gobj = GameConfig.from_dict(src, ui_file)
+        dummy = Dummy(ui_cfg)
+        dummy.games = [gobj]
+        with mock_patch.object(mw, "ShareConfigDialog") as share_cls, \
+             mock_patch.object(mw.QMessageBox, "information") as info, \
+             mock_patch.object(mw.QMessageBox, "warning"):
+            mw.SteamPatchWindow._share_game(dummy, "367520")
+            check("详情区分享按钮调用编码并弹出小窗",
+                  share_cls.called and share_cls.call_args[0][1] == token
+                  and share_cls.return_value.exec.called
+                  and any("分享配置" in x for x in dummy.logs))
+            info.reset_mock()
+            new_token = cs.encode_game("367520", game("367520", "分享版", [
+                patch("ui-new", "朋友新增补丁", "https://example.com/ui-new.zip")
+            ]))
+            with mock_patch.object(mw, "ImportShareDialog") as import_cls:
+                dlg_inst = import_cls.return_value
+                dlg_inst.exec.return_value = QDialog.Accepted
+                dlg_inst.text.return_value = new_token
+                mw.SteamPatchWindow._import_share_string(dummy)
+                check("顶栏「+」把分享串写回本机并触发重扫",
+                      dummy.reloaded == 1 and info.called
+                      and any("并集" in x or "分享配置" in x for x in dummy.logs)
+                      and len(read(ui_cfg, "367520")["patches"]) == 3)
+            # 无效字符串：警告后窗口保留内容，让用户可以改正后重试
+            with mock_patch.object(mw, "ImportShareDialog") as import_cls, \
+                 mock_patch.object(mw.QMessageBox, "warning") as warn:
+                dlg_inst = import_cls.return_value
+                dlg_inst.exec.side_effect = [QDialog.Accepted, QDialog.Rejected]
+                dlg_inst.text.return_value = "不是分享串"
+                mw.SteamPatchWindow._import_share_string(dummy)
+                check("无效分享串给出警告且保留粘贴内容",
+                      warn.called and dlg_inst.set_status.called
+                      and dlg_inst.exec.call_count == 2)
     app.processEvents()
 
     print(f"\n配置分享回归：{PASS} 项全部通过")
