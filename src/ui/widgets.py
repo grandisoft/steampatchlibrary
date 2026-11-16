@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from ..language import language_label, normalize_language
 from ..models import CERT_OFFICIAL, CERT_VENDOR, GameConfig, PatchCategory, PatchEntry, PatchState
 from ..settings import (
     LANG_HANS, LANG_HANT, MODE_ALL, MODE_GENERAL, MODE_LABELS, MODE_R18,
@@ -690,6 +691,19 @@ class PatchCard(QFrame):
         type_tag.setObjectName("patchTag")
         type_tag.setStyleSheet("background:#12293a; color:#8fb8d6; border:1px solid #2c5372;")
         tags.addWidget(type_tag)
+
+        # 补丁声明的适用语言：装 R18 补丁前会跟游戏当前语言比对（见 src/language.py）
+        if patch.language and normalize_language(patch.language):
+            lang_tag = QLabel(f"适用语言：{language_label(patch.language)}", self)
+            lang_tag.setObjectName("patchTag")
+            lang_tag.setStyleSheet(
+                "background:rgba(143,184,214,18); color:#a9c4d8; border:1px solid rgba(143,184,214,70);"
+            )
+            lang_tag.setToolTip(
+                "该补丁对应的游戏语言。安装 R18 补丁前会与游戏当前语言比对，"
+                "不一致时会先询问是否继续。"
+            )
+            tags.addWidget(lang_tag)
 
         source_tag = QLabel(patch.source_label, self)
         source_tag.setObjectName("patchTag")

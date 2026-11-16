@@ -34,6 +34,22 @@
 > 注意：git **历史提交**里仍留有早期版本的配置数据，本说明只保证当前分支不再包含。
 > 如需从历史中彻底清除，需要单独做历史重写（会影响 tag、Release 与已发布资产）。
 
+## 补丁语言字段（R18 补丁必看）
+
+同一款游戏常按语言分别发布 R18 补丁（日文原版 / 英化 / 中文化），装错版本会白装。配置里用
+`language` 标明语言，程序在安装 `r18` 分类补丁前会核对一次：
+
+- 补丁级 `"language": "japanese"`：该补丁适用的游戏语言。也认 `日文`、`jp`、`zh-TW` 等写法，
+  留空或写 `multi` 表示不限定，不参与核对。
+- 游戏级 `"language": "tchinese"`：手工声明游戏语言，仅在读不到 Steam 记录时兜底。
+- 程序读取顺序：`appmanifest_<APPID>.acf` 的 `UserConfig.language` /
+  `MountedConfig.language` → `userdata/<账号>/config/localconfig.vdf` 的
+  `Software/Valve/Steam/apps/<APPID>/Language` → 配置里的游戏级 `language`。
+- 不一致时弹出提示，写明游戏当前语言与补丁适用语言，由用户选「仍然继续安装」或
+  「跳过这些补丁」；补丁没写 `language`、或游戏语言读不到时不弹窗，只在日志里记一句。
+
+非 R18 分类的补丁（语言包、MOD、修复）不参与核对，避免打扰。
+
 ## 备份
 
 实际配置只在维护者本机，请自行定期备份整个 `config/` 目录。

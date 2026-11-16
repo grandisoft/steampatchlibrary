@@ -41,7 +41,7 @@ from ..settings import (
     MODE_ALL, MODE_GENERAL, MODE_R18, VALID_CONTENT_MODES,
     VALID_LANGUAGES, Settings, config_sync_allowed,
 )
-from .. import __version__, config_bundle, config_share, steam, updater
+from .. import __version__, config_bundle, config_share, language, steam, updater
 from .help_text import CONFIG_HELP
 from .icons import app_icon, import_icon, share_icon
 from .theme import ACCENT, CARD, TEXT_MUTED
@@ -1400,14 +1400,81 @@ class SteamPatchWindow(QMainWindow):
             tip += f"\n\n安装完成后的下一步：{patch.post_note}"
         QMessageBox.information(self, "已复制下载链接", tip)
 
+    # ------------------------------------------------- R18 补丁的语言核对
+    def _current_game_language(self, game: GameConfig) -> str:
+        """读游戏当前语言：Steam 清单 → userdata → 配置里手工声明的兜底值。"""
+        info = getattr(self, "steam_info", None)
+        return language.detect_game_language(
+            game.appid,
+            getattr(info, "libraries", None) or [],
+            getattr(info, "steam_path", None),
+            override=game.language,
+        )
+
+    def _confirm_patch_languages(
+        self, game: GameConfig, patches: list[PatchEntry]
+    ) -> list[PatchEntry]:
+        """R18 补丁的适用语言与游戏当前语言不一致时，让用户决定是否继续。
+
+        返回允许继续安装的补丁；用户选择「跳过」的会被剔除，读不到游戏语言时
+        原样返回（不能把「探测失败」当成「不一致」）。
+        """
+        declared = [
+            p for p in patches
+            if p.category is PatchCategory.R18 and language.normalize_language(p.language)
+        ]
+        if not declared:
+            return patches
+
+        current = self._current_game_language(game)
+        if not current:
+            self.log("[提示] 读不到该游戏的语言设置，跳过 R18 补丁的语言核对。")
+            return patches
+
+        current_label = language.language_label(current)
+        mismatched = [
+            p for p in declared if language.normalize_language(p.language) != current
+        ]
+        if not mismatched:
+            self.log(f"[语言核对] 游戏当前语言为{current_label}，与所选 R18 补丁一致。")
+            return patches
+
+        listed = "\n".join(
+            f"· {p.name}（适用：{language.language_label(p.language)}）" for p in mismatched
+        )
+        box = QMessageBox(self)
+        box.setIcon(QMessageBox.Warning)
+        box.setWindowTitle("语言不一致")
+        box.setText("游戏当前语言与 R18 补丁不一致")
+        box.setInformativeText(
+            f"游戏当前语言：{current_label}\n\n"
+            f"下面这些补丁不是这个语言的版本：\n{listed}\n\n"
+            "装错语言版本的补丁可能出现文本缺字、界面错乱，甚至完全不生效。"
+            "建议先在 Steam 里打开该游戏的「属性 → 通用 → 语言」，"
+            "切成补丁对应的语言后再装。"
+        )
+        go_on = box.addButton("仍然继续安装", QMessageBox.AcceptRole)
+        skip = box.addButton("跳过这些补丁", QMessageBox.RejectRole)
+        box.setDefaultButton(skip)
+        box.exec()
+
+        names = "、".join(p.name for p in mismatched)
+        if box.clickedButton() is go_on:
+            self.log(f"[语言核对] 用户仍要安装语言不符的补丁（游戏：{current_label}）：{names}")
+            return patches
+        self.log(f"[语言核对] 已跳过语言不符的补丁（游戏：{current_label}）：{names}")
+        dropped = {id(p) for p in mismatched}
+        return [p for p in patches if id(p) not in dropped]
+
     def _start_queue(self, patches: list[PatchEntry]) -> None:
         if self._busy:
             QMessageBox.information(self, "正在安装", "已有任务在执行，请等待完成或先取消。")
             return
+        game = patches[0].game or self._current_game()
         result = steam.locate_game(
-            patches[0].game.appid if patches[0].game else self.current_appid,
+            game.appid if game else self.current_appid,
             self.steam_info,
-            patches[0].game.install_dir if patches[0].game else "",
+            game.install_dir if game else "",
         )
         if not result.found:
             QMessageBox.warning(
@@ -1416,6 +1483,13 @@ class SteamPatchWindow(QMainWindow):
             )
             return
         self._game_dir = result.path
+        # R18 补丁按语言分开发布，装错版本等于白装：先核对，用户放弃的补丁剔除
+        if game is not None:
+            patches = self._confirm_patch_languages(game, patches)
+            if not patches:
+                self.progress_label.setText("已跳过语言不符的补丁，任务未开始")
+                self.log(">>> 没有剩余补丁，本次任务未开始")
+                return
         self._reuse = self.chk_cache.isChecked()
         self._queue = list(patches)
         self._queue_total = len(patches)

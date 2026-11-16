@@ -3,8 +3,9 @@
   "name": "把文件名改成 APPID.json，例如 367520.json",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
   "installDir": "",
-  "notes": "以下地址均为占位示例；url 与 localFile 二选一或都填，都填时复用选项开启会优先用本地文件。r18: true 表示游戏本体为成人内容，全年龄档下整款隐藏（补丁的 category 仍按补丁自身用途填写）",
+  "notes": "以下地址均为占位示例；url 与 localFile 二选一或都填，都填时复用选项开启会优先用本地文件。r18: true 表示游戏本体为成人内容，全年龄档下整款隐藏（补丁的 category 仍按补丁自身用途填写）；游戏级 language 用来手工声明游戏语言（Steam 清单读不到时兜底），补丁级 language 声明该补丁适用的语言，装 R18 补丁前会与游戏当前语言比对，不一致就弹窗询问",
   "r18": false,
+  "language": "",
   "patches": [
     {
       "id": "language-pack",
@@ -52,9 +53,10 @@
       "name": "R18 分类示例条目",
       "type": "archive",
       "category": "r18",
+      "language": "japanese",
       "url": "https://your-domain.example/patches/r18-pack.zip",
       "localFile": "",
-      "description": "分类字段只影响界面徽标和筛选，不影响安装流程",
+      "description": "language 写补丁适用的游戏语言（japanese / schinese / tchinese / english，也认「日文」「jp」等写法）；安装 R18 补丁前会与游戏当前语言比对，不一致时弹窗让用户选择是否继续，留空则不核对",
       "target": "",
       "stripRoot": true,
       "backup": true,

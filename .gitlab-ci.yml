@@ -57,6 +57,8 @@ verify:
     - python tools/config_bundle_test.py
     # 分享码编解码 / 纯白图标 / 小窗口 / 同 APPID 取并集
     - python tools/config_share_test.py
+    # R18 补丁语言核对（语言归一 / Steam 清单解析 / 安装前拦截）
+    - python tools/language_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

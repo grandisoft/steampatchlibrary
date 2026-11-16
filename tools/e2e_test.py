@@ -613,8 +613,13 @@ def main() -> int:
         cfg_y_path = ROOT / "config" / "638970.json"
         cfg_y = json.loads(cfg_y_path.read_text(encoding="utf-8"))
         g_yakuza = GameConfig.from_dict(cfg_y, cfg_y_path)
-        check("如龙0 配置能正常解析", g_yakuza.appid == "638970" and len(g_yakuza.patches) == 1)
-        p_yakuza = g_yakuza.patches[0]
+        # 库里后来追加了社区汉化补丁，这里只锁定 3DM 安装器那条（按 id 取，别按下标）
+        p_yakuza = next(
+            (x for x in g_yakuza.patches if x.id == "yakuza0-3dm-chs-installer"),
+            g_yakuza.patches[0],
+        )
+        check("如龙0 配置能正常解析（3DM 安装器条目仍在库）",
+              g_yakuza.appid == "638970" and p_yakuza.id == "yakuza0-3dm-chs-installer")
         check("如龙0 主源是百度网盘且带提取码",
               p_yakuza.url.startswith("https://pan.baidu.com/s/1Q-fg2QHFQ95PU5TqVRdH3A")
               and "pwd=t4w8" in p_yakuza.url)

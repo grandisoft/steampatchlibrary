@@ -105,6 +105,9 @@ class PatchEntry:
     category: PatchCategory = PatchCategory.OTHER
     version: str = ""
     description: str = ""
+    # 补丁适用的游戏语言（Steam 代码，如 japanese / schinese）。空 = 不限定。
+    # 装 R18 补丁前会拿它跟「游戏当前语言」比对，不一致就弹窗让用户确认。
+    language: str = ""
     target: str = ""                 # 相对游戏根目录的解压/安装目标，空 = 根目录
     archive_format: str = "auto"     # auto | zip | 7z | rar
     sha256: str = ""                 # 可选，下载后校验
@@ -322,6 +325,7 @@ class PatchEntry:
             category=pcat,
             version=str(raw.get("version") or "").strip(),
             description=str(raw.get("description") or "").strip(),
+            language=str(raw.get("language") or raw.get("lang") or "").strip(),
             target=target,
             archive_format=str(raw.get("archiveFormat") or "auto").strip().lower(),
             sha256=str(raw.get("sha256") or "").strip().lower(),
@@ -347,6 +351,9 @@ class GameConfig:
     install_dir: str = ""     # 可选：手工指定游戏目录（支持绝对路径）
     notes: str = ""
     r18: bool = False         # 游戏本体为 R18 内容：一般向档隐藏，另两档可见
+    # 手工声明的游戏语言（Steam 代码）。Steam 清单里读不到语言时用它兜底，
+    # 例如非 Steam 安装、或 appmanifest 没有 UserConfig 字段。
+    language: str = ""
     patches: list[PatchEntry] = field(default_factory=list)
     source_file: Path | None = field(default=None, repr=False)
     load_error: str = field(default="", repr=False)
@@ -431,6 +438,7 @@ class GameConfig:
             install_dir=str(raw.get("installDir") or "").strip(),
             notes=str(raw.get("notes") or "").strip(),
             r18=r18,
+            language=str(raw.get("language") or raw.get("gameLanguage") or "").strip(),
             patches=patches,
             source_file=source,
         )
