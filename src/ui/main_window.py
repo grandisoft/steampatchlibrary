@@ -1447,11 +1447,11 @@ class SteamPatchWindow(QMainWindow):
         box.setWindowTitle("语言不一致")
         box.setText("游戏当前语言与 R18 补丁不一致")
         box.setInformativeText(
-            f"游戏当前语言：{current_label}\n\n"
+            f"游戏当前语言（Steam 设置）：{current_label}\n\n"
             f"下面这些补丁不是这个语言的版本：\n{listed}\n\n"
             "装错语言版本的补丁可能出现文本缺字、界面错乱，甚至完全不生效。"
             "建议先在 Steam 里打开该游戏的「属性 → 通用 → 语言」，"
-            "切成补丁对应的语言后再装。"
+            "切成补丁对应的语言后再装；如果游戏内语言和 Steam 里选的不一样，以游戏内为准，可以直接继续。"
         )
         go_on = box.addButton("仍然继续安装", QMessageBox.AcceptRole)
         skip = box.addButton("跳过这些补丁", QMessageBox.RejectRole)
