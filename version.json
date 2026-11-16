@@ -1,12 +1,12 @@
 {
-  "version": "1.1.8",
-  "tag": "v1.1.8",
-  "title": "v1.1.8",
-  "date": "2026-11-16",
-  "notes": "### SteamPatchLibrary v1.1.8\n\n本次更新：配置包导入 / 导出、单款分享码 SPL2；左栏列表不再显示分享按钮。\n\n**配置包（设置 → 导入 / 导出配置包）**\n- 导出把本机全部 `<APPID>.json` 打成 ZIP；导入支持 ZIP / 7z / RAR / tar(.gz/.bz2/.xz) / 单份 JSON，任意层目录。\n- 按补丁 id / 下载地址 / 名称 / 本地文件去重，已有补丁自动跳过；全程离线。\n\n**单款分享（详情操作行的纯白 📤，顶栏「+」粘贴导入）**\n- 分享码升级为 SPL2：字段字典 + 字符串池紧凑序列化、zlib/bz2/lzma 自适应压缩，再经校验和派生的异或 + 置换扰乱；比旧 base64 串短约 20%，标准工具解不出。旧 SPL1 串仍可导入（只读兼容）。\n- 同一 APPID 导入取补丁并集：保留本机游戏名与旧补丁，只追加新补丁；只混淆，不加密。\n- 左栏列表不再显示分享按钮，入口只在详情操作行。\n\n**配置库**：随包分发 1905 份配置；配置同步仍永久停用，上述两条离线通道与同步无关。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。\n\n**校验值**\n\n```\n7z       sha256: c7f2a24149427fbb0d0b3a78da2c0f10764d2fd1cdb63894d77d04e74ce2e697\nAppImage sha256: 5d6974521b7c99b71e8820e547a8c52efb311e8a85819727a84fcb13fb143875\ntar.gz   sha256: 796c1375e3620f2b04ceb8d7c454af68e0c9bbac15edc65376ff011132677b39\n```\n\n> 本程序不提供补丁文件，只按配置下载、解压、备份与安装。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.8",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.1.8.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.8/SteamPatchLibrary-windows-x64-v1.1.8.7z",
-  "package_size": 67022100,
-  "package_sha256": "c7f2a24149427fbb0d0b3a78da2c0f10764d2fd1cdb63894d77d04e74ce2e697"
+  "version": "1.1.9",
+  "tag": "v1.1.9",
+  "title": "v1.1.9",
+  "date": "2026-11-17",
+  "notes": "### SteamPatchLibrary v1.1.9\n\n本次更新：装 R18 补丁前核对游戏当前语言；顶栏导入按钮换成纯白 📥 图标。\n\n**语言核对（装 R18 补丁前）**\n- 游戏当前语言按 `appmanifest_<APPID>.acf` 的 `UserConfig` → `MountedConfig` → `userdata/*/config/localconfig.vdf` 顺序读取，读不到就不拦；补丁在配置里用 `language` 声明适用语言（`japanese` / `schinese` / `tchinese` 等）。\n- 与游戏当前语言不一致时弹窗列出不匹配的补丁，由你选择「仍然继续安装」或「跳过这些补丁」（默认跳过，全跳过则任务不启动）；文案里说明了语言取自 Steam 设置、游戏内语言优先。\n- 补丁卡片新增「适用语言」灰色标签，装之前就能看出这一条是给哪个语言版本的。\n\n**顶栏导入按钮**\n- 「+」改为纯白 📥 图标，位置与用法不变：粘贴朋友发来的分享串导入单款配置。\n\n**配置库**：随包分发 2759 款游戏、4433 条补丁条目。配置同步仍永久停用，导入 / 导出与分享码均为纯离线。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`，配置在 `config/`、头图在 `cache/headers/`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。\n\n**校验值**\n\n```\n7z       sha256: f1bef0ff3cd6677c7a031fcd4c8c1c09325cea9156ebd25d7497e7de9533f4b0\nAppImage sha256: PENDING\ntar.gz   sha256: PENDING\n```\n\n> 本程序不提供补丁文件，只按配置下载、解压、备份与安装。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.9",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.9.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.9/SteamPatchLibrary-windows-x64-v1.1.9.7z",
+  "package_size": 67555139,
+  "package_sha256": "f1bef0ff3cd6677c7a031fcd4c8c1c09325cea9156ebd25d7497e7de9533f4b0"
 }
