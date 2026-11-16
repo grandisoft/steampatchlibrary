@@ -1,4 +1,4 @@
-"""打 Windows 完整包：主程序 + 全部配置 + README，7z 极限压缩。
+"""打 Windows 完整包：主程序 + 全部配置 + 头图缓存 + README，7z 极限压缩。
 
 完整包带平台与版本：`dist/SteamPatchLibrary-windows-x64-v<版本>.7z`；
 **Windows 主程序 exe 不带平台与版本号**，产物与包内都叫 `SteamPatchLibrary.exe`
@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 CONFIG = ROOT / "config"
+HEADERS = ROOT / "cache" / "headers"   # 已下载的 <APPID>.jpg 头图，随包分发以免首次启动空白
 STAGING = ROOT / "build_cache" / "pkg" / "SteamPatchLibrary"
 SEVENZIP = ROOT / "assets" / "bin" / "7z.exe"
 
@@ -79,16 +80,29 @@ def stage(exe: Path, with_readme: bool) -> int:
             shutil.copy2(readme, STAGING / "README.md")
         else:
             print("提示：仓库根没有 README.md，包内不带说明")
+    # 配置必须放进 config/ 子目录：运行时 main_window 用 root/"config" 作配置目录，
+    # 平铺在 exe 同级会被当成无关文件，启动后列表是空的（与 Linux 包结构保持一致）。
+    config_stage = STAGING / "config"
+    config_stage.mkdir(parents=True, exist_ok=True)
     count = 0
     for source in sorted(CONFIG.glob("*.json")):
-        shutil.copy2(source, STAGING / source.name)
+        shutil.copy2(source, config_stage / source.name)
         count += 1
-    return count
+
+    # 头图缓存同样按运行目录结构放：cache/headers/<APPID>.jpg。
+    # HeaderLoader 优先读这里，随包带上后这几款游戏无需联网即可显示缩略图。
+    headers_stage = STAGING / "cache" / "headers"
+    headers_stage.mkdir(parents=True, exist_ok=True)
+    images = 0
+    for source in sorted(HEADERS.glob("*.jpg")):
+        shutil.copy2(source, headers_stage / source.name)
+        images += 1
+    return count, images
 
 
 def build(exe: Path, out: Path, with_readme: bool) -> Path:
     sevenzip = find_sevenzip()
-    games = stage(exe, with_readme)
+    games, images = stage(exe, with_readme)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.unlink(missing_ok=True)   # 7z 的 a 命令会往已有包里追加，必须先删
 
@@ -107,7 +121,7 @@ def build(exe: Path, out: Path, with_readme: bool) -> Path:
     size = out.stat().st_size
     src_label = "（包内同名）" if exe.name == INNER_EXE_NAME else f" → 包内 {INNER_EXE_NAME}"
     print(f"\n包：{out}")
-    print(f"版本：v{read_version()}｜配置：{games} 款｜主程序：{exe.name}{src_label}")
+    print(f"版本：v{read_version()}｜配置：{games} 份｜头图：{images} 张｜主程序：{exe.name}{src_label}")
     print(f"大小：{size / 1048576:.1f} MB（{size} 字节）")
     print(f"sha256：{sha256_of(out)}")
     return out
