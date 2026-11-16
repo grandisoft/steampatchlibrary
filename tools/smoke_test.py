@@ -134,10 +134,13 @@ def main() -> int:
         if b.objectName() not in ("langHans", "langHant")
     ]
     print("顶栏按钮:", top_texts)
-    assert top_texts == ["+", "设置", "关于"], \
-        f"顶栏应是「+ / 设置 / 关于」（+ 在设置左侧），实际 {top_texts}"
-    assert window.btn_add_share.toolTip().startswith("导入分享配置"), \
-        "「+」缺少导入分享配置的说明"
+    # 导入按钮改成了纯白 📥 图标，文字为空，靠图标兜底
+    assert top_texts == ["", "设置", "关于"], \
+        f"顶栏应是「📥 / 设置 / 关于」（📥 在设置左侧），实际 {top_texts}"
+    assert window.btn_add_share.icon().isNull() is False, "「📥」图标缺失"
+    assert window.btn_add_share.accessibleName() == "导入配置", "「📥」缺少无障碍名称"
+    assert window.btn_add_share.toolTip().startswith("📥 导入配置"), \
+        "「📥」缺少导入配置的说明"
     assert window.btn_share_game.toolTip() == "📤 分享配置", "详情区缺少分享按钮"
     assert window.btn_share_game.icon().isNull() is False, "分享按钮图标缺失"
 

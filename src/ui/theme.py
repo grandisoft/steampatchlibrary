@@ -60,7 +60,7 @@ QPushButton#topButton {{
 }}
 QPushButton#topButton:hover {{ background-color: #3b6383; color: white; }}
 QPushButton#topButton:pressed {{ background-color: #1f3a52; }}
-/* 设置左侧的「+」：粘贴分享字符串导入配置，纯白加号 */
+/* 设置左侧的「📥」：粘贴分享字符串导入配置，纯白托盘图标 */
 QPushButton#topAddButton {{
     background-color: #2a475e; color: #ffffff; border: none;
     border-radius: 3px; padding: 0; font-size: 17px; font-weight: 700;

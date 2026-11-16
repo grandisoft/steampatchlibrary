@@ -3,7 +3,7 @@
 * :class:`ShareConfigDialog` —— 游戏详情或列表里的「📤」点开后弹出，内容是
   ``config_share.encode_game()`` 生成的一行字符串，提示语固定为
   「可以把这段字符串用于分享。」
-* :class:`ImportShareDialog` —— 顶栏「+」点开后弹出，粘贴朋友发来的字符串；
+* :class:`ImportShareDialog` —— 顶栏「📥」点开后弹出，粘贴朋友发来的字符串；
   真正的解码 / 合并由主窗口调用 ``config_share.import_shared()`` 完成，
   对话框本身不碰磁盘，方便离线回归直接构造。
 
@@ -116,7 +116,7 @@ class ShareConfigDialog(QDialog):
 
     def _copy(self) -> None:
         QApplication.clipboard().setText(self.token)
-        self.status.setText("已复制到剪贴板，发给朋友后让对方点主界面右上角的「+」导入。")
+        self.status.setText("已复制到剪贴板，发给朋友后让对方点主界面右上角的「📥」导入。")
 
 
 class ImportShareDialog(QDialog):

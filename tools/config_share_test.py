@@ -325,7 +325,7 @@ def main() -> int:
     from PySide6.QtWidgets import QApplication, QDialog, QPushButton  # noqa: E402
 
     app = QApplication.instance() or QApplication(sys.argv)
-    from src.ui.icons import share_icon  # noqa: E402
+    from src.ui.icons import import_icon, share_icon  # noqa: E402
     from src.ui.share_dialog import (  # noqa: E402
         SHARE_HINT, ImportShareDialog, ShareConfigDialog,
     )
@@ -343,6 +343,18 @@ def main() -> int:
           and all(img.pixelColor(x, y).getRgb()[:3] == (255, 255, 255)
                   for x, y in opaque))
     check("分享图标带缓存避免上千列表项重复绘制", share_icon(24) is share_icon(24))
+
+    inbox = import_icon(24)
+    inbox_img = inbox.pixmap(24, 24).toImage().convertToFormat(QImage.Format_ARGB32)
+    inbox_opaque = [
+        (x, y) for y in range(inbox_img.height()) for x in range(inbox_img.width())
+        if (inbox_img.pixel(x, y) >> 24) & 0xFF
+    ]
+    check("顶栏导入图标是纯白 📥（非空、墨迹全白）",
+          not inbox.isNull() and len(inbox_opaque) > 40
+          and all(inbox_img.pixelColor(x, y).getRgb()[:3] == (255, 255, 255)
+                  for x, y in inbox_opaque))
+    check("导入图标带缓存", import_icon(24) is import_icon(24))
 
     dlg = ShareConfigDialog("虚空骑士", token)
     check("分享小窗提示语精确", SHARE_HINT == "可以把这段字符串用于分享。"
@@ -414,7 +426,7 @@ def main() -> int:
                 dlg_inst.exec.return_value = QDialog.Accepted
                 dlg_inst.text.return_value = new_token
                 mw.SteamPatchWindow._import_share_string(dummy)
-                check("顶栏「+」把分享串写回本机并触发重扫",
+                check("顶栏「📥」把分享串写回本机并触发重扫",
                       dummy.reloaded == 1 and info.called
                       and any("并集" in x or "分享配置" in x for x in dummy.logs)
                       and len(read(ui_cfg, "367520")["patches"]) == 3)

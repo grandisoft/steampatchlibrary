@@ -78,16 +78,48 @@ def _draw_outbox(painter: QPainter, size: int) -> None:
     painter.drawLine(center, top, center + size * 0.17, top + size * 0.17)
 
 
-@lru_cache(maxsize=8)
-def share_icon(size: int = 20) -> QIcon:
-    """纯白色 📤 分享图标（Windows / SteamOS 都能得到白字，不依赖 QSS 着色）。"""
+def _draw_inbox(painter: QPainter, size: int) -> None:
+    """📥：托盘 + 自上而下落进盘里的箭头（与 📤 同一套笔画，方向相反）。"""
+    pen = QPen(QColor("#ffffff"))
+    pen.setWidthF(max(1.4, size * 0.09))
+    pen.setCapStyle(Qt.RoundCap)
+    pen.setJoinStyle(Qt.RoundJoin)
+    painter.setPen(pen)
+    left, right = size * 0.18, size * 0.82
+    top, bottom = size * 0.16, size * 0.84
+    mid = size * 0.50
+    center = size / 2
+    tip = mid - size * 0.06
+    # 上方开口的托盘
+    painter.drawLine(left, mid, left, bottom)
+    painter.drawLine(left, bottom, right, bottom)
+    painter.drawLine(right, bottom, right, mid)
+    # 从上方落进托盘的箭头
+    painter.drawLine(center, top, center, tip)
+    painter.drawLine(center, tip, center - size * 0.17, tip - size * 0.17)
+    painter.drawLine(center, tip, center + size * 0.17, tip - size * 0.17)
+
+
+def _render_white(size: int, draw) -> QIcon:
     img = QImage(size, size, QImage.Format_ARGB32)
     img.fill(Qt.transparent)
     painter = QPainter(img)
     painter.setRenderHint(QPainter.Antialiasing)
-    _draw_outbox(painter, size)
+    draw(painter, size)
     painter.end()
     return QIcon(QPixmap.fromImage(_force_white(img)))
+
+
+@lru_cache(maxsize=8)
+def share_icon(size: int = 20) -> QIcon:
+    """纯白色 📤 分享图标（Windows / SteamOS 都能得到白字，不依赖 QSS 着色）。"""
+    return _render_white(size, _draw_outbox)
+
+
+@lru_cache(maxsize=8)
+def import_icon(size: int = 20) -> QIcon:
+    """纯白色 📥 导入配置图标，用在顶栏「导入分享字符串」按钮上。"""
+    return _render_white(size, _draw_inbox)
 
 
 def pin_window_icon(window, *roots: Path | str) -> bool:

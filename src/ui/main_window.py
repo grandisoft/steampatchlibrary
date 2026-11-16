@@ -43,7 +43,7 @@ from ..settings import (
 )
 from .. import __version__, config_bundle, config_share, steam, updater
 from .help_text import CONFIG_HELP
-from .icons import app_icon, share_icon
+from .icons import app_icon, import_icon, share_icon
 from .theme import ACCENT, CARD, TEXT_MUTED
 from .about import AboutDialog
 from .add_local_dialog import AddLocalDialog
@@ -218,17 +218,21 @@ class SteamPatchWindow(QMainWindow):
         self.steam_status.setObjectName("steamStatus")
         layout.addWidget(self.steam_status, 1)
 
-        # 顶栏只留「+ / 设置 / 关于」：配置说明、目录、本地添加、重新扫描
+        # 顶栏只留「📥 / 设置 / 关于」：配置说明、目录、本地添加、重新扫描
         # 全部收进设置对话框的「工具与目录」分组，避免顶栏一排按钮越堆越长。
-        # 「+」用于粘贴别人分享的混淆配置字符串；设置左侧再塞一个 50x22 的
+        # 「📥」用于粘贴别人分享的配置字符串；设置左侧再塞一个 50x22 的
         # 简繁小开关，切换走本地字表，不联网。
         self.lang_switch = LangSwitch(self._language, bar)
         self.lang_switch.languageChanged.connect(self._on_language_changed)
         layout.addWidget(self.lang_switch, 0, Qt.AlignVCenter)
 
-        self.btn_add_share = QPushButton("+", bar)
+        self.btn_add_share = QPushButton(bar)
         self.btn_add_share.setObjectName("topAddButton")
-        self.btn_add_share.setToolTip("导入分享配置：粘贴朋友发来的混淆字符串")
+        # 纯白 📥：托盘图标由矢量绘制，不依赖系统 Emoji 字体（彩色位图染不白）
+        self.btn_add_share.setIcon(import_icon(18))
+        self.btn_add_share.setIconSize(QSize(18, 18))
+        self.btn_add_share.setToolTip("📥 导入配置：粘贴朋友发来的分享字符串")
+        self.btn_add_share.setAccessibleName("导入配置")
         self.btn_add_share.setCursor(Qt.PointingHandCursor)
         self.btn_add_share.clicked.connect(self._import_share_string)
         layout.addWidget(self.btn_add_share, 0, Qt.AlignVCenter)
@@ -1669,7 +1673,7 @@ class SteamPatchWindow(QMainWindow):
         ShareConfigDialog(game.display_name, token, self).exec()
 
     def _import_share_string(self) -> None:
-        """顶栏「+」：粘贴分享字符串，与本机同 APPID 配置取补丁并集后重扫游戏库。"""
+        """顶栏「📥」：粘贴分享字符串，与本机同 APPID 配置取补丁并集后重扫游戏库。"""
         if self._busy:
             QMessageBox.information(
                 self, "正在安装", "请等待当前补丁任务结束后再导入分享配置。"
