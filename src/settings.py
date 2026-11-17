@@ -150,6 +150,9 @@ class Settings:
     proxy_port: int = 0
     # 优先用 aria2 引擎下载补丁包（断点续传 + 多连接提速）；关闭则走内置 requests 实现
     prefer_aria2: bool = True
+    # 手动指定的 Steam 客户端目录；为空则自动探测。用于多版本共存、注册表指错、
+    # 绿色版 / 非标准安装位置等场景。存的是本机绝对路径，随 settings.json 落盘。
+    steam_dir: str = ""
 
     def __post_init__(self) -> None:
         if self.content_mode not in VALID_CONTENT_MODES:
@@ -231,4 +234,5 @@ class Settings:
             proxy_host=str(data.get("proxy_host", "")).strip(),
             proxy_port=int(data.get("proxy_port", 0) or 0),
             prefer_aria2=bool(data.get("prefer_aria2", True)),
+            steam_dir=str(data.get("steam_dir", "")).strip(),
         )

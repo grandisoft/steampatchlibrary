@@ -69,6 +69,7 @@ INITIAL_LIST_ITEMS = 20      # 首屏建项数
 LIST_RESUME_DELAY_MS = 10_000   # 启动后多久开始补剩余项
 LIST_GROW_CHUNK = 60         # 每批补几项
 LIST_GROW_INTERVAL_MS = 30   # 批间隔
+SEARCH_DEBOUNCE_MS = 180     # 搜索框停手多久后才真正过滤（中文输入法逐字上屏更明显）
 
 
 class SteamPatchWindow(QMainWindow):
@@ -105,6 +106,15 @@ class SteamPatchWindow(QMainWindow):
         self._list_built = 0
         self._built_indices: list[int] = []
         self._list_timer: QTimer | None = None
+        # 搜索框防抖：Deck 等低性能设备上每敲一字就全量重扫 2758 款 + 建控件，
+        # 会把 UI 线程占满，表现为假死、输入法候选框也弹不出来。
+        self._search_timer = QTimer(self)
+        self._search_timer.setSingleShot(True)
+        self._search_timer.setInterval(SEARCH_DEBOUNCE_MS)
+        self._search_timer.timeout.connect(self._apply_debounced_search)
+        # appid -> 用于搜索的小写字符串；配置重载 / 内容档切换时整体失效
+        self._search_cache: dict[str, str] = {}
+        self._search_cache_mode: str = ""
         self._growth_rearmed = False               # showEvent 里是否已按显示时刻重排补齐计时
         self._game_index: dict[str, int] = {}      # appid -> 在 self.games 里的下标
         self._filter_cat: str = "all"
@@ -284,7 +294,7 @@ class SteamPatchWindow(QMainWindow):
         self.search_box.setObjectName("searchBox")
         self.search_box.setPlaceholderText("搜索游戏名 / APPID / 补丁类型 …")
         self.search_box.setClearButtonEnabled(True)
-        self.search_box.textChanged.connect(self._apply_filter)
+        self.search_box.textChanged.connect(self._on_search_text_changed)
         search_row = QHBoxLayout()
         search_row.setContentsMargins(12, 0, 12, 10)
         search_row.addWidget(self.search_box)
@@ -732,6 +742,7 @@ class SteamPatchWindow(QMainWindow):
             return
         report: LoadReport = self.store.reload()
         self.games = report.games
+        self._search_cache.clear()   # 配置换了，搜索文本缓存失效
 
         if initial and allow_samples and not self.games and not report.errors:
             created = self.store.create_sample_files()
@@ -740,8 +751,11 @@ class SteamPatchWindow(QMainWindow):
                 report = self.store.reload()
                 self.games = report.games
 
-        self.steam_info = steam.discover()
+        manual_steam_dir = Settings.load(self.root).steam_dir
+        self.steam_info = steam.discover(manual_steam_dir)
         self.steam_status.setText(self.steam_info.message or "未检测到 Steam")
+        if manual_steam_dir:
+            self.log(f"Steam 目录设置：{manual_steam_dir}")
         if self._migrated_count:
             self.log(f"已迁移 {self._migrated_count} 个旧版补丁包到 downloads/<APPID>/")
             self._migrated_count = 0
@@ -916,18 +930,42 @@ class SteamPatchWindow(QMainWindow):
         """补丁级过滤：仅一般向档隐藏 R18 分类补丁，「全部」档一律放行。"""
         return self._show_r18_patches or patch.category is not PatchCategory.R18
 
+    def _game_search_text(self, game: GameConfig) -> str:
+        """返回一款游戏用于搜索的小写文本，按内容档位缓存。
+
+        每敲一个字都要为整库重建这段文字是假死主因（2758 款 × 补丁名拼接）；
+        配置在执行期间不变，缓存后每次搜索只剩字符串包含判断。
+        """
+        if self._search_cache_mode != self._content_mode:
+            self._search_cache.clear()
+            self._search_cache_mode = self._content_mode
+        cached = self._search_cache.get(game.appid)
+        if cached is None:
+            patches = [p for p in game.patches if self._patch_allowed(p)]
+            cached = " ".join([
+                game.display_name, game.appid,
+                " ".join(p.name + " " + p.category.label for p in patches),
+            ]).lower()
+            self._search_cache[game.appid] = cached
+        return cached
+
     def _game_matches(self, game: GameConfig, query: str) -> bool:
         """综合「内容档位 + 搜索词」判断一款游戏是否应出现在游戏库里。"""
         if not self._game_allowed(game):
             return False
         if not query:
             return True
-        patches = [p for p in game.patches if self._patch_allowed(p)]
-        haystack = " ".join([
-            game.display_name, game.appid,
-            " ".join(p.name + " " + p.category.label for p in patches),
-        ]).lower()
-        return query in haystack
+        return query in self._game_search_text(game)
+
+    def _on_search_text_changed(self, _text: str) -> None:
+        """搜索框输入：防抖，停手后再全量过滤。
+
+        连打（含中文输入法逐字上屏）时只重启计时器，不在每个按键上重扫整库。
+        """
+        self._search_timer.start()
+
+    def _apply_debounced_search(self) -> None:
+        self._apply_filter(self.search_box.text())
 
     def _first_visible_appid(self) -> str:
         query = (self.search_box.text() or "").strip().lower()
@@ -1031,8 +1069,14 @@ class SteamPatchWindow(QMainWindow):
             for game in self.games:
                 if flags[game.appid]:
                     self._ensure_item(game.appid)
-        for appid, item in self.items.items():
-            item.setVisible(flags.get(appid, True))
+        # 批量切换可见性时冻结列表布局：逐项 setVisible 每次都触发布局重算，
+        # 2758 项逐条重排在低性能设备上就是肉眼可见的卡死。
+        self.list_host.setUpdatesEnabled(False)
+        try:
+            for appid, item in self.items.items():
+                item.setVisible(flags.get(appid, True))
+        finally:
+            self.list_host.setUpdatesEnabled(True)
         self._update_library_count(visible)
         # 过滤后可见的行变了，重新调度可视区头图
         self._load_visible_headers()
@@ -1784,6 +1828,7 @@ class SteamPatchWindow(QMainWindow):
             break
 
     def _show_settings(self) -> None:
+        old_steam_dir = Settings.load(self.root).steam_dir
         dialog = SettingsDialog(self.root, self, tools={
             "help": self._show_config_help,
             "add_local": self._show_add_local,
@@ -1811,6 +1856,10 @@ class SteamPatchWindow(QMainWindow):
                 )
             else:
                 self.log("代理已关闭，将使用系统网络设置。")
+            if dialog._settings.steam_dir != old_steam_dir:
+                # Steam 目录改了要立刻重探测，否则状态栏和游戏目录按钮还是旧的
+                self.reload_configurations()
+                self.log("Steam 目录已更新，游戏库已重新扫描。")
 
     def _show_add_local(self) -> None:
         """「本地添加」向导结束后：写日志、重载配置并选中新生成的条目。"""

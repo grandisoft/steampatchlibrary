@@ -4,14 +4,17 @@ from __future__ import annotations
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QIntValidator
 from PySide6.QtWidgets import (
+    QApplication,
     QCheckBox,
     QComboBox,
     QDialog,
+    QFileDialog,
     QGridLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
+    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -84,15 +87,27 @@ class SettingsDialog(QDialog):
         self._settings = Settings.load(root)
         self._build_ui()
         self._load_into_controls()
-        # 分组多了以后固定高度会把工具按钮压扁（文字被裁），按布局实际需要的尺寸撑开
-        hint = self.layout().sizeHint()
-        self.resize(max(hint.width(), 520), hint.height())
-        # 宽度定下来后自动换行的提示文字行数会变，再按最终宽度算一次高度
+        # 按内容算高度，但不超过屏幕可用高度的 90%：
+        # 超限时 QScrollArea 自动出现滚动条，Deck 800px 屏也能完整操作。
         self.layout().activate()
-        self.resize(self.width(), self.layout().sizeHint().height())
+        hint = self.scroll.widget().sizeHint()
+        width = max(hint.width() + 20, 520)
+        max_h = max(400, int(QApplication.primaryScreen().availableGeometry().height() * 0.9))
+        self.resize(width, min(hint.height() + 4, max_h))
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
+        # 内容放进滚动区：设置项越加越多（代理 / Steam 目录 / 工具），
+        # Steam Deck 只有 800px 高，固定撑开会超出屏幕；超限时改为滚动。
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        self.scroll = QScrollArea(self)
+        self.scroll.setWidgetResizable(True)
+        self.scroll.setFrameShape(QScrollArea.NoFrame)
+        content = QWidget(self.scroll)
+        self.scroll.setWidget(content)
+        outer.addWidget(self.scroll)
+
+        layout = QVBoxLayout(content)
         layout.setContentsMargins(18, 18, 18, 18)
         layout.setSpacing(14)
 
@@ -156,6 +171,51 @@ class SettingsDialog(QDialog):
         help_text.setObjectName("helpText")
         help_text.setWordWrap(True)
         g_layout.addWidget(help_text)
+
+        # ---- Steam 目录：多版本共存 / 绿色版 / 注册表指错时手动指定 ----
+        steam_title = QLabel("Steam 目录", self)
+        steam_title.setObjectName("sectionTitle")
+        layout.addWidget(steam_title)
+
+        steam_group = QWidget(self)
+        steam_group.setObjectName("groupBox")
+        s_layout = QVBoxLayout(steam_group)
+        s_layout.setContentsMargins(14, 14, 14, 14)
+        s_layout.setSpacing(10)
+
+        steam_tip = QLabel(
+            "留空则自动探测（注册表 / 环境变量 / 常见安装位置）。"
+            "如果程序找不到 Steam，或装了多个版本、绿色版而自动探测指错，"
+            "在这里手动选择 Steam 客户端所在目录（该目录下应有 steamapps 文件夹）。",
+            steam_group,
+        )
+        steam_tip.setObjectName("helpText")
+        steam_tip.setWordWrap(True)
+        s_layout.addWidget(steam_tip)
+
+        steam_row = QHBoxLayout()
+        steam_row.setSpacing(8)
+        self.edit_steam_dir = QLineEdit(steam_group)
+        self.edit_steam_dir.setObjectName("setEdit")
+        self.edit_steam_dir.setPlaceholderText("例如 D:\\Steam 或 ~/.local/share/Steam（留空=自动探测）")
+        self.edit_steam_dir.setToolTip("Steam 客户端根目录，其下应有 steamapps 文件夹")
+        steam_row.addWidget(self.edit_steam_dir, 1)
+
+        btn_browse = QPushButton("浏览…", steam_group)
+        btn_browse.setObjectName("toolButton")
+        btn_browse.setCursor(Qt.PointingHandCursor)
+        btn_browse.setToolTip("选择 Steam 客户端所在目录")
+        btn_browse.clicked.connect(self._browse_steam_dir)
+        steam_row.addWidget(btn_browse)
+
+        btn_clear = QPushButton("清空", steam_group)
+        btn_clear.setObjectName("toolButton")
+        btn_clear.setCursor(Qt.PointingHandCursor)
+        btn_clear.setToolTip("清空后恢复自动探测")
+        btn_clear.clicked.connect(lambda: self.edit_steam_dir.clear())
+        steam_row.addWidget(btn_clear)
+        s_layout.addLayout(steam_row)
+        layout.addWidget(steam_group)
 
         # ---- 工具与目录：原先挤在顶栏的一排按钮都收在这里 ----
         tools_title = QLabel("工具与目录", self)
@@ -275,6 +335,24 @@ class SettingsDialog(QDialog):
         self.chk_auto_sync.setChecked(s.auto_sync_configs)
         self.chk_auto_update.setChecked(s.auto_check_update)
         self.chk_prefer_aria2.setChecked(s.prefer_aria2)
+        self.edit_steam_dir.setText(s.steam_dir)
+
+    def _browse_steam_dir(self) -> None:
+        """选 Steam 根目录：从当前值或常见位置起步，确认后回填。"""
+        import os
+        from pathlib import Path
+
+        start = self.edit_steam_dir.text().strip()
+        if not start or not Path(start).expanduser().is_dir():
+            candidates = [
+                Path(os.environ.get("ProgramFiles(x86)", "")) / "Steam",
+                Path(os.environ.get("ProgramFiles", "")) / "Steam",
+                Path.home() / ".local" / "share" / "Steam",
+            ]
+            start = next((str(p) for p in candidates if p.is_dir()), str(Path.home()))
+        chosen = QFileDialog.getExistingDirectory(self, "选择 Steam 客户端目录", start)
+        if chosen:
+            self.edit_steam_dir.setText(chosen)
 
     def _on_enabled_toggled(self, checked: bool) -> None:
         self.combo_type.setEnabled(checked)
@@ -330,6 +408,7 @@ class SettingsDialog(QDialog):
             auto_sync_configs=self.chk_auto_sync.isChecked(),
             auto_check_update=self.chk_auto_update.isChecked(),
             prefer_aria2=self.chk_prefer_aria2.isChecked(),
+            steam_dir=self.edit_steam_dir.text().strip(),
             # 「跳过此版本」是用户点过的一次性选择，别因为保存代理设置被清空
             skipped_version=self._settings.skipped_version,
             proxy_enabled=enabled,

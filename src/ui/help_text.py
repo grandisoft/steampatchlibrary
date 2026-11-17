@@ -240,7 +240,9 @@ backups/<APPID>/<补丁>/<时间戳>/   安装前的原文件备份
   aria2-GPL-COPYING.txt）：支持断点续传（中断/取消后再次下载会接着下，不必重头
   来）与多连接加速，实时进度显示在底部状态栏；在「设置 → 工具与目录」里可关闭
   「优先用 aria2 下载」改用内置下载器。aria2 不可用时也会自动回退到内置下载器。
-· 游戏目录自动探测：Windows 注册表 -> libraryfolders.vdf 多游戏库
-  -> appmanifest_<APPID>.acf 的 installdir。探测不到就用 installDir 指定。
+· 游戏目录自动探测：Windows 注册表 / 环境变量 -> libraryfolders.vdf 多游戏库
+  -> appmanifest_<APPID>.acf 的 installdir。装了多个版本、绿色版而自动探测指错时，
+  在「设置 → Steam 目录」手动选客户端根目录（其下应有 steamapps）即可，保存后
+  立即重新扫描；仍探测不到就用单款配置里的 installDir 指定游戏目录。
 · 建议先备份存档，安装补丁前关闭游戏与 Steam。
 """

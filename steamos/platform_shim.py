@@ -35,7 +35,12 @@ LogFn = __import__("typing").Callable[[str], None]
 _APPLIED: dict[str, str] = {}
 
 
-def _find_steam_path() -> Path | None:
+def _find_steam_path(override: str = "") -> Path | None:
+    # 设置里手动指定的目录优先；绿色版 / 非标准位置靠它兜底。
+    if override and str(override).strip():
+        manual = Path(str(override).strip()).expanduser()
+        if pu.looks_like_steam_root(manual):
+            return manual
     for path in pu.steam_client_candidates():
         if pu.looks_like_steam_root(path):
             return path

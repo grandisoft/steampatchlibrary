@@ -37,7 +37,29 @@ class SteamInfo:
         return self.steam_path is not None and self.steam_path.exists()
 
 
-def find_steam_path() -> Path | None:
+def looks_like_steam(path: Path) -> bool:
+    """判断一个目录是否像 Steam 客户端根目录。
+
+    Windows 上认 ``steam.exe`` 或 ``steamapps``；SteamOS 侧由 platform_shim
+    替换成自己的实现（认 steam.sh / steam / steamcmd / steamapps）。
+    手动指定的目录必须过这一关，避免把随便一个文件夹当成 Steam 根。
+    """
+    if not path:
+        return False
+    try:
+        return (path / "steam.exe").exists() or (path / "steamapps").exists()
+    except OSError:
+        return False
+
+
+def find_steam_path(override: str = "") -> Path | None:
+    # 手动指定的目录优先级最高：注册表 / 环境变量可能指向另一份旧客户端，
+    # 多版本共存或绿色版场景只有用户自己知道该用哪一个。
+    if override and str(override).strip():
+        manual = Path(str(override).strip()).expanduser()
+        if looks_like_steam(manual):
+            return manual
+
     candidates: list[Path] = []
     if winreg is not None and os.name == "nt":
         for hive, key, values in (
@@ -68,7 +90,7 @@ def find_steam_path() -> Path | None:
     ])
 
     for path in candidates:
-        if (path / "steam.exe").exists() or (path / "steamapps").exists():
+        if looks_like_steam(path):
             return path
     return None
 
@@ -91,12 +113,38 @@ def parse_library_folders(steam_path: Path) -> list[Path]:
     return libs
 
 
-def discover() -> SteamInfo:
-    steam_path = find_steam_path()
+def discover(override: str = "") -> SteamInfo:
+    """探测 Steam 客户端。``override`` 是设置里手动指定的目录，优先级最高。
+
+    手动目录无效时给出明确提示并回退自动探测——不能静默忽略，否则用户
+    会以为设置生效了，实际游戏目录还是旧的。
+    """
+    manual = str(override or "").strip()
+    manual_path = Path(manual).expanduser() if manual else None
+    steam_path = find_steam_path(manual)
+    # 是否真的用上了手动目录，以 find_steam_path 的结果为准。
+    # 不要在 discover 里重复校验一遍：SteamOS 会把 find_steam_path 替换成
+    # 自己的实现（认 steam.sh 等），这里再按 Windows 标志判一次会误报。
+    used_manual = bool(manual_path is not None and steam_path == manual_path)
+    warning = ""
+    if manual and not used_manual:
+        warning = (
+            f"手动指定的 Steam 目录不可用：{manual}\n"
+            "（该目录不是有效的 Steam 客户端根目录）已回退自动探测。"
+        )
     if steam_path is None:
-        return SteamInfo(None, [], "未检测到 Steam 客户端，可在配置里用 installDir 手动指定游戏目录")
+        return SteamInfo(
+            None, [], warning or
+            "未检测到 Steam 客户端，可在设置里手动指定 Steam 目录，"
+            "或在配置里用 installDir 手动指定游戏目录"
+        )
     libs = parse_library_folders(steam_path)
-    return SteamInfo(steam_path, libs, f"已发现 Steam：{steam_path}（{len(libs)} 个游戏库）")
+    message = f"已发现 Steam：{steam_path}（{len(libs)} 个游戏库）"
+    if warning:
+        message = warning + " " + message
+    elif used_manual:
+        message = f"已使用手动指定的 Steam 目录：{steam_path}（{len(libs)} 个游戏库）"
+    return SteamInfo(steam_path, libs, message)
 
 
 @dataclass
