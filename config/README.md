@@ -41,6 +41,8 @@
 
 - 补丁级 `"language": "japanese"`：该补丁适用的游戏语言。也认 `日文`、`jp`、`zh-TW` 等写法，
   留空或写 `multi` 表示不限定，不参与核对。
+- 补丁级 `"requireLanguage": true`：让**非 r18 分类**的补丁也参与核对。典型场景是日文原版游戏的
+  汉化包——游戏语言不是日文时装上去等于白装，就给它加上这个字段（配合 `"language": "japanese"`）。
 - 游戏级 `"language": "tchinese"`：手工声明游戏语言，仅在读不到 Steam 记录时兜底。
 - 程序读取顺序：`appmanifest_<APPID>.acf` 的 `UserConfig.language` /
   `MountedConfig.language` → `userdata/<账号>/config/localconfig.vdf` 的
@@ -48,7 +50,7 @@
 - 不一致时弹出提示，写明游戏当前语言与补丁适用语言，由用户选「仍然继续安装」或
   「跳过这些补丁」；补丁没写 `language`、或游戏语言读不到时不弹窗，只在日志里记一句。
 
-非 R18 分类的补丁（语言包、MOD、修复）不参与核对，避免打扰。
+没写 `requireLanguage` 时，非 R18 分类的补丁（语言包、MOD、修复）不参与核对，避免打扰。
 
 ## 备份
 

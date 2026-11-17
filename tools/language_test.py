@@ -164,6 +164,18 @@ def test_models() -> None:
     check("补丁 language 字段被读入", entry.language == "日文")
     check("补丁别名 lang 也能读", PatchEntry.from_dict(patch_entry(lang="jp"), 1).language == "jp")
     check("未声明语言时为空串", PatchEntry.from_dict(patch_entry(), 2).language == "")
+    check("默认不做强制核对（非 R18）",
+          PatchEntry.from_dict(patch_entry(category="language", language="japanese"),
+                               3).require_language is False)
+    check("requireLanguage 可开启强制核对",
+          PatchEntry.from_dict(patch_entry(category="language", language="japanese",
+                                           requireLanguage=True), 4).require_language is True)
+    check("requireLanguage 字符串写法也认",
+          PatchEntry.from_dict(patch_entry(category="language", language="japanese",
+                                           requireLanguage="true"), 5).require_language is True)
+    check('requireLanguage: "false" 不会误判为真',
+          PatchEntry.from_dict(patch_entry(category="language", language="japanese",
+                                           requireLanguage="false"), 6).require_language is False)
     cfg = GameConfig.from_dict(game_config([patch_entry(language="japanese")],
                                            language="tchinese"), Path("123.json"))
     check("游戏级 language 被读入", cfg.language == "tchinese")
@@ -172,10 +184,12 @@ def test_models() -> None:
 
     # 分享串 / 配置包都要把语言字段带过去，否则对方导入后核对就失效
     from src import config_share as cs  # noqa: E402
-    token = cs.encode_game("123", game_config([patch_entry(language="japanese")],
+    token = cs.encode_game("123", game_config([patch_entry(language="japanese",
+                                                          requireLanguage=True)],
                                               language="tchinese"))
     decoded = dict(cs.decode_share(token))["123"]
     check("分享串保留补丁语言", decoded["patches"][0]["language"] == "japanese")
+    check("分享串保留强制核对标记", decoded["patches"][0]["requireLanguage"] is True)
     check("分享串保留游戏语言", decoded["language"] == "tchinese")
 
 
@@ -259,6 +273,21 @@ def test_ui_guard() -> None:
         with mock_patch.object(mw, "QMessageBox") as box_cls:
             kept = mw.SteamPatchWindow._confirm_patch_languages(dummy, gobj, [lang_pack])
             check("语言包不触发语言核对", not box_cls.called and kept == [lang_pack])
+
+        # 但显式 requireLanguage: true 的普通补丁（如日文原版游戏的汉化包）要核对
+        lang_pack.require_language = True
+        dummy.logs.clear()
+        with mock_patch.object(mw, "QMessageBox") as box_cls:
+            box = box_cls.return_value
+            go_on, skip = Mock(), Mock()
+            box.addButton.side_effect = [go_on, skip]
+            box.clickedButton.return_value = skip
+            kept = mw.SteamPatchWindow._confirm_patch_languages(dummy, gobj, [lang_pack])
+            check("requireLanguage 的普通补丁同样弹窗", box.exec.called)
+            check("普通补丁的提示语不写成 R18",
+                  "R18" not in box.setText.call_args[0][0])
+            check("跳过时该补丁被剔除", kept == [])
+        lang_pack.require_language = False
         lang_pack.language = ""
 
         # 读不到游戏语言：不弹窗，提示后放行（不能把探测失败当成不一致）

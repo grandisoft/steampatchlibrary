@@ -1414,21 +1414,24 @@ class SteamPatchWindow(QMainWindow):
     def _confirm_patch_languages(
         self, game: GameConfig, patches: list[PatchEntry]
     ) -> list[PatchEntry]:
-        """R18 补丁的适用语言与游戏当前语言不一致时，让用户决定是否继续。
+        """补丁的适用语言与游戏当前语言不一致时，让用户决定是否继续。
 
-        返回允许继续安装的补丁；用户选择「跳过」的会被剔除，读不到游戏语言时
-        原样返回（不能把「探测失败」当成「不一致」）。
+        R18 补丁只要声明了 language 就会核对；其它分类（日文原版游戏的汉化包等）
+        需在配置里写 requireLanguage: true 才参与。返回允许继续安装的补丁；用户
+        选择「跳过」的会被剔除，读不到游戏语言时原样返回（不能把「探测失败」
+        当成「不一致」）。
         """
         declared = [
             p for p in patches
-            if p.category is PatchCategory.R18 and language.normalize_language(p.language)
+            if (p.category is PatchCategory.R18 or p.require_language)
+            and language.normalize_language(p.language)
         ]
         if not declared:
             return patches
 
         current = self._current_game_language(game)
         if not current:
-            self.log("[提示] 读不到该游戏的语言设置，跳过 R18 补丁的语言核对。")
+            self.log("[提示] 读不到该游戏的语言设置，跳过补丁的语言核对。")
             return patches
 
         current_label = language.language_label(current)
@@ -1436,16 +1439,19 @@ class SteamPatchWindow(QMainWindow):
             p for p in declared if language.normalize_language(p.language) != current
         ]
         if not mismatched:
-            self.log(f"[语言核对] 游戏当前语言为{current_label}，与所选 R18 补丁一致。")
+            self.log(f"[语言核对] 游戏当前语言为{current_label}，与所选补丁一致。")
             return patches
 
+        # 全是 R18 时沿用原来的说法，混入其它补丁就用中性称呼
+        subject = ("R18 补丁" if all(p.category is PatchCategory.R18 for p in mismatched)
+                   else "补丁")
         listed = "\n".join(
             f"· {p.name}（适用：{language.language_label(p.language)}）" for p in mismatched
         )
         box = QMessageBox(self)
         box.setIcon(QMessageBox.Warning)
         box.setWindowTitle("语言不一致")
-        box.setText("游戏当前语言与 R18 补丁不一致")
+        box.setText(f"游戏当前语言与{subject}不一致")
         box.setInformativeText(
             f"游戏当前语言（Steam 设置）：{current_label}\n\n"
             f"下面这些补丁不是这个语言的版本：\n{listed}\n\n"
@@ -1483,7 +1489,7 @@ class SteamPatchWindow(QMainWindow):
             )
             return
         self._game_dir = result.path
-        # R18 补丁按语言分开发布，装错版本等于白装：先核对，用户放弃的补丁剔除
+        # 补丁按语言分开发布（R18，或配置里声明 requireLanguage 的），装错版本等于白装：先核对，用户放弃的补丁剔除
         if game is not None:
             patches = self._confirm_patch_languages(game, patches)
             if not patches:

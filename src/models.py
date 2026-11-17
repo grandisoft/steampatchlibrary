@@ -60,6 +60,17 @@ class PatchType(str, Enum):
         return "压缩包 · 直装" if self is PatchType.ARCHIVE else "安装包 · 手动执行"
 
 
+def _truthy(value: Any) -> bool:
+    """宽松布尔解析：true / "true" / 1 / "yes" 都算真，"false"、"0"、空算假。"""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return value != 0
+    if isinstance(value, str):
+        return value.strip().lower() in ("1", "true", "yes", "on")
+    return False
+
+
 class PatchCategory(str, Enum):
     """补丁的内容分类，仅用于界面分组与筛选，不影响安装流程。"""
 
@@ -106,8 +117,11 @@ class PatchEntry:
     version: str = ""
     description: str = ""
     # 补丁适用的游戏语言（Steam 代码，如 japanese / schinese）。空 = 不限定。
-    # 装 R18 补丁前会拿它跟「游戏当前语言」比对，不一致就弹窗让用户确认。
+    # 装补丁前会拿它跟「游戏当前语言」比对，不一致就弹窗让用户确认。
     language: str = ""
+    # 是否强制核对语言：R18 补丁默认核对；其它分类（如日文原版游戏的汉化包）
+    # 需在配置里写 requireLanguage: true 才会拦截。
+    require_language: bool = False
     target: str = ""                 # 相对游戏根目录的解压/安装目标，空 = 根目录
     archive_format: str = "auto"     # auto | zip | 7z | rar
     sha256: str = ""                 # 可选，下载后校验
@@ -326,6 +340,8 @@ class PatchEntry:
             version=str(raw.get("version") or "").strip(),
             description=str(raw.get("description") or "").strip(),
             language=str(raw.get("language") or raw.get("lang") or "").strip(),
+            require_language=_truthy(
+                raw.get("requireLanguage", raw.get("languageStrict"))),
             target=target,
             archive_format=str(raw.get("archiveFormat") or "auto").strip().lower(),
             sha256=str(raw.get("sha256") or "").strip().lower(),
