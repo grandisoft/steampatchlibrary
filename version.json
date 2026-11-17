@@ -1,12 +1,12 @@
 {
-  "version": "1.1.8",
-  "tag": "v1.1.8",
-  "title": "v1.1.8",
-  "date": "2026-11-16",
-  "notes": "### SteamPatchLibrary v1.1.8\n\n本次更新：配置包导入 / 导出、单款分享码 SPL2；左栏列表不再显示分享按钮。\n\n**配置包（设置 → 导入 / 导出配置包）**\n- 导出把本机全部 `<APPID>.json` 打成 ZIP；导入支持 ZIP / 7z / RAR / tar(.gz/.bz2/.xz) / 单份 JSON，任意层目录。\n- 按补丁 id / 下载地址 / 名称 / 本地文件去重，已有补丁自动跳过；全程离线。\n\n**单款分享（详情操作行的纯白 📤，顶栏「+」粘贴导入）**\n- 分享码升级为 SPL2：字段字典 + 字符串池紧凑序列化、zlib/bz2/lzma 自适应压缩，再经校验和派生的异或 + 置换扰乱；比旧 base64 串短约 20%，标准工具解不出。旧 SPL1 串仍可导入（只读兼容）。\n- 同一 APPID 导入取补丁并集：保留本机游戏名与旧补丁，只追加新补丁；只混淆，不加密。\n- 左栏列表不再显示分享按钮，入口只在详情操作行。\n\n**配置库**：随包分发 1905 份配置；配置同步仍永久停用，上述两条离线通道与同步无关。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。\n\n**校验值**\n\n```\n7z       sha256: c7f2a24149427fbb0d0b3a78da2c0f10764d2fd1cdb63894d77d04e74ce2e697\nAppImage sha256: 5d6974521b7c99b71e8820e547a8c52efb311e8a85819727a84fcb13fb143875\ntar.gz   sha256: 796c1375e3620f2b04ceb8d7c454af68e0c9bbac15edc65376ff011132677b39\n```\n\n> 本程序不提供补丁文件，只按配置下载、解压、备份与安装。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.8",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.1.8.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.8/SteamPatchLibrary-windows-x64-v1.1.8.7z",
-  "package_size": 67022100,
-  "package_sha256": "c7f2a24149427fbb0d0b3a78da2c0f10764d2fd1cdb63894d77d04e74ce2e697"
+  "version": "1.1.9",
+  "tag": "v1.1.9",
+  "title": "v1.1.9",
+  "date": "2026-11-17",
+  "notes": "### SteamPatchLibrary v1.1.9\n\n本次更新：非 R18 补丁语言核对、分卷压缩包支持，以及大批补丁链接修正。\n\n**语言核对（requireLanguage）**\n- 除 R18 补丁外，普通补丁也能声明 `requireLanguage: true`，安装前跟游戏当前语言比对，不一致先询问再装（读不到游戏语言时放行，不误拦）。\n- 首个使用者：Mind Zero 繁体中文补丁（要求日语版）。\n\n**分卷压缩包（parts）**\n- 配置里用 `parts` 列出 `.7z.001` / `.002` 各卷地址，点一次「下载并安装」即逐卷下载、自动合并、校验合并后成品的 SHA256，再解压安装；各卷用完即删。\n- 勾选复用时已合并且校验通过的成品直接跳过下载；补丁卡片显示「分卷 N 卷」徽标。\n\n**补丁链接与配置修正**\n- Keylol 来源补丁批量改用资源直链，带密码的网盘把提取码内联进 URL（百度/夸克 `?pwd=`、城通 `?p=`、天翼 `?code=`）。\n- 修正若干从论坛标题抓来的异常游戏名，改用 Steam 官方名；剔除 1 款残缺配置。\n- 更新 Mind Zero、Lost Dimension、CORPSE FACTORY、Memoirs of a Battle Brothel、KillerIsDead 等补丁的下载地址，部分增加夸克分流。\n\n**配置库**：随包分发 2758 款 Steam 游戏、4422 条补丁；配置同步仍永久停用。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.9",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.1.9.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.9/SteamPatchLibrary-windows-x64-v1.1.9.7z",
+  "package_size": 67564294,
+  "package_sha256": "ac0d373939f17183170441f8dc80411dc94ac736becefcbaa3eeb574a6f30005"
 }
