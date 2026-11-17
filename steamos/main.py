@@ -14,7 +14,6 @@
 from __future__ import annotations
 
 import os
-import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -34,34 +33,47 @@ from steamos.ui import linux_profile as lp                 # noqa: E402
 # app_root() 若因权限问题换了目录，main() 会把这句话写进日志，免得用户找不到旧配置
 ROOT_NOTE = ""
 
+#: 本次启动从安装包同步了多少配置（窗口建好后写进日志）
+SEED_NOTE = ""
+
 # 共享主窗口构造时会在 root 下建这些目录；预检里一起建好，避免它中途抛 PermissionError
 _DATA_SUBDIRS = ("config", "cache", "downloads", "backups")
 
 
-def _seed_user_data(root: Path, bundle: Path) -> None:
-    """AppImage 首次启动：把只读 squashfs 里的默认配置 / 图标播种到可写目录。
+def _bundle_version() -> str:
+    """包内 ``version.env`` 的版本号；读不到返回空串（此时每次启动都核对配置）。"""
+    try:
+        from src.version import FALLBACK_VERSION, read_version
+
+        version = read_version()
+        return "" if not version or version == FALLBACK_VERSION else version
+    except Exception:  # noqa: BLE001 - 版本号取不到不能挡启动
+        return ""
+
+
+def _seed_user_data(root: Path, bundle: Path, version: str = "") -> None:
+    """AppImage 启动：把只读 squashfs 里的配置 / 图标**按版本**同步到可写目录。
 
     共享主窗口会把 config/、downloads/、cache/、backups/ 和 settings.json
     全部写在 root 下，而 AppImage 挂载点是只读的，不能直接拿来当 root。
-    播种只是锦上添花，任何一步失败都只记一行 stderr，绝不阻断启动。
+    同步规则见 ``steamos/seed.py``：同版本跳过，版本变化就补齐 / 覆盖，
+    不删用户自建配置；播种只是锦上添花，失败只记一行 stderr，绝不阻断启动。
     """
-    seed = bundle / "usr" / "share" / "steampatchlibrary"
-    for name in ("config", "assets"):
-        source, target = seed / name, root / name
-        try:
-            if not source.is_dir():
-                continue
-            # 已有内容就保留（用户可能改过配置）；目录被清空时才重新播种
-            if target.is_dir() and any(target.iterdir()):
-                continue
-            if target.is_dir():
-                shutil.rmtree(target)
-            shutil.copytree(source, target)
-        except OSError as exc:
-            # Python 3.11 的 Path.is_dir()/exists() 内部走 Path.stat()，
-            # 而 _ignore_error 不认 EACCES —— 属主不对时这里会抛，必须接住
-            print(f"[SteamPatchLibrary] 播种 {name} 失败（不影响启动）：{exc}",
-                  file=sys.stderr)
+    global SEED_NOTE
+    from steamos import seed
+
+    try:
+        stats = seed.sync_seed(root, bundle / "usr" / "share" / "steampatchlibrary",
+                               version)
+    except OSError as exc:
+        print(f"[SteamPatchLibrary] 播种失败（不影响启动）：{exc}", file=sys.stderr)
+    else:
+        if stats["copied"] or stats["updated"] or stats["errors"]:
+            note = (f"配置库已从安装包同步到 v{version or '当前版本'}："
+                    f"新增 {stats['copied']} 款、更新 {stats['updated']} 款"
+                    + (f"，{len(stats['errors'])} 个文件下次启动重试"
+                       if stats["errors"] else ""))
+            SEED_NOTE = note
     for name in _DATA_SUBDIRS:
         try:
             (root / name).mkdir(parents=True, exist_ok=True)
@@ -133,6 +145,7 @@ def app_root() -> Path:
         return ROOT
 
     problems: list[str] = []
+    bundle_version = _bundle_version()
     for index, candidate in enumerate(_candidate_roots()):
         try:
             root = candidate.resolve()
@@ -149,7 +162,7 @@ def app_root() -> Path:
             print(f"[SteamPatchLibrary] {ROOT_NOTE}", file=sys.stderr)
         appdir = os.environ.get("STEAMPATCH_APPDIR", "").strip()
         if appdir:
-            _seed_user_data(root, Path(appdir))
+            _seed_user_data(root, Path(appdir), bundle_version)
         return root
 
     detail = "；".join(problems[:3]) or "所有候选目录都不可访问"
@@ -254,6 +267,8 @@ def _run() -> int:
     log(f"[画像] {lp.profile_summary(profile)}")
     if ROOT_NOTE:
         log(f"[警告] {ROOT_NOTE}")
+    if SEED_NOTE:
+        log(f"[配置] {SEED_NOTE}")
     for item in skipped_libraries():
         log(f"[Steam] 已跳过不可访问的游戏库：{item}")
     if skipped_libraries():

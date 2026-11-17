@@ -425,13 +425,17 @@ def check_entry_wiring() -> None:
         "真实写入探针": "_probe_dir" in source and "probe.stat()" in source,
         "数据目录回退": "_candidate_roots" in source and "ROOT_NOTE" in source,
         "播种全程容错": "except OSError as exc" in source and "_seed_user_data" in source,
+        # 播种必须按版本同步：早期「非空就跳过」会让升级 AppImage 后配置库永远
+        # 停在首次安装那一版（用户报「SteamOS 版只有 1086 款」的根因）
+        "播种按版本同步": ("sync_seed" in source and "_bundle_version" in source
+                          and (STEAMOS / "seed.py").is_file()),
         "权限异常兜底": "except PermissionError as exc" in source
                        and "_fatal_permission" in source,
     }
     bad_guards = [k for k, ok in guards.items() if not ok]
     record("数据目录权限加固", not bad_guards,
-           "写入探针 / 自动回退 / 播种容错 / 中文兜底" if not bad_guards
-           else f"缺失：{bad_guards}")
+           "写入探针 / 自动回退 / 按版本同步 / 播种容错 / 中文兜底"
+           if not bad_guards else f"缺失：{bad_guards}")
 
 
 def check_appimage_chain() -> None:

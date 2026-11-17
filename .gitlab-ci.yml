@@ -65,6 +65,8 @@ verify:
     - python tools/steam_dir_test.py
     # Deck 假死/输入法（搜索防抖 / 文本缓存 / 布局冻结 / 输入法模块兜底）
     - python tools/search_perf_test.py
+    # AppImage 数据目录播种（按版本同步配置，修「升级后库停在首装那一版」）
+    - python tools/seed_sync_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'
