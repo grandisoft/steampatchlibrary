@@ -61,6 +61,10 @@ verify:
     - python tools/language_test.py
     # 分卷补丁（parts 解析 / 逐卷下载 / 自动合并 / sha256 校验）
     - python tools/multipart_test.py
+    # 手动 Steam 目录（持久化 / 覆盖优先 / 无效回退 / SteamOS shim / 设置界面）
+    - python tools/steam_dir_test.py
+    # Deck 假死/输入法（搜索防抖 / 文本缓存 / 布局冻结 / 输入法模块兜底）
+    - python tools/search_perf_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

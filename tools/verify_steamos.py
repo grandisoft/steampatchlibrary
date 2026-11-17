@@ -140,6 +140,19 @@ def check_files() -> None:
            f"{len(REQUIRED)} 个文件 + GitLab CI 配置齐全" if not missing
            else f"缺少：{missing}")
 
+    # 赞助二维码：sponsor.py 从 <_MEIPASS>/assets/sponsor/ 读，构建脚本必须打包进去。
+    # 1.1.5 的 SteamOS 版二维码缺失就是这里漏了 --add-data（Windows 打整个 assets 所以没暴露）。
+    build_src = (STEAMOS / "build_steamos.py").read_text(encoding="utf-8")
+    qr_ok = (
+        "assets/sponsor" in build_src
+        and "sponsor" in build_src
+        and (ROOT / "assets" / "sponsor" / "alipay.png").is_file()
+        and (ROOT / "assets" / "sponsor" / "wechat.png").is_file()
+    )
+    record("赞助二维码随 SteamOS 包分发", qr_ok,
+           "构建脚本打包 assets/sponsor 且两张收款码存在" if qr_ok
+           else "构建脚本未打包 assets/sponsor 或收款码缺失，赞助页二维码会空白")
+
     # steamos/ 里不允许再出现一份 src/ 副本（主要代码必须共享）
     duplicated = (STEAMOS / "src").exists()
     record("主要代码共享（无 src 副本）", not duplicated,

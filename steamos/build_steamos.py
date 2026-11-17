@@ -103,6 +103,9 @@ def build(onedir: bool, package: bool, appimage: bool = False) -> Path:
         "--paths", str(HERE),
         # 只需图标（预览图是仓库文档用的，不进运行时包）
         "--add-data", f"{ASSETS / 'icon.png'}{os.pathsep}assets",
+        # 赞助二维码：sponsor.py::_qr_path 按 <_MEIPASS>/assets/sponsor/<name> 找，
+        # 不打包进去的话 Linux 版赞助页两个码都是空白（Windows 版打整个 assets 所以没暴露）
+        "--add-data", f"{ASSETS / 'sponsor'}{os.pathsep}assets/sponsor",
         # 版本号唯一来源，打进包根目录（src/version.py 从 _MEIPASS 读）
         "--add-data", f"{ROOT / VERSION_FILE}{os.pathsep}.",
         # 共享业务代码 + 平台胶水/UI 全部子模块都收进来，避免漏掉运行时动态导入

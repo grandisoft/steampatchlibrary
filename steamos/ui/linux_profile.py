@@ -294,6 +294,32 @@ def detect_linux_profile(app: Any = None) -> LinuxProfile:
 
 
 # --------------------------------------------------------------- Qt 预处理 / 应用
+def _detect_qt_input_method() -> str:
+    """探测本机可用的 Qt 输入法模块，找不到返回空串。
+
+    只在 QT_IM_MODULE 完全没设时兜底；探测依据是插件文件真实存在，
+    不猜、不覆盖用户选择。fcitx5 优先（Deck 社区常用），其次 ibus。
+    """
+    for name, so_name in (
+        ("fcitx", "libfcitxplatforminputcontextplugin.so"),
+        ("ibus", "libibusplatforminputcontextplugin.so"),
+    ):
+        # Qt5 / Qt6 / Debian 多架构 / Arch 常见路径全覆盖
+        dirs = (
+            "/usr/lib/qt/plugins/platforminputcontexts",
+            "/usr/lib/qt6/plugins/platforminputcontexts",
+            "/usr/lib/x86_64-linux-gnu/qt5/plugins/platforminputcontexts",
+            "/usr/lib/x86_64-linux-gnu/qt6/plugins/platforminputcontexts",
+        )
+        for d in dirs:
+            try:
+                if (Path(d) / so_name).is_file():
+                    return name
+            except OSError:  # pragma: no cover - 非 POSIX / 权限异常
+                continue
+    return ""
+
+
 def preconfigure_qt(profile: LinuxProfile | None = None) -> LinuxProfile:
     """在创建 QApplication **之前**设置好 Linux Qt 环境变量，返回画像。"""
     p = profile or detect_linux_profile()
@@ -302,6 +328,15 @@ def preconfigure_qt(profile: LinuxProfile | None = None) -> LinuxProfile:
         os.environ.setdefault("QT_QPA_PLATFORM", override)
     elif p.qt_platform and not os.environ.get("QT_QPA_PLATFORM"):
         os.environ["QT_QPA_PLATFORM"] = p.qt_platform
+    # 输入法模块：Qt 文本控件（搜索框、分享码输入框）在 Deck 上如果拿不到
+    # 输入上下文就会「打不出中文」，表现为输入法起不来。项目自身从不指定，
+    # 全靠会话继承；gamescope 下常常是空的。这里只做保守兜底：
+    #   - 用户/会话已经设了 QT_IM_MODULE → 一律不动；
+    #   - 否则探测到本机确实装了 fcitx5 / ibus 的 Qt 插件才补设，避免设错更糟。
+    if not os.environ.get("QT_IM_MODULE"):
+        im_module = _detect_qt_input_method()
+        if im_module:
+            os.environ["QT_IM_MODULE"] = im_module
     # Wayland 会话必须有 XDG_RUNTIME_DIR，否则 Qt 会退回 xcb 并报错
     if p.display_server == "wayland" and not os.environ.get("XDG_RUNTIME_DIR"):
         runtime = Path("/run/user")
