@@ -1,12 +1,12 @@
 {
-  "version": "1.1.9",
-  "tag": "v1.1.9",
-  "title": "v1.1.9",
+  "version": "1.2.0",
+  "tag": "v1.2.0",
+  "title": "v1.2.0",
   "date": "2026-11-17",
-  "notes": "### SteamPatchLibrary v1.1.9\n\n本次更新：非 R18 补丁语言核对、分卷压缩包支持，以及大批补丁链接修正。\n\n**语言核对（requireLanguage）**\n- 除 R18 补丁外，普通补丁也能声明 `requireLanguage: true`，安装前跟游戏当前语言比对，不一致先询问再装（读不到游戏语言时放行，不误拦）。\n- 首个使用者：Mind Zero 繁体中文补丁（要求日语版）。\n\n**分卷压缩包（parts）**\n- 配置里用 `parts` 列出 `.7z.001` / `.002` 各卷地址，点一次「下载并安装」即逐卷下载、自动合并、校验合并后成品的 SHA256，再解压安装；各卷用完即删。\n- 勾选复用时已合并且校验通过的成品直接跳过下载；补丁卡片显示「分卷 N 卷」徽标。\n\n**补丁链接与配置修正**\n- Keylol 来源补丁批量改用资源直链，带密码的网盘把提取码内联进 URL（百度/夸克 `?pwd=`、城通 `?p=`、天翼 `?code=`）。\n- 修正若干从论坛标题抓来的异常游戏名，改用 Steam 官方名；剔除 1 款残缺配置。\n- 更新 Mind Zero、Lost Dimension、CORPSE FACTORY、Memoirs of a Battle Brothel、KillerIsDead 等补丁的下载地址，部分增加夸克分流。\n\n**配置库**：随包分发 2758 款 Steam 游戏、4422 条补丁；配置同步仍永久停用。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。\n\n**校验值**\n\n```\n7z       sha256: ac0d373939f17183170441f8dc80411dc94ac736becefcbaa3eeb574a6f30005\nAppImage sha256: 001d8b5563f52964bb12c2b1dd2ccf85a8abb601c72d159826a790d34f71cee3\ntar.gz   sha256: 67ff76ea2ce024277119e02adf03d7f3dc57c27c7c53b08614e8e94bd0ee39cd\n```\n\n> 本程序不提供补丁文件，只按配置下载、解压、备份与安装。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.1.9",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.1.9.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.1.9/SteamPatchLibrary-windows-x64-v1.1.9.7z",
-  "package_size": 67564294,
-  "package_sha256": "ac0d373939f17183170441f8dc80411dc94ac736becefcbaa3eeb574a6f30005"
+  "notes": "### SteamPatchLibrary v1.2.0\n\n本次更新：手动指定 Steam 目录、修复 Deck 搜索假死与输入法、补 SteamOS 赞助二维码。\n\n**手动 Steam 目录（设置 → Steam 目录）**\n- 装了多个 Steam 版本、绿色版、或自动探测指错时，手动选客户端根目录（其下应有 steamapps）；保存后立即重新扫描。留空恢复自动探测。\n- 指定的目录无效会明确提示并回退自动探测，不会静默忽略。SteamOS 端同样生效。\n\n**修复 Deck 上的假死与输入法**\n- 起因：配置库从 1.1.5 的 1710 款涨到现在的 2758 款，搜索框原来每敲一个字就全量重扫整库并重建列表，主线程被占满 → 假死，输入法候选框也弹不出来。\n- 搜索框改为 180ms 防抖 + 搜索文本缓存 + 批量冻结布局，连打时只在停手后过滤一次。\n- Qt 预处理保守兜底输入法模块：探测到 fcitx / ibus 插件才设，已有设置一律不动。\n\n**修复 SteamOS 版赞助二维码空白**\n- Linux 构建脚本原只打包了图标、漏了 assets/sponsor 目录，赞助页两个收款码都是空白；现已补上，并加入构建自检防止再漏。\n\n**版本命名**：从 1.1.9 直接升 1.2.0（跳过 1.1.10）——部分用户把三段版本号当小数，会误以为 1.1.10 比 1.1.9 小。以后第三位到 9 就进位到下一个次版本。\n\n**其它**：新增 2600《吸血鬼避世血族》汉化补丁的夸克/百度网盘直链，不再需要登录论坛。\n\n**配置库**：随包分发 2758 款 Steam 游戏、4422 条补丁；配置同步仍永久停用。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.0",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.0.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.0/SteamPatchLibrary-windows-x64-v1.2.0.7z",
+  "package_size": 67934261,
+  "package_sha256": "3ea3e1caa5107766fe0ae7231adb7a07316ac7e7af7c581b63754d611a35d30d"
 }
