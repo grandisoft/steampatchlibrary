@@ -3,7 +3,7 @@
   "name": "把文件名改成 APPID.json，例如 367520.json",
   "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
   "installDir": "",
-  "notes": "以下地址均为占位示例；url 与 localFile 二选一或都填，都填时复用选项开启会优先用本地文件。r18: true 表示游戏本体为成人内容，全年龄档下整款隐藏（补丁的 category 仍按补丁自身用途填写）；游戏级 language 用来手工声明游戏语言（Steam 清单读不到时兜底），补丁级 language 声明该补丁适用的语言，安装前会与游戏当前语言比对，不一致就弹窗询问（r18 补丁默认核对，其它分类需同时写 requireLanguage: true）",
+  "notes": "以下地址均为占位示例；url 与 localFile 二选一或都填，都填时复用选项开启会优先用本地文件。r18: true 表示游戏本体为成人内容，全年龄档下整款隐藏（补丁的 category 仍按补丁自身用途填写）；游戏级 language 用来手工声明游戏语言（Steam 清单读不到时兜底），补丁级 language 声明该补丁适用的语言，安装前会与游戏当前语言比对，不一致就弹窗询问（r18 补丁默认核对，其它分类需同时写 requireLanguage: true）；分卷包用 parts 列出各卷，点一次按钮逐卷下载后自动合并校验",
   "r18": false,
   "language": "",
   "patches": [
@@ -47,6 +47,26 @@
       "runArgs": "",
       "sha256": "",
       "enabled": true
+    },
+    {
+      "id": "multipart-example",
+      "name": "分卷压缩包示例（点一次按钮逐卷下载并自动合并，示例已禁用）",
+      "type": "archive",
+      "category": "language",
+      "url": "https://your-domain.example/patches/big-pack.7z.001",
+      "parts": [
+        "https://your-domain.example/patches/big-pack.7z.001",
+        "https://your-domain.example/patches/big-pack.7z.002"
+      ],
+      "localFile": "",
+      "version": "1.0",
+      "description": "parts 按顺序列出各分卷（首卷与 url 一致）；程序逐卷下载后合并成 big-pack.7z，sha256 校验的是合并后的成品。altUrls 只放内容相同的镜像，别把分卷写进去",
+      "target": "",
+      "archiveFormat": "auto",
+      "sha256": "",
+      "stripRoot": true,
+      "backup": true,
+      "enabled": false
     },
     {
       "id": "r18-example",

@@ -705,6 +705,19 @@ class PatchCard(QFrame):
             )
             tags.addWidget(lang_tag)
 
+        # 分卷压缩包：点一次「下载并安装」会自动逐卷下载并合并
+        if patch.is_multipart:
+            part_tag = QLabel(f"分卷 {len(patch.parts)} 卷", self)
+            part_tag.setObjectName("patchTag")
+            part_tag.setStyleSheet(
+                "background:rgba(224,163,90,22); color:#e0a35a; border:1px solid rgba(224,163,90,80);"
+            )
+            part_tag.setToolTip(
+                "该补丁是分卷压缩包。点一次「下载并安装」即可：程序会按顺序依次下载各卷，"
+                "自动合并成一个完整的压缩包后再解压安装，无需手动下载拼包。"
+            )
+            tags.addWidget(part_tag)
+
         source_tag = QLabel(patch.source_label, self)
         source_tag.setObjectName("patchTag")
         if patch.is_netdisk:

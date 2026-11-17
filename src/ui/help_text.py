@@ -119,6 +119,11 @@ needsProxy   可选，默认 false；true = 该补丁的下载源可能需要代
              MediaFire / Dropbox / OneDrive / Archive.org 等）并自动打标。
 altUrls      可选，备用下载地址数组（也可用 mirrors / alt / fallbacks）。
              主 url 失败时按顺序自动回退，任一成功即继续安装
+parts        可选，分卷压缩包的各卷地址数组（.7z.001 / .7z.002 …，按顺序）。
+             写了 2 项以上时，点一次「下载并安装」会逐卷下载、自动合并成
+             KillerIsDead_CHS_CHT_v1.5.2.7z 这样的单包再解压，sha256 校验
+             的是合并后的成品；url 必须与 parts[0] 一致（不写 url 时自动取
+             parts[0]）。合并成功后各分卷会被删掉，只留成品。
 
 ──────────────── 内容模式（一般向 / 全部 / R18 Only） ──────────────────
 「游戏库」标题右侧的开关分三档，从左到右：

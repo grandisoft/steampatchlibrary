@@ -134,6 +134,9 @@ class PatchEntry:
     cert: str = ""                   # 配置里显式指定认证档位：official / vendor / none
     needs_proxy: bool = False       # 该补丁的下载源可能需要代理网络（手动标记，显示地球徽标）
     alt_urls: list[str] = field(default_factory=list)  # 备用下载地址（主 url 失败按顺序回退）
+    # 分卷压缩包的各卷地址（按顺序，含首卷）。超过 1 卷时程序逐卷下载后自动合并，
+    # 用户只需点一次「下载并安装」；url 与 parts[0] 保持一致。
+    parts: list[str] = field(default_factory=list)
     game: "GameConfig | None" = field(default=None, repr=False)
 
     # 运行时状态（不写入配置文件）
@@ -201,6 +204,11 @@ class PatchEntry:
             if u and u not in out:
                 out.append(u)
         return out
+
+    @property
+    def is_multipart(self) -> bool:
+        """是否为分卷压缩包（parts 里列了 2 卷以上）。"""
+        return len(self.parts) > 1
 
     @property
     def vendor_name(self) -> str:
@@ -292,6 +300,29 @@ class PatchEntry:
             if value:
                 local_file = str(value).strip()
                 break
+        # 分卷压缩包：parts 按顺序列出各卷地址，首卷即主地址
+        parts_raw = raw.get("parts")
+        parts: list[str] = []
+        if isinstance(parts_raw, str):
+            parts_raw = [parts_raw]
+        if isinstance(parts_raw, (list, tuple)):
+            for item in parts_raw:
+                if not isinstance(item, str):
+                    continue
+                s = item.strip()
+                if not s:
+                    continue
+                if not s.lower().startswith(("http://", "https://")):
+                    raise ValueError("parts 中的每一项都必须是 http/https 地址")
+                if s not in parts:
+                    parts.append(s)
+        if parts:
+            if not url:
+                # 只写 parts 时首卷即主地址
+                url = parts[0]
+            elif url not in parts:
+                # 主地址没写进 parts 时补到最前，避免首卷被漏下
+                parts.insert(0, url)
         if not url and not local_file:
             raise ValueError("url 与 localFile 至少要填一个")
         if url and not url.lower().startswith(("http://", "https://")):
@@ -354,6 +385,7 @@ class PatchEntry:
             cert=cert,
             needs_proxy=needs_proxy,
             alt_urls=alt_urls,
+            parts=parts,
         )
 
 

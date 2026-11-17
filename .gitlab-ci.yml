@@ -59,6 +59,8 @@ verify:
     - python tools/config_share_test.py
     # R18 补丁语言核对（语言归一 / Steam 清单解析 / 安装前拦截）
     - python tools/language_test.py
+    # 分卷补丁（parts 解析 / 逐卷下载 / 自动合并 / sha256 校验）
+    - python tools/multipart_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

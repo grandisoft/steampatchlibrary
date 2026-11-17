@@ -16,7 +16,7 @@
 > 2026-11 起仓库由 GitHub 迁到 GitLab，客户端的版本检查与发布脚本都改走 GitLab。
 > 补丁库配置**不再放进代码仓库**，只在每次 Release 时随安装包分发（详见「配置库」）。
 
-包里是**主程序 + 全部 2759 款游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
+包里是**主程序 + 全部 2758 款游戏配置 + 本项目 README**，7z 极限压缩（LZMA2 + BCJ + 固实块）。
 开箱就是完整补丁库，离线也能直接用；程序只读安装位置旁的 `config/`，不会再向仓库拉取，也不会覆盖你改过的文件。
 
 除 Windows 主程序 exe 外，发布产物文件名统一带平台与版本：
@@ -46,7 +46,7 @@
 
 ## 配置库
 
-补丁库由维护者在本机整理，**只在每次 Release 时随安装包分发**（当前 **2759 款 Steam 游戏、4433 条补丁条目**）。仓库里只保留 `config/_template.json` 字段模板与 `config/README.md` 说明，实际 `<APPID>.json` 不入库、也不被客户端远程拉取。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project、Saikey Studios、otaku-plan 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
+补丁库由维护者在本机整理，**只在每次 Release 时随安装包分发**（当前 **2758 款 Steam 游戏、4422 条补丁条目**）。仓库里只保留 `config/_template.json` 字段模板与 `config/README.md` 说明，实际 `<APPID>.json` 不入库、也不被客户端远程拉取。多数条目来自厂商官方渠道（Shiravune `patch.moe`、Kagura Games、akaeroCore、072 Project、Saikey Studios、otaku-plan 等），其余为社区汉化（moyu.moe 鲲 Galgame 补丁库、CodeBay、其乐、3DM、游侠网、游民星空、金山文档等），配置里逐条写明来源、网盘链接与提取码。
 
 > Saikey Studios 的「Steam 去码补丁」由官网在浏览器里选语言、现场组装 ZIP 后下载，没有静态直链；这类条目登记为手动下载源，卡片上是「复制链接并打开下载页」→ 手动下载 ZIP →「选择文件并安装」。ZIP 内是 `.exe` 安装向导，程序把它解压到游戏目录下的 `SaikeyPatch_<编号>` 子目录（不覆盖游戏文件），再按 `postNote` 提示手动运行安装器。按用户要求，Steam Demo Patch 试玩补丁一律不收。
 
@@ -198,7 +198,8 @@ python build.py --onedir   # 目录形式，启动更快
 | `target` | 解压到游戏目录下的独立子文件夹，避免污染根目录 |
 | `stripRoot` | 压缩包只含一层根目录时自动剥掉 |
 | `backup` | 安装前备份被覆盖的文件，支持回滚 |
-| `sha256` | 可选校验值 |
+| `sha256` | 可选校验值；分卷补丁校验的是合并后的成品 |
+| `parts` | 分卷压缩包（`.7z.001` / `.002` …）的各卷地址数组；写 2 项以上时点一次「下载并安装」就逐卷下载并自动合并，`url` 与 `parts[0]` 一致即可 |
 | `needsProxy` | 强制提示「可能需要代理网络」 |
 | `postNote` | 安装后提示用户手动执行的下一步 |
 | 游戏级 `r18` | 游戏本体为成人内容，一般向档下整款隐藏 |

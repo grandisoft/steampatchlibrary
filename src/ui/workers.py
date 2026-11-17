@@ -22,7 +22,7 @@ from ..downloader import (
 from ..archiveorg import resolve_direct_urls
 from ..header_sources import HeaderCandidate
 from ..installer import InstallError, install_archive
-from .. import local_add, repo_sync, updater
+from .. import local_add, multipart, repo_sync, updater
 from ..models import PatchEntry, PatchState
 from ..netproxy import mirror_urls
 from ..settings import Settings
@@ -88,6 +88,120 @@ class PatchWorker(QThread):
                 + f"  ·  {human_speed(speed)}")
         self.progress.emit(min(percent, 70), text)
 
+    def _part_progress(self, index: int, count: int):
+        """把第 index 卷的进度映射到总进度条的 0~68% 区间里。"""
+        span = 68 / max(count, 1)
+        base = index * span
+
+        def report(done: int, total: int, speed: float) -> None:
+            ratio = (done / total) if total else 0
+            percent = int(base + ratio * span)
+            text = (f"下载分卷 {index + 1}/{count} · {human_size(done)}"
+                    + (f" / {human_size(total)}" if total else "")
+                    + f"  ·  {human_speed(speed)}")
+            self.progress.emit(min(percent, 68), text)
+
+        return report
+
+    def _multipart_join_progress(self, count: int):
+        def report(copied: int, total: int) -> None:
+            ratio = (copied / total) if total else 1
+            self.progress.emit(int(68 + ratio * 3), f"正在合并 {count} 个分卷 …")
+
+        return report
+
+    def _resolve_multipart(self, dest_dir: Path) -> tuple[Path, str]:
+        """分卷补丁：逐卷下载 -> 合并成一个压缩包 -> 校验 SHA256。
+
+        「复用」勾选时，已合并且校验通过的成品直接复用，不再重下各卷。
+        """
+        patch = self.patch
+        count = len(patch.parts)
+        force = not self.reuse
+        base = multipart.joined_name(patch.parts)
+        final_path = dest_dir / base
+
+        if final_path.exists() and not force:
+            if patch.sha256:
+                self.log.emit("发现已合并的补丁包，正在校验 SHA256 …")
+                if sha256_file(final_path, self._check_cancel).lower() == patch.sha256:
+                    size = final_path.stat().st_size
+                    self.progress.emit(70, f"已复用合并包 {final_path.name}（{human_size(size)}）")
+                    self.log.emit(f"合并包校验通过，跳过下载（{human_size(size)}）")
+                    return final_path, "已下载副本"
+                self.log.emit("已合并的包校验不通过，重新下载各分卷")
+                final_path.unlink(missing_ok=True)
+            else:
+                size = final_path.stat().st_size
+                self.log.emit(f"发现已合并的补丁包，跳过下载（{human_size(size)}）")
+                return final_path, "已下载副本"
+        elif force and final_path.exists():
+            final_path.unlink(missing_ok=True)
+
+        self.log.emit(f"该补丁为分卷压缩包（共 {count} 卷），将逐卷下载后自动合并：{base}")
+        part_paths: list[Path] = []
+        for idx, url in enumerate(patch.parts):
+            if self.is_cancelled:
+                raise DownloadCancelled()
+            name = multipart.part_name_from_url(url, idx)
+            self.log.emit(f"[分卷 {idx + 1}/{count}] {name}")
+            try:
+                result = download(
+                    url,
+                    dest_dir,
+                    progress_cb=self._part_progress(idx, count),
+                    cancel_cb=self._check_cancel,
+                    log_cb=self.log.emit,
+                    filename_hint=name,
+                    force=force,
+                    proxies=self.proxies,
+                    prefer_aria2=self.prefer_aria2,
+                )
+            except DownloadCancelled:
+                raise
+            except DownloadError as exc:
+                raise DownloadError(
+                    f"第 {idx + 1}/{count} 卷（{name}）下载失败：{exc}"
+                ) from exc
+            part_paths.append(result.path)
+
+        missing = [p.name for p in part_paths if not p.is_file()]
+        if missing:
+            raise DownloadError("分卷下载不完整：" + "、".join(missing))
+
+        self.progress.emit(68, f"正在合并 {count} 个分卷 …")
+        try:
+            size = multipart.join_files(
+                part_paths,
+                final_path,
+                progress_cb=self._multipart_join_progress(count),
+                cancel_cb=self._check_cancel,
+                log_cb=self.log.emit,
+            )
+        except multipart.MultipartCancelled:
+            raise DownloadCancelled()
+        except multipart.MultipartError as exc:
+            raise DownloadError(f"分卷合并失败：{exc}") from exc
+
+        if patch.sha256:
+            self.log.emit("正在校验合并包的 SHA256 …")
+            actual = sha256_file(final_path, self._check_cancel).lower()
+            if actual != patch.sha256:
+                final_path.unlink(missing_ok=True)
+                raise DownloadError(
+                    "合并后的补丁包 SHA256 校验失败，文件已删除；"
+                    "请检查各分卷是否完整、配置里的 sha256 是否正确"
+                )
+
+        # 各卷已无用，删掉省空间（用回滚/重下都不需要它们）
+        for path in part_paths:
+            try:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        self.log.emit(f"分卷已合并为 {final_path.name}（{human_size(size)}），各卷已清理")
+        return final_path, "网络下载（分卷合并）"
+
     def _resolve_package(self, appid: str, dest_dir: Path) -> tuple[Path, str]:
         """确定本次使用的补丁包文件，返回 (路径, 来源说明)。"""
         patch = self.patch
@@ -141,6 +255,10 @@ class PatchWorker(QThread):
             self.log.emit(
                 f"[提醒] localFile 指向的文件不存在，改用网络下载：{patch.local_file}"
             )
+
+        # 分卷压缩包：点一次按钮，逐卷下载后自动合并
+        if patch.is_multipart:
+            return self._resolve_multipart(dest_dir)
 
         if not patch.url:
             raise DownloadError(
