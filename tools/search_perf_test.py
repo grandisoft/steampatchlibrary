@@ -38,10 +38,35 @@ def check(label: str, cond: bool) -> None:
     print(f"  [ok] {label}")
 
 
+def drain_window(window) -> None:
+    """停掉窗口的后台线程再退出；Linux Qt 上 QThread 未停就析构会 abort。"""
+    for name in ("_header_loader", "_repo_sync", "_update_checker", "_update_dl", "_worker"):
+        thread = getattr(window, name, None)
+        if thread is None:
+            continue
+        try:
+            for stop_name in ("stop", "cancel"):
+                stop = getattr(thread, stop_name, None)
+                if callable(stop):
+                    stop()
+                    break
+            if thread.isRunning():
+                thread.wait(3000)
+        except RuntimeError:
+            pass
+
+
+def make_window(root: Path):
+    """建窗口时关掉自动同步 / 更新检查，避免测试里起后台线程。"""
+    with mock.patch.object(SteamPatchWindow, "_schedule_auto_sync"), \
+         mock.patch.object(SteamPatchWindow, "_schedule_update_check"):
+        return SteamPatchWindow(root)
+
+
 print("[1] 搜索框防抖接线")
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    w = SteamPatchWindow(root)
+    w = make_window(root)
     check("搜索定时器存在且单次触发", w._search_timer.isSingleShot())
     check("防抖间隔合理（100~400ms）", 100 <= SEARCH_DEBOUNCE_MS <= 400)
 
@@ -59,11 +84,12 @@ with tempfile.TemporaryDirectory() as tmp:
     # 非输入触发的路径（分类切换 / 懒加载补齐）仍直接调用 _apply_filter，
     # 不受防抖影响——确认 _apply_filter 本身没被改成私有延迟版
     check("_apply_filter 仍可直接调用", callable(w._apply_filter))
+    drain_window(w)
 
 print("[2] 搜索文本缓存")
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
-    w = SteamPatchWindow(root)
+    w = make_window(root)
     check("初始缓存为空", w._search_cache == {})
     # 造两款游戏
     from src.models import GameConfig
@@ -92,10 +118,11 @@ with tempfile.TemporaryDirectory() as tmp:
     check("命中游戏名", w._game_matches(w.games[0], "alpha"))
     check("命中补丁名", w._game_matches(w.games[1], "修复"))
     check("不命中返回 False", not w._game_matches(w.games[0], "zzzz"))
+    drain_window(w)
 
 print("[3] 批量 setVisible 冻结布局")
 with tempfile.TemporaryDirectory() as tmp:
-    w = SteamPatchWindow(Path(tmp))
+    w = make_window(Path(tmp))
     # 检查源码层面的包裹（运行时 mock list_host 的 setUpdatesEnabled）
     events = []
     host = mock.MagicMock()
@@ -106,6 +133,7 @@ with tempfile.TemporaryDirectory() as tmp:
     w._apply_filter("")
     calls = [c.args[0] for c in host.setUpdatesEnabled.call_args_list]
     check("过滤时先关后开更新", calls == [False, True])
+    drain_window(w)
 
 print("[4] 输入法模块探测与兜底")
 profile = lp.LinuxProfile(

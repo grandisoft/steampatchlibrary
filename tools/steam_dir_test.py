@@ -38,6 +38,28 @@ def fake_steam_root(base: Path, name: str = "Steam") -> Path:
     return p
 
 
+def drain_window(window) -> None:
+    """测试结束时停掉所有后台线程，避免 Linux Qt 在进程退出时 abort。
+
+    Windows 上 QThread 析构时还在跑只是警告，Linux 上直接 core dumped
+    （CI verify 就栽在这）。closeEvent 有 _busy 时会弹模态框，测试里不能走它。
+    """
+    for name in ("_header_loader", "_repo_sync", "_update_checker", "_update_dl", "_worker"):
+        thread = getattr(window, name, None)
+        if thread is None:
+            continue
+        try:
+            for stop_name in ("stop", "cancel"):
+                stop = getattr(thread, stop_name, None)
+                if callable(stop):
+                    stop()
+                    break
+            if thread.isRunning():
+                thread.wait(3000)
+        except RuntimeError:
+            pass
+
+
 print("[1] Settings.steam_dir 持久化")
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
@@ -149,7 +171,10 @@ from src.ui import main_window as mw  # noqa: E402
 with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     Settings(steam_dir=r"D:\Steam").save(root)
-    window = mw.SteamPatchWindow(root)
+    # 自动同步 / 更新检查会起后台线程，测试里关掉，避免退出时 QThread 还在跑
+    with mock.patch.object(mw.SteamPatchWindow, "_schedule_auto_sync"), \
+         mock.patch.object(mw.SteamPatchWindow, "_schedule_update_check"):
+        window = mw.SteamPatchWindow(root)
     fake_info = steam.SteamInfo(Path(r"D:\Steam"), [Path(r"D:\Steam")], "手动")
     # 头图加载有后台线程会持有临时文件句柄，测试里隔离掉，避免退出时清理失败
     with mock.patch.object(window, "_load_headers"), \
@@ -168,5 +193,6 @@ with tempfile.TemporaryDirectory() as tmp:
         with mock.patch.object(window, "reload_configurations") as reload_spy:
             window._show_settings()
             check("目录变化触发重扫", reload_spy.called)
+    drain_window(window)
 
 print(f"\n手动 Steam 目录回归：{PASS} 项全部通过")
