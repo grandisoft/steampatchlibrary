@@ -658,8 +658,11 @@ class PatchCard(QFrame):
 
         if patch.is_certified:
             if patch.cert_kind == CERT_VENDOR:
-                vendor = patch.vendor_name or "游戏厂商（官方渠道）"
-                tip = f"厂商认证 · 由 {vendor} 官方发布（蓝底白勾）"
+                vendor = patch.vendor_name
+                # 官网直链能认出厂商名；网盘 / 厂商自营 PATCH 站分发的不一定有，
+                # 这时别再拼「由 游戏厂商（官方渠道） 官方发布」这种重复话
+                tip = (f"厂商认证 · 由 {vendor} 官方发布（蓝底白勾）" if vendor
+                       else "厂商认证 · 厂商官网 / 官方下载渠道发布（蓝底白勾）")
             else:
                 tip = "官方认证 · 来源 github.com / gitlab.com 的 wknet1988（Grandisoft 官方仓库，绿底白勾）"
             cert = make_cert_badge(self, tip, patch.cert_kind)
