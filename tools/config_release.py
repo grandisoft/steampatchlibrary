@@ -1,0 +1,240 @@
+"""发布「仅配置包」（`_config`）：只更新配置库时不升版本号，版本写成 `<当前版本>_fixN`。
+
+为什么单独一条通道
+  只改配置（新增收录、修链接、改游戏名）时，走完整包发版要重打 exe + 重跑 CI 打
+  Linux 两包，用户还得下载 68 MB 换程序。仅配置包只含 `config/` 与 `cache/headers/`，
+  几 MB，客户端就地覆盖配置即可，不替换程序、不需要重启，且**全平台通用**。
+
+版本号规则
+  基版本取 `version.env`（不许改动它），修订号按已有 Release 里的 `v<基版本>_fixN`
+  自动 +1；也可以 `--fix N` 指定。形如 `1.2.0_fix1`、`1.2.0_fix2`。
+  比较语义：`1.2.0 < 1.2.0_fix1 < 1.2.0_fix2 < 1.3.0`（见 `src/updater.py`）。
+
+产物
+  `dist/SteamPatchLibrary_config_v<版本>_fix<N>.7z`，包内布局
+  `SteamPatchLibrary/config/<APPID>.json` + `SteamPatchLibrary/cache/headers/<APPID>.jpg`。
+  文件名必须带 `_config`，客户端据此认定「仅配置包」。
+
+发布动作（全部经 GitLab API，令牌同 `tools/release.py`）
+  1. 上传到 Generic Package Registry —— **目录用基版本**（`…/steampatchlibrary/1.2.0/`），
+     免得 GitLab 对 `1.2.0_fix1` 这种版本串挑格式；同一版本下文件名不同，不会冲突。
+  2. 建 tag `v<版本>_fix<N>` 与 Release，说明末尾照旧写 `SPL_META`（客户端靠它取体积 + sha256）。
+     tag 指向当前 main 的提交，**不会再触发 build-steamos 重打 Linux 包**（配置包不需要）。
+  3. 改写 `version.json`：顶层指向这个配置包，并把上一份完整包的信息存进 `full` 块，
+     让还没升到该主版本的老客户端仍能从 `version.json` 拿到完整包
+     （`fetch_latest` 对 `full` 有专门兜底；GitLab API 那条路会自动往前翻 Release）。
+
+用法：
+
+    python tools/config_release.py --notes 说明.md --token glpat-xxx
+    python tools/config_release.py --fix 2 --notes 说明.md
+    python tools/config_release.py --dry-run                 # 只打包、打印将要发布的版本
+    python tools/config_release.py --package dist/xxx.7z     # 用现成的包
+
+维护者脚本（不参与打包、不进 CI）。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import release as rel  # noqa: E402  —— 复用令牌 / 上传 / tag / Release 逻辑
+
+DIST = ROOT / "dist"
+CONFIG_DIR = ROOT / "config"
+HEADER_DIR = ROOT / "cache" / "headers"
+VERSION_FILE = ROOT / "version.json"
+#: 包内顶层目录，与完整包保持一致（客户端只按目录名挑文件，不依赖这一层）
+ARC_ROOT = "SteamPatchLibrary"
+
+
+def package_name(version: str) -> str:
+    """`1.2.0_fix1` -> `SteamPatchLibrary_config_v1.2.0_fix1.7z`（`_config` 是识别标记）。"""
+    return f"SteamPatchLibrary_config_v{version}.7z"
+
+
+def base_version() -> str:
+    """基版本：只认 `version.env`，改版本号必须走 bump_version。"""
+    return rel.source_version()
+
+
+def existing_fixes(session, base: str) -> list[int]:
+    """已有 Release / tag 里的 `_fixN` 序号（远程查得到才准，查不到就看本地 dist）。"""
+    fixes: set[int] = set()
+    pattern = re.compile(rf"^v{re.escape(base)}_fix(\d+)$", re.I)
+    try:
+        resp = session.get(f"{rel.API}/releases", params={"per_page": 100}, timeout=60)
+        if resp.status_code == 200:
+            for item in resp.json():
+                match = pattern.match(str(item.get("tag_name") or ""))
+                if match:
+                    fixes.add(int(match.group(1)))
+    except Exception:                       # noqa: BLE001 —— 查不到就只靠本地文件
+        pass
+    for path in DIST.glob(f"SteamPatchLibrary_config_v{base}_fix*.7z"):
+        match = re.search(rf"_fix(\d+)\.7z$", path.name, re.I)
+        if match:
+            fixes.add(int(match.group(1)))
+    return sorted(fixes)
+
+
+def config_files() -> list[Path]:
+    """要打进配置包的文件：`config/<APPID>.json`（只认纯数字名，模板等不进包）。"""
+    return sorted(p for p in CONFIG_DIR.glob("*.json") if p.stem.isdigit())
+
+
+def header_files() -> list[Path]:
+    """头图缓存；本机没有就跳过（客户端会自动补抓）。"""
+    if not HEADER_DIR.is_dir():
+        return []
+    return sorted(p for p in HEADER_DIR.iterdir()
+                  if p.is_file() and p.suffix.lower() in (".jpg", ".jpeg", ".png"))
+
+
+def build_package(out: Path) -> Path:
+    """把配置与头图打成 7z；包内路径带 `config/` / `cache/headers/` 目录名。"""
+    import py7zr
+
+    configs, headers = config_files(), header_files()
+    if not configs:
+        raise SystemExit("config/ 里没有可发布的配置，先确认工作区是否完整")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
+    with py7zr.SevenZipFile(out, "w") as archive:
+        for path in configs:
+            archive.write(path, arcname=f"{ARC_ROOT}/config/{path.name}")
+        for path in headers:
+            archive.write(path, arcname=f"{ARC_ROOT}/cache/headers/{path.name}")
+    print(f"已打包 {out.name}（{len(configs)} 份配置、{len(headers)} 张头图，"
+          f"{out.stat().st_size / 1048576:.1f} MB）")
+    return out
+
+
+def verify_package(path: Path) -> None:
+    """用客户端的挑选逻辑复核一遍：解出来的必须正好是 config / cache/headers。"""
+    import py7zr
+
+    from src import updater
+
+    with py7zr.SevenZipFile(path, "r") as archive:
+        names = archive.getnames()
+    wanted = updater._config_members(names)
+    configs = [v for v in wanted.values() if v.startswith("config/")]
+    headers = [v for v in wanted.values() if v.startswith("cache/headers/")]
+    if not configs:
+        raise SystemExit("包内没有客户端认得出来的配置，别发布")
+    if len(wanted) != len(names):
+        ignored = sorted(set(names) - set(wanted))
+        print(f"提示：{len(ignored)} 个条目客户端会忽略，例如 {ignored[:3]}")
+    print(f"包内核对：{len(configs)} 份配置、{len(headers)} 张头图，"
+          f"客户端可识别 {len(wanted)} 个文件")
+
+
+def write_version_json(version: str, tag: str, asset: dict, notes: str) -> Path:
+    """顶层指向配置包，上一份完整包挪进 `full` 块（老客户端靠它升级）。"""
+    try:
+        payload = json.loads(VERSION_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        payload = {}
+
+    full_keys = ("version", "tag", "title", "release", "package_name", "package",
+                 "package_size", "package_sha256", "date")
+    previous = payload.get("full") if isinstance(payload.get("full"), dict) else None
+    if not previous and payload.get("package"):
+        previous = {key: payload[key] for key in full_keys if payload.get(key)}
+        # 完整包的版本号不能带 _fix，落到「上一份完整包」才是对的
+        if "_fix" in str(previous.get("version") or "").lower():
+            previous = None
+
+    payload.update({
+        "version": version,
+        "tag": tag,
+        "title": f"v{version}",
+        "date": time.strftime("%Y-%m-%d"),
+        "notes": notes.strip()[:1500],
+        "release": f"{rel.REPO_URL}/-/releases/{tag}",
+        "package_name": asset["name"],
+        "package": asset["url"],
+        "package_size": asset["size"],
+        "package_sha256": asset["sha256"],
+    })
+    if previous:
+        payload["full"] = previous
+    VERSION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+                            encoding="utf-8")
+    print(f"已写入 {VERSION_FILE.relative_to(ROOT)}（顶层指向配置包"
+          + ("，full 块保留完整包" if previous else "") + "）")
+    return VERSION_FILE
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="发布仅配置包（不升版本号，版本为 <当前版本>_fixN）")
+    parser.add_argument("--fix", type=int, default=0, help="修订号；默认按已有 Release 自动 +1")
+    parser.add_argument("--package", default="", help="用现成的 7z（默认现场打包）")
+    parser.add_argument("--notes", default="", help="发布说明文件（Markdown）")
+    parser.add_argument("--token", default="", help="GitLab PAT；也可用 GITLAB_TOKEN")
+    parser.add_argument("--proxy", default=os.environ.get("GITLAB_PROXY", ""),
+                        help="可选代理，例如 http://127.0.0.1:7890")
+    parser.add_argument("--dry-run", action="store_true", help="只打包并打印计划，不联网")
+    args = parser.parse_args()
+
+    base = base_version()
+    token = "" if args.dry_run else rel.gitlab_token(args.token)
+    session = rel.make_session(token, args.proxy) if token else None
+
+    fix = args.fix or (max(existing_fixes(session, base), default=0) + 1 if session else 1)
+    if fix < 1:
+        raise SystemExit("--fix 必须是正整数")
+    version = f"{base}_fix{fix}"
+    tag = f"v{version}"
+    print(f"基版本 {base} → 本次配置包版本 {version}（tag {tag}）")
+
+    package = Path(args.package) if args.package else DIST / package_name(version)
+    if args.package:
+        if not package.is_file():
+            raise SystemExit(f"找不到 {package}")
+        print(f"使用现成包 {package}")
+    else:
+        package = build_package(package)
+    verify_package(package)
+    digest = rel.sha256_of(package)
+
+    if not args.notes:
+        print("提示：没给 --notes，发布说明会只写一行默认文案")
+    notes = (Path(args.notes).read_text(encoding="utf-8").strip() if args.notes
+             else f"仅配置包 {version}：只更新配置库，不替换程序、无需重启。")
+
+    if args.dry_run:
+        print(f"dry-run：{package.name}  sha256={digest}  "
+              f"size={package.stat().st_size}")
+        print("未上传、未建 tag、未改 version.json")
+        return 0
+
+    # 上传：Generic Package 的版本目录沿用基版本，避免 GitLab 对 _fix 版本串挑剔
+    asset = rel.upload_package(session, base, package)
+    print(f"上传完成：{asset['url']}")
+
+    rel.ensure_tag(session, tag)
+    rel.ensure_release(session, tag, version, notes, [asset])
+    rel.link_assets(session, tag, [asset])
+
+    write_version_json(version, tag, asset, notes)
+    print("\n下一步：")
+    print(f"  1. git add version.json && git commit -m \"release: {version}（仅配置包）\"")
+    print("  2. git -c http.proxy= push gitlab main")
+    print(f"  3. 打开 {rel.REPO_URL}/-/releases/{tag} 核对资产与说明")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

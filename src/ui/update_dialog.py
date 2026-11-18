@@ -100,8 +100,11 @@ class UpdateDialog(QDialog):
         meta_bits = []
         if info.published_at:
             meta_bits.append(f"发布于 {info.published_at[:10]}")
+        if info.is_config_only:
+            meta_bits.append("仅配置包（只更新配置库，不需要重启）")
         if info.asset_size:
-            meta_bits.append(f"安装包 {human_size(info.asset_size)}")
+            meta_bits.append(f"{'配置包' if info.is_config_only else '安装包'} "
+                             f"{human_size(info.asset_size)}")
         if not info.has_asset:
             meta_bits.append("该版本暂无可自动下载的安装包")
         if info.asset_sha256:
@@ -126,8 +129,11 @@ class UpdateDialog(QDialog):
         body.addWidget(notes, 1)
 
         hint = QLabel(
-            "更新时会自动下载安装包、校验体积与 SHA256，然后替换当前程序并自动重启。"
-            "配置文件与下载目录不受影响。",
+            ("这是一个仅配置包：下载后会直接覆盖配置库并刷新游戏列表，"
+             "不替换程序本体、也不需要重启；你自己添加或导入的配置不会被删除。")
+            if info.is_config_only else
+            ("更新时会自动下载安装包、校验体积与 SHA256，然后替换当前程序并自动重启。"
+             "配置文件与下载目录不受影响。"),
             self,
         )
         hint.setObjectName("updateMeta")
@@ -192,7 +198,8 @@ class UpdateProgressDialog(QDialog):
         layout.setContentsMargins(22, 20, 22, 18)
         layout.setSpacing(12)
 
-        title = QLabel(f"正在下载 v{info.version} 安装包", self)
+        kind = "配置包" if info.is_config_only else "安装包"
+        title = QLabel(f"正在下载 v{info.version} {kind}", self)
         title.setObjectName("updateTitle")
         layout.addWidget(title)
 

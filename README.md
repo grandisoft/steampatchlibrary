@@ -141,6 +141,26 @@
 > 里的包地址留空，客户端不会弹可用的升级提示，也不会误下载 404 页面。
 - 「跳过此版本」记在 `settings.json` 的 `skipped_version`，同一版本不再弹窗，出更高版本时照常提示。
 
+#### 只改配置库：发「仅配置包」（不升版本号）
+
+新增收录、修链接、改游戏名这类**不动程序**的改动，不用重打 exe、也不用重跑 CI 打 Linux 包：
+
+```bash
+python tools/config_release.py --notes 说明.md            # 自动 fix1、fix2…递增
+python tools/config_release.py --fix 2 --notes 说明.md    # 指定修订号
+python tools/config_release.py --dry-run                  # 只打包 + 打印计划
+```
+
+- 版本号写成 `1.2.0_fix1`（`version.env` 不动），比较语义 `1.2.0 < 1.2.0_fix1 < 1.3.0`。
+- 产物 `SteamPatchLibrary_config_v1.2.0_fix1.7z`，只含 `config/` 与 `cache/headers/`，
+  **全平台通用**（文件名带 `_config` 是客户端的识别标记）。
+- 客户端行为：检测到后下载、校验体积 + SHA256，**就地覆盖配置目录并刷新列表，不替换程序、不重启**；
+  旧文件备份到 `backups/config-update-<时间戳>/`，用户自建/导入的配置不会被动。
+- 只对**同一主版本**的客户端生效：1.1.9 的用户仍会被引导去下 1.2.0 完整包
+  （`fetch_latest` 会往前翻 Release，`version.json` 的 `full` 块是兜底）。
+- 已应用的配置包版本记在 `cache/config_version.json`，所以同一个 fix 不会反复提示；
+  SteamOS 端的播种也会避开它，不会用安装包里的旧配置把新配置盖回去。
+
 ## 快速开始
 
 ```bash

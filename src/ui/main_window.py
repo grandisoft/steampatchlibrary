@@ -594,7 +594,8 @@ class SteamPatchWindow(QMainWindow):
             return
         if worker is not None:
             worker.deleteLater()
-        new_worker = UpdateCheckWorker(Settings.load(self.root).proxies(), parent=self)
+        new_worker = UpdateCheckWorker(Settings.load(self.root).proxies(), parent=self,
+                                      local=self._local_update_version())
         new_worker.log.connect(self.log)
         new_worker.done.connect(
             lambda ok, info, source, msg: self._on_update_check_done(ok, info, source, msg, manual)
@@ -603,6 +604,14 @@ class SteamPatchWindow(QMainWindow):
         if manual:
             self.log("[更新] 正在检查 Release 频道 …")
         new_worker.start()
+
+    def _local_update_version(self) -> str:
+        """本机用于比较的版本号。
+
+        程序版本 + 已应用的仅配置包版本取较新的那个：仅配置包不升版本号，
+        只看 ``__version__`` 会让同一个 fix 每次启动都提示一遍。
+        """
+        return updater.max_version(__version__, updater.read_config_version(self.root))
 
     def _on_update_check_done(self, ok: bool, info, source: str, message: str,
                               manual: bool) -> None:
@@ -621,21 +630,26 @@ class SteamPatchWindow(QMainWindow):
             if manual:
                 QMessageBox.information(self, "检查更新", text)
             return
-        self.log(f"[更新] 最新版本 v{info.version}（来源 {source}），当前 v{__version__}。")
-        if not updater.has_applicable_update(info):
-            # 只有「版本更新 + 有本平台安装包」才提示；别平台发了新版不打扰用户
-            if not updater.is_newer(info.version):
+        local = self._local_update_version()
+        detail = "" if local == __version__ else f"，配置已到 v{local}"
+        self.log(f"[更新] 最新版本 v{info.version}（来源 {source}），当前 v{__version__}{detail}。")
+        kind = updater.update_kind(info, local)
+        if not kind:
+            # 只有「本机能用」才提示：别平台的包、跨主版本的仅配置包都不打扰用户
+            if not updater.is_newer(info.version, local):
                 if manual:
-                    QMessageBox.information(self, "检查更新", f"已是最新版本 v{__version__}。")
+                    QMessageBox.information(self, "检查更新", f"已是最新版本 v{local}。")
                 return
-            label = updater.platform_label()
-            self.log(f"[更新] 远端 v{info.version} 没有适用于 {label} 的安装包，不提示升级。")
+            reason = updater.not_applicable_reason(info, updater.current_platform(), local)
+            self.log(f"[更新] 远端 v{info.version} {reason}，不提示升级。")
             if manual:
                 QMessageBox.information(
                     self, "检查更新",
-                    f"远端 v{info.version} 没有发布适用于 {label} 的安装包，暂不提示升级。",
+                    f"远端 v{info.version} {reason}，暂不提示升级。",
                 )
             return
+        if kind == "config":
+            self.log("[更新] 这次是仅配置包（只更新配置库，不替换程序、不需要重启）。")
         if not manual:
             skipped = Settings.load(self.root).skipped_version
             if skipped and skipped == info.version:
@@ -659,7 +673,11 @@ class SteamPatchWindow(QMainWindow):
         self._start_update_download(info)
 
     def _start_update_download(self, info) -> None:
-        ok, reason = updater.can_self_update()
+        # 仅配置包只写配置目录，Linux / 目录形态也能就地应用；完整包才需要换 exe
+        if info.is_config_only:
+            ok, reason = updater.can_apply_config_only()
+        else:
+            ok, reason = updater.can_self_update()
         if not ok:
             self.log(f"[更新] {reason}")
             QMessageBox.information(
@@ -684,7 +702,10 @@ class SteamPatchWindow(QMainWindow):
             return
         exe = updater.current_exe()
         workdir = updater.make_update_dir()
-        target = workdir / (exe.name if exe else "SteamPatchLibrary.exe")
+        if info.is_config_only:
+            target = workdir / info.asset_name
+        else:
+            target = workdir / (exe.name if exe else "SteamPatchLibrary.exe")
         worker = UpdateDownloadWorker(
             info, target, proxies=Settings.load(self.root).proxies(), parent=self
         )
@@ -696,7 +717,8 @@ class SteamPatchWindow(QMainWindow):
         )
         progress.btn_cancel.clicked.connect(worker.cancel)
         self._update_dl = worker
-        self.log(f"[更新] 开始下载 v{info.version} 安装包 …")
+        label = "配置包" if info.is_config_only else "安装包"
+        self.log(f"[更新] 开始下载 v{info.version} {label} …")
         worker.start()
         progress.exec()
 
@@ -710,6 +732,9 @@ class SteamPatchWindow(QMainWindow):
             )
             return
         self.log(f"[更新] {message}")
+        if info.is_config_only:
+            self._apply_config_update(Path(path), info)
+            return
         answer = QMessageBox.question(
             self, "重启并安装更新",
             f"v{info.version} 已下载完成并通过校验。\n\n"
@@ -728,6 +753,31 @@ class SteamPatchWindow(QMainWindow):
             return
         self.log("[更新] 正在退出并替换程序，几秒后会自动启动新版本 …")
         QTimer.singleShot(500, self._quit_for_update)
+
+    def _apply_config_update(self, package: Path, info) -> None:
+        """仅配置包：就地覆盖配置目录、刷新游戏库，不重启程序。"""
+        try:
+            stats = updater.apply_config_package(package, self.root, info.version, log=self.log)
+        except updater.UpdateError as exc:
+            self.log(f"[更新] {exc}")
+            QMessageBox.warning(
+                self, "配置更新失败",
+                f"{exc}\n\n可稍后重试，或到发布页手动下载：\n{info.page_url}",
+            )
+            return
+        self.reload_configurations()
+        self.log(f"[更新] 配置已更新到 v{info.version}（新增 {stats['added']} 份、"
+                 f"覆盖 {stats['updated']} 份），无需重启。")
+        extra = ""
+        if stats["errors"]:
+            extra = f"\n其中 {len(stats['errors'])} 个文件没能写入，可稍后重试。"
+        QMessageBox.information(
+            self, "配置已更新",
+            f"配置库已更新到 v{info.version}，游戏列表已刷新，不需要重启。\n\n"
+            f"新增 {stats['added']} 份、覆盖 {stats['updated']} 份配置；"
+            "你自己添加或导入的配置没有被动过。"
+            f"{extra}",
+        )
 
     def _quit_for_update(self) -> None:
         self._exiting_for_update = True

@@ -587,8 +587,9 @@ def main() -> int:
         log = Signal(str)
         done = Signal(bool, object, str, str)
 
-        def __init__(self, proxies=None, parent=None):
+        def __init__(self, proxies=None, parent=None, local=""):
             super().__init__(parent)
+            self.local = local
             check_kicks.append(self)
 
         def isRunning(self) -> bool:
@@ -636,6 +637,48 @@ def main() -> int:
             app.processEvents()
     assert prompted == [], "只有别平台安装包的新版本不应触发升级提示"
     assert "不提示升级" in window.log_view.toPlainText(), "未记录不提示的原因"
+
+    # 仅配置包：同主版本要提示（只换配置、不重启）；跨主版本不提示（该去下完整包）
+    config_pkg = "SteamPatchLibrary_config_v1.2.0_fix1.7z"
+    pending_info[0] = updater.ReleaseInfo(
+        version="1.2.0_fix1", asset_name=config_pkg,
+        asset_url="https://example.com/" + config_pkg,
+        asset_size=200 * 1024, is_config_only=True)
+    prompted.clear()
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == ["1.2.0_fix1"], f"同主版本的仅配置包应提示：{prompted}"
+    assert "仅配置包" in window.log_view.toPlainText()
+
+    pending_info[0] = updater.ReleaseInfo(
+        version="1.1.9_fix1", asset_name="SteamPatchLibrary_config_v1.1.9_fix1.7z",
+        asset_url="https://example.com/SteamPatchLibrary_config_v1.1.9_fix1.7z",
+        is_config_only=True)
+    prompted.clear()
+    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == [], "跨主版本的仅配置包不应提示升级"
+
+    # 已应用过同一个 fix 时不重复提示（本机版本按「程序版本 + 已应用配置包」取较新）。
+    # 这里 patch 读接口，别往真实 cache/ 里写标记文件。
+    pending_info[0] = updater.ReleaseInfo(
+        version="1.2.0_fix1", asset_name=config_pkg,
+        asset_url="https://example.com/" + config_pkg,
+        asset_size=200 * 1024, is_config_only=True)
+    prompted.clear()
+    with mock.patch.object(updater, "read_config_version", return_value="1.2.0_fix1"), \
+            mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
+        with mock.patch.object(window, "_prompt_update",
+                               side_effect=lambda info: prompted.append(info.version)):
+            window._check_updates(manual=False)
+            app.processEvents()
+    assert prompted == [], "已应用过的配置包版本不应再提示"
     print("版本更新：解析 / 平台判定 / 弹窗决策 / 非打包环境降级 验证通过")
 
     # 下载：官方优先。仓库迁到 GitLab 后直链不再套 GitHub 专用镜像，
@@ -915,12 +958,14 @@ def main() -> int:
     assert Settings.load(ROOT).content_mode == MODE_GENERAL, "切回一般向档未持久化"
 
     # 其乐 Keylol 转载帖（一般向游戏）：手动下载源 + 脚本安装型
+    # 注意：主 url 是帖内给出的百度网盘，所以来源标签按网盘算；其乐地址在 altUrls 里
     assert PROVIDERS["keylol.com"]["name"] == "其乐 Keylol", "其乐来源应能被识别"
     window.select_game("2552430")
     app.processEvents()
     card_kh = next(iter(window.cards.values()))
     p_kh = card_kh.patch
-    assert p_kh.is_netdisk and p_kh.source_label == "其乐 Keylol"
+    assert p_kh.is_netdisk and p_kh.source_label == "百度网盘"
+    assert any("keylol.com" in u for u in p_kh.alt_urls), "应保留其乐原帖地址"
     assert p_kh.type.value == "archive" and p_kh.category is PatchCategory.LANGUAGE
     assert p_kh.target == "KH2FM_CHS_Installer" and p_kh.strip_root is False, \
         "安装包应解压到独立子目录并保留顶层结构"

@@ -647,13 +647,15 @@ class UpdateCheckWorker(QThread):
     log = Signal(str)
     done = Signal(bool, object, str, str)   # ok, ReleaseInfo|None, 来源, 提示
 
-    def __init__(self, proxies: dict | None = None, parent=None):
+    def __init__(self, proxies: dict | None = None, parent=None, local: str = ""):
         super().__init__(parent)
         self.proxies = proxies or {}
+        # 本机用于比较的版本号：程序版本与已应用的仅配置包版本取较新的那个
+        self.local = local
 
     def run(self) -> None:
         try:
-            result = updater.fetch_latest(self.proxies)
+            result = updater.fetch_latest(self.proxies, local=self.local)
         except Exception as exc:  # noqa: BLE001 - 线程里兜底
             self.log.emit(f"[更新] 检查失败：{exc}")
             self.done.emit(False, None, "", f"检查更新失败：{exc}")
@@ -702,4 +704,5 @@ class UpdateDownloadWorker(QThread):
         except Exception as exc:  # noqa: BLE001
             self.done.emit(False, f"更新包下载失败：{exc}", "")
             return
-        self.done.emit(True, "安装包已下载并通过校验。", str(path))
+        kind = "配置包" if getattr(self.info, "is_config_only", False) else "安装包"
+        self.done.emit(True, f"{kind}已下载并通过校验。", str(path))

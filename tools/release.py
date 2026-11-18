@@ -13,6 +13,10 @@
 `--attach <tag>` 是增量模式：Release 已发过 Windows 包后，用它把 CI 回拷的 Linux 产物补挂上去。
 同名资产不会重传（Generic Package Registry 拒绝同版本同名覆盖），SPL_META 主包校验值原样保留。
 
+只改配置库、不动程序时**不要**用本脚本升版本重发完整包，改用 `tools/config_release.py`
+发一个名字带 `_config` 的仅配置包（版本写成 `<当前版本>_fixN`，全平台通用，客户端就地
+覆盖配置、不需要重启）。注意 `write_version_json` 写完整包时会清掉 `full` 兜底块。
+
 配置库自 2026-11-15 起**不进 git 仓库**，只随完整包分发（仓库仅留 `config/_template.json`）。
 本脚本先 `upload_package` 上传 7z，再 `ensure_tag` 建 tag；tag 会触发 CI 的 `build-steamos`，
 该 job 从刚上传的 7z 里解出 `<APPID>.json` 注入 `config/` 后才打 Linux 包。
@@ -296,6 +300,8 @@ def write_version_json(version: str, tag: str, exe_asset: dict | None,
             "package_size": pkg_asset["size"],
             "package_sha256": pkg_asset["sha256"],
         })
+    # 顶层已经是完整包，之前为仅配置包留下的 full 兜底也就没必要了
+    payload.pop("full", None)
     VERSION_FILE.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
     print(f"已写入 {VERSION_FILE.relative_to(ROOT)}")

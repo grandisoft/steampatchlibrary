@@ -23,7 +23,9 @@
 """
 from __future__ import annotations
 
+import json
 import os
+import re
 import shutil
 import tempfile
 from pathlib import Path
@@ -154,12 +156,54 @@ def _has_any_config(root: Path) -> bool:
     return False
 
 
+#: 仅配置包应用后留下的版本记录（与 ``src/updater.py`` 的 CONFIG_VERSION_MARKER 一致）
+CONFIG_VERSION_FILE = ("cache", "config_version.json")
+
+
+def read_config_version(root: Path) -> str:
+    """读「数据目录里已经应用过哪个仅配置包版本」；读不到返回空串。"""
+    path = Path(root).joinpath(*CONFIG_VERSION_FILE)
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, UnicodeDecodeError):
+        return ""
+    return str(data.get("version") or "").strip() if isinstance(data, dict) else ""
+
+
+def _split_version(text: str) -> tuple[tuple[int, ...], int]:
+    """``1.2.0_fix3`` -> ``((1, 2, 0), 3)``；解析不出来返回 ``((), 0)``。"""
+    raw = str(text or "").strip().lstrip("vV")
+    if not raw:
+        return ((), 0)
+    fix = re.search(r"[-_]fix\s*(\d+)", raw, re.I)
+    base = re.findall(r"\d+", re.split(r"[-+_]", raw, maxsplit=1)[0])
+    return (tuple(int(x) for x in base[:4]), int(fix.group(1)) if fix else 0)
+
+
+def _config_ahead(applied: str, bundle_version: str) -> bool:
+    """已应用的配置包版本是否比安装包自带的版本新（含同版本更高 fix）。"""
+    applied_base, applied_fix = _split_version(applied)
+    bundle_base, bundle_fix = _split_version(bundle_version)
+    if not applied_base or not bundle_base:
+        return False
+    width = max(len(applied_base), len(bundle_base))
+    left = applied_base + (0,) * (width - len(applied_base))
+    right = bundle_base + (0,) * (width - len(bundle_base))
+    if left != right:
+        return left > right
+    return applied_fix > bundle_fix
+
+
 def sync_seed(root: Path, bundle: Path, version: str = "", *, logger=None) -> dict:
     """把 ``bundle`` 里的 config/assets 同步进 ``root``。
 
     ``version`` 是当前运行的版本号；与 ``root/.seed_version`` 相同则整段跳过。
     返回统计字典：``skipped`` / ``copied`` / ``updated`` / ``backed_up`` /
-    ``errors`` / ``from_version`` / ``version``。
+    ``stale`` / ``errors`` / ``from_version`` / ``version``。
+
+    若数据目录里已经应用过比安装包更新的「仅配置包」（``cache/config_version.json``，
+    形如 ``1.2.0_fix2``），就不拿包里那份旧配置去覆盖 —— 只在缺文件时补齐，
+    免得升级 AppImage 反而把配置库降回旧版。
     """
     root = Path(root)
     bundle = Path(bundle)
@@ -172,6 +216,7 @@ def sync_seed(root: Path, bundle: Path, version: str = "", *, logger=None) -> di
         "copied": 0,
         "updated": 0,
         "backed_up": 0,
+        "stale": 0,
         "errors": [],
     }
 
@@ -180,6 +225,12 @@ def sync_seed(root: Path, bundle: Path, version: str = "", *, logger=None) -> di
     if version and from_version == version and _has_any_config(root):
         stats["skipped"] = True
         return stats
+
+    # 已经就地应用过更新的仅配置包：包里的配置是旧的，别覆盖回去
+    hold_config = _config_ahead(read_config_version(root), version)
+    if hold_config:
+        emit(f"数据目录里的配置来自 v{read_config_version(root)}（比安装包 v{version} 新），"
+             "只补齐缺失文件，不覆盖已有配置")
 
     backup_root = root / BACKUP_DIR / f"config-sync-{from_version or 'unknown'}"
     for name in SEED_SUBDIRS:
@@ -191,6 +242,9 @@ def sync_seed(root: Path, bundle: Path, version: str = "", *, logger=None) -> di
             if _same_file(source, target):
                 continue
             existed = _safe_mtime_size(target) is not None
+            if existed and name == "config" and hold_config:
+                stats["stale"] += 1
+                continue
             if existed and name == "config" and _backup(target, backup_root, name, rel):
                 stats["backed_up"] += 1
             try:

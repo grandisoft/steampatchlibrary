@@ -67,6 +67,8 @@ verify:
     - python tools/search_perf_test.py
     # AppImage 数据目录播种（按版本同步配置，修「升级后库停在首装那一版」）
     - python tools/seed_sync_test.py
+    # 仅配置包更新（_fixN 版本比较 / 平台无关 / 就地覆盖 / 向前找完整包）
+    - python tools/updater_test.py
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "main"'

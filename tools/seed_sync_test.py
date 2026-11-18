@@ -133,6 +133,29 @@ def main() -> int:
         check("同版本但配置为空 → 不跳过", stats["skipped"] is False)
         check("配置补回来了", count_configs(root / "config") == 8)
 
+        print("已应用更新的仅配置包时不被旧包覆盖：")
+        check("_fixN 与正式版本比大小正确",
+              seed._config_ahead("1.3.0_fix2", "1.3.0")
+              and not seed._config_ahead("1.3.0", "1.3.0")
+              and not seed._config_ahead("1.2.0_fix2", "1.3.0")
+              and not seed._config_ahead("1.3.0_fix1", "1.3.0_fix2")
+              and seed._config_ahead("1.3.1", "1.3.0_fix9")
+              and not seed._config_ahead("", "1.3.0"))
+        write_json(root / "cache" / "config_version.json", {"version": "1.3.0_fix2"})
+        write_json(root / "config" / "1000.json",
+                   {"appid": "1000", "name": "配置包改的"})
+        (root / "config" / "1005.json").unlink()      # 制造一个缺失文件
+        (root / seed.SEED_MARKER).unlink()            # 标记丢了，同步会照常跑
+        stats = seed.sync_seed(root, bundle2, "1.3.0", logger=lambda _m: None)
+        check("读得到已应用的配置包版本",
+              seed.read_config_version(root) == "1.3.0_fix2")
+        check("旧安装包不覆盖已有配置",
+              json.loads((root / "config/1000.json").read_text("utf-8"))["name"]
+              == "配置包改的")
+        check("被保住的配置计入 stale", stats["stale"] >= 1)
+        check("缺失的配置仍然补齐", (root / "config" / "1005.json").is_file())
+        check("同步后照样写版本标记", seed.read_seeded_version(root) == "1.3.0")
+
         print("包内目录缺失：")
         empty = base / "empty-bundle"
         empty.mkdir()

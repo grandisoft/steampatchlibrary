@@ -21,6 +21,20 @@
   配置一律交给启动时的仓库同步处理，绝不覆盖用户改过的文件。
   （7z 包名带平台与版本，包内与装好的程序本体始终叫 `SteamPatchLibrary.exe`。）
 
+仅配置包（全平台通用）
+  只改配置库、不动程序时，发布一个名字里带 ``_config`` 的 7z
+  （``SteamPatchLibrary-config-v1.2.0_fix1.7z``），**不升版本号**：版本号取
+  「当前完整版本 + ``_fixN``」。它不含程序本体，因此：
+
+  * 平台无关 —— 不按平台名过滤，Windows / SteamOS 共用同一个包；
+  * 只对**同一主版本**的客户端有意义 —— 给 1.1.9 的用户推 1.2.0_fix1 只会换配置、
+    程序还是旧的，所以这类客户端要继续拿 1.2.0 完整包（Release 列表会往前找一条）；
+  * 应用方式不同 —— 就地解出 ``config/`` 与 ``cache/headers/`` 覆盖到程序目录，
+    **不替换 exe、不重启**，随后重载游戏库；旧文件备份到
+    ``backups/config-update-<时间戳>/``；
+  * 应用后会记下 ``cache/config_version.json``，下次比较版本时把「已应用的配置包
+    版本」和程序版本取较新的那个，否则同一个 fix 会反复提示。
+
 平台判定
   资产名里带平台标识（`windows` / `linux` / `win64` / `appimage` …）就按标识判定：
   别的平台一律跳过，标了本平台的优先于没标的；名字里没有平台标识的老资产
@@ -57,9 +71,12 @@ from . import __version__
 from .repo_sync import GL_API, PROJECT_ID, REPO, REPO_URL, make_session
 from .version import PLATFORM_TAGS
 
-#: GitLab 没有 /releases/latest，用「按发布时间倒序取一条」达到同样效果
+#: GitLab 没有 /releases/latest，用「按发布时间倒序取若干条」达到同样效果。
+#: 一次多取几条：最新一条可能只是仅配置包，旧版本客户端要往前找到上一个完整包。
 _API_RELEASES = (f"{GL_API}/projects/{PROJECT_ID}/releases"
-                 "?order_by=released_at&sort=desc&per_page=1")
+                 "?order_by=released_at&sort=desc&per_page=8")
+#: 最多往下翻几条 Release（够「几个配置修订 + 一次完整包」用了）
+_RELEASE_SCAN = 8
 _RAW_VERSION = f"{REPO_URL}/-/raw/main/version.json"
 _API_VERSION = (f"{GL_API}/projects/{PROJECT_ID}"
                 "/repository/files/version.json/raw?ref=main")
@@ -73,6 +90,21 @@ CHUNK = 128 * 1024
 PACKAGE_SUFFIX = ".7z"
 MAGIC_EXE = b"MZ"
 MAGIC_7Z = b"7z\xbc\xaf\x27\x1c"
+
+#: 仅配置包的标记：文件名里带 `_config`（也认 `-config`），
+#: 约定名 `SteamPatchLibrary_config_v1.2.0_fix1.7z`
+CONFIG_PACKAGE_MARK = "_config"
+_CONFIG_PACKAGE_RE = re.compile(r"[-_]config(?:[-_.]|$)", re.I)
+#: 仅配置包的修订号后缀：`1.2.0_fix3`（也认 `-fix3`）
+_FIX_SUFFIX = re.compile(r"[-_]fix\s*(\d+)", re.I)
+#: 仅配置包解出来的配置落在这两个目录（相对程序根）
+CONFIG_SUBDIR = "config"
+HEADER_SUBDIR = ("cache", "headers")
+#: 记录「本机已应用到哪个配置包版本」，避免同一个 fix 反复提示
+CONFIG_VERSION_MARKER = ("cache", "config_version.json")
+#: 仅配置包的体积下限：只改几份配置的修订包可以只有几 KB，
+#: 真正把关的是 7z 文件头 + SHA256，这里只挡住空包 / 错误页面
+CONFIG_MIN_BYTES = 4 * 1024
 
 ProgressFn = Callable[[int, int], None]
 CancelFn = Callable[[], bool]
@@ -95,6 +127,8 @@ class ReleaseInfo:
     asset_url: str = ""
     asset_size: int = 0
     asset_sha256: str = ""
+    #: 挑中的资产是不是「仅配置包」：只覆盖配置库，不替换程序本体
+    is_config_only: bool = False
 
     @property
     def has_asset(self) -> bool:
@@ -107,41 +141,101 @@ class CheckResult:
     info: ReleaseInfo | None = None
     source: str = ""
     message: str = ""
+    #: 本次比较用的本机版本（程序版本与已应用配置包取较新），空则回落到 __version__
+    local: str = ""
 
     @property
     def has_update(self) -> bool:
-        return bool(self.ok and has_applicable_update(self.info))
+        return bool(self.ok and has_applicable_update(self.info, self.local or __version__))
 
 
 # ------------------------------------------------------------------ 版本比较
 def parse_version(text: str) -> tuple[int, ...]:
-    """'v1.2.0' / '1.2' / '1.2.0-beta' -> (1, 2, 0)；无法解析返回空元组。"""
+    """'v1.2.0' / '1.2' / '1.2.0-beta' / '1.2.0_fix2' -> (1, 2, 0)；无法解析返回空元组。"""
     raw = str(text or "").strip().lstrip("vV")
     if not raw:
         return ()
+    raw = _FIX_SUFFIX.sub("", raw)      # 仅配置包的修订号不参与数字段解析
     core = re.split(r"[-+_]", raw, maxsplit=1)[0]
     parts = re.findall(r"\d+", core)
     return tuple(int(p) for p in parts[:4]) if parts else ()
 
 
+def split_version(text: str) -> tuple[tuple[int, ...], int]:
+    """拆成（主版本, fix 序号）：``1.2.0_fix3`` -> ``((1, 2, 0), 3)``。
+
+    没有 ``_fixN`` 的版本 fix 记 0，所以 ``1.2.0`` < ``1.2.0_fix1``。
+    """
+    match = _FIX_SUFFIX.search(str(text or ""))
+    return parse_version(text), int(match.group(1)) if match else 0
+
+
+def _compare_base(left: tuple[int, ...], right: tuple[int, ...]) -> int:
+    """主版本元组比较（短的一侧补 0）：返回 -1 / 0 / 1。"""
+    width = max(len(left), len(right))
+    left += (0,) * (width - len(left))
+    right += (0,) * (width - len(right))
+    return (left > right) - (left < right)
+
+
 def is_newer(remote: str, local: str = __version__) -> bool:
-    """远端版本是否比本地新。任一侧解析不出来就当作「不是更新」。"""
-    newer, current = parse_version(remote), parse_version(local)
-    if not newer or not current:
+    """远端版本是否比本地新。主版本相同时比 ``_fixN`` 序号。"""
+    remote_base, remote_fix = split_version(remote)
+    local_base, local_fix = split_version(local)
+    if not remote_base or not local_base:
         return False
-    width = max(len(newer), len(current))
-    newer += (0,) * (width - len(newer))
-    current += (0,) * (width - len(current))
-    return newer > current
+    order = _compare_base(remote_base, local_base)
+    if order:
+        return order > 0
+    return remote_fix > local_fix
+
+
+def max_version(*versions: str) -> str:
+    """取一组版本号里最新的那个；都解析不了返回第一个。"""
+    best = ""
+    for item in versions:
+        text = str(item or "").strip()
+        if not text or not split_version(text)[0]:
+            continue
+        if not best or is_newer(text, best):
+            best = text
+    return best or (str(versions[0]) if versions else "")
+
+
+def update_kind(info: ReleaseInfo | None, local: str = __version__) -> str:
+    """这条更新属于哪种：``full``（换程序）/ ``config``（只换配置）/ ``''``（不适用）。
+
+    仅配置包不含程序本体，只对**同一主版本**的客户端有意义：给 1.1.9 的用户推
+    ``1.2.0_fix1`` 只会换掉配置、程序还是旧的，必须让它继续去拿 1.2.0 完整包。
+    """
+    if info is None or not info.has_asset:
+        return ""
+    remote_base, remote_fix = split_version(info.version)
+    local_base, local_fix = split_version(local)
+    if not remote_base or not local_base:
+        return ""
+    order = _compare_base(remote_base, local_base)
+    if info.is_config_only:
+        # 只覆盖同主版本，且修订号必须比本机已应用的高
+        if order != 0 or remote_fix <= local_fix:
+            return ""
+        return "config"
+    if order > 0:
+        return "full"
+    if order == 0 and remote_fix > local_fix:
+        # 完整包理论上不带 _fix；真带了就按「同版本更高修订」处理
+        return "full"
+    return ""
 
 
 def has_applicable_update(info: ReleaseInfo | None, local: str = __version__) -> bool:
-    """是否检测到「本平台」的新版本，这是弹升级提示的唯一判据。
+    """是否检测到「本平台可用」的新版本，这是弹升级提示的唯一判据。
 
-    两个条件缺一不可：版本号比本地新，且该版本有本平台可下载的安装包。
+    两个条件缺一不可：版本号比本地新，且该版本有本平台可下载的包。
     远端只发布了别的平台的包时，版本号再高也不算更新，不提示、不写跳过记录。
+    仅配置包另加一条：主版本必须与本机一致（详见 ``update_kind``）。
     """
-    return bool(info and info.has_asset and is_newer(info.version, local))
+    return bool(update_kind(info, local))
 
 
 # ------------------------------------------------------------------ 解析
@@ -184,18 +278,31 @@ def is_package(name: str) -> bool:
     return str(name or "").lower().endswith(PACKAGE_SUFFIX)
 
 
+def is_config_package(name: str) -> bool:
+    """资产名是不是「仅配置包」（带 `_config` 的 7z，全平台通用）。"""
+    low = str(name or "").lower()
+    return bool(_CONFIG_PACKAGE_RE.search(low)) and is_package(low)
+
+
 def file_name_of(url: str) -> str:
     """从下载地址里取文件名（去掉查询串与锚点）。"""
     tail = str(url or "").rsplit("/", 1)[-1]
     return tail.split("?", 1)[0].split("#", 1)[0]
 
 
-def _asset_rank(name: str, platform: str) -> int:
+def _asset_rank(name: str, platform: str, include_config: bool = True) -> int:
     """资产优先级；返回 ``-1`` 表示不适用于当前平台，应当跳过。
 
-    文件名带平台标识时以标识为准（别的平台直接排除，标了本平台的再加分）；
+    仅配置包不含程序本体、天然跨平台，所以**不按平台过滤**并且排在最前：
+    Release 上出现它就说明这次发的是配置修订，该拿的就是它。
+    其余文件名带平台标识时以标识为准（别的平台直接排除，标了本平台的再加分）；
     没带标识就沿用原来的扩展名规则：7z 优于 exe，名字里带程序名的再往前。
+
+    ``include_config=False`` 用于「这一条 Release 同时挂了配置包与完整包」的兜底：
+    配置包对当前客户端不适用时，还能从同一条里挑出完整包。
     """
+    if is_config_package(name):
+        return 10 if include_config else -1
     tagged = detect_platform_in_name(name)
     if tagged and tagged != platform:
         return -1
@@ -276,11 +383,13 @@ def _release_candidates(payload: dict) -> list[dict]:
     return out
 
 
-def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | None:
+def parse_release(payload: dict, platform: str | None = None,
+                  include_config: bool = True) -> ReleaseInfo | None:
     """解析 Release JSON（GitLab ``assets.links`` 与旧 GitHub ``assets[]`` 都认）。
 
     先按资产名里的平台标识筛掉别的平台，再挑完整包 `.7z`（主程序 + 配置，
-    体积更小），没有才退回裸 `.exe`。``platform`` 缺省取当前运行平台。
+    体积更小），没有才退回裸 `.exe`。``platform`` 缺省取当前运行平台；
+    ``include_config=False`` 时忽略仅配置包，只挑能换程序的包。
     """
     if not isinstance(payload, dict):
         return None
@@ -293,7 +402,7 @@ def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | N
     best: dict | None = None
     best_rank = -1
     for asset in _release_candidates(payload):
-        rank = _asset_rank(asset["name"], target)
+        rank = _asset_rank(asset["name"], target, include_config)
         if rank < 0:
             continue
         if rank > best_rank:
@@ -313,6 +422,7 @@ def parse_release(payload: dict, platform: str | None = None) -> ReleaseInfo | N
         asset_url=str(best["url"] or ""),
         asset_size=int(best["size"] or 0),
         asset_sha256=str(best["sha"] or ""),
+        is_config_only=is_config_package(str(best["name"] or "")),
     )
 
 
@@ -345,6 +455,9 @@ def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInf
         asset_size = int(payload.get("size") or 0)
         asset_sha256 = str(payload.get("sha256") or "")
     tagged = detect_platform_in_name(asset_name) or detect_platform_in_name(asset_url)
+    config_only = is_config_package(asset_name) or is_config_package(file_name_of(asset_url))
+    if config_only:
+        tagged = ""         # 仅配置包全平台通用，别按平台标识把地址清掉
     if tagged:
         if tagged != target:
             asset_url = ""
@@ -361,44 +474,66 @@ def parse_version_file(payload: dict, platform: str | None = None) -> ReleaseInf
         asset_url=asset_url,
         asset_size=asset_size,
         asset_sha256=asset_sha256,
+        is_config_only=config_only,
     )
 
 
 # ------------------------------------------------------------------ 检查
-def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> CheckResult:
+def not_applicable_reason(info: ReleaseInfo, platform: str, local: str) -> str:
+    """这条发布为什么用不上——只用来拼日志，别当错误。"""
+    if not info.has_asset:
+        tagged = (detect_platform_in_name(info.asset_name)
+                  or detect_platform_in_name(info.asset_url))
+        if tagged and tagged != platform:
+            return "没有适用于本平台的包"
+        return "暂未提供可下载的包"
+    if info.is_config_only:
+        remote_base = split_version(info.version)[0]
+        local_base = split_version(local)[0]
+        if _compare_base(remote_base, local_base) != 0:
+            return ("只发布了仅配置包（只换配置、不换程序），"
+                    f"本机 v{local} 需要完整包")
+        return "仅配置包的修订号不比本机新"
+    return "版本号不比本机新"
+
+
+def fetch_latest(proxies: dict | None = None, log: LogFn | None = None,
+                 local: str | None = None) -> CheckResult:
     """查最新版本：GitLab API → 仓库 version.json → 文件 API，全部失败才算失败。
 
-    只把「带本平台可下载安装包」的版本当成检测结果返回。若所有来源都只发布了
-    别的平台的包，返回 ``ok=True, info=None`` 并说明原因：这不算检查失败，也
-    绝不能变成一条「有新版本」的提示。
+    只把「本机能用」的版本当成检测结果返回：版本号比本机新，且（完整包）有本平台
+    的包 / （仅配置包）主版本与本机一致。
+
+    Release 列表按发布时间倒序**逐条往下找**，不只取最新一条：最新一条可能只发了
+    仅配置包，落在旧主版本上的客户端得继续往前找到上一个完整包，否则会被卡住。
+
+    ``local`` 是本机用来比较的版本号（程序版本与已应用配置包版本取较大的那个）。
+    全部来源都没有可用结果时返回 ``ok=True, info=None`` 并说明原因：这不算检查
+    失败，也绝不能变成一条「有新版本」的提示。
     """
     say = log or (lambda _m: None)
     session = make_session(proxies)
     problems: list[str] = []
     platform = current_platform()
     platform_name = platform_label(platform)
-    other_platform: list[tuple[str, str]] = []     # [(来源, 远端版本号)]
+    local = str(local or __version__)
+    skipped: list[tuple[str, str]] = []    # [(来源, 用不上的原因)]
     no_release = False          # API 明确表示仓库还没有任何 Release
     no_download = 0             # 有版本信息、但没给可下载地址的来源数
 
     def accept(info: ReleaseInfo | None, source: str) -> bool:
-        """本平台有包才算有效结果；别平台的版本只记下来用于日志。"""
+        """本机能用才算有效结果；用不上的只记一行原因。"""
         nonlocal no_download
         if info is None:
+            no_download += 1
             problems.append(f"{source}：没有适用于 {platform_name} 的安装包")
             return False
+        if update_kind(info, local):
+            return True
         if not info.has_asset:
-            tagged = (detect_platform_in_name(info.asset_name)
-                      or detect_platform_in_name(info.asset_url))
-            if tagged and tagged != platform:
-                other_platform.append((source, info.version))
-                problems.append(
-                    f"{source}：v{info.version} 没有适用于 {platform_name} 的安装包")
-            else:
-                no_download += 1
-                problems.append(f"{source}：v{info.version} 暂未提供可下载的安装包")
-            return False
-        return True
+            no_download += 1
+        skipped.append((source, f"v{info.version} {not_applicable_reason(info, platform, local)}"))
+        return False
 
     try:
         try:
@@ -414,15 +549,24 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                 resp.raise_for_status()
                 data = resp.json()
                 # GitLab 返回按发布时间倒序的数组；也兼容单个对象的旧格式
-                payload = data[0] if isinstance(data, list) and data else (
-                    data if isinstance(data, dict) else {})
-                if not payload:
+                payloads = data if isinstance(data, list) else (
+                    [data] if isinstance(data, dict) else [])
+                payloads = [p for p in payloads if isinstance(p, dict)]
+                if not payloads:
                     no_release = True
                     problems.append("GitLab API：仓库尚未发布任何版本")
-                else:
+                for payload in payloads[:_RELEASE_SCAN]:
                     info = parse_release(payload, platform=platform)
                     if accept(info, "GitLab API"):
-                        return CheckResult(ok=True, info=info, source="GitLab API")
+                        return CheckResult(ok=True, info=info, source="GitLab API", local=local)
+                    if info is not None and info.is_config_only:
+                        # 同一条 Release 里若还挂了本平台的完整包（少见但可行），
+                        # 配置包对这台机器不适用时就该拿那个完整包，别往下跳过整条
+                        fallback = parse_release(payload, platform=platform,
+                                                 include_config=False)
+                        if fallback is not None and accept(fallback, "GitLab API（完整包）"):
+                            return CheckResult(ok=True, info=fallback,
+                                               source="GitLab API", local=local)
         except requests.RequestException as exc:
             problems.append(f"GitLab API：{type(exc).__name__}")
         except ValueError:
@@ -435,27 +579,35 @@ def fetch_latest(proxies: dict | None = None, log: LogFn | None = None) -> Check
                 if resp.status_code != 200:
                     problems.append(f"{label}：HTTP {resp.status_code}")
                     continue
-                info = parse_version_file(resp.json(), platform=platform)
+                payload = resp.json()
+                info = parse_version_file(payload, platform=platform)
                 if accept(info, label):
-                    return CheckResult(ok=True, info=info, source=label)
+                    return CheckResult(ok=True, info=info, source=label, local=local)
+                # 仅配置包指向最新，但老客户端要的是完整包：version.json 里的
+                # `full` 块记录上一次完整包，这里再试一次（老客户端没有该字段）。
+                full = payload.get("full") if isinstance(payload, dict) else None
+                if isinstance(full, dict):
+                    full_info = parse_version_file(full, platform=platform)
+                    if accept(full_info, f"{label}（完整包）"):
+                        return CheckResult(ok=True, info=full_info, source=label, local=local)
             except (requests.RequestException, ValueError) as exc:
                 problems.append(f"{label}：{type(exc).__name__}")
     finally:
         session.close()
 
-    if other_platform:
-        # 远端确实有更高版本，但没给本平台发安装包：不提示升级，也不报「检查失败」。
-        source, version = other_platform[0]
-        message = (f"远端 v{version} 没有发布适用于 {platform_name} 的安装包，"
-                   "暂不提示升级。")
+    if skipped:
+        # 远端确实发了新版，只是本机用不上（别的平台 / 仅配置包跨主版本）：
+        # 不提示升级，也不报「检查失败」。
+        source, reason = skipped[0]
+        message = f"远端最新 {reason}，暂不提示升级。"
         say("[更新] " + message + "（" + "；".join(problems) + "）")
-        return CheckResult(ok=True, info=None, source=source, message=message)
+        return CheckResult(ok=True, info=None, source=source, message=message, local=local)
     if no_release or no_download:
         # 三源都明确说「没有可下载的本平台包」：这是正常的空结果，不是检查失败。
         message = ("仓库尚未发布任何版本。" if no_release
                    else "远端版本暂未提供可下载的安装包，暂不提示升级。")
         say("[更新] " + message + "（" + "；".join(problems) + "）")
-        return CheckResult(ok=True, info=None, source="GitLab", message=message)
+        return CheckResult(ok=True, info=None, source="GitLab", message=message, local=local)
     say("[更新] " + "；".join(problems))
     return CheckResult(ok=False, message="；".join(problems) or "检查更新失败")
 
@@ -576,7 +728,11 @@ def download_asset(
     if info.asset_size and size != info.asset_size:
         part.unlink(missing_ok=True)
         raise UpdateError(f"安装包体积不符：下载 {size} 字节，应为 {info.asset_size} 字节")
-    if size < 1024 * 1024:
+    # 仅配置包只有几千份 JSON，压缩后比完整包小一个量级，门槛得单独给
+    config_only = info.is_config_only or is_config_package(info.asset_name) \
+        or is_config_package(target.name)
+    min_bytes = CONFIG_MIN_BYTES if config_only else 1024 * 1024
+    if size < min_bytes:
         part.unlink(missing_ok=True)
         raise UpdateError("安装包体积异常（可能是错误页面），已丢弃")
     digest = hashlib.sha256()
@@ -594,7 +750,10 @@ def download_asset(
         part.unlink(missing_ok=True)
         raise UpdateError("下载到的文件格式不对（既不是 exe 也不是 7z 包），已丢弃")
     part.replace(target)
-    say(f"[更新] 安装包已就绪（{size / 1048576:.1f} MB）")
+    say(f"[更新] {'配置包' if config_only else '安装包'}已就绪"
+        f"（{size / 1048576:.1f} MB）")
+    if config_only:
+        return target        # 仅配置包原样返回，由 apply_config_package 解包落盘
     if package:
         return extract_package_exe(target, log=say)
     return target
@@ -644,6 +803,149 @@ def extract_package_exe(package: Path, log: LogFn | None = None) -> Path:
     package.unlink(missing_ok=True)      # 包体几十 MB，留着没意义
     say(f"[更新] 已解出主程序（{final.stat().st_size / 1048576:.1f} MB）")
     return final
+
+
+# ------------------------------------------------------------------ 仅配置包
+def config_version_path(root: Path) -> Path:
+    return Path(root).joinpath(*CONFIG_VERSION_MARKER)
+
+
+def read_config_version(root: Path | str | None) -> str:
+    """读「本机已应用到哪个仅配置包版本」；没应用过返回空串。"""
+    if root is None:
+        return ""
+    try:
+        data = json.loads(config_version_path(Path(root)).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    return str(data.get("version") or "").strip() if isinstance(data, dict) else ""
+
+
+def mark_config_version(root: Path | str, version: str) -> None:
+    """记下已应用的仅配置包版本；写失败只影响「会不会重复提示」，不阻断更新。"""
+    if not version:
+        return
+    path = config_version_path(Path(root))
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"version": version, "at": time.strftime("%Y-%m-%d %H:%M:%S")},
+                       ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
+
+
+def can_apply_config_only() -> tuple[bool, str]:
+    """仅配置包能否就地应用：只写配置目录，任何已打包形态（含 Linux）都可以。"""
+    if not is_frozen():
+        return False, "当前是源码运行，无法就地应用配置包。"
+    return True, ""
+
+
+def _config_members(names: list[str]) -> dict[str, str]:
+    """从包内路径挑出要落盘的条目：``{归档内路径: 相对程序根的路径}``。
+
+    只认两种：``…/config/*.json`` 与 ``…/cache/headers/*.jpg``，前面套多少层目录
+    都行（包里通常是 ``SteamPatchLibrary/config/...``）。目录项与其它文件一律忽略，
+    免得包里夹带的东西被铺到程序目录里。
+    """
+    out: dict[str, str] = {}
+    for raw in names:
+        path = str(raw or "").replace("\\", "/").strip("/")
+        parts = [p for p in path.split("/") if p]
+        if len(parts) < 2:
+            continue
+        upper = [p.lower() for p in parts[:-1]]
+        name = parts[-1]
+        low = name.lower()
+        if "config" in upper and low.endswith(".json"):
+            out[raw] = f"{CONFIG_SUBDIR}/{name}"
+        elif "headers" in upper and low.endswith((".jpg", ".jpeg", ".png")):
+            out[raw] = "/".join((*HEADER_SUBDIR, name))
+    return out
+
+
+def _unique_dir(base: Path) -> Path:
+    """同一秒里连续应用两次时，别把两次的备份混进同一个目录。"""
+    if not base.exists():
+        return base
+    for index in range(2, 100):
+        candidate = base.with_name(f"{base.name}-{index}")
+        if not candidate.exists():
+            return candidate
+    return base.with_name(f"{base.name}-{int(time.time() * 1000)}")
+
+
+def apply_config_package(package: Path, root: Path | str, version: str = "",
+                         log: LogFn | None = None) -> dict:
+    """把仅配置包解开、覆盖进程序目录，返回统计字典。
+
+    与自我更新的区别：**不替换程序、不需要重启**。配置是运行时读取的文件，覆盖后
+    由调用方重载游戏库即可。覆盖前把同名旧文件备份到
+    ``backups/config-update-<时间戳>/``；包里没有的文件（用户自制 / 导入的配置）
+    一律不动 —— 只做增量覆盖，从不删除。
+    """
+    say = log or (lambda _m: None)
+    package, root = Path(package), Path(root)
+    try:
+        import py7zr
+    except ImportError as exc:      # 打包漏了 py7zr 时给个能读懂的原因
+        raise UpdateError("当前程序缺少 7z 解包组件，请到发布页手动下载") from exc
+
+    say("[更新] 正在解开配置包 …")
+    out_dir = package.parent / f"config-unpack-{int(time.time())}"
+    try:
+        with py7zr.SevenZipFile(package, mode="r") as archive:
+            wanted = _config_members(archive.getnames())
+            if not wanted:
+                raise UpdateError("配置包里没有 config 下的配置文件，已丢弃")
+            archive.extract(path=str(out_dir), targets=list(wanted))
+    except UpdateError:
+        raise
+    except Exception as exc:  # noqa: BLE001 —— py7zr 的异常类型随版本变，一律兜住
+        shutil.rmtree(out_dir, ignore_errors=True)
+        raise UpdateError(f"解压配置包失败：{exc}") from exc
+
+    backup_root = _unique_dir(root / "backups" / time.strftime("config-update-%Y%m%d-%H%M%S"))
+    stats: dict = {"added": 0, "updated": 0, "backed_up": 0, "errors": [], "files": 0}
+    try:
+        for raw, rel in wanted.items():
+            source = out_dir / Path(str(raw).replace("\\", "/"))
+            if not source.exists():
+                stats["errors"].append(f"{rel}: 解压后没找到")
+                continue
+            target = root / Path(rel)
+            existed = target.exists()
+            try:
+                if existed:
+                    backup = backup_root / Path(rel)
+                    backup.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(target, backup)
+                    stats["backed_up"] += 1
+                target.parent.mkdir(parents=True, exist_ok=True)
+                # 先写临时文件再改名：主窗口正读着一半的 JSON 会解析失败
+                tmp = target.with_name(f".{target.name}.cfg.tmp")
+                shutil.copy2(source, tmp)
+                os.replace(tmp, target)
+            except OSError as exc:
+                stats["errors"].append(f"{rel}: {exc}")
+                continue
+            stats["updated" if existed else "added"] += 1
+        stats["files"] = stats["added"] + stats["updated"]
+    finally:
+        shutil.rmtree(out_dir, ignore_errors=True)
+
+    if not stats["files"]:
+        raise UpdateError("配置包里的文件没能落到配置目录，已放弃本次更新")
+    if version:
+        mark_config_version(root, version)
+    package.unlink(missing_ok=True)      # 包体几 MB，留着没意义
+    say(f"[更新] 配置已更新：新增 {stats['added']} 份、覆盖 {stats['updated']} 份")
+    if stats["errors"]:
+        say(f"[更新] 有 {len(stats['errors'])} 个文件没写成功：{stats['errors'][0]}")
+    return stats
 
 
 # ------------------------------------------------------------------ 自我更新
