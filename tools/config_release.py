@@ -27,6 +27,11 @@
      让还没升到该主版本的老客户端仍能从 `version.json` 拿到完整包
      （`fetch_latest` 对 `full` 有专门兜底；GitLab API 那条路会自动往前翻 Release）。
 
+当前状态（2026-11-18）
+  用户决定回到「只发完整包」的旧机制，客户端开关 `src/updater.py::CONFIG_UPDATE_ENABLED=False`，
+  整条通道停用、代码原样留着备用。恢复时只需把那个开关改成 True 并随完整版发布，
+  本脚本与客户端其余代码都不用动；开关没打开时运行会被拒绝（`--force` 可强行发布）。
+
 用法：
 
     python tools/config_release.py --notes 说明.md --token glpat-xxx
@@ -243,7 +248,17 @@ def main() -> int:
     parser.add_argument("--proxy", default=os.environ.get("GITLAB_PROXY", ""),
                         help="可选代理，例如 http://127.0.0.1:7890")
     parser.add_argument("--dry-run", action="store_true", help="只打包并打印计划，不联网")
+    parser.add_argument("--force", action="store_true",
+                        help="客户端通道已停用时仍然发布（默认拒绝）")
     args = parser.parse_args()
+
+    from src import updater
+    if not updater.CONFIG_UPDATE_ENABLED and not args.force:
+        raise SystemExit(
+            "客户端仅配置包通道已停用（src/updater.py::CONFIG_UPDATE_ENABLED=False）：\n"
+            "  现在发出去的配置包，客户端一律不会提示、也不会安装。\n"
+            "要恢复整条通道：把开关改成 True 并随下一个完整版发布；\n"
+            "只是想把包装上仓库备用，加 --force。")
 
     base = base_version()
     token = "" if args.dry_run else rel.gitlab_token(args.token)

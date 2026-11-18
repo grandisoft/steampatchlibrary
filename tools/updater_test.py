@@ -13,6 +13,9 @@
      包里没有的文件（用户自建）不动，且记下已应用的配置包版本；
   7. 包里没有配置时拒绝应用（防止把错包铺进程序目录）。
 
+注意：这条通道**线上已停用**（`src/updater.py::CONFIG_UPDATE_ENABLED=False`，代码留着备用），
+下面这些用例运行时会临时把它打开，末尾再切回停用状态验证「回到只发完整包的旧机制」。
+
 运行： python tools/updater_test.py
 """
 from __future__ import annotations
@@ -128,6 +131,9 @@ def build_config_package(path: Path, files: dict[str, str]) -> Path:
 
 
 def main() -> None:
+    # 通道已按用户要求停用（src/updater.py::CONFIG_UPDATE_ENABLED=False）：代码留着备用，
+    # 这里显式打开，让备用逻辑继续被测到；末尾再切回停用状态验证「回到旧机制」。
+    updater.CONFIG_UPDATE_ENABLED = True
     print("版本比较（仅配置包的 _fixN）")
     check("1.2.0 解析成 (1,2,0)", updater.parse_version("1.2.0") == (1, 2, 0))
     check("_fix 不污染主版本", updater.parse_version("1.2.0_fix3") == (1, 2, 0))
@@ -342,6 +348,44 @@ def main() -> None:
         check("读回记录", updater.read_config_version(root) == "1.2.0_fix3")
         check("与程序版本取较新",
               updater.max_version("1.2.0", updater.read_config_version(root)) == "1.2.0_fix3")
+
+    print("通道停用（线上默认状态）：等价于「只发完整包」的旧机制")
+    updater.CONFIG_UPDATE_ENABLED = False
+    try:
+        check("配置包不再算更新",
+              updater.update_kind(fix1, "1.2.0") == "")
+        check("has_applicable_update 跟着关掉",
+              not updater.has_applicable_update(fix1, "1.2.0"))
+        check("配置包仍认得出来（只是不适用）",
+              updater.parse_release(release("v1.2.0_fix1", [CONFIG_PKG]),
+                                    platform="windows").is_config_only)
+        result = fetch_with([release("v1.2.0_fix1", [CONFIG_PKG])], None, local="1.2.0")
+        check("只发配置包 → 不提示升级", result.ok and result.info is None, result)
+        check("日志说清「通道已停用」",
+              "配置更新通道已停用" in (result.message or ""), result.message)
+        result = fetch_with([release("v1.2.0_fix1", [CONFIG_PKG]),
+                             release("v1.2.0", [WIN_PKG])], None, local="1.1.9")
+        check("老客户端照旧往前翻到完整包",
+              result.ok and result.info and result.info.version == "1.2.0"
+              and not result.info.is_config_only, result.info)
+        result = fetch_with([release("v1.2.0_fix1", [CONFIG_PKG, WIN_PKG])],
+                            None, local="1.2.0")
+        check("同一条里只认完整包（版本相同 → 不提示）",
+              result.ok and result.info is None, result)
+        info = updater.parse_version_file(
+            {"version": "1.2.0_fix1", "package": "https://example.com/c.7z",
+             "package_name": CONFIG_PKG}, platform="windows")
+        check("version.json 指向配置包时也不当作更新",
+              info is not None and info.is_config_only
+              and not updater.has_applicable_update(info, "1.2.0"), info)
+        result = fetch_with([], {"version": "1.2.0_fix1",
+                                 "package": "https://example.com/c.7z",
+                                 "package_name": CONFIG_PKG, "full": full_block},
+                            local="1.1.9")
+        check("仍有 full 块可拿完整包",
+              result.ok and result.info and result.info.version == "1.2.0", result.info)
+    finally:
+        updater.CONFIG_UPDATE_ENABLED = False
 
     print(f"\n全部通过：{PASS} 项")
 

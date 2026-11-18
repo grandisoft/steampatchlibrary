@@ -638,7 +638,9 @@ def main() -> int:
     assert prompted == [], "只有别平台安装包的新版本不应触发升级提示"
     assert "不提示升级" in window.log_view.toPlainText(), "未记录不提示的原因"
 
-    # 仅配置包：同主版本要提示（只换配置、不重启）；跨主版本不提示（该去下完整包）
+    # 仅配置包通道已停用（src/updater.py::CONFIG_UPDATE_ENABLED=False）：行为回到
+    # 「只发完整包」的旧机制——不论主版本是否一致都不提示。备用逻辑由
+    # tools/updater_test.py 显式打开开关覆盖，这里只钉住线上真实行为。
     config_pkg = "SteamPatchLibrary_config_v1.2.0_fix1.7z"
     pending_info[0] = updater.ReleaseInfo(
         version="1.2.0_fix1", asset_name=config_pkg,
@@ -650,35 +652,8 @@ def main() -> int:
                                side_effect=lambda info: prompted.append(info.version)):
             window._check_updates(manual=False)
             app.processEvents()
-    assert prompted == ["1.2.0_fix1"], f"同主版本的仅配置包应提示：{prompted}"
-    assert "仅配置包" in window.log_view.toPlainText()
-
-    pending_info[0] = updater.ReleaseInfo(
-        version="1.1.9_fix1", asset_name="SteamPatchLibrary_config_v1.1.9_fix1.7z",
-        asset_url="https://example.com/SteamPatchLibrary_config_v1.1.9_fix1.7z",
-        is_config_only=True)
-    prompted.clear()
-    with mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
-        with mock.patch.object(window, "_prompt_update",
-                               side_effect=lambda info: prompted.append(info.version)):
-            window._check_updates(manual=False)
-            app.processEvents()
-    assert prompted == [], "跨主版本的仅配置包不应提示升级"
-
-    # 已应用过同一个 fix 时不重复提示（本机版本按「程序版本 + 已应用配置包」取较新）。
-    # 这里 patch 读接口，别往真实 cache/ 里写标记文件。
-    pending_info[0] = updater.ReleaseInfo(
-        version="1.2.0_fix1", asset_name=config_pkg,
-        asset_url="https://example.com/" + config_pkg,
-        asset_size=200 * 1024, is_config_only=True)
-    prompted.clear()
-    with mock.patch.object(updater, "read_config_version", return_value="1.2.0_fix1"), \
-            mock.patch.object(mw_module, "UpdateCheckWorker", FakeCheckWorker):
-        with mock.patch.object(window, "_prompt_update",
-                               side_effect=lambda info: prompted.append(info.version)):
-            window._check_updates(manual=False)
-            app.processEvents()
-    assert prompted == [], "已应用过的配置包版本不应再提示"
+    assert prompted == [], f"配置更新通道已停用，不应提示升级：{prompted}"
+    assert "配置更新通道已停用" in window.log_view.toPlainText(), "未记录通道停用的原因"
     print("版本更新：解析 / 平台判定 / 弹窗决策 / 非打包环境降级 验证通过")
 
     # 下载：官方优先。仓库迁到 GitLab 后直链不再套 GitHub 专用镜像，

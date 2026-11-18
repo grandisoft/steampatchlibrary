@@ -95,6 +95,11 @@ MAGIC_7Z = b"7z\xbc\xaf\x27\x1c"
 #: 约定名 `SteamPatchLibrary_config_v1.2.0_fix1.7z`
 CONFIG_PACKAGE_MARK = "_config"
 _CONFIG_PACKAGE_RE = re.compile(r"[-_]config(?:[-_.]|$)", re.I)
+#: 仅配置包通道总开关。2026-11-18 用户决定回到「只发完整包」的旧机制：
+#: 整条通道（识别 / 下载 / 就地应用 / `_fixN` 比较 / tools/config_release.py）的代码
+#: 全部保留，把这里改成 True 就重新生效，别的地方一个字都不用动。
+CONFIG_UPDATE_ENABLED = False
+
 #: 仅配置包的修订号后缀：`1.2.0_fix3`（也认 `-fix3`）
 _FIX_SUFFIX = re.compile(r"[-_]fix\s*(\d+)", re.I)
 #: 仅配置包解出来的配置落在这两个目录（相对程序根）
@@ -207,6 +212,7 @@ def update_kind(info: ReleaseInfo | None, local: str = __version__) -> str:
 
     仅配置包不含程序本体，只对**同一主版本**的客户端有意义：给 1.1.9 的用户推
     ``1.2.0_fix1`` 只会换掉配置、程序还是旧的，必须让它继续去拿 1.2.0 完整包。
+    ``CONFIG_UPDATE_ENABLED`` 为 False 时这类包直接判为「不适用」。
     """
     if info is None or not info.has_asset:
         return ""
@@ -216,6 +222,8 @@ def update_kind(info: ReleaseInfo | None, local: str = __version__) -> str:
         return ""
     order = _compare_base(remote_base, local_base)
     if info.is_config_only:
+        if not CONFIG_UPDATE_ENABLED:
+            return ""          # 通道停用：只认完整包，配置包一律不算更新
         # 只覆盖同主版本，且修订号必须比本机已应用的高
         if order != 0 or remote_fix <= local_fix:
             return ""
@@ -302,6 +310,8 @@ def _asset_rank(name: str, platform: str, include_config: bool = True) -> int:
     配置包对当前客户端不适用时，还能从同一条里挑出完整包。
     """
     if is_config_package(name):
+        # 仍然认得出来（好让日志说清「只是配置包、本次不提示」），
+        # 适不适用由 ``update_kind`` 依 CONFIG_UPDATE_ENABLED 决定
         return 10 if include_config else -1
     tagged = detect_platform_in_name(name)
     if tagged and tagged != platform:
@@ -410,6 +420,13 @@ def parse_release(payload: dict, platform: str | None = None,
     if best is None:
         return None
 
+    asset_name = str(best["name"] or "SteamPatchLibrary.exe")
+    config_only = is_config_package(asset_name)
+    if not config_only and _FIX_SUFFIX.search(version):
+        # 同一条 Release 里挑到的是完整包：`_fixN` 属于那次的配置包修订，
+        # 完整包本身还是基版本，别让版本号虚高（否则同版本用户会被反复提示下载）。
+        version = ".".join(str(part) for part in parse_version(version))
+
     notes = str(payload.get("description") or payload.get("body") or "")
     return ReleaseInfo(
         version=version,
@@ -418,11 +435,11 @@ def parse_release(payload: dict, platform: str | None = None,
         notes=notes,
         published_at=str(payload.get("released_at") or payload.get("published_at") or ""),
         page_url=str(payload.get("html_url") or (f"{PAGE_URL}/{tag}" if tag else PAGE_URL)),
-        asset_name=str(best["name"] or "SteamPatchLibrary.exe"),
+        asset_name=asset_name,
         asset_url=str(best["url"] or ""),
         asset_size=int(best["size"] or 0),
         asset_sha256=str(best["sha"] or ""),
-        is_config_only=is_config_package(str(best["name"] or "")),
+        is_config_only=config_only,
     )
 
 
@@ -488,6 +505,8 @@ def not_applicable_reason(info: ReleaseInfo, platform: str, local: str) -> str:
             return "没有适用于本平台的包"
         return "暂未提供可下载的包"
     if info.is_config_only:
+        if not CONFIG_UPDATE_ENABLED:
+            return "只发布了仅配置包（配置更新通道已停用，只认完整包）"
         remote_base = split_version(info.version)[0]
         local_base = split_version(local)[0]
         if _compare_base(remote_base, local_base) != 0:
