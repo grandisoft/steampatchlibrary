@@ -664,7 +664,7 @@ class PatchCard(QFrame):
                 tip = (f"厂商认证 · 由 {vendor} 官方发布（蓝底白勾）" if vendor
                        else "厂商认证 · 厂商官网 / 官方下载渠道发布（蓝底白勾）")
             else:
-                tip = "官方认证 · 来源 github.com / gitlab.com 的 wknet1988（Grandisoft 官方仓库，绿底白勾）"
+                tip = "官方认证 · 来源 gitlab.com 的 wknet1988（Grandisoft 官方仓库，绿底白勾）"
             cert = make_cert_badge(self, tip, patch.cert_kind)
             top.addWidget(cert, 0, Qt.AlignRight)
 
