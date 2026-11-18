@@ -20,6 +20,9 @@
      免得 GitLab 对 `1.2.0_fix1` 这种版本串挑格式；同一版本下文件名不同，不会冲突。
   2. 建 tag `v<版本>_fix<N>` 与 Release，说明末尾照旧写 `SPL_META`（客户端靠它取体积 + sha256）。
      tag 指向当前 main 的提交，**不会再触发 build-steamos 重打 Linux 包**（配置包不需要）。
+     同一条 Release 里还会挂上基版本三个完整包的链接（不重传，只是 asset link）：
+     ≤1.2.0 的客户端只认 Release 列表第一条、又不认识「仅配置包」，只挂配置包会让
+     它们把 4 MB 的配置 7z 当完整包下载，解压时找不到 exe 而报「更新失败」。
   3. 改写 `version.json`：顶层指向这个配置包，并把上一份完整包的信息存进 `full` 块，
      让还没升到该主版本的老客户端仍能从 `version.json` 拿到完整包
      （`fetch_latest` 对 `full` 有专门兜底；GitLab API 那条路会自动往前翻 Release）。
@@ -176,6 +179,60 @@ def write_version_json(version: str, tag: str, asset: dict, notes: str) -> Path:
     return VERSION_FILE
 
 
+def full_package_assets(session, base: str) -> list[dict]:
+    """基版本已上传的完整包（Win 7z / AppImage / tar.gz），一并挂到配置包的 Release 上。
+
+    为什么必须挂：1.2.0 及更早的客户端只看 Release 列表**第一条**，也没有「仅配置
+    包」这个概念。配置包独占一条 Release 时，它们会把几 MB 的配置 7z 当完整包下载，
+    解压时找不到 exe → 报「更新失败」而且反复提示。同一条 Release 里带上完整包链接
+    后，老客户端按老规则挑到 7z 完整包，正常升到基版本；新客户端仍然优先拿配置包
+    （``_asset_rank`` 里仅配置包排最前）。
+
+    不重传：直接按 Generic Package 的版本目录拼出直链，只多几条 asset link。
+    查不到（权限 / 网络 / 老版本没有包）就返回空列表——宁可退化成「只挂配置包」，
+    也不能挡住发布本身。
+    """
+    from src import updater          # 只是复用「仅配置包」的识别规则
+
+    params = {"package_type": "generic", "package_name": rel.PACKAGE_NAME,
+              "per_page": 100}
+    try:
+        resp = session.get(f"{rel.API}/packages", params=params, timeout=60)
+        if resp.status_code != 200:
+            print(f"提示：列不出 v{base} 的完整包（HTTP {resp.status_code}），"
+                  "本次只挂配置包")
+            return []
+        target = next((item for item in resp.json()
+                       if str(item.get("version") or "") == base), None)
+        if not target:
+            print(f"提示：Generic Package 里没有 v{base}，本次只挂配置包")
+            return []
+        files = session.get(f"{rel.API}/packages/{target.get('id')}/package_files",
+                            params={"per_page": 100}, timeout=60)
+        if files.status_code != 200:
+            print(f"提示：列不出 v{base} 的包内文件（HTTP {files.status_code}），"
+                  "本次只挂配置包")
+            return []
+        out: list[dict] = []
+        for item in files.json():
+            name = str(item.get("file_name") or "")
+            if not name or updater.is_config_package(name):
+                continue             # 配置包与自己同在基版本目录下，别重复挂
+            out.append({
+                "name": name,
+                "url": f"{rel.API}/packages/generic/{rel.PACKAGE_NAME}/{base}/{name}",
+                "size": int(item.get("size") or 0),
+                "sha256": "",
+            })
+    except Exception as exc:         # noqa: BLE001 —— 挂不上也不该中断发布
+        print(f"提示：列完整包失败（{type(exc).__name__}），本次只挂配置包")
+        return []
+    if out:
+        print(f"v{base} 的完整包 {len(out)} 个会一并挂到本次 Release"
+              "（≤1.2.0 的客户端靠它们升级）")
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="发布仅配置包（不升版本号，版本为 <当前版本>_fixN）")
@@ -217,6 +274,15 @@ def main() -> int:
     if args.dry_run:
         print(f"dry-run：{package.name}  sha256={digest}  "
               f"size={package.stat().st_size}")
+        # 顺手把「会一并挂上的完整包」列出来：发布列表是公开的，没令牌也能查
+        try:
+            probe = rel.make_session("", args.proxy or None)
+            extras = full_package_assets(probe, base)
+            probe.close()
+            if not extras:
+                print("注意：查不到基版本完整包，发布后老客户端只能看到配置包")
+        except Exception as exc:      # noqa: BLE001 —— 离线 dry-run 不该因联网失败而报错
+            print(f"提示：离线，没核对基版本完整包（{type(exc).__name__}）")
         print("未上传、未建 tag、未改 version.json")
         return 0
 
@@ -224,9 +290,11 @@ def main() -> int:
     asset = rel.upload_package(session, base, package)
     print(f"上传完成：{asset['url']}")
 
+    # 同一条 Release 再挂基版本完整包，让不认「仅配置包」的老客户端也能升上来
+    extras = full_package_assets(session, base)
     rel.ensure_tag(session, tag)
-    rel.ensure_release(session, tag, version, notes, [asset])
-    rel.link_assets(session, tag, [asset])
+    rel.ensure_release(session, tag, version, notes, [asset, *extras])
+    rel.link_assets(session, tag, [asset, *extras])
 
     write_version_json(version, tag, asset, notes)
     print("\n下一步：")

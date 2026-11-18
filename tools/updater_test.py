@@ -218,6 +218,26 @@ def main() -> None:
     check("同 Release 双资产时同版本客户端拿配置包",
           result.ok and result.info and result.info.is_config_only, result.info)
 
+    # 线上真实布局：配置包 Release 里还挂着基版本的三个完整包（见 tools/config_release.py），
+    # ≤1.2.0 的老客户端只认列表第一条、也不认识 `_config`，靠这几个链接才不会装错包。
+    print("真实布局：配置包 Release 附带基版本完整包")
+    LIN_TGZ = "SteamPatchLibrary-linux-x64-v1.2.0.tar.gz"
+    LIN_APP = "SteamPatchLibrary-linux-x64-v1.2.0.AppImage"
+    mixed = [release("v1.2.0_fix1", [CONFIG_PKG, WIN_PKG, LIN_TGZ, LIN_APP])]
+    result = fetch_with(mixed, None, local="1.2.0")
+    check("同版本客户端仍挑配置包",
+          result.ok and result.info and result.info.is_config_only
+          and result.info.asset_name == CONFIG_PKG, result.info)
+    result = fetch_with(mixed, None, local="1.1.9")
+    check("老版本客户端在这条里改拿完整包",
+          result.ok and result.info and result.info.asset_name == WIN_PKG
+          and updater.update_kind(result.info, "1.1.9") == "full", result.info)
+    result = fetch_with(mixed, None, local="1.2.0", platform="linux")
+    check("Linux 同版本客户端也拿配置包",
+          result.ok and result.info and result.info.is_config_only, result.info)
+    result = fetch_with(mixed, None, local="1.1.9", platform="linux")
+    check("Linux 老版本不会被配置包误导", result.ok and result.info is None, result)
+
     result = fetch_with([release("v1.2.0_fix1", [CONFIG_PKG])],
                         {"version": "1.2.0_fix1", "package": "https://example.com/c.7z",
                          "package_name": CONFIG_PKG, "package_size": 900000,

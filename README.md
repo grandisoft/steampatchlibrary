@@ -158,6 +158,9 @@ python tools/config_release.py --dry-run                  # 只打包 + 打印�
   旧文件备份到 `backups/config-update-<时间戳>/`，用户自建/导入的配置不会被动。
 - 只对**同一主版本**的客户端生效：1.1.9 的用户仍会被引导去下 1.2.0 完整包
   （`fetch_latest` 会往前翻 Release，`version.json` 的 `full` 块是兜底）。
+- 这条 Release 里会**一并挂上基版本三个完整包的链接**（不重传，只加 asset link）：
+  ≤1.2.0 的客户端只认 Release 列表第一条、也不认识 `_config`，否则会把配置 7z 当完整包
+  下载、解压找不到 exe 而报「更新失败」。老客户端因此照旧升到 1.2.0，新客户端仍优先拿配置包。
 - 已应用的配置包版本记在 `cache/config_version.json`，所以同一个 fix 不会反复提示；
   SteamOS 端的播种也会避开它，不会用安装包里的旧配置把新配置盖回去。
 
