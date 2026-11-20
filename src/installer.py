@@ -165,7 +165,18 @@ def install_archive(
             if rel is None:
                 skipped.append(str(src))
                 continue
-            mapping.append((src, target / rel))
+            # 可选重命名（配置 rename: {"包内相对路径": "新相对路径"}）：
+            # 目标路径同样按相对路径解析并校验，防止「改名」绕过 Zip Slip 防护。
+            rel_out = rel
+            if patch.rename:
+                renamed = patch.rename.get(rel.as_posix())
+                if renamed:
+                    candidate = Path(renamed)
+                    if candidate.is_absolute() or ".." in candidate.parts:
+                        raise InstallError(f"rename 目标不是安全相对路径：{renamed}")
+                    rel_out = candidate
+                    log(f"已重命名：{rel.as_posix()} -> {renamed}")
+            mapping.append((src, target / rel_out))
         if not mapping:
             raise InstallError("压缩包内容全部指向目标目录之外，已拒绝安装")
 

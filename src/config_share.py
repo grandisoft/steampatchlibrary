@@ -81,7 +81,7 @@ _KEY_DICT = (
     "killProcess", "preNote", "vendor", "label", "tag", "tags", "updatedAt", "author",
     "homepage", "source", "refUrl", "mirror", "comment", "date", "contentLanguages",
     "downloadSize", "isNetdisk", "proxyRecommended", "installer", "files", "strip",
-    "parts",
+    "parts", "rename",
 )
 _KEY_INDEX = {name: i + 1 for i, name in enumerate(_KEY_DICT)}
 

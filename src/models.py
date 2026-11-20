@@ -123,6 +123,10 @@ class PatchEntry:
     # 需在配置里写 requireLanguage: true 才会拦截。
     require_language: bool = False
     target: str = ""                 # 相对游戏根目录的解压/安装目标，空 = 根目录
+    # 安装时重命名包内文件：{"包内相对路径": "新相对路径"}。
+    # 用于「下载后要改名才生效」的补丁（如 romen - wmc.cpk → romen.cpk）；
+    # 目标路径同样做 Zip Slip 校验，不许逃出 target。
+    rename: dict[str, str] = field(default_factory=dict)
     archive_format: str = "auto"     # auto | zip | 7z | rar
     sha256: str = ""                 # 可选，下载后校验
     strip_root: bool = True          # 剥离压缩包内唯一的顶层目录
@@ -351,6 +355,22 @@ class PatchEntry:
         if Path(target).is_absolute() or ".." in Path(target).parts:
             raise ValueError("target 必须是游戏目录内的相对路径，且不能包含 ..")
 
+        # 安装时重命名：{"包内相对路径": "新相对路径"}，两边都必须是安全相对路径。
+        rename: dict[str, str] = {}
+        rename_raw = raw.get("rename")
+        if isinstance(rename_raw, dict):
+            for old, new in rename_raw.items():
+                if not isinstance(old, str) or not isinstance(new, str):
+                    continue
+                old_s = old.strip().replace("\\", "/").lstrip("/")
+                new_s = new.strip().replace("\\", "/").lstrip("/")
+                if not old_s or not new_s:
+                    continue
+                if (".." in Path(old_s).parts or Path(old_s).is_absolute()
+                        or ".." in Path(new_s).parts or Path(new_s).is_absolute()):
+                    raise ValueError("rename 的源/目标必须是安全相对路径，不能包含 .. 或绝对路径")
+                rename[old_s] = new_s
+
         # 认证档位：cert: official / vendor / none；也兼容 vendor: true 简写
         cert = str(raw.get("cert") or "").strip().lower()
         if not cert and raw.get("vendor") in (True, "true", "vendor", 1):
@@ -374,6 +394,7 @@ class PatchEntry:
             require_language=_truthy(
                 raw.get("requireLanguage", raw.get("languageStrict"))),
             target=target,
+            rename=rename,
             archive_format=str(raw.get("archiveFormat") or "auto").strip().lower(),
             sha256=str(raw.get("sha256") or "").strip().lower(),
             strip_root=bool(raw.get("stripRoot", True)),
