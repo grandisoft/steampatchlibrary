@@ -1,12 +1,12 @@
 {
-  "version": "1.2.1",
-  "tag": "v1.2.1",
-  "title": "v1.2.1",
-  "date": "2026-11-18",
-  "notes": "### SteamPatchLibrary v1.2.1\n\n本次更新：认证徽标提示更准确、R18 厂商官方补丁补蓝标、修正 39 款游戏名；无新增功能，配置库同步仍永久停用。\n\n**认证徽标修正**\n- 厂商认证（蓝勾）的悬浮提示不再拼出「由 游戏厂商（官方渠道） 官方发布」这种重复话；网盘 / 厂商自营补丁站分发的补丁现在显示「厂商官网 / 官方下载渠道发布」。\n- 官方认证（绿勾）的来源说明去掉 github.com，只写 gitlab.com（旧仓库对用户 403）。判定逻辑不变，历史链接照样拿绿标。\n- 给 280 条来自厂商官方渠道、原本没标识的 R18 补丁补上蓝标：Shiravune 自营补丁站 download.patch.moe（167 条）、OTAKU Plan 官方游戏页提供的 Google Drive / Dropbox 直链（112 条）、1 条厂商官方补丁存档。蓝标从 440 条增至 720 条；第三方存档站与社区补丁仍无标识。\n\n**游戏名修正（39 款）**\n- 此前有配置把论坛帖标题当成 Steam 游戏名（如「好评如潮「ANTONBLAST」个人」、「街霸X铁拳 绿色」），现按 Steam 官方名统一修正，并去掉「（转发）/个人/作废/绿色/（择一）」等标题残留。\n- 几个按 APPID 核实后与帖标题不符的以 APPID 为准：305980 是 Heavy Fire: Afghanistan（不是 Shattered Spear）、31180 是猴岛传奇第二章（不是全五章）、3336240 是 Walk The Frog、494600 是 EARTH'S DAWN、367500 是 Dragon's Dogma: Dark Arisen。\n- 纯英文官方名保留中文别名进补丁名，中文搜索不受影响。链接、分类、校验值均未改动。\n\n**更新机制**\n- 「仅配置包」通道暂不启用，仍按旧机制只发完整包；相关代码保留备用。\n\n**配置库**：随包分发 2758 款 Steam 游戏、4422 条补丁。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.1",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.1.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.1/SteamPatchLibrary-windows-x64-v1.2.1.7z",
-  "package_size": 67580499,
-  "package_sha256": "48e21c45679dfd52a6c17eec75e054cdb360081132b0b54c27f07453ab093304"
+  "version": "1.2.2",
+  "tag": "v1.2.2",
+  "title": "v1.2.2",
+  "date": "2026-11-24",
+  "notes": "### SteamPatchLibrary v1.2.2\n\n本次更新：安装器支持按配置自动改名、7-Zip 解压报错不再丢失、配置库新增 13 款游戏。\n\n**安装器**\n- 新增 `rename` 字段：解压后先按配置改名再落位。《心理测量者》的汉化包文件叫 `romen - wmc.cpk`，现在会自动改名成 `romen.cpk` 放进 `PSY_Data/StreamingAssets`，不用手动改。\n- 修复 7-Zip 报错信息被吞掉的问题。中文 Windows 下 7z 按 GBK 输出，原先前端按 UTF-8 解码会抛异常，最后只剩一句 `NoneType object is not subscriptable`；现在按 utf-8 → gbk → latin-1 逐级兜底，坏包能说出真实原因。\n\n**配置库**\n- 新增 13 款游戏、17 条补丁：其乐华语汉化版块一批（Stories Untold、ShellShock Live、Murder House、Once Upon a Jester、Melvor Idle 2、Warlords IV 等）、《王国之心 HD 2.8》授权转载汉化、《心理测量者》扑家转制汉化、Alphadia Genesis 繁体中文汉化（官方认证绿标）。\n- 游戏名一律按 Steam 官方名收录，论坛标题里的「（转发）」「个人」「【汉化】」等前缀已剔除。\n- 需要自带安装器的补丁统一解到游戏目录下的 `KeylolPatch_<帖子号>` 子目录，不覆盖游戏文件，装完按提示手动运行。\n\n**更新机制**\n- 「仅配置包」通道仍停用，只发完整包，与上一版一致。\n\n**配置库**：随包分发 2771 款 Steam 游戏、4439 条补丁。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.2",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.2.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.2/SteamPatchLibrary-windows-x64-v1.2.2.7z",
+  "package_size": 67646643,
+  "package_sha256": "4437f49ec758c061fdb6f26b5ffc52f6ddee1de02e391b66edbe846f0c328b1d"
 }
