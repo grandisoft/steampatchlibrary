@@ -22,6 +22,7 @@ from src.settings import (  # noqa: E402
     CONFIG_SYNC_PAUSED, MODE_ALL, MODE_GENERAL, Settings, config_sync_allowed,
 )
 from src.ui.main_window import SteamPatchWindow  # noqa: E402
+from src.version import read_version  # noqa: E402
 
 
 def load_fonts() -> None:
@@ -642,8 +643,9 @@ def main() -> int:
     # 「只发完整包」的旧机制——不论主版本是否一致都不提示。备用逻辑由
     # tools/updater_test.py 显式打开开关覆盖，这里只钉住线上真实行为。
     # 假版本必须比本机（version.env）新，才会走到「不适用」日志分支。
-    # 本机升到 1.2.1 后若还用 1.2.0_fix1，会在 is_newer() 处提前 return。
-    config_ver = "1.2.1_fix1"
+    # 写死版本号会在下次 bump 后变成「比本机旧」，is_newer() 处提前 return → 假失败，
+    # 所以按当前版本现拼 <当前>_fix1（2026-11-24 又踩了一次，改成动态）。
+    config_ver = f"{read_version()}_fix1"
     config_pkg = f"SteamPatchLibrary_config_v{config_ver}.7z"
     pending_info[0] = updater.ReleaseInfo(
         version=config_ver, asset_name=config_pkg,
