@@ -1,12 +1,12 @@
 {
-  "version": "1.2.2",
-  "tag": "v1.2.2",
-  "title": "v1.2.2",
-  "date": "2026-11-24",
-  "notes": "### SteamPatchLibrary v1.2.2\n\n本次更新：安装器支持按配置自动改名、7-Zip 解压报错不再丢失、配置库新增 13 款游戏。\n\n**安装器**\n- 新增 `rename` 字段：解压后先按配置改名再落位。《心理测量者》的汉化包文件叫 `romen - wmc.cpk`，现在会自动改名成 `romen.cpk` 放进 `PSY_Data/StreamingAssets`，不用手动改。\n- 修复 7-Zip 报错信息被吞掉的问题。中文 Windows 下 7z 按 GBK 输出，原先前端按 UTF-8 解码会抛异常，最后只剩一句 `NoneType object is not subscriptable`；现在按 utf-8 → gbk → latin-1 逐级兜底，坏包能说出真实原因。\n\n**配置库**\n- 新增 13 款游戏、17 条补丁：其乐华语汉化版块一批（Stories Untold、ShellShock Live、Murder House、Once Upon a Jester、Melvor Idle 2、Warlords IV 等）、《王国之心 HD 2.8》授权转载汉化、《心理测量者》扑家转制汉化、Alphadia Genesis 繁体中文汉化（官方认证绿标）。\n- 游戏名一律按 Steam 官方名收录，论坛标题里的「（转发）」「个人」「【汉化】」等前缀已剔除。\n- 需要自带安装器的补丁统一解到游戏目录下的 `KeylolPatch_<帖子号>` 子目录，不覆盖游戏文件，装完按提示手动运行。\n\n**更新机制**\n- 「仅配置包」通道仍停用，只发完整包，与上一版一致。\n\n**配置库**：随包分发 2771 款 Steam 游戏、4439 条补丁。\n\n**三个包**（本页附件）\n- Windows x64 7z：解压即用，包内主程序固定 `SteamPatchLibrary.exe`。\n- SteamOS / Linux AppImage：下载会丢可执行位，先 `chmod +x *.AppImage`。\n- Linux tar.gz：目录版，保留 755 权限，解压即用。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.2",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.2.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.2/SteamPatchLibrary-windows-x64-v1.2.2.7z",
-  "package_size": 67646643,
-  "package_sha256": "4437f49ec758c061fdb6f26b5ffc52f6ddee1de02e391b66edbe846f0c328b1d"
+  "version": "1.2.3",
+  "tag": "v1.2.3",
+  "title": "v1.2.3",
+  "date": "2026-11-26",
+  "notes": "**配置库：2772 款 / 4440 条**\n\n**新增**\n- 神秘百合迷宫异变之迷（4103580）中文无码补丁 v1.01。Kagura Games 官方渠道，向导式安装器，内置三个神乐载点，主地址失败自动切换。\n\n**更新**\n- CORPSE FACTORY（1414250）补丁升到 v2.0.0：修掉「汉化后配音全静音」，本版起必须覆盖 resources.assets、globalgamemanagers、Managed/Elringus.Naninovel.Runtime.dll 三个文件；另补夸克网盘分流。\n\n本版没有代码改动，只随安装包带上最新配置。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.3",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.3.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.3/SteamPatchLibrary-windows-x64-v1.2.3.7z",
+  "package_size": 67646683,
+  "package_sha256": "fe4010a3b365c1a390a30aa2b14acad4f599ea3ba0abd94b58ff0f01cc5367e7"
 }
