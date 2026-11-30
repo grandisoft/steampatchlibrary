@@ -1,12 +1,12 @@
 {
-  "version": "1.2.4",
-  "tag": "v1.2.4",
-  "title": "v1.2.4",
-  "date": "2026-11-30",
-  "notes": "**配置库：2785 款 / 4455 条**\n\n**新增**\n- Blade Runner: Enhanced Edition（1678420）简体中文字幕补丁 v1.2，作者官方仓库直发，绿色认证。解压后把包里的 Classic 文件夹覆盖到游戏根目录即可，只作用于「经典版（含修复内容）」模式，重制模式不受影响；菜单与 KIA 界面仍是英文。另附夸克网盘分流。\n\n**修正**\n- 上一版说明与 README 里的库规模（2772 款 / 4440 条）少算了 12 款：其乐版块那批 11 款和「神秘百合迷宫异变之迷」当时已经在安装包里，只是计数没跟上。本版起按实际配置数统计。\n\n**其他**\n- 本版没有代码改动，只随安装包带上最新配置。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.4",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.4.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.4/SteamPatchLibrary-windows-x64-v1.2.4.7z",
-  "package_size": 67685034,
-  "package_sha256": "71627c125b038dae7e0e3e48f184834a29027d2d98ea0bcd1e08f7752428be13"
+  "version": "1.2.5",
+  "tag": "v1.2.5",
+  "title": "v1.2.5",
+  "date": "2026-12-01",
+  "notes": "**配置库：2787 款 / 4459 条**\n\n**新增**\n- patch.moe（Shiravune 官方 R18 补丁站）三语清单新增 3 款：夺人所爱才是爱（3830590，1.21 GB，含简繁英三份片尾动画）、Muv-Luv 少女庭园（4789870，1.4 KB 的启用标记文件）、Monkeys!¡（3883050，1.27 GB 追加数据包；该作原已有社区汉化，现为两条补丁可选）。\n- Alphadia Genesis（323450）更新到 v2.1：修正序言乱码、段首重复数字、缺字与术语统一，仍是等长原地改字节。\n- Blade Runner: Enhanced Edition（1678420）更新到 v1.4，并拆成两条：经典修复版（12.1 MB，覆盖 Classic 目录才生效）与增强版本体（1.6 MB，解压后需在 BladeRunner_EE_CHS 里运行 install_ee.bat，游戏语言保持 English）。两条互不影响，可以都装。\n\n**说明**\n- 本版没有代码改动，只随安装包带上最新配置。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.5",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.5.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.5/SteamPatchLibrary-windows-x64-v1.2.5.7z",
+  "package_size": 67825132,
+  "package_sha256": "abf579bdfac9ebf021637be957c85fe17a22fc4ec7646d8a417e72d7f02473b7"
 }
