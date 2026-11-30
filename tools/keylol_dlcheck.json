@@ -1,0 +1,5582 @@
+[
+ {
+  "url": "https://pan.baidu.com/s/1dE5dwkh",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1dE5dwkh",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_8dWppmQ036CfVpFERn8Cw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_8dWppmQ036CfVpFERn8Cw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-oCA7uRtjCddLfHLvfAuUQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-oCA7uRtjCddLfHLvfAuUQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1cPEZLE9JeOuYoEubdGFi8A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=cPEZLE9JeOuYoEubdGFi8A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pp7dSfv848mTPeIHGLtV2w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pp7dSfv848mTPeIHGLtV2w",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=520931&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=520931&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=523373&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=523373&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=541115&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=541115&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=62941&uk=4278216691",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=62941&uk=4278216691",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=382316&uk=1881927347",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=382316&uk=1881927347",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/15070.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/15070.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=563967&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=563967&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1w7dFxygH_3XM3FvptPjBiA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1w7dFxygH_3XM3FvptPjBiA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=564080&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=564080&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=363160&uk=3189448714",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=363160&uk=3189448714",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=389424&uk=3189448714",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=389424&uk=3189448714",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=363211&uk=3189448714",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=363211&uk=3189448714",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=475907&uk=3893359033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=475907&uk=3893359033",
+  "ok": true
+ },
+ {
+  "url": "http://kuai.xunlei.com/d/XRMXNSYOZQVL",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "[WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=691638&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=691638&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=196985&uk=4144445651",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=196985&uk=4144445651",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=684663&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=684663&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=124823&uk=1647283882",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=124823&uk=1647283882",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=692860&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=692860&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=693255&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=693255&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1d1G1a",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1d1G1a",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1sTGXzkL4mcd4HFtREOCGbg?pwd=byi5",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=sTGXzkL4mcd4HFtREOCGbg&pwd=byi5",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1TC1Lf3YmXZfEW5R-hyGmjA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=TC1Lf3YmXZfEW5R-hyGmjA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=1154256510&uk=3406614033",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=1154256510&uk=3406614033",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c07y028",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c07y028",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1tx1CyRpIFmXVNNdUDO1FfQ?pwd=ubpn",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=tx1CyRpIFmXVNNdUDO1FfQ&pwd=ubpn",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c2tSmrQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=c2tSmrQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=3109344474&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=3109344474&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://www.codebay.in/2013/05/darksiders-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2013/05/darksiders-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=2363726893&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=2363726893&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=1122291571&uk=2987217821",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=1122291571&uk=2987217821",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=607681878&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?shareid=607681878&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=679579339&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=679579339&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=682067757&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=682067757&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=18666150&uk=3607157048",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=18666150&uk=3607157048",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=823210080&uk=1328166368",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?shareid=823210080&uk=1328166368",
+  "ok": true
+ },
+ {
+  "url": "http://www.verycd.com/topics/2749523/",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7yp4c6",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o7yp4c6",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1MQxwWso9BC5BaGLr_8l8nQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1MQxwWso9BC5BaGLr_8l8nQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1vctTN",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1vctTN",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nt17qw5",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1nt17qw5",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1ntNlYmX",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1ntNlYmX",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pJnWckz",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pJnWckz",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nt8sKuH",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1nt8sKuH",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hq2x3Ac",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hq2x3Ac",
+  "ok": true
+ },
+ {
+  "url": "http://www.codebay.in/2013/04/unmechanical-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2013/04/unmechanical-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i3JWxDF",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i3JWxDF",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mgJYHg0",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mgJYHg0",
+  "ok": true
+ },
+ {
+  "url": "http://www.codebay.in/2013/12/papoyo-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2013/12/papoyo-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gdBENDp",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1gdBENDp",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1sjMyjed",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1sjMyjed",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dDxKvKH",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dDxKvKH",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jGwoPZS",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1jGwoPZS",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pJJeVj1",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pJJeVj1",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c0CFS1E",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c0CFS1E",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eQ7lVCA",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eQ7lVCA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=159810518&uk=1091696699",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=159810518&uk=1091696699",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mgyneRI",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mgyneRI",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hqp71ys",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hqp71ys",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=402940&uk=1862952995",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=402940&uk=1862952995",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=87113081&uk=3590614487",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=87113081&uk=3590614487",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1F20yU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1F20yU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i3HVSSd",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i3HVSSd",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c0jL9pm",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c0jL9pm",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=844779519&uk=84605489",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=844779519&uk=84605489",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pJK67yz",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pJK67yz",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1sjuKshf",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1sjuKshf",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1rSPbC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1rSPbC",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/14kbuzqBlzD_TwhP4jIOrHQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=4kbuzqBlzD_TwhP4jIOrHQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1BqOyDTWELfLdvp6ozQdg4Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=BqOyDTWELfLdvp6ozQdg4Q",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i3KL4kH",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i3KL4kH",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eQpJ2JS",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eQpJ2JS",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qW9bXKC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qW9bXKC",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eQqzOUe",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eQqzOUe",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/13zxnC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/13zxnC",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i3os7Xj",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i3os7Xj",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dDF4AfZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dDF4AfZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mgMJaVA",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mgMJaVA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qWsiztM",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qWsiztM",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gdrfcuZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1gdrfcuZ",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!PS4RFIgQ!9KbmH2oHics52tQ2ajL_8CvDht7oPLkmrerY6lQ9EdI",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://mega.nz/#!uWxkhADR!w2yIfbOQlB2DBlVe2fBh-BWz4KzcFlw8B7WZQ_kCWr4",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=130251&uk=3842176886",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=130251&uk=3842176886",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nt4UErJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1nt4UErJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c0AkYkC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c0AkYkC",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/30023.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/30023.html",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/30024.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/30024.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1BW7WI",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1BW7WI",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c02eKhU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c02eKhU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gdKqHYN",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1gdKqHYN",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1BkJ32EmhHAvO94glL5-X8g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=BkJ32EmhHAvO94glL5-X8g",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/06/woolfe-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/06/woolfe-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/07/among-the-sleep-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/07/among-the-sleep-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/08/terraria-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/08/terraria-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o6oY3iU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o6oY3iU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bnpYCnt",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1bnpYCnt",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19tJHLt2Xj104HaQiv4ZdEg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9tJHLt2Xj104HaQiv4ZdEg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jI929YA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jI929YA",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/0B_TGrFYEznlUZTVzZ2ZzSE5sdzQ/edit?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qWL1W6o",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qWL1W6o",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/09/ittledew-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/09/ittledew-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/12ug_9eO07bC8U2w4dtDyaA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=2ug_9eO07bC8U2w4dtDyaA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pJrHL0J",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pJrHL0J",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qXfsxHy",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qXfsxHy",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/10/ethan-carter-redux-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/10/ethan-carter-redux-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://www.codebay.in/2015/03/goatsim-cht-mod.html",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error _ssl.c:1015: The handshake operation timed out>"
+ },
+ {
+  "url": "http://pan.baidu.com/share/link?shareid=278436799&uk=3255776093",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/link?shareid=278436799&uk=3255776093",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qZXnbRm",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=qZXnbRm",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!P9JgwSoL!uzhT5A7EsLK_48wgz2T3DFAGJH5X-mrFbT8nGtN8JtQ",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://www.codebay.in/2015/12/beyondeyes-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2015/12/beyondeyes-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!P9Y2QAAK!aMfevlnY0--alZJOM3JOUTpfG286wkGABb86QSF4tvM",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c09IRp2",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c09IRp2",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7o2gem",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o7o2gem",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c3YrIYs",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=c3YrIYs",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUuXfin",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kUuXfin",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bofa6AV",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=bofa6AV",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-QEHcWn5JCeY4rQ2_ilWIA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-QEHcWn5JCeY4rQ2_ilWIA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skdknVJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1skdknVJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kdw5K",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kdw5K",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hrzSHvu",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hrzSHvu",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mgS9HTQ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mgS9HTQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1WYORc",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=WYORc",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hru3AoW",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hru3AoW",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c0L0x1I",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c0L0x1I",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dDN3peh",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dDN3peh",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/33131.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/33131.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pLfaR9p",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pLfaR9p",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eRjN3eq",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eRjN3eq",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skjYSEh",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=skjYSEh",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1UsoN0",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1UsoN0",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i4m4mix",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i4m4mix",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1h5vjD",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1h5vjD",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o6PQfZs",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o6PQfZs",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1VEj8a",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1VEj8a",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hqREjqs",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hqREjqs",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2015/07/among-the-sleep-cht-mod.htm",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "The read operation timed out"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mgQknVE",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mgQknVE",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pKne5zd",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pKne5zd",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/104mIYAEwKEn2bXwsj1cwpA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=04mIYAEwKEn2bXwsj1cwpA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUyPkUV",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=kUyPkUV",
+  "ok": true
+ },
+ {
+  "url": "http://yun.baidu.com/share/home?uk=1445726174#category/type=0",
+  "normalized": false,
+  "http": 200,
+  "final": "http://yun.baidu.com/share/home?uk=1445726174#category/type=0",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1sku9scP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=sku9scP",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1miw8HNM",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1miw8HNM",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nu2jaHz",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nu2jaHz",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dFJng0x",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dFJng0x",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1lzxAg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c1lzxAg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hqUyugs",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hqUyugs",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hqZnaAS",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=hqZnaAS",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gfIInXh",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=gfIInXh",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUrz8NH",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=kUrz8NH",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dEacLup",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dEacLup",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eRa78Ca",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eRa78Ca",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i4SlfTV",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i4SlfTV",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i4gE5fB",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i4gE5fB",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jHNzqlS",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=jHNzqlS",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hs2eT1q",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=hs2eT1q",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hssCjwK",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=hssCjwK",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1boVfHV5",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=boVfHV5",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qXPp88s",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qXPp88s",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o81Ttpg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o81Ttpg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hrJ0IOk",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hrJ0IOk",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bpjYScZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=bpjYScZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hswauyg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hswauyg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slikOIL",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1slikOIL",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rBUdRv65oUf159Fzg7bNLw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=rBUdRv65oUf159Fzg7bNLw",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i5uB4kl",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i5uB4kl",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1miu6qrI",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=miu6qrI",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nvF3cal",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nvF3cal",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1miq27w8",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=miq27w8",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pLgYOp9",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pLgYOp9",
+  "ok": true
+ },
+ {
+  "url": "https://noto-website-2.storage.googleapis.com/pkgs/NotoSansCJKsc-hinted.zip",
+  "normalized": false,
+  "http": 403,
+  "ok": false,
+  "err": "HTTP Error 403: Forbidden"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nvhe1Ln",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nvhe1Ln",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1boHAdXX",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=boHAdXX",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_I0U0WF4We9NSv4ntsr9hg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_I0U0WF4We9NSv4ntsr9hg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o8rf3Sm",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o8rf3Sm",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o8KRmR4",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o8KRmR4",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bAk8My",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=bAk8My",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1boGohLP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=boGohLP",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUIFIEb",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=kUIFIEb",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1boES8TD",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=boES8TD",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1SxFSO",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c1SxFSO",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i39lLC5",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i39lLC5",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bpoe1Cr",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1bpoe1Cr",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eSO6Vpo",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eSO6Vpo",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qYouMLY",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qYouMLY",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nu9i7vr",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nu9i7vr",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1Xh2EG",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c1Xh2EG",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mi90OPi",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mi90OPi",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUDq71X",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kUDq71X",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2uOiDq",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c2uOiDq",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eSjoOSU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eSjoOSU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jHXBvwE",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1jHXBvwE",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qYCaB4C",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qYCaB4C",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mhBSGWg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1mhBSGWg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slei96t",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=slei96t",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slOjZL7",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=slOjZL7",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qX9c3xU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qX9c3xU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pKPtP8n",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pKPtP8n",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jIwErae",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=jIwErae",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slKg1it",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=slKg1it",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skXxTQP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1skXxTQP",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o8xS9Pg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o8xS9Pg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dEJ9ibn",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=dEJ9ibn",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kV79Eej",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kV79Eej",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7HUSiu",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o7HUSiu",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bB8t4q",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=bB8t4q",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eSfk7tg",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=eSfk7tg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pLVb5k3",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pLVb5k3",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1YrHQsrwi5bZ2oBbIDigo3w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=YrHQsrwi5bZ2oBbIDigo3w",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1Zltcs",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c1Zltcs",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nv5wOnJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nv5wOnJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7W07ai",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o7W07ai",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2JSSco",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c2JSSco",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jIdJj50",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=jIdJj50",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pLvjZ8R",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pLvjZ8R",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mixsaYs",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mixsaYs",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2016/06/dustaet-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2016/06/dustaet-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1cDRyQM",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=cDRyQM",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pKnSUVp",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pKnSUVp",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o88dxzk",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o88dxzk",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2yo60w",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c2yo60w",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1cIBOdw",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1cIBOdw",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dFBeNHB",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dFBeNHB",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2016/04/victorvran-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2016/04/victorvran-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qYgUSZ6",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qYgUSZ6",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mhBV3Fq",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mhBV3Fq",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2JTMqG",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c2JTMqG",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dEAO5MD",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=dEAO5MD",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dEEmzhJ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1dEEmzhJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pLJ7Hov",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pLJ7Hov",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2eBOju",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c2eBOju",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o8H8btK",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=o8H8btK",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Zqsi6Gx3bygnNefst0Hl8A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1Zqsi6Gx3bygnNefst0Hl8A",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1VQisw",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c1VQisw",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1EVkkS",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c1EVkkS",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1sgZKi",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1sgZKi",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i5bLGXJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i5bLGXJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mipmtle",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mipmtle",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1cDnIii",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=cDnIii",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/share/link?shareid=3610516231&uk=1294967472",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/link?shareid=3610516231&uk=1294967472",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/share/link?shareid=3711326628&uk=1294967472",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/link?shareid=3711326628&uk=1294967472",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1CnxBE",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c1CnxBE",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1ge3tVrX",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=ge3tVrX",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eR91Ubo",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=eR91Ubo",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dFNX13z",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=dFNX13z",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eQ8ZUcTwfbRP3mC9-pJR4A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=eQ8ZUcTwfbRP3mC9-pJR4A",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nvizYQX",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1nvizYQX",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7P2faU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o7P2faU",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i5flwSP",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i5flwSP",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pLjI7VX",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pLjI7VX",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skhalfZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1skhalfZ",
+  "ok": true
+ },
+ {
+  "url": "http://game.ali213.net/thread-6095006-1-1.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://game.ali213.net/thread-6095006-1-1.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1miuhjUo",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1miuhjUo",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c1JbVRM",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1c1JbVRM",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kVIy2cZ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kVIy2cZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i5dlmxn",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i5dlmxn",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mhR9PzU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mhR9PzU",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NM9gMFAz2Ba9djsp6rSmWg?pwd=zmgv",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=NM9gMFAz2Ba9djsp6rSmWg&pwd=zmgv",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mhUrYlU",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mhUrYlU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o8heOie",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o8heOie",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o7HwHMq",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o7HwHMq",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eSDjXa6",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eSDjXa6",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slxTItZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=slxTItZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1cLyU1S",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=cLyU1S",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o77TQHk",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o77TQHk",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1geVOFkB",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=geVOFkB",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pKWotej",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=pKWotej",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nuBV67f",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nuBV67f",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jIHgF90",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1jIHgF90",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dF0vU6H",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=dF0vU6H",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pKUT1yF",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pKUT1yF",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i56tn6X",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i56tn6X",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i4XK0hJ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i4XK0hJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kVudEwZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=kVudEwZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skFqxat",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1skFqxat",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2ywcBQ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=c2ywcBQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2bvCOC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c2bvCOC",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1szCTmP8xQONL3ZZm6uMsnQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=szCTmP8xQONL3ZZm6uMsnQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1midgAaG",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1midgAaG",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1pL8j3CZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1pL8j3CZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1ge4eNyr",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=ge4eNyr",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c21K6yO",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c21K6yO",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2016/12/darksiderswe-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2016/12/darksiderswe-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qYCRNrQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1qYCRNrQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dFhzOVR",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=dFhzOVR",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hrS0V4K",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hrS0V4K",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUeXSY7",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kUeXSY7",
+  "ok": true
+ },
+ {
+  "url": "http://go2.codebay.in/38435261325158",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1boPNzIJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=boPNzIJ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hsuVBGo",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hsuVBGo",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1miBFqtU",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1miBFqtU",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1hsMC2Ks",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1hsMC2Ks",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i4Bhp2l",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=i4Bhp2l",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1M1lAyFSFj3FN8FYwiMJYiw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=M1lAyFSFj3FN8FYwiMJYiw",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qXX4WDA",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qXX4WDA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1mityx2w",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=mityx2w",
+  "ok": true
+ },
+ {
+  "url": "http://dl.codebay.in/2inbqfa",
+  "normalized": false,
+  "http": 200,
+  "final": "http://yfdisk.com/fs/9nic2kexce124038/",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i5ODnIP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i5ODnIP",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nv0iqAP",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nv0iqAP",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1swBaeQfmEw9Jv-lsoIMtrw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=swBaeQfmEw9Jv-lsoIMtrw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qerOY94BKpwItNSxZTpTug",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=qerOY94BKpwItNSxZTpTug",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jI9dgwA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1jI9dgwA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o76CbgQ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=o76CbgQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eS2zN8I",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eS2zN8I",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kVbliTp",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kVbliTp",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gfLYWD1",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=gfLYWD1",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ut58XyQN-XJkIkctCuDFmg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1ut58XyQN-XJkIkctCuDFmg",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1slGWLvZ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1slGWLvZ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nvkBqA1",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nvkBqA1",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c15DGas",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=c15DGas",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hrLLbOo",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hrLLbOo",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dELlxOP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dELlxOP",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qX9qTXE",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=qX9qTXE",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pKXIOHl",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pKXIOHl",
+  "ok": true
+ },
+ {
+  "url": "http://opxd3dflq.bkt.clouddn.com/BioShock%20Remastered%20%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81%200.3.exe.7z",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://www.ali213.net/hanhua/PC/madmaxchs53.html",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://trow.cc/wiki/_media/poe/poe.0.34.zip",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://www.ali213.net/hanhua/PC/maxpayne3chsv41.html",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bpoxSCJ",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1bpoxSCJ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kV4wkmF",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kV4wkmF",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nv0U5nz",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1nv0U5nz",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/14WeBDrWVyJY3w3NII5x80A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=4WeBDrWVyJY3w3NII5x80A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1as0MdajmuSxQ4tCA6LpVAg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=as0MdajmuSxQ4tCA6LpVAg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i5KFycP",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=i5KFycP",
+  "ok": true
+ },
+ {
+  "url": "http://trow.cc/wiki/_media/poe/PSTEE.Chs1.07.zip",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qYrulw4",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=qYrulw4",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/f/s!AqXGfp0E1IzegZhdI3qv-NNXKwOqPA",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://opxd3dflq.bkt.clouddn.com/BioShock%202%20Remastered%20%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81%200.3.exe.7z",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://opxd3dflq.bkt.clouddn.com/BioShock%20Infinite%20%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%E8%A1%A5%E4%B8%81%200.3.exe.7z",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "http://down.gamersky.com/pc/201412/498693.shtml",
+  "normalized": false,
+  "http": 200,
+  "final": "https://down.gamersky.com/pc/201412/498693.shtml",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1eScNF8m",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1eScNF8m",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dFuxtSX",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dFuxtSX",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i4Vqr3Z",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1i4Vqr3Z",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qXZLGOO",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qXZLGOO",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1slcAnwh",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1slcAnwh",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kXj8X0b",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kXj8X0b",
+  "ok": true
+ },
+ {
+  "url": "http://cloud.189.cn/t/RFVBRbnAFZvu",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=RFVBRbnAFZvu",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1OOlq2jd76XZ45xIM2RNsLw#2333",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=OOlq2jd76XZ45xIM2RNsLw",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#F!bRklmagI!3ygbim3GV3zD-j1l5WuuUA",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep01.zip",
+  "normalized": false,
+  "http": 200,
+  "final": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep01.zip",
+  "ok": true
+ },
+ {
+  "url": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep01_07th-mod.zip",
+  "normalized": false,
+  "http": 200,
+  "final": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep01_07th-mod.zip",
+  "ok": true
+ },
+ {
+  "url": "http://down.ali213.net/pcgame/chroniconchs.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://down.ali213.net/pcgame/chroniconchs.html",
+  "ok": true
+ },
+ {
+  "url": "http://game.ali213.net/thread-6259960-1-1.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://game.ali213.net/thread-6259960-1-1.html",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1nuItbPB",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=nuItbPB",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1WiMfI",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c1WiMfI",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1ccs7bK",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1ccs7bK",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1dFGhYBv",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1dFGhYBv",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!8bw3QSaQ!kjVC1KqNQe6PaERNN2gC6XginhGSLZiCZlclXjIEav8",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1trtNzWvPrPzhLEAXtsOV1w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=trtNzWvPrPzhLEAXtsOV1w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1huaRICG",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=huaRICG",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eSajHC2",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=eSajHC2",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1gfowrzP",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1gfowrzP",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1gdSPdHh#list/path=%2F%E7%A9%BA%E4%B9%8B%E8%BD%A8%E8%BF%B9%2FFC%2FSteam%20%E7%89%88%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1gdSPdHh#list/path=%2F%E7%A9%BA%E4%B9%8B%E8%BD%A8%E8%BF%B9%2FFC%2FSteam%20%E7%89%88%E6%B1%89%E5%8C%96%E8%A1%A5%E4%B8%81",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hsgSMmo",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hsgSMmo",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nvkM0rB",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1nvkM0rB",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1gf07LAj",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1gf07LAj",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2017/09/revolver360-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2017/09/revolver360-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i5EHnjJ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i5EHnjJ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eSNAIzw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1eSNAIzw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i5otdZ3",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i5otdZ3",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kVDsgjP",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1kVDsgjP",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1JxiRZgNCDwxFzrlwfQR3tw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1JxiRZgNCDwxFzrlwfQR3tw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i4Ayb9F",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i4Ayb9F",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hsMl9HU",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hsMl9HU",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!lfxAFZhT!jLq7OS54Uoe4KSjxe4mm1YD_1QJgLgrvD73dCwPA1Z8",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hr4u4Wc",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hr4u4Wc",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!VX4iBJ4S!6eTXPYVJdb16z48TtQSIwh6zedqBelzNWR9a56dmojk",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hslDSkW",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hslDSkW",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1jHDKpYA",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1jHDKpYA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c2lgAKo",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c2lgAKo",
+  "ok": true
+ },
+ {
+  "url": "https://www.dropbox.com/s/aqjijm2446fda4s/Steam%20koi-koi%20%E6%B1%89%E5%8C%96%20V1.0%20BETA.rar?dl=0",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kUAuQ2b",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1kUAuQ2b",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o8l2KcE",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1o8l2KcE",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1skGmJhz",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1skGmJhz",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1misYv4O",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1misYv4O",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c4iDBo",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c4iDBo",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nwDGVtJ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nwDGVtJ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pL3bJNd",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pL3bJNd",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jHJPVEY",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jHJPVEY",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pMLdGKV",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1pMLdGKV",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1boQkQQF",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1boQkQQF",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1kVDrJ51",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=kVDrJ51",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1skKrWdB",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1skKrWdB",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dxhVTO",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dxhVTO",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pL1HhRt",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1pL1HhRt",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1i4K9nLj",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/share/init?surl=i4K9nLj",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jACp6rCNN_w8tymUJCQOYA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1jACp6rCNN_w8tymUJCQOYA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qYaAXRm",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1qYaAXRm",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i49fyYx",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1i49fyYx",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pKDDmAZ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pKDDmAZ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nHfm7XOEkvt-wJhkW2No_w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nHfm7XOEkvt-wJhkW2No_w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jIjBKbG",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jIjBKbG",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1htHUs3i",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=htHUs3i",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1qXJG8MC",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1qXJG8MC",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c8UGz0",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1c8UGz0",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pL41ncf",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1pL41ncf",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i4RwHoD",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=i4RwHoD",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1bzkyLo",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1bzkyLo",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c145Zf6",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c145Zf6",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/folder/7IMHESSR#XVrSZElNBUyqRHkjvuKpow",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o7DG1vG",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=o7DG1vG",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o7UBGUm",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=o7UBGUm",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1geP0hmN",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=geP0hmN",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kVDxzvT",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kVDxzvT",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hsInlcC",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=hsInlcC",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rTI6IE5yyfV-hMBAQ7yBCQ?pwd=4e5q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=rTI6IE5yyfV-hMBAQ7yBCQ&pwd=4e5q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1mirG7l2",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=mirG7l2",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/12dQycOy0bD9SOifkz8nRxg?pwd=jzjd",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=2dQycOy0bD9SOifkz8nRxg&pwd=jzjd",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1bo3ora3",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=bo3ora3",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hrBRx8S",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=hrBRx8S",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eTkhYdc",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1eTkhYdc",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pJEcrGJ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1pJEcrGJ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1snoM10D",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1snoM10D",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i6LpGC9",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=i6LpGC9",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1smbETdz",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1smbETdz",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dGQNVgt",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dGQNVgt",
+  "ok": true
+ },
+ {
+  "url": "http://dl2.3dmgame.com/CHS1/3DMGAME-Tokyo.Xanadu.eX.CHS.Patch.v2.0-3DM.rar",
+  "normalized": false,
+  "http": 200,
+  "final": "https://dl2.3dmgame.com/CHS1/3DMGAME-Tokyo.Xanadu.eX.CHS.Patch.v2.0-3DM.rar",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nwrvCfB",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nwrvCfB",
+  "ok": true
+ },
+ {
+  "url": "http://dl1.3dmgame.com/CHS1/3DMGAME-Tokyo.Xanadu.eX.CHS.Patch.v2.0-3DM.rar",
+  "normalized": false,
+  "http": 200,
+  "final": "https://dl1.3dmgame.com/CHS1/3DMGAME-Tokyo.Xanadu.eX.CHS.Patch.v2.0-3DM.rar",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1bqlAwcZ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=bqlAwcZ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1fDIQrTZicvSDpq_w1PBJHg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=fDIQrTZicvSDpq_w1PBJHg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nwnupHR",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nwnupHR",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1jScTD3hEUzAeM7wy-4ifjNiwjkX8OlNc/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://drive.google.com/drive/folders/140bIcU_QiY0H3jc7LauVJcJRLULSCKGo?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o7VrEK6",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1o7VrEK6",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eSXscj4",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=eSXscj4",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nxj5tET",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nxj5tET",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jIU2Wqa",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jIU2Wqa",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/open?id=1X7a2BaxvCU8-GzPGxP8K-5JiPrlLq7zx",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dG1NvfN",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1dG1NvfN",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kUVyiTx",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kUVyiTx",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1huaTmLm",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1huaTmLm",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1AhTNfxBhIbJK4CDoLL6s8A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1AhTNfxBhIbJK4CDoLL6s8A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qZe0tXU",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=qZe0tXU",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1SR-Uglf9yFzRJYLXHCkmWg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=SR-Uglf9yFzRJYLXHCkmWg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1S4T5XPUdsNfifxEL-pS6TQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1S4T5XPUdsNfifxEL-pS6TQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1p0EMp7C9jwg9x_MQ4kFXhg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=p0EMp7C9jwg9x_MQ4kFXhg",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#F!f5hgHC4C!ExgBcfNbcR0S-xysnPiJgw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://drive.google.com/drive/folders/1dmJjud5uFbolQWbbBPWz32o0MtBgtMNw?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KXQQMGdAJ1Q1isdnRBpTvg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=KXQQMGdAJ1Q1isdnRBpTvg",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/f/s!AsMvf-3IiFPwiECKiaBY2YNxa57H",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1xx9hqtBkNFfRioZoj7kFeQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=xx9hqtBkNFfRioZoj7kFeQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1V6lXf0svmAG-illlS0GL4Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=V6lXf0svmAG-illlS0GL4Q",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/byqIzeRZfUni",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1YE30q5ibGwS4yVk0ZnK2og",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=YE30q5ibGwS4yVk0ZnK2og",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19YL1ZGg53MRqFKCTF-brxg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9YL1ZGg53MRqFKCTF-brxg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1lc5qxVLOKSNICYa_HcCFTg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=lc5qxVLOKSNICYa_HcCFTg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1m44YjRGc36HTmeyT5xx0_A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=m44YjRGc36HTmeyT5xx0_A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1RZM0nERyURuKxH-WBexkhg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=RZM0nERyURuKxH-WBexkhg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1bYSKtKZb8MgRRzFSoEb-6g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=bYSKtKZb8MgRRzFSoEb-6g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qXRpi82HrfqPwFKroIuniQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1qXRpi82HrfqPwFKroIuniQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1awHO_rDdkstD3T4g6b23vQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=awHO_rDdkstD3T4g6b23vQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1vvsAIaA-mZ19kGZDEb0pAw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=vvsAIaA-mZ19kGZDEb0pAw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ZupD9Gx12Vsso5mhepCYzg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ZupD9Gx12Vsso5mhepCYzg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1AE2XZLlKkaK18UxAI56QqQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=AE2XZLlKkaK18UxAI56QqQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nxUL2MvIb4lXKK7kbyD3sA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nxUL2MvIb4lXKK7kbyD3sA",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1o8BBrZ0",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1o8BBrZ0",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1c1Jih5A",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1c1Jih5A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/14UxiyvnUxNJvCk3uvhytnA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=4UxiyvnUxNJvCk3uvhytnA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1c2hieD6",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1c2hieD6",
+  "ok": true
+ },
+ {
+  "url": "http://dl1.3dmgame.com/CHS1/3DMGAME-STAR.OCEAN.THE.LAST.HOPE.4K.Full.HD.Remaster.CHS.Patch.v2.0-3DM.rar",
+  "normalized": false,
+  "http": 200,
+  "final": "https://dl1.3dmgame.com/CHS1/3DMGAME-STAR.OCEAN.THE.LAST.HOPE.4K.Full.HD.Remaster.CHS.Patch.v2.0-3DM.rar",
+  "ok": true
+ },
+ {
+  "url": "http://dl2.3dmgame.com/CHS1/3DMGAME-STAR.OCEAN.THE.LAST.HOPE.4K.Full.HD.Remaster.CHS.Patch.v2.0-3DM.rar",
+  "normalized": false,
+  "http": 200,
+  "final": "https://dl2.3dmgame.com/CHS1/3DMGAME-STAR.OCEAN.THE.LAST.HOPE.4K.Full.HD.Remaster.CHS.Patch.v2.0-3DM.rar",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1LEQjx2Z1NPqVADi7hTCIOA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=LEQjx2Z1NPqVADi7hTCIOA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dSK3EHovh4vhrIWeB-JfTg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1dSK3EHovh4vhrIWeB-JfTg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1reHnjs1Pcd3qN30ZD8U1Sg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1reHnjs1Pcd3qN30ZD8U1Sg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1w2LHq7KomUaxS3NQ8IKmZA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=w2LHq7KomUaxS3NQ8IKmZA",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/u/s!AmNKdE_T0li0jrNndWZUYk-HG5blpA?e=1HBqg2",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1m0drcl0N_YQcGdBP3vojTg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=m0drcl0N_YQcGdBP3vojTg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1m0txEWPf2FvKQwnhoKgE1w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1m0txEWPf2FvKQwnhoKgE1w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KCavVa2PUzOU4D0rzLWrVw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=KCavVa2PUzOU4D0rzLWrVw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nhyeBv6cDKlFHiO1trgb_g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1nhyeBv6cDKlFHiO1trgb_g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1x5grHX5rMKxuyWh40m6org",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=x5grHX5rMKxuyWh40m6org",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/142JU4qhgljUQNsfgYybhmA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=42JU4qhgljUQNsfgYybhmA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!aehj2DLC!gCDgLq7JHr0Tl0awmaSnHZ57t3r72pSw_iu5DirsKKw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/178rLfBB6sfbMAAW3eeizmA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=78rLfBB6sfbMAAW3eeizmA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1LzwyaVFGkOiHMYodL5Vh7Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1LzwyaVFGkOiHMYodL5Vh7Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1fEgWZwskIDDhlSzOjIu4kA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=fEgWZwskIDDhlSzOjIu4kA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rC3ap8LFZeFGhMrINyKrWA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=rC3ap8LFZeFGhMrINyKrWA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!DfxVUKTQ!jVHwaBxuIqzODXTYU7rwDV1V-qaGJVEiqeQo7-Neoc4",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1syBWTaav0xoZ8Z-cQcMLJg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=syBWTaav0xoZ8Z-cQcMLJg",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!TKpzEBBB!RGWo-N2lKG3AaRp-AZKcIjJ4I1tyOt0H1Fc1dAZCwac",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1omghJMIcEjOgUwMpOdZUEA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1omghJMIcEjOgUwMpOdZUEA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1fcKiZfmW2LkSzAuxzNo-9w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1fcKiZfmW2LkSzAuxzNo-9w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1tTsinxm_YVW9dSMA3QBBEA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1tTsinxm_YVW9dSMA3QBBEA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ntOMyyKFNl-kp-fYSawDWA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1ntOMyyKFNl-kp-fYSawDWA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Pg--fbbNLSt168ooQ8vBHA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1Pg--fbbNLSt168ooQ8vBHA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1GhSk2c_xOb--dK6vC-hYQA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=GhSk2c_xOb--dK6vC-hYQA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1cQtrGNDsRUUmEZBhHU2w4Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=cQtrGNDsRUUmEZBhHU2w4Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1iyVzTNFZRIOccaHfsUh21Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=iyVzTNFZRIOccaHfsUh21Q",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#F!6Lw3TCiQ!-FGsC1uYBinoxmYMEYHpgQ",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "http://temp.lingline.net:55555/CK2.7z",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error [Errno 11001] getaddrinfo failed>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Bu3lFfSHqpxW9PkF6JSw0A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1Bu3lFfSHqpxW9PkF6JSw0A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hw8a1VNQYNFxp2VrhXYC0Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=hw8a1VNQYNFxp2VrhXYC0Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/15ocAx6VdvkOitGtQNnHVRg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=5ocAx6VdvkOitGtQNnHVRg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1F_ngBfOL3DUhCHK4je9jgQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=F_ngBfOL3DUhCHK4je9jgQ",
+  "ok": true
+ },
+ {
+  "url": "http://pan.baidu.com/s/1cjbHl8",
+  "normalized": false,
+  "http": 200,
+  "final": "http://pan.baidu.com/s/1cjbHl8",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/18J6dYDP2qr20gSsrOzBrrQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=8J6dYDP2qr20gSsrOzBrrQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yt2yi3amPp5_s9Zk0m5aiA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1yt2yi3amPp5_s9Zk0m5aiA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Eu-dgQ7OOW5-5QBxH8oBRw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1Eu-dgQ7OOW5-5QBxH8oBRw",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!rC5RmBBb!47LmlxIBdtNDGPrmhT1O051g9AZNgkMlBDT8QDL_dQM",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://mega.nz/#!HX4ECSTY!k39NsuBr2Vwdeue1IsblpJsGhbpxhpmSFknraI4_5Lw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://mega.nz/#!SC4HwZhZ!N-QslfCm52sCkPqggQCA58dKXopbmTL_mBRkh07LTPk",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1oK1rAhJuAyOzjRPCk2yHSQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=oK1rAhJuAyOzjRPCk2yHSQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NpkFiYLOOzX22EUV9LdOSQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=NpkFiYLOOzX22EUV9LdOSQ",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/98587.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/98587.html",
+  "ok": true
+ },
+ {
+  "url": "http://patch.ali213.net/showpatch/98659.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/98659.html",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!2OZCwQab!BUeXammkS-yRCrXZPx5ClxY1mYNpGDsrMUaXHR6PtOs",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kc6iAPI45pbITBlrA_xM7g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kc6iAPI45pbITBlrA_xM7g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NHLurjEJPD2pCvjEb5cEAQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=NHLurjEJPD2pCvjEb5cEAQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1J_Bye5gW7LRuIQl8AFOCjQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=J_Bye5gW7LRuIQl8AFOCjQ",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/open?id=1U1vqwmJUMXQKctVrEdC0ZswlhoDPn9Lj",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1WnGs3LIU_uWzg6RhDJG0Hw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=WnGs3LIU_uWzg6RhDJG0Hw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1XXkYZlK1wXkyVoJvnwQHyw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=XXkYZlK1wXkyVoJvnwQHyw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1N1dLZ-te3w-2o21n8g8sVw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=N1dLZ-te3w-2o21n8g8sVw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1JdGa91d7jrHVmNwm1rMsbw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=JdGa91d7jrHVmNwm1rMsbw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nN-oxqG5F1-75u_yaWlzpg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nN-oxqG5F1-75u_yaWlzpg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Z7uL-_2lhZJTBofzY3xBXg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Z7uL-_2lhZJTBofzY3xBXg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rE264bEDj1i8Qb4r598HJA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1rE264bEDj1i8Qb4r598HJA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1lVwfffZzG9OMZJTIX03iCw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1lVwfffZzG9OMZJTIX03iCw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_AygVxxvrl65OMIQx9Q5EA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_AygVxxvrl65OMIQx9Q5EA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1x2v5aseFO8bYlDHdlTIGEQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=x2v5aseFO8bYlDHdlTIGEQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1O3BWJLxPvE2q8HRjJaIrrg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=O3BWJLxPvE2q8HRjJaIrrg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NkaHe44eP2nAXWu0hLS-nA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1NkaHe44eP2nAXWu0hLS-nA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/10wDXLHvG1OxxSdwKMjXhyw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=0wDXLHvG1OxxSdwKMjXhyw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yP_PLOTKLvgmyOZkJBE4JQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yP_PLOTKLvgmyOZkJBE4JQ",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/u/s!Aq4ti9am8hG1asDqAib8PLSnFaQ?e=PB0fFu",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/13rzQoF8wbpLZWG88Tp809A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=3rzQoF8wbpLZWG88Tp809A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1eTllkyfT1u4jPigw6VIP5Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1eTllkyfT1u4jPigw6VIP5Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1v-KQNtTuCCMH2KF02QAeFQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=v-KQNtTuCCMH2KF02QAeFQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/15AbZyXkwKubxDFD271qsPw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/15AbZyXkwKubxDFD271qsPw",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/drive/folders/1S6ilvuuRIeSADbIgLU77so5xNTd9ws0N",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KNuy25q6CPm8KDuRzxgSXg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1KNuy25q6CPm8KDuRzxgSXg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1oq2zPU8neqfCEa_-AsbluA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=oq2zPU8neqfCEa_-AsbluA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1N7gkiqBKAQHrCELpgJPtMg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1N7gkiqBKAQHrCELpgJPtMg",
+  "ok": true
+ },
+ {
+  "url": "http://dl2.3dmgame.com/CHS1/3DMGAME-Stories.The.Path.of.Destinies.Remastered.CHS.Patch.v1.0-3DM.rar",
+  "normalized": false,
+  "http": 200,
+  "final": "https://dl2.3dmgame.com/CHS1/3DMGAME-Stories.The.Path.of.Destinies.Remastered.CHS.Patch.v1.0-3DM.rar",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ZZKJw5XuREO9_q9gO6hIcQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ZZKJw5XuREO9_q9gO6hIcQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1FtfN8vRP_XaFhFGzxDyVaw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1FtfN8vRP_XaFhFGzxDyVaw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/18419_G2IHLdCQcU5eZ6Dpg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=8419_G2IHLdCQcU5eZ6Dpg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ViEMfqlgcz8vm5hsiNQRfA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ViEMfqlgcz8vm5hsiNQRfA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1sQIMMZmXna7Nai8Jag5VPw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1sQIMMZmXna7Nai8Jag5VPw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1qfihDWhAQf9tiEQ1owkUpw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=qfihDWhAQf9tiEQ1owkUpw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yeFvvH8kcemGZpzFDc3_3Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1yeFvvH8kcemGZpzFDc3_3Q",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/file/aT4yhKgb#ehIawti_lpTqn3jEFJJlU_Dz0oRe7fissZ6w4kOd2cc",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1GNao7C9LoLP5yc9_X8wJeA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=GNao7C9LoLP5yc9_X8wJeA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/file/vWp3FKrb#FKttLutY_fVwqNrtM8J4TnH3ZcuyR2X2T3gJHoRBock",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1m42XxUp5qpG9ldX1xGlClw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=m42XxUp5qpG9ldX1xGlClw",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!WfwV2QRa!5VuLFH477QNXmA3LJ4iiFczfUTYbg3eTfu1le7OGI0I",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rWq3ODIXJjfuMOYsK19quQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=rWq3ODIXJjfuMOYsK19quQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1OViaS9uHvpg0Stsgy6FkpA#list/path=%2FParadox%20Interactive%2FCrusader%20Kings%202&parentPath=%2FParadox%20Interactive",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1OViaS9uHvpg0Stsgy6FkpA#list/path=%2FParadox%20Interactive%2FCrusader%20Kings%202&parentPath=%2FParadox%20Interactive",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/file/mC4zRIYT#VK1yivFYZvc_ISr6ngGDqsGsOXHqC6VvKk6NtTiybXQ",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1d8eFUew5o0tDi4ENa1Ohtw#list/path=%2F",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1d8eFUew5o0tDi4ENa1Ohtw#list/path=%2F",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1U3JGjKp7IK03U49dxlBZPw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=U3JGjKp7IK03U49dxlBZPw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1A_dJWGQlAsY5HtSw1sEfrg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=A_dJWGQlAsY5HtSw1sEfrg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1j_WWki_zxfKYQJj2kmPVmQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1j_WWki_zxfKYQJj2kmPVmQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1DYBfoLWvsOQ8FEEibv1kQQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1DYBfoLWvsOQ8FEEibv1kQQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1EQhdCdHVIwjG5QD4Aa-1Tg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1EQhdCdHVIwjG5QD4Aa-1Tg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19rS4lpnXOMqo2rO20peXZA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9rS4lpnXOMqo2rO20peXZA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1o30tlEOwa_mGFRac1ggotA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=o30tlEOwa_mGFRac1ggotA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!7HhnUYBa!tkUjoR6jW1ozCWHQJk0xsYAatkUP8vnnro9f4p60IfA",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1FpMgGDgDh1WWE3wwkUv8Ow",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=FpMgGDgDh1WWE3wwkUv8Ow",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Uv2q1WUdRBCWqS-jcP98EA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1Uv2q1WUdRBCWqS-jcP98EA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!3CxRWayT!Ev8SXRy6HyloUD8N13s0kG7btZtdyIEu7_i5nCzlIIc",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NKHqpkTKmC8NETuIOoMhng",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=NKHqpkTKmC8NETuIOoMhng",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!KPowXADK!Qm1NTb_wSjGbOXsVw3MFH35Ov0i4l1Onz4T-EHYVczc",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1MIqS6cErSWtTbtBKBQvyNg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=MIqS6cErSWtTbtBKBQvyNg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1lrYev7JD7WWARRfjX3DN8g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1lrYev7JD7WWARRfjX3DN8g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19NWWpVP0z7pjshxx6AYDGg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9NWWpVP0z7pjshxx6AYDGg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1i5z0dJayaUaZL0pepVd7Vw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=i5z0dJayaUaZL0pepVd7Vw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1cFMNlo0uHIi6z8eMGTU78w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=cFMNlo0uHIi6z8eMGTU78w",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!jUpikIYJ!1DVGVYDPDDZ2pwttV5ARKKRaTeMhLBQD_BxpFSCWStw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1adkXCovZMuXjjfXQ6zyckQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=adkXCovZMuXjjfXQ6zyckQ",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!yMRVGQYa!FoICn2diIa8joaLyRu6zBRC010k9CbSJ8O92uuXWQac",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1zvF1YKHGNJOKcM8YL42q8A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=zvF1YKHGNJOKcM8YL42q8A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1DuLU_ujXXdTR2dPpKUNIAw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=DuLU_ujXXdTR2dPpKUNIAw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1VmpL-duskr8wn8fZSc7o8Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=VmpL-duskr8wn8fZSc7o8Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/18kXfpz_KO5XLEtxPRdDo8w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=8kXfpz_KO5XLEtxPRdDo8w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1huG0hugUMYFuaaKnIjNdmg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=huG0hugUMYFuaaKnIjNdmg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1mrUNTjuRGG9R66hnvBJ49Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=mrUNTjuRGG9R66hnvBJ49Q",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!HXxC1KBI!wXWs2sUboBw7okZ1Qxhn6dVvITrE_X6ywQzpdsSyJTs",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1fbTYG-D87vXpuiVL1kx8pw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=fbTYG-D87vXpuiVL1kx8pw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1aeoDwarWrDPMjgcGqm3UsA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=aeoDwarWrDPMjgcGqm3UsA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1uiXcAJEQ_SlHsPvsXPsnow",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=uiXcAJEQ_SlHsPvsXPsnow",
+  "ok": true
+ },
+ {
+  "url": "https://www.lanzous.com/i44o8rc",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issue"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-hdiyhKqwtEvTNhqHTwVrA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-hdiyhKqwtEvTNhqHTwVrA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/18vq5IfKqlkv-RIBFSi6cvg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=8vq5IfKqlkv-RIBFSi6cvg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1742FnVTm5-OwftxPYZnJCA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1742FnVTm5-OwftxPYZnJCA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!mGYnlaZT!CX0QEs_IoAUlk-BrCHU646RYfq43sYhbnLvifc4gTbw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1nyGLJae9QgqQZ8QQ3xl1OQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=nyGLJae9QgqQZ8QQ3xl1OQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Cizy-QJ-epyb7rHjazhVQA?pwd=slo9",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Cizy-QJ-epyb7rHjazhVQA&pwd=slo9",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jfr_dQeEesTgk-2vbBH18w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jfr_dQeEesTgk-2vbBH18w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1SOd0qlm-xe9O90M-RhKA8w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=SOd0qlm-xe9O90M-RhKA8w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1FGwnULP1HRtgi_TWN07Xvw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=FGwnULP1HRtgi_TWN07Xvw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1raJN01hAoatbUXuxT7s21w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=raJN01hAoatbUXuxT7s21w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1d5nU65YYFD9-iLMuz6CqYw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1d5nU65YYFD9-iLMuz6CqYw",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!jex0FQqa!JMi8E7zGI6EP-1sFUyGoGHpnx298syH3fQHN43NeTuM",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_-rouJ5dg3IC_HawnRXb2g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_-rouJ5dg3IC_HawnRXb2g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/16x52XYgH5oTw3fcs2jIgkw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/16x52XYgH5oTw3fcs2jIgkw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KFTTkA-g73m6wg2I2EihmQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=KFTTkA-g73m6wg2I2EihmQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1QTm4bHMbmnHLWE_CLsC75A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=QTm4bHMbmnHLWE_CLsC75A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1K3hfCQet4SZGhkEYiYJAWw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=K3hfCQet4SZGhkEYiYJAWw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/17kRHvHOEdlY6VLGvmn-xqw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=7kRHvHOEdlY6VLGvmn-xqw",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!vXwwkK7Y!u3lRM64f519gTPopC1BBW_c-gR7nKjXxl0qzcWv7sRg",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1fFH9EhYLPOZnVk8-pcbMNw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1fFH9EhYLPOZnVk8-pcbMNw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/11naFPEOC77nPWncL8WVgPw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=1naFPEOC77nPWncL8WVgPw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dYxTLvJyw74JS9ZnZtx5xw?pwd=h4gw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dYxTLvJyw74JS9ZnZtx5xw&pwd=h4gw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-Um5PKEuStfImBpRs_IFHQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1-Um5PKEuStfImBpRs_IFHQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1TyOy4r6kp8EyA72_uxi_YA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=TyOy4r6kp8EyA72_uxi_YA",
+  "ok": true
+ },
+ {
+  "url": "https://patch.ali213.net/showpatch/5531.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/5531.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19ZpaZbeAAxi51i-BGvGWRQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9ZpaZbeAAxi51i-BGvGWRQ",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/web/share?code=aA3MRvrEnyuu",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=aA3MRvrEnyuu",
+  "ok": true
+ },
+ {
+  "url": "https://game.ali213.net/thread-5411278-1-2.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://game.ali213.net/thread-5411278-1-2.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/13i58lQ83HHC8DZwmTWaidA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/13i58lQ83HHC8DZwmTWaidA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1VgmYRX7NE_SyIEHOx992tg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=VgmYRX7NE_SyIEHOx992tg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1swh9cPr6JLolGA0NnmGeNQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=swh9cPr6JLolGA0NnmGeNQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1CT9ui2oyFwdq9OdspDMmtA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1CT9ui2oyFwdq9OdspDMmtA",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2019/12/axiomverge-cht-mod.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2019/12/axiomverge-cht-mod.html",
+  "ok": true
+ },
+ {
+  "url": "https://www.codebay.in/2019/12/axiomverge-story.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.codebay.in/2019/12/axiomverge-story.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1tm4RT6t9_5-B8qhbfZV4nA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=tm4RT6t9_5-B8qhbfZV4nA",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1AunzkFnATQoBLdJn_BLvD9pWHOp_leJs/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pan2CCw8-M4PC1sysEBXDA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pan2CCw8-M4PC1sysEBXDA",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/u/s!AsQ-QsXgxhxBuApHAKwAHZuhcRXh?e=WzzkFi",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1WaXAewgq2RQYnGzwMrI6zA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=WaXAewgq2RQYnGzwMrI6zA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dgDrVAXK2lsRLtm5IGGa5g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dgDrVAXK2lsRLtm5IGGa5g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dHrvoqeFKO33ha0Dc1D6Dw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dHrvoqeFKO33ha0Dc1D6Dw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1IiVjtkyqRD6PWbXE4tcyVg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=IiVjtkyqRD6PWbXE4tcyVg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1SDTwpHLMBnnMj0_U1VMObA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=SDTwpHLMBnnMj0_U1VMObA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1y9yYklD8T8XIGSspCciwJw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=y9yYklD8T8XIGSspCciwJw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1TDv8d_d8jz0CVf3Vau47vw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=TDv8d_d8jz0CVf3Vau47vw",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/ua6fInnY73iy",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ivgBoLv3_x_5cyWW12zyPA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ivgBoLv3_x_5cyWW12zyPA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/#!DWhVAY4b!Pu9yH5PLK_AVRFrZAsNSsHROgtmoFJB10sMG9jBJgTs",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1jtkvTz8ZoQ8v7K88WQ4ujQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=jtkvTz8ZoQ8v7K88WQ4ujQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1DJahpuN3Yg2NvuBWSPVoOA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1DJahpuN3Yg2NvuBWSPVoOA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/10oJICPOy8VUTwlHuzot2Jw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=0oJICPOy8VUTwlHuzot2Jw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1HXIh4Z9WKLYI0frjQgnCzw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=HXIh4Z9WKLYI0frjQgnCzw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/19XWT0yNZjqUuurzB36g6_Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=9XWT0yNZjqUuurzB36g6_Q",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/VNJJJnimuQ7r",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=VNJJJnimuQ7r",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1gd0gKMZ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=gd0gKMZ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/15masjTxNAqI3mi2f91TMbw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=5masjTxNAqI3mi2f91TMbw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1BiuZ6Km2mFxNYF-6ugrj7w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=BiuZ6Km2mFxNYF-6ugrj7w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ilPxGjXlLpCvJV5gf4XdMA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ilPxGjXlLpCvJV5gf4XdMA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ql7K6kjK9SwoGhogsIQOoQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ql7K6kjK9SwoGhogsIQOoQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ZJnrmqLA5O5i3zROdVpUAA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ZJnrmqLA5O5i3zROdVpUAA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-uGU3ZKZvkAGmYagMtF4sg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-uGU3ZKZvkAGmYagMtF4sg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hm9DKP7ikvGP5Dgcm0i12g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1hm9DKP7ikvGP5Dgcm0i12g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1A_lLeiqYRD_ip-wZ7Y-Rsg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=A_lLeiqYRD_ip-wZ7Y-Rsg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yGvVHcnTvhwHgMwCKlKbrA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yGvVHcnTvhwHgMwCKlKbrA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/12FnkwAN5b7dk6BQUs3CHTQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=2FnkwAN5b7dk6BQUs3CHTQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/128REkyVY-IMYoqJagygK6A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=28REkyVY-IMYoqJagygK6A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1lP1Xh5yb77-vgxmJqnJx7A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=lP1Xh5yb77-vgxmJqnJx7A",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/drive/folders/1JIQkwWm4vHVSnBKy8SG41LB4GCcKDiPE?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1rJgQbHOvP02G5waKG2-tHQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=rJgQbHOvP02G5waKG2-tHQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/15mCLKs5Wkfwr2Lj6jzCA4Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=5mCLKs5Wkfwr2Lj6jzCA4Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1MBADJdqKyVLCkZnEkxCDOQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=MBADJdqKyVLCkZnEkxCDOQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1xD2fePwR3hnyXhk4FXO9zA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=xD2fePwR3hnyXhk4FXO9zA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1A5CCkDTbl60ioWLzuhHOlQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=A5CCkDTbl60ioWLzuhHOlQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1doujK7i2wKQc1V8fYKil4w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=doujK7i2wKQc1V8fYKil4w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.quark.cn/s/a3ee6fcc068b",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.quark.cn/s/a3ee6fcc068b",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1iBOs35KPEzt3IyaUW8EsKg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=iBOs35KPEzt3IyaUW8EsKg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KxBInja0VsPe-WXmBapI3A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=KxBInja0VsPe-WXmBapI3A",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/f/s!AgzfPOqhH30njaELErgBnlL6Pq9Nzw",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1lg9anJ3gJ6UsxIwsTY8prA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=lg9anJ3gJ6UsxIwsTY8prA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1swfU0_s5HuGWM9jfh8hGBw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=swfU0_s5HuGWM9jfh8hGBw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1F2rnDgCLjAMPM-Izq8I1zw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=F2rnDgCLjAMPM-Izq8I1zw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/16Gfykn6H6V9Dd7rQVAbSCQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=6Gfykn6H6V9Dd7rQVAbSCQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1KCmVP3J4UBNL_Tf0Uzn6aw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=KCmVP3J4UBNL_Tf0Uzn6aw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1JrhHqUVZFdb0qBhWP_RB1Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=JrhHqUVZFdb0qBhWP_RB1Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dktDE7ppa3s7TLYDRAZtwA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dktDE7ppa3s7TLYDRAZtwA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/15OE2hgJc4McNrWT9Bpkjdw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=5OE2hgJc4McNrWT9Bpkjdw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/183zN5PuIvbeFx5aR799JDw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=83zN5PuIvbeFx5aR799JDw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1PHLwu3OgDg8hsTJ6iSw4dg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=PHLwu3OgDg8hsTJ6iSw4dg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1runcBEtvh5GYFuFrpOqXeg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=runcBEtvh5GYFuFrpOqXeg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1VWlW_1IPQcnXssg92dyr7A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=VWlW_1IPQcnXssg92dyr7A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1DvSTVJcIhxgWtAcVBep01w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1DvSTVJcIhxgWtAcVBep01w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/share/init?surl=I203QouOh4JYNxqtxE2oyg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=I203QouOh4JYNxqtxE2oyg",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/web/share?code=rQFfau6NVz6v",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=rQFfau6NVz6v",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pgncjAnvsDzMuEhKEBP_Nw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pgncjAnvsDzMuEhKEBP_Nw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/16wrXs03zU-m3cdxH6kIglg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=6wrXs03zU-m3cdxH6kIglg",
+  "ok": true
+ },
+ {
+  "url": "https://lanzoui.com/id0xtyj",
+  "normalized": false,
+  "http": 200,
+  "final": "https://lanzoui.com/id0xtyj",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1upDOXXZmtsdAsSPmt83Tlg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=upDOXXZmtsdAsSPmt83Tlg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1P0kJFCHwhVQZx8u1CoJzjw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=P0kJFCHwhVQZx8u1CoJzjw",
+  "ok": true
+ },
+ {
+  "url": "https://www.lanzoux.com/b01hppquf",
+  "normalized": false,
+  "http": 200,
+  "final": "https://www.lanzoux.com/b01hppquf",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1IocARjwHQ0Q409Bq2l23vxINrgkYXXI7/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Px3FmPiO3YlXMCAB5Qm-RA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Px3FmPiO3YlXMCAB5Qm-RA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1anT1FTm8X-DPMmtLNmgpeQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=anT1FTm8X-DPMmtLNmgpeQ",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1SLp1N8IYBD0_dNfCYgzt7RSZXGW55prg",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1F1T5tGAegeNkqW3NzuAzSA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1F1T5tGAegeNkqW3NzuAzSA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_Dy65jeGGD9cDnC3s8t6xA?pwd=6x8i",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_Dy65jeGGD9cDnC3s8t6xA&pwd=6x8i",
+  "ok": true
+ },
+ {
+  "url": "https://1drv.ms/u/s!AjwNhLYLdZEEmzCPnX5XlLqYRmDv?e=n9eeLU",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1LwD0gJK5hmOAta4upDFO8w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=LwD0gJK5hmOAta4upDFO8w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1XwhY5sCZOd72akoTg2Y8_w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=XwhY5sCZOd72akoTg2Y8_w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Tp_r1Cui5rg13Ph4gQ5MAw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Tp_r1Cui5rg13Ph4gQ5MAw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1g99JXI-XbIu8GXnPLZWXnA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1g99JXI-XbIu8GXnPLZWXnA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1tlzdJURkgxeDkC0x3u9O0A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1tlzdJURkgxeDkC0x3u9O0A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_ElBeqIqNUTD836Vn0ZzoQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_ElBeqIqNUTD836Vn0ZzoQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1SJk-d9acvIvEtDwHqRDI9g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=SJk-d9acvIvEtDwHqRDI9g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1RmAxXx5QEt5a6yVYSFfSug",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=RmAxXx5QEt5a6yVYSFfSug",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1oW4bWYRIR9UQ2TNH0KaBQA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=oW4bWYRIR9UQ2TNH0KaBQA",
+  "ok": true
+ },
+ {
+  "url": "https://game.ali213.net/thread-6010137-1-1.html",
+  "normalized": false,
+  "http": 200,
+  "final": "https://game.ali213.net/thread-6010137-1-1.html",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1g8aKrJ-7P0ojBJHXBWTvjQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=g8aKrJ-7P0ojBJHXBWTvjQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/18TM7rGZ8ZwfnJZ-JRv5v8w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=8TM7rGZ8ZwfnJZ-JRv5v8w",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/EFFrYfv2YV3y",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ChiBApeOqrNiNVITCivh8Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ChiBApeOqrNiNVITCivh8Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1ZTe_E98UqJUJfJg5eytACQ?pwd=k6yq",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=ZTe_E98UqJUJfJg5eytACQ&pwd=k6yq",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/uMf6zeema22i",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1OBKjxFr_gRZPvcM6EC6PqQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=OBKjxFr_gRZPvcM6EC6PqQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Gt6pSqnF6USNnCLJfhRnJQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Gt6pSqnF6USNnCLJfhRnJQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1gboZ9ZY97fc4hfdIcAwEPQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=gboZ9ZY97fc4hfdIcAwEPQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yP4bjwR2cYQy_W6_bQC6Uw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yP4bjwR2cYQy_W6_bQC6Uw",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/UN3ymivyamMz",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=UN3ymivyamMz",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/t/baEbau3Mv2yy",
+  "normalized": false,
+  "http": 404,
+  "ok": false
+ },
+ {
+  "url": "https://pan.baidu.com/s/1Wbn_Ww-riu7z4mJrtOqWZQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=Wbn_Ww-riu7z4mJrtOqWZQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1dEAVygqBjzqdgH2BQPQzVQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=dEAVygqBjzqdgH2BQPQzVQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1muWCKnv-GcJOdTqF-Ws_bQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=muWCKnv-GcJOdTqF-Ws_bQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/10plZmVnJ3KsmHBGokMElgQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=0plZmVnJ3KsmHBGokMElgQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1VCdGwZSQ2t_n5VKpRhRoEQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=VCdGwZSQ2t_n5VKpRhRoEQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/16ebyHoLa9TeXpSaKSneN4A",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=6ebyHoLa9TeXpSaKSneN4A",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1iziEsrhcEuLcMCMZKSekjw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=iziEsrhcEuLcMCMZKSekjw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1LkdiHh28_watDNJ7VP8HEA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=LkdiHh28_watDNJ7VP8HEA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1aUU620E2jnu2kn4wt867jA?pwd=yyk5",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=aUU620E2jnu2kn4wt867jA&pwd=yyk5",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1J6jxz0CWXs9X2EuPR1tkPA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=J6jxz0CWXs9X2EuPR1tkPA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1t0Whd53Rj3iG0PbFwlYNKQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=t0Whd53Rj3iG0PbFwlYNKQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/share/init?surl=onN2gG_z39ZgF4LjxTXyOQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=onN2gG_z39ZgF4LjxTXyOQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1mJJj5M39wxUA_yekWWPc1g",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=mJJj5M39wxUA_yekWWPc1g",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1TvBQkrllezOy2bYsKHl1Gw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=TvBQkrllezOy2bYsKHl1Gw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1YTSDUzC_lN6XmlqtPIuRyA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=YTSDUzC_lN6XmlqtPIuRyA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/10uMZmnwZX_a_0KscyZk1Lg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/10uMZmnwZX_a_0KscyZk1Lg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-7xaz6CpyaaSg-o_Md-vXQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-7xaz6CpyaaSg-o_Md-vXQ",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/file/qWIzCCja#Eu6Ry_n8gQiT_pgzQHf5W9cd9kSieKkHKAYxs-RrkUA",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1kIpb-C5wiroAgyVr3jt5tQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=kIpb-C5wiroAgyVr3jt5tQ",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1nKak1aCLKkYuZk0C6luuR6piLb7QJpW5/view",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://cloud.189.cn/t/eyM3EbV3eQbu",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=eyM3EbV3eQbu",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1itVU1ovFsHWwsZwhscFzug",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=itVU1ovFsHWwsZwhscFzug",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1D3ggx6X43z_17bqvjw5SoA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=D3ggx6X43z_17bqvjw5SoA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1aW2_DM4MyXKB6UCaXIivRA#2333",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=aW2_DM4MyXKB6UCaXIivRA",
+  "ok": true
+ },
+ {
+  "url": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep06.zip",
+  "normalized": false,
+  "http": 200,
+  "final": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep06.zip",
+  "ok": true
+ },
+ {
+  "url": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep06_07th-mod.zip",
+  "normalized": false,
+  "http": 200,
+  "final": "https://download.chinalcmod.com/Higurashi/Steam%20Library/Steam_Library_Ep06_07th-mod.zip",
+  "ok": true
+ },
+ {
+  "url": "https://cloud.189.cn/web/share?code=ARFF32u2aUfe",
+  "normalized": false,
+  "http": 200,
+  "final": "https://cloud.189.cn/web/share?code=ARFF32u2aUfe",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1hsv5E01lxbavunZPQGG1RQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=hsv5E01lxbavunZPQGG1RQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yoGRX4UVKvKYZCkX7afwzg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yoGRX4UVKvKYZCkX7afwzg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_rnM5dITuPfze6vywHtJCQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_rnM5dITuPfze6vywHtJCQ",
+  "ok": true
+ },
+ {
+  "url": "https://url66.ctfile.com/f/28712566-519190598-c09b16",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url66.ctfile.com/f/28712566-519190598-c09b16",
+  "ok": true
+ },
+ {
+  "url": "https://wwa.lanzoui.com/i5VSFvf8ncj",
+  "normalized": false,
+  "http": 200,
+  "final": "https://wwa.lanzoui.com/i5VSFvf8ncj",
+  "ok": true
+ },
+ {
+  "url": "https://url66.ctfile.com/f/28712566-518806959-89e32a",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url66.ctfile.com/f/28712566-518806959-89e32a",
+  "ok": true
+ },
+ {
+  "url": "https://wwn.lanzouj.com/itpka040vmyh",
+  "normalized": false,
+  "http": 200,
+  "final": "https://wwn.lanzouj.com/itpka040vmyh",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1FVwahE-qmckAZiKxByh04Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=FVwahE-qmckAZiKxByh04Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1sJIZXPYllZwPw5YLJH7KJg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=sJIZXPYllZwPw5YLJH7KJg",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/11kBk5ldOj92zbKypcH1YxQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=1kBk5ldOj92zbKypcH1YxQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1bpPN2fEa_jRABFNPcYIzuQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=bpPN2fEa_jRABFNPcYIzuQ",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1-C41h4I-Sry3a4bkAZhlJw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=-C41h4I-Sry3a4bkAZhlJw",
+  "ok": true
+ },
+ {
+  "url": "https://url66.ctfile.com/f/28712566-538452432-10e01e",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url66.ctfile.com/f/28712566-538452432-10e01e",
+  "ok": true
+ },
+ {
+  "url": "https://url66.ctfile.com/f/28712566-532473399-e8470b",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url66.ctfile.com/f/28712566-532473399-e8470b",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1sOIOUiF1qLr6pKYZaTqlaA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1sOIOUiF1qLr6pKYZaTqlaA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1wV2TrvmFPIyE0_bXHCcsPw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1wV2TrvmFPIyE0_bXHCcsPw",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/14KwsshIW8Hf-ie9ghpgU-Q",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=4KwsshIW8Hf-ie9ghpgU-Q",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/11bURTQSUrfMhMk-M6wsntA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/11bURTQSUrfMhMk-M6wsntA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1x_AvulzLZUncB0dDZRDNvw",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1x_AvulzLZUncB0dDZRDNvw",
+  "ok": true
+ },
+ {
+  "url": "https://wwa.lanzouw.com/iKF9E014fc7a",
+  "normalized": false,
+  "http": 200,
+  "final": "https://wwa.lanzouw.com/iKF9E014fc7a",
+  "ok": true
+ },
+ {
+  "url": "https://pan.xunlei.com/s/VMxrMRrF5h2Wk5_oAWe_0Au0A1",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.xunlei.com/s/VMxrMRrF5h2Wk5_oAWe_0Au0A1",
+  "ok": true
+ },
+ {
+  "url": "https://patch.ali213.net/showpatch/43703.html#001",
+  "normalized": false,
+  "http": 200,
+  "final": "https://patch.ali213.net/showpatch/43703.html#001",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1GNkdJB52Lk1CPfQ2kzZVDA?pwd=3gg9",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1GNkdJB52Lk1CPfQ2kzZVDA?pwd=3gg9",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1q6GpzDNsLdHjsWh7YAVp2b7tRR3J5KaI/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1NaH7RIeQUIuWR3gw7iQfzg?pwd=6pac",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=NaH7RIeQUIuWR3gw7iQfzg&pwd=6pac",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1w2-fvCQCxpunyyETLDH-mg?pwd=926m",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=w2-fvCQCxpunyyETLDH-mg&pwd=926m",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/10-I-zFcYlUBFRM63FJO2GA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=0-I-zFcYlUBFRM63FJO2GA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1WUtuha1E-cooKNl8TrTRrQ?pwd=eigj",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=WUtuha1E-cooKNl8TrTRrQ&pwd=eigj",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1K6eFlL_KI6ZE-y7ZR4Yi5w",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=K6eFlL_KI6ZE-y7ZR4Yi5w",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1iRqKVQe7BzZL2LT0uokxQg",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=iRqKVQe7BzZL2LT0uokxQg",
+  "ok": true
+ },
+ {
+  "url": "https://url29.ctfile.com/f/36555829-570170486-e01064",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url29.ctfile.com/f/36555829-570170486-e01064",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1pXl5gNhaoWnPK3PScKAAOA?pwd=bcgq",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=pXl5gNhaoWnPK3PScKAAOA&pwd=bcgq",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1J_2LAs9B4Z5TUuTYQJzYmA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=J_2LAs9B4Z5TUuTYQJzYmA",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1KFm1AH2Ar0jrNg6nQhU6NRqEly_OJv-N/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1VHBOGXhUN9b17UgcAcw9KQ?pwd=t8ee",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=VHBOGXhUN9b17UgcAcw9KQ&pwd=t8ee",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1YrmcIJvz-bW4PrfpvheiVQ",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=YrmcIJvz-bW4PrfpvheiVQ",
+  "ok": true
+ },
+ {
+  "url": "https://drive.google.com/file/d/1-Wf6-epZtVEzrfPH7w2bp_T_9EkqM6Ir/view?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/1_tqCyVr_XveWmyrOjlui-w?pwd=13qx",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=_tqCyVr_XveWmyrOjlui-w&pwd=13qx",
+  "ok": true
+ },
+ {
+  "url": "https://pan.quark.cn/s/b452a5db0d94",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.quark.cn/s/b452a5db0d94",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1UKAZiHEc-mZ0MgY6z_jz1A?pwd=dgua",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=UKAZiHEc-mZ0MgY6z_jz1A&pwd=dgua",
+  "ok": true
+ },
+ {
+  "url": "https://pan.xunlei.com/s/VN48TDjNYjujGZA1bCKcrv9eA1",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.xunlei.com/s/VN48TDjNYjujGZA1bCKcrv9eA1",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/share/init?surl=lYiAaFVzQGpJD79Fx56ZZw&pwd=1234",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=lYiAaFVzQGpJD79Fx56ZZw&pwd=1234",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yQ21-cRpDdTABq0EpdaPPA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yQ21-cRpDdTABq0EpdaPPA",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/16WkeV3NqowgUmvCSNcLFgw?pwd=mewq",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/16WkeV3NqowgUmvCSNcLFgw?pwd=mewq",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/folder/yAt00QTI#ekESStZzAKDEmTS28axfSg",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://url59.ctfile.com/f/37136259-598675781-a000b2?p=9884",
+  "normalized": false,
+  "http": 200,
+  "final": "https://url59.ctfile.com/f/37136259-598675781-a000b2?p=9884",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1yCn0lOjPDIXNPNSIarJajQ?pwd=poe2",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=yCn0lOjPDIXNPNSIarJajQ&pwd=poe2",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/12DK9f_FRTyiyrjMxxdr8DQ?pwd=ploe",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=2DK9f_FRTyiyrjMxxdr8DQ&pwd=ploe",
+  "ok": true
+ },
+ {
+  "url": "https://wwp.lanzouf.com/iKeDM077is4f",
+  "normalized": false,
+  "http": 200,
+  "final": "https://wwp.lanzouf.com/iKeDM077is4f",
+  "ok": true
+ },
+ {
+  "url": "https://pan.baidu.com/s/1vG4axQJ4L0xSdYsBJWG3QA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/s/1vG4axQJ4L0xSdYsBJWG3QA",
+  "ok": true
+ },
+ {
+  "url": "https://mega.nz/file/mos01LQB#zuqcK8kAUEZc2BiYfMEnKMr3vJoRHfNxXXcQxzuaHoA",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://pan.baidu.com/s/17Zpp6Wi01GdajU1YKoD5gA",
+  "normalized": false,
+  "http": 200,
+  "final": "https://pan.baidu.com/share/init?surl=7Zpp6Wi01GdajU1YKoD5gA",
+  "ok": true
+ },
+ {
+  "url": "http://yx.g8hh.com/cuipi/Trimps-chs.zip",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://drive.google.com/drive/folders/1rA984q2tSAR7TlFSFLfS9FFTluwsIxmT?usp=sharing",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://mega.nz/folder/kHAEibjJ#b43B3LicVrEegGxK0YDk_Q",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ },
+ {
+  "url": "https://mega.nz/folder/iUtSVa6Y#PS81-YDZ-Y6ltfnpXssI6Q",
+  "normalized": false,
+  "http": 0,
+  "ok": false,
+  "err": "<urlopen error timed out>"
+ }
+]

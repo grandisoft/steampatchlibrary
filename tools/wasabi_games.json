@@ -1,0 +1,862 @@
+{
+  "source": "https://wasabi.sub.jp/",
+  "howto": "https://wasabi.sub.jp/how/",
+  "rest_snapshot": "tools/wasabi_rest.json",
+  "count": 66,
+  "with_patch": 30,
+  "steam_dlc_only": 35,
+  "games": [
+    {
+      "index": 1,
+      "appid": "3855160",
+      "store": "https://store.steampowered.com/app/3855160/",
+      "name": "vampire girl-堕落的吸血鬼-",
+      "en": "Vampire Girl – The Fallen Vampire -",
+      "cn": "vampire girl-堕落的吸血鬼-",
+      "jp": "",
+      "raw": "Vampire Girl – The Fallen Vampire -/vampire girl-堕落的吸血鬼-",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/vampire_girl_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 2,
+      "appid": "3404810",
+      "store": "https://store.steampowered.com/app/3404810/",
+      "name": "阿莉斯特拉的炼金作坊",
+      "en": "Alistella’s Alchemy Lab",
+      "cn": "阿莉斯特拉的炼金作坊",
+      "jp": "アリステラの錬金工房",
+      "raw": "Alistella’s Alchemy Lab/阿莉斯特拉的炼金作坊/アリステラの錬金工房",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Alistella's_Alchemy_Lab_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 3,
+      "appid": "3855140",
+      "store": "https://store.steampowered.com/app/3855140/",
+      "name": "月夜的灯火",
+      "en": "Moonlit Lanterns",
+      "cn": "月夜的灯火",
+      "jp": "月夜の灯火",
+      "raw": "Moonlit Lanterns/月夜的灯火/月夜の灯火",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 4,
+      "appid": "3367320",
+      "store": "https://store.steampowered.com/app/3367320/",
+      "name": "巴夫罗与色情陷阱迷宫",
+      "en": "Bessie’s Milk Delivery",
+      "cn": "巴夫罗与色情陷阱迷宫",
+      "jp": "バッファローとエロトラップダンジョン",
+      "raw": "Bessie’s Milk Delivery/巴夫罗与色情陷阱迷宫/バッファローとエロトラップダンジョン",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 5,
+      "appid": "3386200",
+      "store": "https://store.steampowered.com/app/3386200/",
+      "name": "魔法师艾丽莎的催眠出租奋斗记",
+      "en": "Tale of Elisha, Hypnotized Sorcerer",
+      "cn": "魔法师艾丽莎的催眠出租奋斗记",
+      "jp": "魔術師エリシャのさいみん貸出奮闘記",
+      "raw": "Tale of Elisha, Hypnotized Sorcerer/魔法师艾丽莎的催眠出租奋斗记/魔術師エリシャのさいみん貸出奮闘記",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 6,
+      "appid": "3227350",
+      "store": "https://store.steampowered.com/app/3227350/",
+      "name": "Abduction！？おっぱい星人",
+      "en": "Abduction！？おっぱい星人",
+      "cn": "",
+      "jp": "",
+      "raw": "Abduction！？おっぱい星人",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 7,
+      "appid": "3130080",
+      "store": "https://store.steampowered.com/app/3130080/",
+      "name": "Prison Break Princess",
+      "en": "Prison Break Princess",
+      "cn": "",
+      "jp": "",
+      "raw": "Prison Break Princess",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 8,
+      "appid": "2659870",
+      "store": "https://store.steampowered.com/app/2659870/",
+      "name": "巴吉尼亚战记",
+      "en": "Tales of Virginia",
+      "cn": "巴吉尼亚战记",
+      "jp": "バージニア戦記",
+      "raw": "Tales of Virginia/巴吉尼亚战记/バージニア戦記",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 9,
+      "appid": "2659850",
+      "store": "https://store.steampowered.com/app/2659850/",
+      "name": "BIO SECRET",
+      "en": "BIO SECRET",
+      "cn": "",
+      "jp": "",
+      "raw": "BIO SECRET",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 10,
+      "appid": "2659860",
+      "store": "https://store.steampowered.com/app/2659860/_/",
+      "name": "炎战士烈焰",
+      "en": "Burning High The Warrior of Fire",
+      "cn": "炎战士烈焰",
+      "jp": "炎の戦士バーニングハイ",
+      "raw": "Burning High The Warrior of Fire/炎战士烈焰/炎の戦士バーニングハイ",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 11,
+      "appid": "1965280",
+      "store": "https://store.steampowered.com/app/1965280/",
+      "name": "光樱闪姫普利塞",
+      "en": "Prisseceal, the Dazzling-and-Flaring Peach Princess",
+      "cn": "光樱闪姫普利塞",
+      "jp": "光桜閃姫プリセシール",
+      "raw": "Prisseceal, the Dazzling-and-Flaring Peach Princess/光樱闪姫普利塞/光桜閃姫プリセシール",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/prisseceal_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 12,
+      "appid": "2164630",
+      "store": "https://store.steampowered.com/app/2164630/",
+      "name": "和你在一起生活的日子",
+      "en": "Breathe With You",
+      "cn": "和你在一起生活的日子",
+      "jp": "君と過ごす日々",
+      "raw": "Breathe With You/和你在一起生活的日子/君と過ごす日々",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Breathe_With_You_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 13,
+      "appid": "2056150",
+      "store": "https://store.steampowered.com/app/2056150/",
+      "name": "勇者一行与妖魔的考验",
+      "en": "Heroes and Test of Succubus",
+      "cn": "勇者一行与妖魔的考验",
+      "jp": "勇者一行と妖魔の試練",
+      "raw": "Heroes and Test of Succubus/勇者一行与妖魔的考验/勇者一行と妖魔の試練",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Heroes_and_Test_of_Succubus_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 14,
+      "appid": "1963740",
+      "store": "https://store.steampowered.com/app/1963740/",
+      "name": "Succubus Puttel",
+      "en": "Succubus Puttel",
+      "cn": "",
+      "jp": "",
+      "raw": "Succubus Puttel",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/SuccubusPuttel_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 15,
+      "appid": "2107150",
+      "store": "https://store.steampowered.com/app/2107150/",
+      "name": "奴隶公司",
+      "en": "SlaveCorporation",
+      "cn": "奴隶公司",
+      "jp": "スレイヴ・コーポレーション",
+      "raw": "SlaveCorporation/奴隶公司/スレイヴ・コーポレーション",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 16,
+      "appid": "2120870",
+      "store": "https://store.steampowered.com/app/2120870/",
+      "name": "修女莉濑的受难",
+      "en": "Sister Lize’s suffering",
+      "cn": "修女莉濑的受难",
+      "jp": "シスターリゼの受難",
+      "raw": "Sister Lize’s suffering/修女莉濑的受难/シスターリゼの受難",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 17,
+      "appid": "2098120",
+      "store": "https://store.steampowered.com/app/2098120/",
+      "name": "你被驱逐了",
+      "en": "You’ve been banished.",
+      "cn": "你被驱逐了",
+      "jp": "あなたは追放されました",
+      "raw": "You’ve been banished./你被驱逐了/あなたは追放されました",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 18,
+      "appid": "1964670",
+      "store": "https://store.steampowered.com/app/1964670/",
+      "name": "Succubus in Wonderland",
+      "en": "Succubus in Wonderland",
+      "cn": "",
+      "jp": "不思議の国のサキュバス",
+      "raw": "Succubus in Wonderland/不思議の国のサキュバス",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Succubus_In_Wonderland_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 19,
+      "appid": "2024890",
+      "store": "https://store.steampowered.com/app/2024890/",
+      "name": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong",
+      "en": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong",
+      "cn": "",
+      "jp": "異世界で石に転生した俺は 女の子を護りたいので地道に強くなる",
+      "raw": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong/異世界で石に転生した俺は 女の子を護りたいので地道に強くなる",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/isekaideishi_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 20,
+      "appid": "2052080",
+      "store": "https://store.steampowered.com/app/2052080/_/",
+      "name": "梅尔的魔女试验",
+      "en": "Melia’s Witch Test",
+      "cn": "梅尔的魔女试验",
+      "jp": "メイルの魔女試験",
+      "raw": "Melia’s Witch Test/梅尔的魔女试验/メイルの魔女試験",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 21,
+      "appid": "1894370",
+      "store": "https://store.steampowered.com/app/1894370/",
+      "name": "猫又奇谭",
+      "en": "The Tale of Nekomata",
+      "cn": "猫又奇谭",
+      "jp": "",
+      "raw": "The Tale of Nekomata/猫又奇谭/猫又奇譚",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 22,
+      "appid": "1901450",
+      "store": "https://store.steampowered.com/app/1901450/",
+      "name": "某个教团的潜入搜查",
+      "en": "Infiltrating a Cult",
+      "cn": "某个教团的潜入搜查",
+      "jp": "とある教団の潜入捜査",
+      "raw": "Infiltrating a Cult/某个教团的潜入搜查/とある教団の潜入捜査",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Infiltrating_a_Cult_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 23,
+      "appid": "1934360",
+      "store": "https://store.steampowered.com/app/1934360",
+      "name": "魅魔梅尔尼亚",
+      "en": "Succubus Melnea",
+      "cn": "魅魔梅尔尼亚",
+      "jp": "サキュバス・メルネア",
+      "raw": "Succubus Melnea/魅魔梅尔尼亚/サキュバス・メルネア",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 24,
+      "appid": "1997130",
+      "store": "https://store.steampowered.com/app/1997130",
+      "name": "佩兹的骑士艾莲与迷宫城镇索多姆",
+      "en": "Paze Knight Ellen and the Dungeon town Sodom",
+      "cn": "佩兹的骑士艾莲与迷宫城镇索多姆",
+      "jp": "ペイズの騎士エレンとダンジョンの街ソドム",
+      "raw": "Paze Knight Ellen and the Dungeon town Sodom/佩兹的骑士艾莲与迷宫城镇索多姆/ペイズの騎士エレンとダンジョンの街ソドム",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 25,
+      "appid": "1989840",
+      "store": "https://store.steampowered.com/app/1989840/",
+      "name": "公会前台接待员菲利斯",
+      "en": "Phyllis, The Receptionist of The Guild",
+      "cn": "公会前台接待员菲利斯",
+      "jp": "ギルド受付嬢フィリス",
+      "raw": "Phyllis, The Receptionist of The Guild/公会前台接待员菲利斯/ギルド受付嬢フィリス",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 26,
+      "appid": "1931710",
+      "store": "https://store.steampowered.com/app/1931710",
+      "name": "梦中的爱丽丝",
+      "en": "Alice in dreamland",
+      "cn": "梦中的爱丽丝",
+      "jp": "アリスは夢の中に",
+      "raw": "Alice in dreamland/梦中的爱丽丝/アリスは夢の中に",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 27,
+      "appid": "1995280",
+      "store": "https://store.steampowered.com/app/1995280/hopeless",
+      "name": "hopeless.",
+      "en": "hopeless.",
+      "cn": "",
+      "jp": "",
+      "raw": "hopeless.",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/hopeless_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 28,
+      "appid": "1989820",
+      "store": "https://store.steampowered.com/app/1989820",
+      "name": "艾丽斯・英特鲁德",
+      "en": "Intrusion of Alice",
+      "cn": "艾丽斯・英特鲁德",
+      "jp": "アリス・イントルード",
+      "raw": "Intrusion of Alice/艾丽斯・英特鲁德/アリス・イントルード",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 29,
+      "appid": "1994450",
+      "store": "https://store.steampowered.com/app/1994450/",
+      "name": "全能・魔法！",
+      "en": "Omni Magic!",
+      "cn": "全能・魔法！",
+      "jp": "オムニ・マジック！",
+      "raw": "Omni Magic!/全能・魔法！/オムニ・マジック！",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 30,
+      "appid": "1963060",
+      "store": "https://store.steampowered.com/app/1963060",
+      "name": "奴隶们",
+      "en": "Slaves",
+      "cn": "奴隶们",
+      "jp": "",
+      "raw": "Slaves/奴隶们",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/slaves_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 31,
+      "appid": "1896090",
+      "store": "https://store.steampowered.com/app/1896090",
+      "name": "鲜血之爪",
+      "en": "The Claws of Blood",
+      "cn": "鲜血之爪",
+      "jp": "鮮血の爪",
+      "raw": "The Claws of Blood/鲜血之爪/鮮血の爪",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 32,
+      "appid": "1896800",
+      "store": "https://store.steampowered.com/app/1896800",
+      "name": "小桃的纠结",
+      "en": "Momo’s Conflict",
+      "cn": "小桃的纠结",
+      "jp": "モモの葛藤",
+      "raw": "Momo’s Conflict/小桃的纠结/モモの葛藤",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/momoconflict_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 33,
+      "appid": "1885520",
+      "store": "https://store.steampowered.com/app/1885520",
+      "name": "欢迎来到阿鲁毕恩！",
+      "en": "Welcome to Albion!",
+      "cn": "欢迎来到阿鲁毕恩！",
+      "jp": "アルビオンへようこそ！",
+      "raw": "Welcome to Albion!/欢迎来到阿鲁毕恩！/アルビオンへようこそ！",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/welcome_to_albion_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 34,
+      "appid": "1892700",
+      "store": "https://store.steampowered.com/app/1892700",
+      "name": "驱魔少女夏洛特",
+      "en": "Exorcist Charlotte",
+      "cn": "驱魔少女夏洛特",
+      "jp": "祓魔少女シャルロット",
+      "raw": "Exorcist Charlotte/驱魔少女夏洛特/祓魔少女シャルロット",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Exorcist_Charlotte_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 35,
+      "appid": "1893960",
+      "store": "https://store.steampowered.com/app/1893960",
+      "name": "Re: Collector",
+      "en": "Re: Collector",
+      "cn": "",
+      "jp": "Re: コレクター",
+      "raw": "Re: Collector/Re: コレクター",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Re_collector.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 36,
+      "appid": "1886150",
+      "store": "https://store.steampowered.com/app/1886150",
+      "name": "魔物娘大师",
+      "en": "Mon-Musu Master",
+      "cn": "魔物娘大师",
+      "jp": "モンムスマスター",
+      "raw": "Mon-Musu Master/魔物娘大师/モンムスマスター",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 37,
+      "appid": "1864530",
+      "store": "https://store.steampowered.com/app/1864530",
+      "name": "魅魔的诱惑陷阱地牢",
+      "en": "Succubi’s Trap Dungeon of Seduction",
+      "cn": "魅魔的诱惑陷阱地牢",
+      "jp": "サキュバスの誘惑トラップダンジョン",
+      "raw": "Succubi’s Trap Dungeon of Seduction/魅魔的诱惑陷阱地牢/サキュバスの誘惑トラップダンジョン",
+      "patch_urls": [],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 38,
+      "appid": "1855760",
+      "store": "https://store.steampowered.com/app/1855760",
+      "name": "勇者大战魔物娘",
+      "en": "Mon-Musu Quest",
+      "cn": "勇者大战魔物娘",
+      "jp": "モンムスクエスト",
+      "raw": "Mon-Musu Quest/勇者大战魔物娘/モンムスクエスト",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 39,
+      "appid": "1864650",
+      "store": "https://store.steampowered.com/app/1864650",
+      "name": "龙姬阿纳斯塔西娅",
+      "en": "Dragon Princess Anastasia",
+      "cn": "龙姬阿纳斯塔西娅",
+      "jp": "竜姫アナスタシア",
+      "raw": "Dragon Princess Anastasia/龙姬阿纳斯塔西娅/竜姫アナスタシア",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 40,
+      "appid": "1836520",
+      "store": "https://store.steampowered.com/app/1836520",
+      "name": "Wailing Guignol",
+      "en": "Wailing Guignol",
+      "cn": "",
+      "jp": "涙声のギニョル",
+      "raw": "Wailing Guignol/涙声のギニョル",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Wailing_Guignol_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 41,
+      "appid": "1786750",
+      "store": "https://store.steampowered.com/app/1786750",
+      "name": "出走的王女",
+      "en": "Runaway Princess",
+      "cn": "出走的王女",
+      "jp": "",
+      "raw": "Runaway Princess/出走的王女/家出王女",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/iedeoujo_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 42,
+      "appid": "1809250",
+      "store": "https://store.steampowered.com/app/1809250",
+      "name": "转生到RPG世界将NPC给…",
+      "en": "Got reincarnated into a world of RPG full of NPCs…",
+      "cn": "转生到RPG世界将NPC给…",
+      "jp": "RPG世界に転生してNPCを…",
+      "raw": "Got reincarnated into a world of RPG full of NPCs…/转生到RPG世界将NPC给…/RPG世界に転生してNPCを…",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/got_reincarnated_into_a_world_of_rpg_full_of_npcs_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 43,
+      "appid": "1747300",
+      "store": "https://store.steampowered.com/app/1747300",
+      "name": "瑟罗巴斯梦幻冒险",
+      "en": "Selobus Fantasy",
+      "cn": "瑟罗巴斯梦幻冒险",
+      "jp": "",
+      "raw": "Selobus Fantasy/瑟罗巴斯梦幻冒险",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/SelobusFantasy_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 44,
+      "appid": "1789130",
+      "store": "https://store.steampowered.com/app/1789130",
+      "name": "你的妖怪后宫",
+      "en": "The Monster PIMP",
+      "cn": "你的妖怪后宫",
+      "jp": "君の妖怪ハーレム",
+      "raw": "The Monster PIMP/君の妖怪ハーレム/你的妖怪后宫",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/monster_PIMP_patch"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 45,
+      "appid": "1751070",
+      "store": "https://store.steampowered.com/app/1751070",
+      "name": "魔法少女阿杏",
+      "en": "Wizard Girl Anzu",
+      "cn": "魔法少女阿杏",
+      "jp": "魔法少女あんず",
+      "raw": "Wizard Girl Anzu/魔法少女阿杏/魔法少女あんず",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/mahoushoujo_anzu_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 46,
+      "appid": "1743530",
+      "store": "https://store.steampowered.com/app/1743530",
+      "name": "米莱依优与幻惑森林的甘露",
+      "en": "Mireille and Amrita, the Forest of Illusions",
+      "cn": "米莱依优与幻惑森林的甘露",
+      "jp": "ミレイユと幻惑の森のアムリタ",
+      "raw": "Mireille and Amrita, the Forest of Illusions/米莱依优与幻惑森林的甘露/ミレイユと幻惑の森のアムリタ",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 47,
+      "appid": "1720040",
+      "store": "https://store.steampowered.com/app/1720040",
+      "name": "梅里娅与恶鬼之岛",
+      "en": "Meria and The Island of Orcs",
+      "cn": "梅里娅与恶鬼之岛",
+      "jp": "メリアと悪鬼の島",
+      "raw": "Meria and The Island of Orcs/梅里娅与恶鬼之岛/メリアと悪鬼の島",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 48,
+      "appid": "1684480",
+      "store": "https://store.steampowered.com/app/1684480",
+      "name": "阿尼艾丝的工房",
+      "en": "Atelier Agnes",
+      "cn": "阿尼艾丝的工房",
+      "jp": "アニエスの工房",
+      "raw": "Atelier Agnes/阿尼艾丝的工房/アニエスの工房",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/atelier_agnes_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 49,
+      "appid": "1724840",
+      "store": "https://store.steampowered.com/app/1724840",
+      "name": "魔拳师莎拉",
+      "en": "Maken-shi Sara",
+      "cn": "魔拳师莎拉",
+      "jp": "魔拳師さら",
+      "raw": "Maken-shi Sara/魔拳师莎拉/魔拳師さら",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/makenshi_sara_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 50,
+      "appid": "1684780",
+      "store": "https://store.steampowered.com/app/1684780",
+      "name": "勇者泽库斯",
+      "en": "Hero Zex",
+      "cn": "勇者泽库斯",
+      "jp": "勇者ゼクス",
+      "raw": "Hero Zex/勇者泽库斯/勇者ゼクス",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/hero_zex_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 51,
+      "appid": "1665250",
+      "store": "https://store.steampowered.com/app/1665250",
+      "name": "恶梦",
+      "en": "Nightmare",
+      "cn": "恶梦",
+      "jp": "ナイトメア",
+      "raw": "Nightmare/恶梦/ナイトメア",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 52,
+      "appid": "1646180",
+      "store": "https://store.steampowered.com/app/1646180",
+      "name": "魅魔瑠奈和情色迷宫",
+      "en": "Succubus Runa and the Erotic Dungeon",
+      "cn": "魅魔瑠奈和情色迷宫",
+      "jp": "サキュバス瑠奈とエッチなダンジョン",
+      "raw": "Succubus Runa and the Erotic Dungeon/魅魔瑠奈和情色迷宫/サキュバス瑠奈とエッチなダンジョン",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Succubus_Runa.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 53,
+      "appid": "1652220",
+      "store": "https://store.steampowered.com/app/1652220",
+      "name": "冒险者莉兹和情色迷宫",
+      "en": "Adventurer Liz and the Erotic Dungeon",
+      "cn": "冒险者莉兹和情色迷宫",
+      "jp": "冒険者リズとエッチなダンジョン",
+      "raw": "Adventurer Liz and the Erotic Dungeon/冒险者莉兹和情色迷宫/冒険者リズとエッチなダンジョン",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 54,
+      "appid": "1678770",
+      "store": "https://store.steampowered.com/app/1678770",
+      "name": "狂喜精灵升天拳 -娜露露的色情冒险武剧-",
+      "en": "Ecstasy Elf Shotenken -Naruru’s Sexy Adventure-",
+      "cn": "狂喜精灵升天拳 -娜露露的色情冒险武剧-",
+      "jp": "エクスタシーエルフ昇天拳 -ナルルのえっちな冒険活劇-",
+      "raw": "Ecstasy Elf Shotenken -Naruru’s Sexy Adventure-/狂喜精灵升天拳 -娜露露的色情冒险武剧-/エクスタシーエルフ昇天拳 -ナルルのえっちな冒険活劇-",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/ecstasy_elf_shotenken_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 55,
+      "appid": "1667110",
+      "store": "https://store.steampowered.com/app/1667110",
+      "name": "轮回",
+      "en": "Metempsychosis",
+      "cn": "轮回",
+      "jp": "メテンプシューコーシス",
+      "raw": "Metempsychosis/轮回/メテンプシューコーシス",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Metempsychosis_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 56,
+      "appid": "1607170",
+      "store": "https://store.steampowered.com/app/1607170",
+      "name": "魔法少女诺布尔・劳斯",
+      "en": "Magical Girl Noble Rose",
+      "cn": "魔法少女诺布尔・劳斯",
+      "jp": "魔法少女ノーブル・ローズ",
+      "raw": "Magical Girl Noble Rose/魔法少女诺布尔・劳斯/魔法少女ノーブル・ローズ",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/noble_rose_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 57,
+      "appid": "1667720",
+      "store": "https://store.steampowered.com/app/1667720",
+      "name": "魔王吉尔-REVIVAL-",
+      "en": "Demon Lord Jill -REVIVAL-",
+      "cn": "魔王吉尔-REVIVAL-",
+      "jp": "魔王ジル-REVIVAL-",
+      "raw": "Demon Lord Jill -REVIVAL-/魔王吉尔-REVIVAL-/魔王ジル-REVIVAL-",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 58,
+      "appid": "1653030",
+      "store": "https://store.steampowered.com/app/1653030",
+      "name": "召唤师莲和情色迷宫",
+      "en": "Ren the Summoner and the Erotic Dungeon",
+      "cn": "召唤师莲和情色迷宫",
+      "jp": "召喚士レンとエッチなダンジョン",
+      "raw": "Ren the Summoner and the Erotic Dungeon/召唤师莲和情色迷宫/召喚士レンとエッチなダンジョン",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 59,
+      "appid": "1500110",
+      "store": "https://store.steampowered.com/app/1500110",
+      "name": "KNIGHT SLAVE ～堕落的暗黑女战士～",
+      "en": "KNIGHT SLAVE -The Dark Valkyrie of Depravity-",
+      "cn": "KNIGHT SLAVE ～堕落的暗黑女战士～",
+      "jp": "KNIGHT SLAVE ～堕落の黒きワルキューレ～",
+      "raw": "KNIGHT SLAVE -The Dark Valkyrie of Depravity-/KNIGHT SLAVE ～堕落的暗黑女战士～/KNIGHT SLAVE ～堕落の黒きワルキューレ～",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/Knightslave_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 60,
+      "appid": "1500120",
+      "store": "https://store.steampowered.com/app/1500120",
+      "name": "DARK SPHERE",
+      "en": "DARK SPHERE",
+      "cn": "",
+      "jp": "ダークスフィア",
+      "raw": "DARK SPHERE/ダークスフィア",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 61,
+      "appid": "1435010",
+      "store": "https://store.steampowered.com/app/1435010",
+      "name": "魅魔★钟爱!",
+      "en": "Succubus★Connect!",
+      "cn": "魅魔★钟爱!",
+      "jp": "サキュバス★コネクト",
+      "raw": "Succubus★Connect!/魅魔★钟爱!/サキュバス★コネクト",
+      "patch_urls": [
+        "https://wasabi.sub.jp/patch/succubus_connect_patch.zip"
+      ],
+      "steam_dlc_only": false
+    },
+    {
+      "index": 62,
+      "appid": "1500100",
+      "store": "https://store.steampowered.com/app/1500100",
+      "name": "苏菲利亚的使魔",
+      "en": "Spheria’s Familiar",
+      "cn": "苏菲利亚的使魔",
+      "jp": "スフィリアの使い魔",
+      "raw": "Spheria’s Familiar/苏菲利亚的使魔/スフィリアの使い魔",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 63,
+      "appid": "1449330",
+      "store": "https://store.steampowered.com/app/1449330",
+      "name": "饮料吧侍女 -回归-",
+      "en": "DRINK BAR MAID -REGRESSION-",
+      "cn": "饮料吧侍女 -回归-",
+      "jp": "ドリンクバーメイド-リグレッション",
+      "raw": "DRINK BAR MAID -REGRESSION-/饮料吧侍女 -回归-/ドリンクバーメイド-リグレッション",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 64,
+      "appid": "1307560",
+      "store": "https://store.steampowered.com/app/1307560",
+      "name": "DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～",
+      "en": "DEMON’S SWORD SNAKES -Sweet Dreams of the Cursed Snake-",
+      "cn": "DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～",
+      "jp": "DEMON’S SWORD SNAKES ～呪い蛇の甘き夢～",
+      "raw": "DEMON’S SWORD SNAKES -Sweet Dreams of the Cursed Snake-/DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～/DEMON’S SWORD SNAKES ～呪い蛇の甘き夢～",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 65,
+      "appid": "1300270",
+      "store": "https://store.steampowered.com/app/1300270",
+      "name": "血之代价",
+      "en": "Blood Price",
+      "cn": "血之代价",
+      "jp": "",
+      "raw": "Blood Price/血之代价",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    },
+    {
+      "index": 66,
+      "appid": "1056050",
+      "store": "https://store.steampowered.com/app/1056050",
+      "name": "LONGING RING OF ESCA",
+      "en": "LONGING RING OF ESCA",
+      "cn": "",
+      "jp": "",
+      "raw": "LONGING RING OF ESCA",
+      "patch_urls": [],
+      "steam_dlc_only": true
+    }
+  ]
+}

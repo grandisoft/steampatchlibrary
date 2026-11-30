@@ -1,0 +1,63 @@
+{
+  "dry_run": false,
+  "targets": {
+    "1414250": "1053996",
+    "261110": "113108",
+    "626600": "1054869",
+    "322630": "1054931"
+  },
+  "rows": [
+    {
+      "appid": "1414250",
+      "game": "CORPSE FACTORY",
+      "tid": "1053996",
+      "action": "remove",
+      "before": 2,
+      "after": 1,
+      "official_patches": [
+        "简体中文汉化补丁 v1.0.0"
+      ],
+      "removed_name": "CORPSE FACTORY 尸体工厂 汉化补丁",
+      "removed_url": "https://pan.quark.cn/s/c16b1fe71ee3?pwd=F41i"
+    },
+    {
+      "appid": "261110",
+      "game": "Killer is Dead - Nightmare Edition",
+      "tid": "113108",
+      "action": "remove",
+      "before": 6,
+      "after": 5,
+      "official_patches": [
+        "简繁中文整合补丁 v1.5.2"
+      ],
+      "removed_name": "Killer is Dead - Nightmare Edition 杀手已死 汉化补丁",
+      "removed_url": "https://keylol.com/t113108-1-1"
+    },
+    {
+      "appid": "626600",
+      "game": "Lost Dimension",
+      "tid": "1054869",
+      "action": "remove",
+      "before": 3,
+      "after": 2,
+      "official_patches": [
+        "简体中文汉化补丁 v1.0"
+      ],
+      "removed_name": "Lost Dimension 失落的次元 汉化补丁",
+      "removed_url": "https://pan.quark.cn/s/d29a361341eb?pwd=gFjm"
+    },
+    {
+      "appid": "322630",
+      "game": "Mind Zero (MIND≒0 / 意零)",
+      "tid": "1054931",
+      "action": "remove",
+      "before": 2,
+      "after": 1,
+      "official_patches": [
+        "繁体中文汉化补丁 v1.0.0"
+      ],
+      "removed_name": "Mind Zero (MIND≒ 汉化补丁",
+      "removed_url": "https://pan.quark.cn/s/f4e664a8c70c?pwd=u6km"
+    }
+  ]
+}

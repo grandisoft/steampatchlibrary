@@ -1,0 +1,4040 @@
+{
+  "generated_at": "2026-11-17 (rebuilt from final state)",
+  "kept": 817,
+  "excluded": 225,
+  "created": [
+    {
+      "appid": "1700",
+      "name": "Arx Fatalis",
+      "patches": 1
+    },
+    {
+      "appid": "1900",
+      "name": "Earth 2160",
+      "patches": 1
+    },
+    {
+      "appid": "2100",
+      "name": "Dark Messiah of Might & Magic",
+      "patches": 1
+    },
+    {
+      "appid": "2176",
+      "name": "World in Conflict",
+      "patches": 1
+    },
+    {
+      "appid": "2400",
+      "name": "The Ship",
+      "patches": 1
+    },
+    {
+      "appid": "2590",
+      "name": "Alpha Prime",
+      "patches": 1
+    },
+    {
+      "appid": "2620",
+      "name": "Call of Duty(MEGA)",
+      "patches": 2
+    },
+    {
+      "appid": "3260",
+      "name": "Safecracker: The Ultimate Puzzle Adventure",
+      "patches": 1
+    },
+    {
+      "appid": "3320",
+      "name": "Insaniquarium Deluxe",
+      "patches": 1
+    },
+    {
+      "appid": "3700",
+      "name": "Sniper Elite",
+      "patches": 1
+    },
+    {
+      "appid": "3720",
+      "name": "Evil Genius",
+      "patches": 1
+    },
+    {
+      "appid": "3830",
+      "name": "Psychonauts",
+      "patches": 1
+    },
+    {
+      "appid": "3910",
+      "name": "Sid Meier's Civilization® III Complete",
+      "patches": 1
+    },
+    {
+      "appid": "4420",
+      "name": "Silverfall",
+      "patches": 1
+    },
+    {
+      "appid": "4500",
+      "name": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+      "patches": 1
+    },
+    {
+      "appid": "4560",
+      "name": "Company of Heroes - Legacy Edition",
+      "patches": 1
+    },
+    {
+      "appid": "4570",
+      "name": "Warhammer® 40,000: Dawn of War® - Game of the Year Edition",
+      "patches": 1
+    },
+    {
+      "appid": "4580",
+      "name": "Warhammer 40,000: Dawn of War - Dark Crusade",
+      "patches": 1
+    },
+    {
+      "appid": "4700",
+      "name": "Total War: MEDIEVAL II – Definitive Edition",
+      "patches": 1
+    },
+    {
+      "appid": "4760",
+      "name": "Rome: Total War™ - Collection",
+      "patches": 1
+    },
+    {
+      "appid": "4800",
+      "name": "Heroes of Annihilated Empires",
+      "patches": 1
+    },
+    {
+      "appid": "6010",
+      "name": "Indiana Jones® and the Fate of Atlantis™",
+      "patches": 1
+    },
+    {
+      "appid": "6020",
+      "name": "STAR WARS™ Jedi Knight - Jedi Academy™",
+      "patches": 1
+    },
+    {
+      "appid": "6030",
+      "name": "Star Wars Jedi Knight II: Jedi Outcast",
+      "patches": 1
+    },
+    {
+      "appid": "6200",
+      "name": "Ghost Master",
+      "patches": 1
+    },
+    {
+      "appid": "6300",
+      "name": "Dreamfall: The Longest Journey",
+      "patches": 1
+    },
+    {
+      "appid": "6310",
+      "name": "The Longest Journey",
+      "patches": 1
+    },
+    {
+      "appid": "6550",
+      "name": "Devil May Cry® 3 Special Edition",
+      "patches": 1
+    },
+    {
+      "appid": "6800",
+      "name": "Commandos: Behind Enemy Lines",
+      "patches": 1
+    },
+    {
+      "appid": "6830",
+      "name": "Commandos 2 - Men of Courage",
+      "patches": 1
+    },
+    {
+      "appid": "6840",
+      "name": "Commandos 3 - Destination Berlin",
+      "patches": 1
+    },
+    {
+      "appid": "6900",
+      "name": "Hitman: Codename 47",
+      "patches": 1
+    },
+    {
+      "appid": "7110",
+      "name": "Jade Empire™: Special Edition",
+      "patches": 1
+    },
+    {
+      "appid": "7520",
+      "name": "Two Worlds II - Shattered Embrace(指路贴)",
+      "patches": 1
+    },
+    {
+      "appid": "7600",
+      "name": "Sid Meier's Railroads",
+      "patches": 1
+    },
+    {
+      "appid": "7610",
+      "name": "Railroad Tycoon 3",
+      "patches": 1
+    },
+    {
+      "appid": "7940",
+      "name": "Call of Duty 4: Modern Warfare",
+      "patches": 1
+    },
+    {
+      "appid": "8140",
+      "name": "Tomb Raider: Underworld",
+      "patches": 1
+    },
+    {
+      "appid": "8190",
+      "name": "Just Cause 2",
+      "patches": 1
+    },
+    {
+      "appid": "9010",
+      "name": "Return to Castle Wolfenstein",
+      "patches": 1
+    },
+    {
+      "appid": "9219",
+      "name": "RAGE",
+      "patches": 1
+    },
+    {
+      "appid": "9480",
+      "name": "Saints Row 2",
+      "patches": 1
+    },
+    {
+      "appid": "9930",
+      "name": "Test Drive Unlimited 2",
+      "patches": 1
+    },
+    {
+      "appid": "10400",
+      "name": "SEGA RALLY",
+      "patches": 1
+    },
+    {
+      "appid": "10680",
+      "name": "Aliens vs. Predator™",
+      "patches": 1
+    },
+    {
+      "appid": "11040",
+      "name": "Sherlock Holmes: Nemesis",
+      "patches": 1
+    },
+    {
+      "appid": "11050",
+      "name": "Dracula Origin",
+      "patches": 1
+    },
+    {
+      "appid": "11200",
+      "name": "Shadowgrounds Survivor",
+      "patches": 1
+    },
+    {
+      "appid": "11450",
+      "name": "Overlord",
+      "patches": 1
+    },
+    {
+      "appid": "11480",
+      "name": "Soldiers: Heroes of World War II",
+      "patches": 1
+    },
+    {
+      "appid": "12100",
+      "name": "Grand Theft Auto III",
+      "patches": 1
+    },
+    {
+      "appid": "12120",
+      "name": "Grand Theft Auto: San Andreas",
+      "patches": 1
+    },
+    {
+      "appid": "12140",
+      "name": "Max Payne",
+      "patches": 1
+    },
+    {
+      "appid": "12200",
+      "name": "Bully: Scholarship Edition",
+      "patches": 1
+    },
+    {
+      "appid": "12210",
+      "name": "Grand Theft Auto IV: The Complete Edition",
+      "patches": 1
+    },
+    {
+      "appid": "12320",
+      "name": "Sacred Gold",
+      "patches": 2
+    },
+    {
+      "appid": "12330",
+      "name": "Darkstar One",
+      "patches": 1
+    },
+    {
+      "appid": "12640",
+      "name": "Drakensang",
+      "patches": 1
+    },
+    {
+      "appid": "12750",
+      "name": "GRID",
+      "patches": 1
+    },
+    {
+      "appid": "12770",
+      "name": "Rise of the Argonauts",
+      "patches": 1
+    },
+    {
+      "appid": "12810",
+      "name": "Overlord II",
+      "patches": 1
+    },
+    {
+      "appid": "12830",
+      "name": "Operation Flashpoint: Dragon Rising",
+      "patches": 1
+    },
+    {
+      "appid": "13200",
+      "name": "Unreal 2: The Awakening",
+      "patches": 1
+    },
+    {
+      "appid": "13500",
+      "name": "Prince of Persia: Warrior Within™",
+      "patches": 1
+    },
+    {
+      "appid": "13580",
+      "name": "Tom Clancy's Splinter Cell Double Agent®",
+      "patches": 1
+    },
+    {
+      "appid": "13600",
+      "name": "Prince of Persia®: The Sands of Time",
+      "patches": 1
+    },
+    {
+      "appid": "15100",
+      "name": "Assassin's Creed™: Director's Cut Edition",
+      "patches": 1
+    },
+    {
+      "appid": "15300",
+      "name": "Tom Clancy's Ghost Recon™",
+      "patches": 1
+    },
+    {
+      "appid": "17300",
+      "name": "Crysis",
+      "patches": 2
+    },
+    {
+      "appid": "17410",
+      "name": "Mirror's Edge",
+      "patches": 1
+    },
+    {
+      "appid": "17470",
+      "name": "Dead Space",
+      "patches": 1
+    },
+    {
+      "appid": "19000",
+      "name": "Silent Hill Homecoming",
+      "patches": 1
+    },
+    {
+      "appid": "19980",
+      "name": "Prince of Persia®",
+      "patches": 1
+    },
+    {
+      "appid": "20900",
+      "name": "The Witcher: Enhanced Edition(繁中无字闪退)",
+      "patches": 1
+    },
+    {
+      "appid": "21000",
+      "name": "LEGO® Batman™: The Videogame",
+      "patches": 1
+    },
+    {
+      "appid": "21130",
+      "name": "LEGO Harry Potter: Years 1-4",
+      "patches": 1
+    },
+    {
+      "appid": "21660",
+      "name": "Street Fighter® IV",
+      "patches": 1
+    },
+    {
+      "appid": "21670",
+      "name": "Bionic Commando",
+      "patches": 1
+    },
+    {
+      "appid": "21970",
+      "name": "R.U.S.E",
+      "patches": 1
+    },
+    {
+      "appid": "22000",
+      "name": "World of Goo",
+      "patches": 1
+    },
+    {
+      "appid": "22100",
+      "name": "Mount & Blade",
+      "patches": 1
+    },
+    {
+      "appid": "22120",
+      "name": "Penumbra: Black Plague Gold Edition",
+      "patches": 1
+    },
+    {
+      "appid": "22330",
+      "name": "The Elder Scrolls IV: Oblivion",
+      "patches": 1
+    },
+    {
+      "appid": "22340",
+      "name": "Call of Cthulhu®: Dark Corners of the Earth",
+      "patches": 1
+    },
+    {
+      "appid": "22610",
+      "name": "Alien Breed Impact",
+      "patches": 2
+    },
+    {
+      "appid": "23310",
+      "name": "The Last Remnant",
+      "patches": 1
+    },
+    {
+      "appid": "24720",
+      "name": "Spore Galactic Adventures",
+      "patches": 1
+    },
+    {
+      "appid": "24780",
+      "name": "SimCity 4 Deluxe",
+      "patches": 1
+    },
+    {
+      "appid": "24790",
+      "name": "Command & Conquer 3: Tiberium Wars",
+      "patches": 1
+    },
+    {
+      "appid": "24810",
+      "name": "Command & Conquer 3: Kane's Wrath",
+      "patches": 1
+    },
+    {
+      "appid": "24840",
+      "name": "Medal of Honor: Airborne",
+      "patches": 1
+    },
+    {
+      "appid": "24860",
+      "name": "Battlefield 2",
+      "patches": 1
+    },
+    {
+      "appid": "24980",
+      "name": "Mass Effect 2",
+      "patches": 1
+    },
+    {
+      "appid": "25830",
+      "name": "Knights of Honor",
+      "patches": 1
+    },
+    {
+      "appid": "26500",
+      "name": "Cogs",
+      "patches": 1
+    },
+    {
+      "appid": "32500",
+      "name": "STAR WARS™ - The Force Unleashed™ II",
+      "patches": 1
+    },
+    {
+      "appid": "32680",
+      "name": "Delta Force — Black Hawk Down: Team Sabre",
+      "patches": 1
+    },
+    {
+      "appid": "32819",
+      "name": "The Lord of the Rings: War in the North",
+      "patches": 1
+    },
+    {
+      "appid": "33110",
+      "name": "Alien Shooter - Revisited",
+      "patches": 1
+    },
+    {
+      "appid": "33120",
+      "name": "AlienShooter2 Reloaded",
+      "patches": 1
+    },
+    {
+      "appid": "33180",
+      "name": "Zombie Shooter 2",
+      "patches": 2
+    },
+    {
+      "appid": "33229",
+      "name": "Tom Clancy's Splinter Cell Conviction™ Deluxe Edition",
+      "patches": 3
+    },
+    {
+      "appid": "33320",
+      "name": "Prince of Persia: The Forgotten Sands™",
+      "patches": 1
+    },
+    {
+      "appid": "33440",
+      "name": "Driver San Francisco",
+      "patches": 1
+    },
+    {
+      "appid": "33520",
+      "name": "Tropico",
+      "patches": 1
+    },
+    {
+      "appid": "34019",
+      "name": "Alpha Protocol™",
+      "patches": 1
+    },
+    {
+      "appid": "34030",
+      "name": "Total War: NAPOLEON – Definitive Edition",
+      "patches": 1
+    },
+    {
+      "appid": "34330",
+      "name": "Total War: ATTILA",
+      "patches": 1
+    },
+    {
+      "appid": "34830",
+      "name": "Sniper Ghost Warrior Gold Edition",
+      "patches": 1
+    },
+    {
+      "appid": "34870",
+      "name": "Sniper Ghost Warrior 2",
+      "patches": 1
+    },
+    {
+      "appid": "34980",
+      "name": "Legends of Dawn",
+      "patches": 1
+    },
+    {
+      "appid": "38400",
+      "name": "Fallout",
+      "patches": 1
+    },
+    {
+      "appid": "38410",
+      "name": "Fallout 2",
+      "patches": 1
+    },
+    {
+      "appid": "38420",
+      "name": "Fallout Tactics: Brotherhood of Steel",
+      "patches": 1
+    },
+    {
+      "appid": "39190",
+      "name": "Dungeon Siege(简中)",
+      "patches": 2
+    },
+    {
+      "appid": "39200",
+      "name": "Dungeon Siege 2",
+      "patches": 1
+    },
+    {
+      "appid": "39500",
+      "name": "Gothic® 3",
+      "patches": 1
+    },
+    {
+      "appid": "39550",
+      "name": "SpellForce 2 - Anniversary Edition",
+      "patches": 1
+    },
+    {
+      "appid": "39640",
+      "name": "AquaNox 2: Revelation",
+      "patches": 1
+    },
+    {
+      "appid": "39680",
+      "name": "The Guild II Renaissance",
+      "patches": 1
+    },
+    {
+      "appid": "39690",
+      "name": "Gothic® 4: ArcaniA",
+      "patches": 1
+    },
+    {
+      "appid": "40300",
+      "name": "Risen",
+      "patches": 1
+    },
+    {
+      "appid": "40330",
+      "name": "Secret Files 合集",
+      "patches": 1
+    },
+    {
+      "appid": "40350",
+      "name": "Lost Horizon 合集",
+      "patches": 1
+    },
+    {
+      "appid": "40800",
+      "name": "Super Meat Boy",
+      "patches": 1
+    },
+    {
+      "appid": "40960",
+      "name": "Stronghold 2: Steam Edition",
+      "patches": 1
+    },
+    {
+      "appid": "40990",
+      "name": "Mafia",
+      "patches": 1
+    },
+    {
+      "appid": "41070",
+      "name": "Serious Sam 3",
+      "patches": 1
+    },
+    {
+      "appid": "41500",
+      "name": "Torchlight",
+      "patches": 1
+    },
+    {
+      "appid": "41900",
+      "name": "The Bard's Tale",
+      "patches": 1
+    },
+    {
+      "appid": "42650",
+      "name": "Transformers™: War for Cybertron™",
+      "patches": 1
+    },
+    {
+      "appid": "42990",
+      "name": "Sword of the Stars II",
+      "patches": 1
+    },
+    {
+      "appid": "44320",
+      "name": "DiRT 3",
+      "patches": 1
+    },
+    {
+      "appid": "45700",
+      "name": "Devil May Cry 4(免转区实现汉化)",
+      "patches": 1
+    },
+    {
+      "appid": "45740",
+      "name": "Dead Rising® 2",
+      "patches": 1
+    },
+    {
+      "appid": "45750",
+      "name": "Lost Planet® 2",
+      "patches": 1
+    },
+    {
+      "appid": "46260",
+      "name": "Star Wolves 3: Civil War",
+      "patches": 1
+    },
+    {
+      "appid": "46290",
+      "name": "Theatre of War",
+      "patches": 1
+    },
+    {
+      "appid": "46410",
+      "name": "Avencast: Rise of the Mage",
+      "patches": 1
+    },
+    {
+      "appid": "46480",
+      "name": "Still Life",
+      "patches": 1
+    },
+    {
+      "appid": "46500",
+      "name": "Syberia",
+      "patches": 1
+    },
+    {
+      "appid": "47810",
+      "name": "Dragon Age: Origins",
+      "patches": 1
+    },
+    {
+      "appid": "48220",
+      "name": "Might and Magic Heroes VI",
+      "patches": 1
+    },
+    {
+      "appid": "48240",
+      "name": "Anno 2070",
+      "patches": 1
+    },
+    {
+      "appid": "49330",
+      "name": "Pirates of Black Cove",
+      "patches": 1
+    },
+    {
+      "appid": "49520",
+      "name": "Borderlands 2 (日语中汉)",
+      "patches": 2
+    },
+    {
+      "appid": "49540",
+      "name": "Aliens: Colonial Marines Collection",
+      "patches": 1
+    },
+    {
+      "appid": "50300",
+      "name": "Spec Ops The Line",
+      "patches": 1
+    },
+    {
+      "appid": "50400",
+      "name": "Mafia II",
+      "patches": 1
+    },
+    {
+      "appid": "50620",
+      "name": "Darksiders",
+      "patches": 1
+    },
+    {
+      "appid": "51060",
+      "name": "Drawn®: The Painted Tower",
+      "patches": 1
+    },
+    {
+      "appid": "55100",
+      "name": "Homefront",
+      "patches": 1
+    },
+    {
+      "appid": "55110",
+      "name": "Red Faction: Armageddon",
+      "patches": 2
+    },
+    {
+      "appid": "55140",
+      "name": "MX vs. ATV Reflex",
+      "patches": 1
+    },
+    {
+      "appid": "56400",
+      "name": "Warhammer 40,000: Dawn of War II: Retribution",
+      "patches": 1
+    },
+    {
+      "appid": "57600",
+      "name": "Tropico 3",
+      "patches": 1
+    },
+    {
+      "appid": "63500",
+      "name": "Swords and Soldiers HD",
+      "patches": 2
+    },
+    {
+      "appid": "65930",
+      "name": "The Bureau: XCOM Declassified",
+      "patches": 1
+    },
+    {
+      "appid": "67370",
+      "name": "The Darkness II",
+      "patches": 1
+    },
+    {
+      "appid": "70420",
+      "name": "Chantelise - A Tale of Two Sisters",
+      "patches": 1
+    },
+    {
+      "appid": "78000",
+      "name": "Bejeweled® 3",
+      "patches": 1
+    },
+    {
+      "appid": "91200",
+      "name": "Anomaly: Warzone Earth",
+      "patches": 1
+    },
+    {
+      "appid": "97000",
+      "name": "Solar 2",
+      "patches": 1
+    },
+    {
+      "appid": "98820",
+      "name": "Dungeons of Dredmor",
+      "patches": 1
+    },
+    {
+      "appid": "99900",
+      "name": "Spiral Knights",
+      "patches": 1
+    },
+    {
+      "appid": "102500",
+      "name": "Kingdoms of Amalur: Reckoning™",
+      "patches": 2
+    },
+    {
+      "appid": "102820",
+      "name": "The Sims Medieval",
+      "patches": 1
+    },
+    {
+      "appid": "105450",
+      "name": "Age of Empires III",
+      "patches": 1
+    },
+    {
+      "appid": "108200",
+      "name": "Ticket to Ride",
+      "patches": 2
+    },
+    {
+      "appid": "115320",
+      "name": "Prototype 2",
+      "patches": 1
+    },
+    {
+      "appid": "200490",
+      "name": "Memento Mori",
+      "patches": 1
+    },
+    {
+      "appid": "200900",
+      "name": "Cave Story+",
+      "patches": 1
+    },
+    {
+      "appid": "201700",
+      "name": "DiRT Showdown",
+      "patches": 1
+    },
+    {
+      "appid": "202200",
+      "name": "Galactic Civilizations II",
+      "patches": 1
+    },
+    {
+      "appid": "202570",
+      "name": "Max Payne",
+      "patches": 1
+    },
+    {
+      "appid": "202710",
+      "name": "Demigod",
+      "patches": 1
+    },
+    {
+      "appid": "203830",
+      "name": "The Dark Eye: Chains of Satinav 系列",
+      "patches": 1
+    },
+    {
+      "appid": "204060",
+      "name": "Superbrothers: Sword & Sworcery EP",
+      "patches": 1
+    },
+    {
+      "appid": "205650",
+      "name": "The Testament of Sherlock Holmes",
+      "patches": 1
+    },
+    {
+      "appid": "206190",
+      "name": "Gunpoint",
+      "patches": 1
+    },
+    {
+      "appid": "207620",
+      "name": "The Walking Dead: 400 Days",
+      "patches": 1
+    },
+    {
+      "appid": "207750",
+      "name": "Symphony",
+      "patches": 1
+    },
+    {
+      "appid": "208140",
+      "name": "Endless Space® - Emperor Edition",
+      "patches": 1
+    },
+    {
+      "appid": "208200",
+      "name": "DOOM3",
+      "patches": 1
+    },
+    {
+      "appid": "208400",
+      "name": "Avernum Escape From the Pit",
+      "patches": 1
+    },
+    {
+      "appid": "208520",
+      "name": "Omerta City Of Gangsters（简体）",
+      "patches": 2
+    },
+    {
+      "appid": "208860",
+      "name": "Mad Riders",
+      "patches": 1
+    },
+    {
+      "appid": "209100",
+      "name": "Resident Evil: Operation Raccoon City",
+      "patches": 1
+    },
+    {
+      "appid": "210770",
+      "name": "Sanctum 2",
+      "patches": 1
+    },
+    {
+      "appid": "211780",
+      "name": "Conflict Desert Storm™",
+      "patches": 1
+    },
+    {
+      "appid": "212630",
+      "name": "Tom Clancy's Ghost Recon: Future Soldier™",
+      "patches": 1
+    },
+    {
+      "appid": "213120",
+      "name": "Transformers™: Fall of Cybertron™",
+      "patches": 1
+    },
+    {
+      "appid": "213330",
+      "name": "LEGO® Batman™ 2: DC Super Heroes",
+      "patches": 1
+    },
+    {
+      "appid": "214170",
+      "name": "Divine Divinity",
+      "patches": 1
+    },
+    {
+      "appid": "214250",
+      "name": "I Am Alive",
+      "patches": 1
+    },
+    {
+      "appid": "214340",
+      "name": "Deponia",
+      "patches": 1
+    },
+    {
+      "appid": "215630",
+      "name": "Demonicon - The Dark Eye",
+      "patches": 1
+    },
+    {
+      "appid": "217100",
+      "name": "Dementium 2",
+      "patches": 1
+    },
+    {
+      "appid": "218820",
+      "name": "Mercenary Kings",
+      "patches": 1
+    },
+    {
+      "appid": "219150",
+      "name": "Hotline Miami 合集",
+      "patches": 1
+    },
+    {
+      "appid": "219780",
+      "name": "Divinity II: Developer's Cut",
+      "patches": 1
+    },
+    {
+      "appid": "219830",
+      "name": "King Arthur's Gold",
+      "patches": 1
+    },
+    {
+      "appid": "221380",
+      "name": "Age of Empires II: HD Edition",
+      "patches": 1
+    },
+    {
+      "appid": "221430",
+      "name": "Pro Evolution Soccer 2013",
+      "patches": 1
+    },
+    {
+      "appid": "221810",
+      "name": "The Cave",
+      "patches": 1
+    },
+    {
+      "appid": "221830",
+      "name": "The Book of Unwritten Tales: The Critter Chronicles",
+      "patches": 1
+    },
+    {
+      "appid": "222420",
+      "name": "The King of Fighters '98 Ultimate Match Final Edition",
+      "patches": 1
+    },
+    {
+      "appid": "223710",
+      "name": "Cry of Fear",
+      "patches": 1
+    },
+    {
+      "appid": "223830",
+      "name": "Xenonauts",
+      "patches": 1
+    },
+    {
+      "appid": "224060",
+      "name": "Deadpool",
+      "patches": 1
+    },
+    {
+      "appid": "224260",
+      "name": "No More Room in Hell",
+      "patches": 1
+    },
+    {
+      "appid": "225640",
+      "name": "Sacred 2 Gold",
+      "patches": 2
+    },
+    {
+      "appid": "227020",
+      "name": "Rise of Venice",
+      "patches": 1
+    },
+    {
+      "appid": "227080",
+      "name": "Papo & Yo",
+      "patches": 1
+    },
+    {
+      "appid": "227200",
+      "name": "Waking Mars",
+      "patches": 1
+    },
+    {
+      "appid": "227480",
+      "name": "God Mode",
+      "patches": 1
+    },
+    {
+      "appid": "227600",
+      "name": "Castle of Illusion",
+      "patches": 2
+    },
+    {
+      "appid": "228260",
+      "name": "Fallen Enchantress: Legendary Heroes",
+      "patches": 1
+    },
+    {
+      "appid": "230230",
+      "name": "Divinity: Original Sin (Classic)",
+      "patches": 1
+    },
+    {
+      "appid": "230820",
+      "name": "The Night Of Rabbit",
+      "patches": 1
+    },
+    {
+      "appid": "231160",
+      "name": "The Swapper",
+      "patches": 1
+    },
+    {
+      "appid": "231330",
+      "name": "Deadfall Adventures",
+      "patches": 1
+    },
+    {
+      "appid": "231740",
+      "name": "Knights of Pen and Paper +1 Edition",
+      "patches": 1
+    },
+    {
+      "appid": "232430",
+      "name": "Gone Home",
+      "patches": 2
+    },
+    {
+      "appid": "232750",
+      "name": "Mars: War Logs",
+      "patches": 1
+    },
+    {
+      "appid": "233130",
+      "name": "《Shadow Warrior》 DX11可用汉化",
+      "patches": 1
+    },
+    {
+      "appid": "234080",
+      "name": "Castlevania: Lords of Shadow - Ultimate Edition",
+      "patches": 1
+    },
+    {
+      "appid": "237110",
+      "name": "Mortal Kombat Komplete Edition",
+      "patches": 1
+    },
+    {
+      "appid": "237370",
+      "name": "PlayClaw 5",
+      "patches": 1
+    },
+    {
+      "appid": "237890",
+      "name": "Agarest: Generations of War",
+      "patches": 1
+    },
+    {
+      "appid": "237950",
+      "name": "UFO: Afterlight",
+      "patches": 1
+    },
+    {
+      "appid": "241320",
+      "name": "Ittle Dew",
+      "patches": 1
+    },
+    {
+      "appid": "243470",
+      "name": "Watch Dog",
+      "patches": 1
+    },
+    {
+      "appid": "244690",
+      "name": "Face Noir",
+      "patches": 1
+    },
+    {
+      "appid": "245280",
+      "name": "ENSLAVED™: Odyssey to the West™ Premium Edition",
+      "patches": 2
+    },
+    {
+      "appid": "245390",
+      "name": "I Have No Mouth, and I Must Scream",
+      "patches": 1
+    },
+    {
+      "appid": "245470",
+      "name": "Democracy 3",
+      "patches": 1
+    },
+    {
+      "appid": "247430",
+      "name": "Hitman Contracts",
+      "patches": 1
+    },
+    {
+      "appid": "248610",
+      "name": "Door Kickers",
+      "patches": 1
+    },
+    {
+      "appid": "249990",
+      "name": "FORCED: Slightly Better Edition",
+      "patches": 1
+    },
+    {
+      "appid": "250400",
+      "name": "How to Survive",
+      "patches": 1
+    },
+    {
+      "appid": "250520",
+      "name": "UnderRail",
+      "patches": 1
+    },
+    {
+      "appid": "250620",
+      "name": "Among the Sleep",
+      "patches": 2
+    },
+    {
+      "appid": "252330",
+      "name": "Slender: The Arrival",
+      "patches": 1
+    },
+    {
+      "appid": "252410",
+      "name": "SteamWorld Dig",
+      "patches": 1
+    },
+    {
+      "appid": "252430",
+      "name": "Dusty Revenge:Co-Op Edition",
+      "patches": 1
+    },
+    {
+      "appid": "253940",
+      "name": "Septerra Core",
+      "patches": 1
+    },
+    {
+      "appid": "256190",
+      "name": "Enemy Front(简体)",
+      "patches": 2
+    },
+    {
+      "appid": "256330",
+      "name": "WRC 4 FIA World Rally Championship",
+      "patches": 1
+    },
+    {
+      "appid": "257990",
+      "name": "Oozi: Earth Adventure",
+      "patches": 1
+    },
+    {
+      "appid": "258220",
+      "name": "Blood Knights",
+      "patches": 1
+    },
+    {
+      "appid": "259190",
+      "name": "Alone in the Dark: The New Nightmare",
+      "patches": 1
+    },
+    {
+      "appid": "259680",
+      "name": "Tales of Maj'Eyal",
+      "patches": 1
+    },
+    {
+      "appid": "260570",
+      "name": "Gray Matter",
+      "patches": 1
+    },
+    {
+      "appid": "261530",
+      "name": "Lifeless Planet Premier Edition",
+      "patches": 1
+    },
+    {
+      "appid": "262830",
+      "name": "Crimsonland",
+      "patches": 1
+    },
+    {
+      "appid": "262940",
+      "name": "Broken Sword 5 - the Serpent's Curse",
+      "patches": 1
+    },
+    {
+      "appid": "264710",
+      "name": "Subnautica",
+      "patches": 1
+    },
+    {
+      "appid": "265930",
+      "name": "Goat Simulator",
+      "patches": 1
+    },
+    {
+      "appid": "268870",
+      "name": "Satellite Reign",
+      "patches": 1
+    },
+    {
+      "appid": "270770",
+      "name": "Etherlords",
+      "patches": 1
+    },
+    {
+      "appid": "275080",
+      "name": "Post Master",
+      "patches": 1
+    },
+    {
+      "appid": "278080",
+      "name": "DYNASTY WARRIORS 8: Xtreme Legends Complete Edition",
+      "patches": 1
+    },
+    {
+      "appid": "279140",
+      "name": "Making History: The Great War",
+      "patches": 1
+    },
+    {
+      "appid": "281610",
+      "name": "Homeworld: Deserts of Kharak",
+      "patches": 1
+    },
+    {
+      "appid": "281820",
+      "name": "Explodemon",
+      "patches": 1
+    },
+    {
+      "appid": "282400",
+      "name": "SuperPower 2",
+      "patches": 1
+    },
+    {
+      "appid": "283270",
+      "name": "Jagged Alliance 1: Gold Edition",
+      "patches": 1
+    },
+    {
+      "appid": "287450",
+      "name": "Rise of Nations: Extended Edition",
+      "patches": 1
+    },
+    {
+      "appid": "287720",
+      "name": "Nostradamus: The Last Prophecy",
+      "patches": 1
+    },
+    {
+      "appid": "288160",
+      "name": "The Room",
+      "patches": 1
+    },
+    {
+      "appid": "288500",
+      "name": "Black Rainbow",
+      "patches": 1
+    },
+    {
+      "appid": "289300",
+      "name": "Faces of War",
+      "patches": 1
+    },
+    {
+      "appid": "289690",
+      "name": "LARA CROFT AND THE TEMPLE OF OSIRIS™（仅百度云）",
+      "patches": 2
+    },
+    {
+      "appid": "291710",
+      "name": "The Lost Crown",
+      "patches": 1
+    },
+    {
+      "appid": "291770",
+      "name": "The Last Crown: Midnight Horror",
+      "patches": 1
+    },
+    {
+      "appid": "292730",
+      "name": "Call of Duty®: Infinite Warfare",
+      "patches": 1
+    },
+    {
+      "appid": "293940",
+      "name": "Kill The Bad Guy",
+      "patches": 1
+    },
+    {
+      "appid": "294750",
+      "name": "Anomaly Defenders",
+      "patches": 1
+    },
+    {
+      "appid": "296070",
+      "name": "MIND: Path to Thalamus Enhanced Edition",
+      "patches": 1
+    },
+    {
+      "appid": "297860",
+      "name": "Split/Second",
+      "patches": 1
+    },
+    {
+      "appid": "297920",
+      "name": "Space Colony",
+      "patches": 1
+    },
+    {
+      "appid": "299440",
+      "name": "Rooks Keep",
+      "patches": 1
+    },
+    {
+      "appid": "300260",
+      "name": "Planetoid Pioneers",
+      "patches": 1
+    },
+    {
+      "appid": "302460",
+      "name": "I Am Vegend - Zombiegeddon",
+      "patches": 1
+    },
+    {
+      "appid": "304650",
+      "name": "SUNLESS SEA",
+      "patches": 1
+    },
+    {
+      "appid": "305760",
+      "name": "Redirection",
+      "patches": 1
+    },
+    {
+      "appid": "306490",
+      "name": "Railroad Pioneer",
+      "patches": 1
+    },
+    {
+      "appid": "307600",
+      "name": "Chainsaw Warrior: Lords of the Night",
+      "patches": 1
+    },
+    {
+      "appid": "307670",
+      "name": "Hard West",
+      "patches": 2
+    },
+    {
+      "appid": "307780",
+      "name": "Mortal Kombat X",
+      "patches": 1
+    },
+    {
+      "appid": "308330",
+      "name": "Lost Chronicles of Zerzura",
+      "patches": 1
+    },
+    {
+      "appid": "310360",
+      "name": "Higurashi When They Cry Hou - Ch.1 Onikakushi",
+      "patches": 1
+    },
+    {
+      "appid": "311770",
+      "name": "LEGO® Pirates of the Caribbean: The Video Game",
+      "patches": 1
+    },
+    {
+      "appid": "312200",
+      "name": "Chasm",
+      "patches": 1
+    },
+    {
+      "appid": "312560",
+      "name": "Xanadu Next",
+      "patches": 1
+    },
+    {
+      "appid": "312840",
+      "name": "Fahrenheit: Indigo Prophecy Remastered",
+      "patches": 1
+    },
+    {
+      "appid": "313480",
+      "name": "Blitzkrieg Anthology",
+      "patches": 1
+    },
+    {
+      "appid": "315810",
+      "name": "eden",
+      "patches": 1
+    },
+    {
+      "appid": "316790",
+      "name": "Grim Fandango Remastered",
+      "patches": 1
+    },
+    {
+      "appid": "317820",
+      "name": "Guild of Dungeoneering",
+      "patches": 1
+    },
+    {
+      "appid": "318600",
+      "name": "The Flame in the Flood",
+      "patches": 2
+    },
+    {
+      "appid": "320300",
+      "name": "Car Mechanic Simulator 2015",
+      "patches": 1
+    },
+    {
+      "appid": "321940",
+      "name": "Moorhuhn: Tiger and Chicken",
+      "patches": 1
+    },
+    {
+      "appid": "322290",
+      "name": "Gurumin: A Monstrous Adventure",
+      "patches": 1
+    },
+    {
+      "appid": "322520",
+      "name": "Dynasty Warriors8:Empires",
+      "patches": 1
+    },
+    {
+      "appid": "322970",
+      "name": "Subject 13",
+      "patches": 1
+    },
+    {
+      "appid": "324080",
+      "name": "Rising World",
+      "patches": 1
+    },
+    {
+      "appid": "329490",
+      "name": "Phantom Breaker: Battle Grounds",
+      "patches": 1
+    },
+    {
+      "appid": "330460",
+      "name": "Celestial Command",
+      "patches": 1
+    },
+    {
+      "appid": "331480",
+      "name": "Pinstripe",
+      "patches": 1
+    },
+    {
+      "appid": "332800",
+      "name": "Five Nights At Freddys 2 & Five Nights At Freddys 3",
+      "patches": 1
+    },
+    {
+      "appid": "335670",
+      "name": "LISA",
+      "patches": 1
+    },
+    {
+      "appid": "338140",
+      "name": "Venetica - Gold Edition",
+      "patches": 1
+    },
+    {
+      "appid": "339800",
+      "name": "HuniePop",
+      "patches": 1
+    },
+    {
+      "appid": "340000",
+      "name": "Headlander",
+      "patches": 1
+    },
+    {
+      "appid": "340830",
+      "name": "Razenroth",
+      "patches": 1
+    },
+    {
+      "appid": "345370",
+      "name": "TyranoBuilder Visual Novel Studio",
+      "patches": 1
+    },
+    {
+      "appid": "345650",
+      "name": "Without Within 1+2",
+      "patches": 1
+    },
+    {
+      "appid": "345820",
+      "name": "Shantae and the Pirate's Curse",
+      "patches": 1
+    },
+    {
+      "appid": "346010",
+      "name": "Besiege",
+      "patches": 1
+    },
+    {
+      "appid": "347290",
+      "name": "Rise & Shine",
+      "patches": 1
+    },
+    {
+      "appid": "347610",
+      "name": "Hidden Object Bundle 4 in 1",
+      "patches": 1
+    },
+    {
+      "appid": "348870",
+      "name": "Night Mysteries: The Amphora Prisoner",
+      "patches": 1
+    },
+    {
+      "appid": "348950",
+      "name": "Ame no Marginal -Rain Marginal",
+      "patches": 1
+    },
+    {
+      "appid": "350310",
+      "name": "BLADESTORM: Nightmare",
+      "patches": 1
+    },
+    {
+      "appid": "351860",
+      "name": "Cultures - Northland",
+      "patches": 1
+    },
+    {
+      "appid": "353270",
+      "name": "Hyperdimension Neptunia Re;Birth3 V Generation",
+      "patches": 1
+    },
+    {
+      "appid": "354830",
+      "name": "Wolfenstein: The Old Blood",
+      "patches": 1
+    },
+    {
+      "appid": "355790",
+      "name": "Styx: Shards of Darkness",
+      "patches": 1
+    },
+    {
+      "appid": "355970",
+      "name": "Home is Where One Starts...",
+      "patches": 1
+    },
+    {
+      "appid": "356050",
+      "name": "Beyond Eyes",
+      "patches": 1
+    },
+    {
+      "appid": "356260",
+      "name": "Stalingrad",
+      "patches": 1
+    },
+    {
+      "appid": "356650",
+      "name": "Death's Gambit",
+      "patches": 1
+    },
+    {
+      "appid": "359320",
+      "name": "Elite Dangerous",
+      "patches": 1
+    },
+    {
+      "appid": "359350",
+      "name": "Defunct",
+      "patches": 1
+    },
+    {
+      "appid": "362960",
+      "name": "Tyranny",
+      "patches": 2
+    },
+    {
+      "appid": "363360",
+      "name": "Interstellar Rift",
+      "patches": 1
+    },
+    {
+      "appid": "363520",
+      "name": "Goliath",
+      "patches": 1
+    },
+    {
+      "appid": "363680",
+      "name": "Battlefleet Gothic: Armada",
+      "patches": 1
+    },
+    {
+      "appid": "364360",
+      "name": "Total War: WARHAMMER",
+      "patches": 1
+    },
+    {
+      "appid": "364640",
+      "name": "FreeCell Quest",
+      "patches": 1
+    },
+    {
+      "appid": "364930",
+      "name": "Koi-Koi Japan [Hanafuda playing cards]",
+      "patches": 1
+    },
+    {
+      "appid": "371140",
+      "name": "Aegis Defenders",
+      "patches": 1
+    },
+    {
+      "appid": "373240",
+      "name": "Black Sails - The Ghost Ship",
+      "patches": 1
+    },
+    {
+      "appid": "373870",
+      "name": "Sister’s Secrecy: Arcanum Bloodlines - Premium Edition",
+      "patches": 1
+    },
+    {
+      "appid": "373930",
+      "name": "Sudden Strike 4(Origin)",
+      "patches": 2
+    },
+    {
+      "appid": "374900",
+      "name": "Agatha Christie - The ABC Murders",
+      "patches": 1
+    },
+    {
+      "appid": "375480",
+      "name": "Chronicon",
+      "patches": 2
+    },
+    {
+      "appid": "377840",
+      "name": "FINAL FANTASY IX",
+      "patches": 3
+    },
+    {
+      "appid": "378180",
+      "name": "Football Manager 2016",
+      "patches": 1
+    },
+    {
+      "appid": "383150",
+      "name": "Dead Island Definitive Edition",
+      "patches": 1
+    },
+    {
+      "appid": "384310",
+      "name": "Dead In Bermuda",
+      "patches": 1
+    },
+    {
+      "appid": "386070",
+      "name": "Planetary Annihilation: TITANS",
+      "patches": 1
+    },
+    {
+      "appid": "387340",
+      "name": "Hyperdimension Neptunia U: Action Unleashed",
+      "patches": 2
+    },
+    {
+      "appid": "387990",
+      "name": "Scrap Mechanic",
+      "patches": 1
+    },
+    {
+      "appid": "389870",
+      "name": "Mugen Souls",
+      "patches": 1
+    },
+    {
+      "appid": "391540",
+      "name": "Undertale",
+      "patches": 1
+    },
+    {
+      "appid": "393080",
+      "name": "Call of Duty®: Modern Warfare® Remastered/url]",
+      "patches": 1
+    },
+    {
+      "appid": "394310",
+      "name": "Punch Club",
+      "patches": 1
+    },
+    {
+      "appid": "395170",
+      "name": "DISTRAINT",
+      "patches": 1
+    },
+    {
+      "appid": "395860",
+      "name": "The Last Dream: Developer's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "397540",
+      "name": "Borderlands 3(英配中字)",
+      "patches": 1
+    },
+    {
+      "appid": "397770",
+      "name": "Meridian: Age of Invention",
+      "patches": 1
+    },
+    {
+      "appid": "399670",
+      "name": "Game Corp DX",
+      "patches": 1
+    },
+    {
+      "appid": "399820",
+      "name": "Kopanito All-Stars Soccer",
+      "patches": 1
+    },
+    {
+      "appid": "402530",
+      "name": "The Last Door: Season 2 - Collector's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "402620",
+      "name": "Kindred Spirits on the Roof",
+      "patches": 1
+    },
+    {
+      "appid": "403090",
+      "name": "Rescue Team 2",
+      "patches": 1
+    },
+    {
+      "appid": "403100",
+      "name": "Rescue Team 3",
+      "patches": 1
+    },
+    {
+      "appid": "404270",
+      "name": "All My Gods",
+      "patches": 1
+    },
+    {
+      "appid": "406720",
+      "name": "Alekhine's Gun",
+      "patches": 1
+    },
+    {
+      "appid": "407810",
+      "name": "Hard Reset Redux",
+      "patches": 1
+    },
+    {
+      "appid": "409710",
+      "name": "BioShock™ Remastered",
+      "patches": 1
+    },
+    {
+      "appid": "409720",
+      "name": "BioShock™ 2 Remastered",
+      "patches": 1
+    },
+    {
+      "appid": "411530",
+      "name": "Roads of Rome 3",
+      "patches": 1
+    },
+    {
+      "appid": "411550",
+      "name": "Island Tribe",
+      "patches": 1
+    },
+    {
+      "appid": "412520",
+      "name": "Evil Defenders",
+      "patches": 1
+    },
+    {
+      "appid": "415480",
+      "name": "Hyperdevotion Noire",
+      "patches": 1
+    },
+    {
+      "appid": "420520",
+      "name": "Lost Technology",
+      "patches": 1
+    },
+    {
+      "appid": "421670",
+      "name": "CUPID - A free to play Visual Novel",
+      "patches": 1
+    },
+    {
+      "appid": "423600",
+      "name": "Adelantado Trilogy. Book one",
+      "patches": 1
+    },
+    {
+      "appid": "423950",
+      "name": "Deadlight",
+      "patches": 1
+    },
+    {
+      "appid": "429660",
+      "name": "Tales of Berseria",
+      "patches": 1
+    },
+    {
+      "appid": "429940",
+      "name": "The Sad Story of Emmeline Burns (非汉化补丁)",
+      "patches": 2
+    },
+    {
+      "appid": "432770",
+      "name": "Small Town Terrors: Livingston",
+      "patches": 1
+    },
+    {
+      "appid": "434050",
+      "name": "Duke Nukem 3D 20th Anniversary World Tour",
+      "patches": 1
+    },
+    {
+      "appid": "435040",
+      "name": "Incredible Dracula: Chasing Love Collector's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "438640",
+      "name": "LEGO® Star Wars™: The Force Awakens",
+      "patches": 1
+    },
+    {
+      "appid": "439490",
+      "name": "Blue Revolve",
+      "patches": 1
+    },
+    {
+      "appid": "441700",
+      "name": "Hard West: Scars of Freedom",
+      "patches": 1
+    },
+    {
+      "appid": "446390",
+      "name": "Onechanbara Z2: Chaos",
+      "patches": 1
+    },
+    {
+      "appid": "447290",
+      "name": "Redeemer: Enhanced Edition",
+      "patches": 1
+    },
+    {
+      "appid": "452440",
+      "name": "Flowers -Le volume sur printemps-",
+      "patches": 1
+    },
+    {
+      "appid": "453850",
+      "name": "Dear RED - Extended",
+      "patches": 1
+    },
+    {
+      "appid": "456690",
+      "name": "Weather Lord: Following the Princess Collector's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "456750",
+      "name": "The Room Three",
+      "patches": 1
+    },
+    {
+      "appid": "457880",
+      "name": "The Vanishing of Ethan Carter Redux",
+      "patches": 1
+    },
+    {
+      "appid": "458710",
+      "name": "Kingdom Rush Frontiers",
+      "patches": 1
+    },
+    {
+      "appid": "460120",
+      "name": "Megadimension Neptunia VII",
+      "patches": 1
+    },
+    {
+      "appid": "460790",
+      "name": "Bayonetta",
+      "patches": 1
+    },
+    {
+      "appid": "460810",
+      "name": "Vanquish（3DM）",
+      "patches": 2
+    },
+    {
+      "appid": "462780",
+      "name": "Darksiders Warmastered Edition",
+      "patches": 1
+    },
+    {
+      "appid": "465280",
+      "name": "Yesterday Origins",
+      "patches": 1
+    },
+    {
+      "appid": "466080",
+      "name": "Surface: The Pantheon Collector's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "466300",
+      "name": "Planescape: Torment: Enhanced Edition",
+      "patches": 2
+    },
+    {
+      "appid": "471010",
+      "name": "Seven: The Days Long Gone",
+      "patches": 1
+    },
+    {
+      "appid": "475150",
+      "name": "Titan Quest Anniversary Edition（择一）",
+      "patches": 2
+    },
+    {
+      "appid": "476600",
+      "name": "Call of Duty®: WWII",
+      "patches": 1
+    },
+    {
+      "appid": "477870",
+      "name": "Yomawari: Night Alone",
+      "patches": 1
+    },
+    {
+      "appid": "480490",
+      "name": "Prey",
+      "patches": 1
+    },
+    {
+      "appid": "483980",
+      "name": "Mad Father",
+      "patches": 1
+    },
+    {
+      "appid": "488790",
+      "name": "NF公园: The Fractured But Whole(降级汉化)",
+      "patches": 1
+    },
+    {
+      "appid": "489830",
+      "name": "The Elder Scrolls V: Skyrim Special Edition（择一）",
+      "patches": 1
+    },
+    {
+      "appid": "492290",
+      "name": "Has-Been Heroes",
+      "patches": 1
+    },
+    {
+      "appid": "492720",
+      "name": "Tropico 6(中字英音动画)",
+      "patches": 1
+    },
+    {
+      "appid": "493340",
+      "name": "Planet Coaster",
+      "patches": 1
+    },
+    {
+      "appid": "493520",
+      "name": "GTFO(可能不与新版本匹配)",
+      "patches": 1
+    },
+    {
+      "appid": "494170",
+      "name": "Miniature Garden",
+      "patches": 1
+    },
+    {
+      "appid": "495140",
+      "name": "NARUTO: Ultimate Ninja STORM",
+      "patches": 1
+    },
+    {
+      "appid": "495480",
+      "name": "Visual Novel Maker",
+      "patches": 1
+    },
+    {
+      "appid": "499520",
+      "name": "The Turing Test(简体)",
+      "patches": 1
+    },
+    {
+      "appid": "500810",
+      "name": "Arcanum: Of Steamworks and Magick Obscura",
+      "patches": 1
+    },
+    {
+      "appid": "501590",
+      "name": "Bulletstorm: Full Clip Edition",
+      "patches": 1
+    },
+    {
+      "appid": "511140",
+      "name": "New York Mysteries: The Lantern of Souls",
+      "patches": 1
+    },
+    {
+      "appid": "520720",
+      "name": "Dear Esther: Landmark Edition",
+      "patches": 1
+    },
+    {
+      "appid": "521670",
+      "name": "Romance of the Three Kingdoms IX",
+      "patches": 1
+    },
+    {
+      "appid": "524220",
+      "name": "NieR:Automata™",
+      "patches": 1
+    },
+    {
+      "appid": "527270",
+      "name": "Atelier Sophie: The Alchemist of the Mysterious Book",
+      "patches": 2
+    },
+    {
+      "appid": "527280",
+      "name": "Nights of Azure",
+      "patches": 1
+    },
+    {
+      "appid": "528120",
+      "name": "Darkness and Flame: Born of Fire",
+      "patches": 1
+    },
+    {
+      "appid": "531200",
+      "name": "Beneath The Cherry Trees / 桜の樹の下には",
+      "patches": 1
+    },
+    {
+      "appid": "535930",
+      "name": "Two Point Hospital",
+      "patches": 1
+    },
+    {
+      "appid": "536280",
+      "name": "Disintegration",
+      "patches": 1
+    },
+    {
+      "appid": "537110",
+      "name": "Angels of Death",
+      "patches": 1
+    },
+    {
+      "appid": "539670",
+      "name": "Sakura Nova",
+      "patches": 1
+    },
+    {
+      "appid": "542050",
+      "name": "Forgotton Anne",
+      "patches": 1
+    },
+    {
+      "appid": "548840",
+      "name": "A Rose in the Twilight",
+      "patches": 1
+    },
+    {
+      "appid": "549160",
+      "name": "Army Men",
+      "patches": 1
+    },
+    {
+      "appid": "551730",
+      "name": "Toukiden 2",
+      "patches": 1
+    },
+    {
+      "appid": "554620",
+      "name": "Life is Strange: Before the Storm",
+      "patches": 1
+    },
+    {
+      "appid": "560130",
+      "name": "Pillars of Eternity II: Deadfire",
+      "patches": 1
+    },
+    {
+      "appid": "566540",
+      "name": "Labyrinth of Refrain: Coven of Dusk",
+      "patches": 2
+    },
+    {
+      "appid": "567800",
+      "name": "12 Labours of Hercules VI: Race for Olympus",
+      "patches": 1
+    },
+    {
+      "appid": "582660",
+      "name": "Black Desert",
+      "patches": 1
+    },
+    {
+      "appid": "584400",
+      "name": "Sonic Mania",
+      "patches": 1
+    },
+    {
+      "appid": "586930",
+      "name": "Taken Souls: Blood Ritual Collector's Edition",
+      "patches": 1
+    },
+    {
+      "appid": "587110",
+      "name": "Ys: Memories of Celceta",
+      "patches": 1
+    },
+    {
+      "appid": "589360",
+      "name": "Ni no Kuni™ II: Revenant Kingdom",
+      "patches": 1
+    },
+    {
+      "appid": "601840",
+      "name": "Griftlands",
+      "patches": 1
+    },
+    {
+      "appid": "609490",
+      "name": "Minit",
+      "patches": 1
+    },
+    {
+      "appid": "612300",
+      "name": "Sudden Strike Gold",
+      "patches": 1
+    },
+    {
+      "appid": "612520",
+      "name": "Sudden Strike 2 Gold",
+      "patches": 1
+    },
+    {
+      "appid": "612540",
+      "name": "Sudden Strike 3",
+      "patches": 1
+    },
+    {
+      "appid": "619700",
+      "name": "Steel Rats",
+      "patches": 1
+    },
+    {
+      "appid": "628770",
+      "name": "Tangledeep",
+      "patches": 1
+    },
+    {
+      "appid": "630720",
+      "name": "Mana Spark",
+      "patches": 1
+    },
+    {
+      "appid": "637670",
+      "name": "Secret of Mana",
+      "patches": 1
+    },
+    {
+      "appid": "640820",
+      "name": "Pathfinder: Kingmaker",
+      "patches": 1
+    },
+    {
+      "appid": "640990",
+      "name": "Fashioning Little Miss Lonesome",
+      "patches": 1
+    },
+    {
+      "appid": "648350",
+      "name": "Jurassic World: Evolution(英配中字)",
+      "patches": 1
+    },
+    {
+      "appid": "648580",
+      "name": "428: Shibuya Scramble",
+      "patches": 1
+    },
+    {
+      "appid": "663210",
+      "name": "12 Labours of Hercules VII: Fleecing the Fleece (Platinum Edition)",
+      "patches": 1
+    },
+    {
+      "appid": "668350",
+      "name": "Higurashi When They Cry Hou - Ch.6 Tsumihoroboshi",
+      "patches": 1
+    },
+    {
+      "appid": "674520",
+      "name": "FIGHT N RAGE",
+      "patches": 2
+    },
+    {
+      "appid": "676130",
+      "name": "Without Within 3",
+      "patches": 1
+    },
+    {
+      "appid": "690140",
+      "name": "Sword Legacy Omen",
+      "patches": 1
+    },
+    {
+      "appid": "690790",
+      "name": "DiRT Rally 2.0",
+      "patches": 1
+    },
+    {
+      "appid": "692850",
+      "name": "Bloodstained Ritual of the Night",
+      "patches": 1
+    },
+    {
+      "appid": "698780",
+      "name": "Doki Doki Literature Club!",
+      "patches": 1
+    },
+    {
+      "appid": "702120",
+      "name": "THE KING OF FIGHTERS '97 GLOBAL MATCH",
+      "patches": 1
+    },
+    {
+      "appid": "704450",
+      "name": "Neverwinter Nights: Enhanced Edition(简中)",
+      "patches": 2
+    },
+    {
+      "appid": "728740",
+      "name": "Sniper Elite V2 Remastered",
+      "patches": 1
+    },
+    {
+      "appid": "730830",
+      "name": "Escape from Monkey Island",
+      "patches": 1
+    },
+    {
+      "appid": "731490",
+      "name": "Crash Bandicoot™ N. Sane Trilogy",
+      "patches": 1
+    },
+    {
+      "appid": "735580",
+      "name": "11-11 Memories Retold",
+      "patches": 1
+    },
+    {
+      "appid": "736260",
+      "name": "Baba Is You",
+      "patches": 1
+    },
+    {
+      "appid": "741510",
+      "name": "The Hong Kong Massacre",
+      "patches": 1
+    },
+    {
+      "appid": "742120",
+      "name": "DRAGON QUEST® XI: Echoes of an Elusive Age™",
+      "patches": 1
+    },
+    {
+      "appid": "772430",
+      "name": "Hero of the Kingdom III（机翻，无润色）",
+      "patches": 1
+    },
+    {
+      "appid": "809870",
+      "name": "画风可爱音乐又好听的STG游戏Ninjin: Clash of Carrots的官方中文设置方法",
+      "patches": 1
+    },
+    {
+      "appid": "809880",
+      "name": "Degrees of Separation",
+      "patches": 1
+    },
+    {
+      "appid": "813780",
+      "name": "Age of Empires II: Definitive Edition",
+      "patches": 1
+    },
+    {
+      "appid": "814380",
+      "name": "Sekiro™: Shadows Die Twice(繁转简)",
+      "patches": 1
+    },
+    {
+      "appid": "834530",
+      "name": "Yakuza Kiwami",
+      "patches": 1
+    },
+    {
+      "appid": "838310",
+      "name": "Bloodstained: Curse of the Moon",
+      "patches": 1
+    },
+    {
+      "appid": "845070",
+      "name": "The Awesome Adventures of Captain Spirit",
+      "patches": 1
+    },
+    {
+      "appid": "916730",
+      "name": "Gato Roboto",
+      "patches": 1
+    },
+    {
+      "appid": "917920",
+      "name": "The Other Half",
+      "patches": 1
+    },
+    {
+      "appid": "921570",
+      "name": "Octopath Traveler",
+      "patches": 1
+    },
+    {
+      "appid": "925950",
+      "name": "Here Comes Niko!",
+      "patches": 1
+    },
+    {
+      "appid": "927380",
+      "name": "Yakuza Kiwami 2",
+      "patches": 1
+    },
+    {
+      "appid": "939520",
+      "name": "Hellgate: London",
+      "patches": 1
+    },
+    {
+      "appid": "943700",
+      "name": "Monster Girl Island: Prologue",
+      "patches": 1
+    },
+    {
+      "appid": "971620",
+      "name": "Puyo Puyo Tetris",
+      "patches": 1
+    },
+    {
+      "appid": "973580",
+      "name": "Sniper Ghost Warrior Contracts",
+      "patches": 1
+    },
+    {
+      "appid": "984560",
+      "name": "HEARTBEAT",
+      "patches": 1
+    },
+    {
+      "appid": "993090",
+      "name": "Lossless Scaling",
+      "patches": 1
+    },
+    {
+      "appid": "1017900",
+      "name": "Age of Empires: Definitive Edition",
+      "patches": 1
+    },
+    {
+      "appid": "1055540",
+      "name": "A Short Hike",
+      "patches": 1
+    },
+    {
+      "appid": "1057640",
+      "name": "Onirism",
+      "patches": 1
+    },
+    {
+      "appid": "1076550",
+      "name": "SAMURAI SHODOWN V SPECIAL",
+      "patches": 1
+    },
+    {
+      "appid": "1097580",
+      "name": "CUSTOM ORDER MAID 3D2 It's a Night Magic",
+      "patches": 1
+    },
+    {
+      "appid": "1113570",
+      "name": "Voice of Cards: The Isle Dragon Roars",
+      "patches": 1
+    },
+    {
+      "appid": "1191630",
+      "name": "Shantae and the Seven Sirens",
+      "patches": 1
+    },
+    {
+      "appid": "1224290",
+      "name": "Horizon's Gate",
+      "patches": 1
+    },
+    {
+      "appid": "1238040",
+      "name": "Dragon Age II",
+      "patches": 1
+    },
+    {
+      "appid": "1281630",
+      "name": "Anno 1404",
+      "patches": 1
+    },
+    {
+      "appid": "1562940",
+      "name": "The Legend of Heroes: Trails in the Sky SC",
+      "patches": 1
+    },
+    {
+      "appid": "1717410",
+      "name": "Prince of Qin（秦殇）",
+      "patches": 1
+    },
+    {
+      "appid": "1737100",
+      "name": "Treasure of Nadia",
+      "patches": 1
+    },
+    {
+      "appid": "1877960",
+      "name": "Trimps",
+      "patches": 1
+    }
+  ],
+  "appended": [
+    {
+      "appid": "310560",
+      "name": "尘埃拉力赛（DiRT Rally）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "211180",
+      "name": "Unmechanical",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "238320",
+      "name": "Outlast",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "203350",
+      "name": "国王的恩赐：北方勇士",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "381210",
+      "name": "黎明杀机（Dead by Daylight）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "289520",
+      "name": "国王的恩赐：黑暗面（King's Bounty：Dark Side）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "549260",
+      "name": "奧瓦的覺醒（Alwa's Awakening）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "330830",
+      "name": "无主之地传说（Tales from the Borderlands）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "216910",
+      "name": "Of Orcs And Men",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "274170",
+      "name": "迈阿密热线2（Hotline Miami 2: Wrong Number）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "610190",
+      "name": "無雙☆群星大會串",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "275180",
+      "name": "万圣节大作战2（Costume Quest 2）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "211280",
+      "name": "Primal Fears",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "250320",
+      "name": "与狼同行（The Wolf Among Us）",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "204100",
+      "name": "Max Payne 3",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "348470",
+      "name": "战国无双4-2（Samurai Warriors 4-2）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "351710",
+      "name": "海王星重生2（Hyperdimension Neptunia Re;Birth 2）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "289950",
+      "name": "建筑模拟2015（Construction Simulator 2015）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "310060",
+      "name": "骑士经理2（Knights of Pen and Paper 2）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "424370",
+      "name": "Wolcen: Lords of Mayhem",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "292120",
+      "name": "最终幻想13（Final Fantasy XIII）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "582010",
+      "name": "Monster Hunter: World",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "597220",
+      "name": "West of Loathing",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "219740",
+      "name": "饥荒",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "352400",
+      "name": "乐高侏罗纪世界（LEGO Jurassic World）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "282070",
+      "name": "这是我的战争（This War of Mine）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "379430",
+      "name": "天国：拯救（Kingdom Come: Deliverance）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "313730",
+      "name": "太阳骑士：阿卡迪乌斯的面具",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "329430",
+      "name": "腐烂国度周年版（State of Decay: Year One Survival Edition）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "427290",
+      "name": "霧都吸血鬼（Vampyr）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "848450",
+      "name": "深海迷航冰点之下（Subnautica: Below Zero）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "312780",
+      "name": "侍道4（Way of the Samurai 4）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "341940",
+      "name": "仇恨（Hatred）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "276770",
+      "name": "玩具士兵：战争箱子（Toy Soldiers: War Chest）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "301220",
+      "name": "波斯传奇（Legends of Persia）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "242700",
+      "name": "不义联盟（Injustice：Gods Among Us）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "115800",
+      "name": "猫头鹰男孩",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "252230",
+      "name": "剑勇传奇：忍者龙剑传Z（Yaiba: Ninja Gaiden Z）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "255070",
+      "name": "深渊的奥德赛（Abyss Odyssey）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "18040",
+      "name": "DeathSpank",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "493200",
+      "name": "霜華（RiME）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "540840",
+      "name": "Lara Croft GO（勞拉 Go）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "858810",
+      "name": "Dawn of Man",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1253920",
+      "name": "Rogue Legacy 2",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "291650",
+      "name": "永恒之柱（Pillars of Eternity）",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "251150",
+      "name": "空之轨迹FC（Trails in the Sky FC）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1289310",
+      "name": "Helltaker",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "587620",
+      "name": "Okami HD",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "387290",
+      "name": "奧里與迷失森林：決定版（Ori and the Blind Forest: Definitive Edition）",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "257350",
+      "name": "博德之门2安姆的阴影（Baldur's Gate 2：Shadows of Amn）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "215530",
+      "name": "The Incredible Adventures of Van Helsing",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "413150",
+      "name": "星露谷物语（Stardew Valley）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "63380",
+      "name": "Sniper Elite V2",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "226560",
+      "name": "逃离死亡岛（Escape Dead Island）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "913740",
+      "name": "恐怖的世界",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "847370",
+      "name": "日落过载（Sunset Overdrive）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "299950",
+      "name": "报复（Get Even）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "965810",
+      "name": "壳之少女",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "235210",
+      "name": "出擊飛龍（STRIDER）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "264380",
+      "name": "水仙",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "696180",
+      "name": "Bullet Witch（灵弹魔女）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1029890",
+      "name": "层层恐惧2（Layers of Fear 2）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "260210",
+      "name": "刺客信条：解放HD（Assassin's Creed: Liberation HD）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "311240",
+      "name": "极限脱出3（Zero Escape: Zero Time Dilemma）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "115100",
+      "name": "Costume Quest",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "287390",
+      "name": "地铁：最后的曙光（Metro: Last Light）",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "250900",
+      "name": "以撒的结合：重生（The Binding of Isaac: Rebirth）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "243970",
+      "name": "隐形公司（Invisible, Inc.）",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "952540",
+      "name": "浪漫沙加3重制版（Romancing SaGa 3: Remaster）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "886960",
+      "name": "Dragon Spear",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "433340",
+      "name": "Slime Rancher",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "329050",
+      "name": "鬼泣4：特别版（Devil May Cry 4: Special Edition）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "55150",
+      "name": "战锤40K：星际战士（Warhammer 40000: Space Marine）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "358090",
+      "name": "D4：暗梦不灭（D4: Dark Dreams Don't Die）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "318020",
+      "name": "侵略行为（Act of Aggression）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "338390",
+      "name": "机械巫师（The Technomancer）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "203750",
+      "name": "Binary Domain",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "245620",
+      "name": "Tropico 5",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "897220",
+      "name": "夏日口袋",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "638970",
+      "name": "人中之龙0 誓约的场所（如龙0 / Yakuza 0）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "319280",
+      "name": "八咫乌：灾变攻击（Yatagarasu Attack on Cataclysm）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "226720",
+      "name": "失落的星球3（Lost Planet 3）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1119600",
+      "name": "Help Will Come Tomorrow",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "24240",
+      "name": "PAYDAY™ The Heist",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "313120",
+      "name": "荒岛求生（Stranded Deep）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "987720",
+      "name": "ONINAKI",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "272510",
+      "name": "火影：究极风暴-革命（Naruto Shippuden: Ultimate Ninja Storm Revolution）",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "323470",
+      "name": "龙珠：超宇宙（Dragon Ball：Xenoverse）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "427700",
+      "name": "Zwei: The Ilvard Insurrection",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "241260",
+      "name": "福尔摩斯罪与罚（Sherlock Holmes：Crime and Punishment）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "261110",
+      "name": "Killer is Dead - Nightmare Edition",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "1238080",
+      "name": "火爆狂飙：天堂重制版（Burnout™ Paradise Remastered）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "22230",
+      "name": "Rock of Ages",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "323190",
+      "name": "冰封龐克（Frostpunk）",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "211400",
+      "name": "Deadlight",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "275390",
+      "name": "墨西哥英雄大混战冠军版（Guacamelee: Super Turbo Championship Edition）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "220820",
+      "name": "Zombie Driver HD",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "205610",
+      "name": "Port Royale 3",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "378610",
+      "name": "峽谷（Valley）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "242920",
+      "name": "Banished",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "16720",
+      "name": "Velvet Assassin",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "17330",
+      "name": "Crysis Warhead®",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "102840",
+      "name": "Shank 2",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "214490",
+      "name": "异形隔离（Alien: Isolation）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "632360",
+      "name": "雨中冒险2（Risk of Rain 2）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "260730",
+      "name": "Desperados: Wanted Dead or Alive（赏金奇兵1：西部通缉令）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "699170",
+      "name": "陷落封印：仲裁者之印（Fell Seal: Arbiter's Mark）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "232050",
+      "name": "伊多：裂境之主（Eador: Masters of the Broken World）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "207930",
+      "name": "Sacred Citadel",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "22300",
+      "name": "Fallout 3",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "372360",
+      "name": "Tales of Symphonia（仙乐传说 / 交响传奇）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "268050",
+      "name": "恶灵附身（The Evil Within）",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "253230",
+      "name": "时光之帽（A Hat in Time）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1238000",
+      "name": "质量效应：仙女座（Mass Effect: Andromeda）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "428550",
+      "name": "Momodora：月下安魂曲（Momodora: Reverie Under The Moonlight）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "361970",
+      "name": "天气领主（Weather Lord The Successor's Path）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "231430",
+      "name": "英雄连2（Company of Heroes 2）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "22380",
+      "name": "Fallout: New Vegas",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1180660",
+      "name": "Tell Me Why",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "238370",
+      "name": "Magicka 2",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "367520",
+      "name": "虛空騎士（Hollow Knight）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "311340",
+      "name": "合金装备5：原爆点（Metal Gear Solid V: Ground Zeroes）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "218640",
+      "name": "Lucius",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "312520",
+      "name": "雨的世界（Rain World）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "281940",
+      "name": "伍尔夫：小红帽日记（Woolfe: The Red Hood Diaries）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1238060",
+      "name": "死亡空间3（Dead Space 3）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "20920",
+      "name": "The Witcher 2: Assassins of Kings Enhanced Edition",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "274190",
+      "name": "武装原型（BroForce）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "312790",
+      "name": "阿加雷斯特战记2（Agarest: Generations of War 2）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "281990",
+      "name": "群星（Stellaris）",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "213670",
+      "name": "南方公园：真理之杖（South Park: The Stick of Truth）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1552550",
+      "name": "Castlevania Advance Collection",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "228200",
+      "name": "英雄连（Company of Heroes）",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "235460",
+      "name": "合金装备崛起：复仇（METAL GEAR RISING: REVENGEANCE）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "214560",
+      "name": "Mark of the Ninja",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "47780",
+      "name": "死亡空间2（Dead Space 2）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "893180",
+      "name": "凯瑟琳（Catherine）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "403970",
+      "name": "The Dwarves",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "224460",
+      "name": "光映魅影（Contrast）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "399810",
+      "name": "克蘇魯的呼喚（Call of Cthulhu）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "236090",
+      "name": "Dust: An Elysian Tail",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "888790",
+      "name": "魔女的夜宴",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1580780",
+      "name": "忍者龙剑传大师合集（NINJA GAIDEN: Master Collection）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "606230",
+      "name": "Thea 2: The Shattering",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "287700",
+      "name": "合金装备5幻痛（Metal Gear Solid V: The Phantom Pain）",
+      "before": 3,
+      "added": 3
+    },
+    {
+      "appid": "443810",
+      "name": "This Is the Police",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "319630",
+      "name": "奇异人生（Life is Strange）",
+      "before": 5,
+      "added": 2
+    },
+    {
+      "appid": "842100",
+      "name": "昼魇1998（Daymare: 1998）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "214870",
+      "name": "Painkiller Hell & Damnation",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "227560",
+      "name": "天灾：爆发（Scourge: Outbreak）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "645730",
+      "name": "永恒终焉 4K/HD 版",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "362620",
+      "name": "软件公司（Software Inc）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "251570",
+      "name": "七日杀（7 Days to Die）",
+      "before": 14,
+      "added": 1
+    },
+    {
+      "appid": "208580",
+      "name": "星战旧共和国武士2（Star Wars: Knights of the Old Republic II）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "242550",
+      "name": "Rayman® Legends",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "202310",
+      "name": "Ridge Racer™ Unbounded",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "427510",
+      "name": "Way of the Samurai 3",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "234140",
+      "name": "疯狂的麦克斯（Mad Max）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "203770",
+      "name": "Crusader Kings II",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "373420",
+      "name": "神界3：原罪（Divinity: Original Sin）",
+      "before": 8,
+      "added": 1
+    },
+    {
+      "appid": "57900",
+      "name": "Duke Nukem Forever",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "451780",
+      "name": "Trillion: God of Destruction",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "609150",
+      "name": "星之海洋4：最后的希望 4K/HD 重制版",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "426790",
+      "name": "Grow Up",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "304530",
+      "name": "混乱特工（Agents of Mayhem）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "220440",
+      "name": "DmC: Devil May Cry",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1238020",
+      "name": "质量效应3（Mass Effect 3）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "258180",
+      "name": "杀出重围：陨落（Deus Ex: The Fall）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1026680",
+      "name": "FINAL FANTASY VIII - REMASTERED",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "439190",
+      "name": "Stories: The Path of Destinies",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "241560",
+      "name": "飙酷车神（The Crew）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "409890",
+      "name": "Stranger of Sword City",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "272270",
+      "name": "Torment: Tides of Numenera（折磨：扭蒙拉之潮）",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "1817070",
+      "name": "Marvel’s Spider-Man Remastered",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "339230",
+      "name": "僵尸（Zombi）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "105600",
+      "name": "Terraria",
+      "before": 7,
+      "added": 3
+    },
+    {
+      "appid": "327220",
+      "name": "安娜的冒险（Anna's Quest）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "332200",
+      "name": "公理边缘（Axiom Verge）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "240760",
+      "name": "废土2（Wasteland 2）",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "331600",
+      "name": "海贼无双3（One Piece: Pirate Warriors 3）",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "400170",
+      "name": "范海辛终极剪辑版（The Incredible Adventures of Van Helsing: Final Cut）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "283680",
+      "name": "阿斯塔布里德（Astebreed）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "238430",
+      "name": "传染病",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "255390",
+      "name": "麦克斯：兄弟魔咒（Max: The Curse of Brotherhood）",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "240660",
+      "name": "Rain Blood Chronicles: Mirage（雨血前传：蜃楼）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "282530",
+      "name": "恶魔城：宿命镜面（Castlevania: Lords of Shadow - Mirror of Fate）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "234630",
+      "name": "赛车计划（Project CARS）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "453090",
+      "name": "Parkitect",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "252270",
+      "name": "僵尸大亨2（Zombie Tycoon 2: Brainhov's Revenge）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "204450",
+      "name": "Call of Juarez: Gunslinger",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1328670",
+      "name": "质量效应传奇版（Mass Effect Legendary Edition）",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "1150640",
+      "name": "游戏王：决斗者遗产 链接进化（YU-GI-OH! Duel Monsters Legacy of the Duelist -Link Evolution-）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "233290",
+      "name": "谋杀：灵魂疑犯（Murdered: Soul Suspect）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "294860",
+      "name": "战场女武神（Valkyria Chronicles）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "402180",
+      "name": "Sakura Swim Club",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "606280",
+      "name": "末世騎士3（Darksiders III）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "99300",
+      "name": "Renegade Ops",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "202970",
+      "name": "Call of Duty®: Black Ops II",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "851100",
+      "name": "東方月神夜（Touhou Luna Nights）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "341020",
+      "name": "泰迪編年史（Chronicles of Teddy）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "587260",
+      "name": "东京迷城eX+（Tokyo Xanadu eX+）",
+      "before": 6,
+      "added": 1
+    },
+    {
+      "appid": "57690",
+      "name": "Tropico 4",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "435100",
+      "name": "2Dark",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "285160",
+      "name": "乐高霍比特人（LEGO The Hobbit）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "40390",
+      "name": "Risen 2: Dark Waters",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "322190",
+      "name": "蒸汽世界：大劫掠（SteamWorld: Heist）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "207490",
+      "name": "雷曼：起源",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "345180",
+      "name": "维克多弗兰（Victor Vran）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "107100",
+      "name": "Bastion",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "242640",
+      "name": "冥河暗影大师（Styx：Master of Shadows）",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "260130",
+      "name": "阿加雷斯特战记Zero（Agarest: Generations of War Zero）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "359310",
+      "name": "进化之地2（Evoland 2）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "9350",
+      "name": "Supreme Commander",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "222440",
+      "name": "KOF2002UM（The King of Fighters 2002 Ultimate Match）",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "313780",
+      "name": "松果体（Conarium）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "282900",
+      "name": "海王星重生（Hyperdimension Neptunia Re;Birth 1）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "388410",
+      "name": "暗黑血统2：终极版（Darksiders 2: Definitive Edition）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "310510",
+      "name": "死亡陷阱（Deathtrap）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "325610",
+      "name": "阿提拉：全面战争（Total War: Attila）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "377160",
+      "name": "辐射4（Fallout 4）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "945360",
+      "name": "Among Us",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "247080",
+      "name": "节奏地牢",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "241600",
+      "name": "Rogue Legacy",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "347830",
+      "name": "妖精剑士F（Fairy Fencer F）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "261760",
+      "name": "巫妖之路：战法师（Lichdom: Battlemage）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "243950",
+      "name": "Divinity: Dragon Commander",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "477740",
+      "name": "极限脱出 9小时9人9扇门",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "282140",
+      "name": "SOMA",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "313400",
+      "name": "次元轉換射擊（REVOLVER360 RE:ACTOR）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "252950",
+      "name": "火箭联盟（Rocket League）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "307690",
+      "name": "热血无赖（Sleeping Dogs）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "412830",
+      "name": "命运石之门",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "924140",
+      "name": "Hand Simulator: Survival",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1158850",
+      "name": "大逆转裁判 －成步堂龙之介的冒险－",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "253840",
+      "name": "香緹：半精靈英雄（Shantae: Half-Genie Hero）",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "8870",
+      "name": "生化奇兵：无限 完全版",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "19900",
+      "name": "Far Cry® 2",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "579180",
+      "name": "Ys VIII: Lacrimosa of DANA",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "236510",
+      "name": "Takedown: Red Sabre",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "284390",
+      "name": "最后一扇门（The Last Door）",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "251290",
+      "name": "空之轨迹SC（Trails in the Sky SC）",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "232090",
+      "name": "杀戮空间2（Killing Floor 2）",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "358750",
+      "name": "Sunrider: Liberation Day",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "438490",
+      "name": "GOD EATER 2 Rage Burst",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "18470",
+      "name": "Helldorado",
+      "before": 1,
+      "added": 1
+    }
+  ],
+  "errors": []
+}

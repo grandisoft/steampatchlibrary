@@ -1,0 +1,250 @@
+{
+  "source": "https://erogejapan.com/zh-Hans/patch/",
+  "generated_at": "2026-11-15T23:35:43",
+  "source_games": 18,
+  "written_configs": 17,
+  "written_patches": 29,
+  "skipped": [
+    {
+      "appid": "4466620",
+      "slug": "sinisistar2",
+      "name": "SiNiSistar 2",
+      "reason": "config/<APPID>.json 已存在，按默认口径只补缺失的、不改动现有文件",
+      "existing_patch_url": "https://erogejapan.com/zh-Hans/patch/sinisistar2/"
+    }
+  ],
+  "errors": [],
+  "rules": {
+    "only_missing": true,
+    "category": "r18 (all patches)",
+    "top_level_r18": false,
+    "cert": "vendor (explicit; erogejapan.com not in VENDOR_HOSTS)",
+    "primary_url": "erogejapan.com/r18patch/*.zip direct link",
+    "netdisk_mirrors": "text only in notes/description, never in altUrls",
+    "patch_type": "installer when ZIP contains an exe wizard; archive otherwise",
+    "needsProxy": false
+  },
+  "link_probe": {
+    "total": 29,
+    "ok": 29,
+    "failed": []
+  },
+  "configs": [
+    {
+      "appid": "4466710",
+      "name": "女装百合岚",
+      "slug": "trap_yuri_tempest",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_yuri_tempest/",
+      "type": "installer",
+      "version": "Ver.0922",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/trap_yuri_tempest/Trap_Yuri_Tempest_Patch_v0922_Installer.zip"
+      ]
+    },
+    {
+      "appid": "3211490",
+      "name": "DYSTHANASIA -终末期异化-",
+      "slug": "dysthanasia",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/dysthanasia/",
+      "type": "installer",
+      "version": "Ver.1.0.8.2",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/dysthanasia/DYSTHANASIA_Patch_v1.0.8.2_Installer.zip"
+      ]
+    },
+    {
+      "appid": "2881090",
+      "name": "子宫防卫GUN",
+      "slug": "womb_defence_force",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/womb_defence_force/",
+      "type": "installer",
+      "version": "Ver.1.2",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/womb_defence_force/Womb_Defense_Force_Patch_v1.2_Installer.zip"
+      ]
+    },
+    {
+      "appid": "2183910",
+      "name": "女装百合畑",
+      "slug": "trap_yuri_garden",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_yuri_garden/",
+      "type": "installer",
+      "version": "Ver.0611",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/trap_yuri_garden/Trap_Yuri_Garden_Patch_v0611_Installer.zip"
+      ]
+    },
+    {
+      "appid": "2262990",
+      "name": "店长实在有够忙！ ～被擄走的店員～",
+      "slug": "manager_can_be_tough",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/manager_can_be_tough/",
+      "type": "archive",
+      "version": "Ver.1.06",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/manager_can_be_tough/Manager_R18Patch_1.06.zip"
+      ]
+    },
+    {
+      "appid": "2359170",
+      "name": "Witch's Rhythm Puzzle",
+      "slug": "witchs_rhythm_puzzle",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/witchs_rhythm_puzzle/",
+      "type": "installer",
+      "version": "Ver.1.00",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/witchs_rhythm_puzzle/Witch_s_Rhythm_Puzzle_Patch_v1.00_Installer.zip"
+      ]
+    },
+    {
+      "appid": "2249070",
+      "name": "Strip Fighter ZERO",
+      "slug": "strip_fighter_zero_r18_patch",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/strip_fighter_zero_r18_patch/",
+      "type": "archive",
+      "version": "",
+      "patch_count": 4,
+      "urls": [
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_SC.zip",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_TC.zip",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_EN.zip",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_JP.zip"
+      ]
+    },
+    {
+      "appid": "1803960",
+      "name": "魔剑梦魇",
+      "slug": "demon-sword-incubus",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/demon-sword-incubus/",
+      "type": "installer",
+      "version": "Ver.1.17",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/demon_sword_incubus/Demon_Sword_Incubus_Patch_v1.17_Installer.zip"
+      ]
+    },
+    {
+      "appid": "1924820",
+      "name": "绝顶决战StudioS Fighters",
+      "slug": "studios_fighters_r18_patch",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/studios_fighters_r18_patch/",
+      "type": "archive",
+      "version": "",
+      "patch_count": 4,
+      "urls": [
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_SC.zip",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_TC.zip",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_EN.zip",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_JP.zip"
+      ]
+    },
+    {
+      "appid": "1383680",
+      "name": "转生魅魔迷宫历险记",
+      "slug": "isekai_succubus",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/isekai_succubus/",
+      "type": "installer",
+      "version": "Ver.1.08",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/isekai_succubus/Succubus_R18Patch_Ver.1.08.zip"
+      ]
+    },
+    {
+      "appid": "1524470",
+      "name": "Strip Fighter 5: Chimpocon Edition",
+      "slug": "sfv_ce",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/sfv_ce/",
+      "type": "archive",
+      "version": "",
+      "patch_count": 4,
+      "urls": [
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_SC.zip",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_TC.zip",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_EN.zip",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_JP.zip"
+      ]
+    },
+    {
+      "appid": "1585700",
+      "name": "女装创世记",
+      "slug": "trap_genesis",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_genesis/",
+      "type": "installer",
+      "version": "Ver.1.0",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/trap_genesis/Trap_Genesis_Patch_v1.0_Installer.zip"
+      ]
+    },
+    {
+      "appid": "1566390",
+      "name": "Seed of the Dead: Sweet Home",
+      "slug": "sod_sh",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/sod_sh/",
+      "type": "installer",
+      "version": "Ver.2.103R",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/sodsh/Seed_of_the_Dead_Sweet_Home_Patch_v2.103R_Installer.zip"
+      ]
+    },
+    {
+      "appid": "1202280",
+      "name": "奴隶斗士莎拉",
+      "slug": "slave_princess_sarah",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/slave_princess_sarah/",
+      "type": "installer",
+      "version": "Ver.1.0",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/slave_princess_sarah/Slave_Princess_Sarah_Patch_v1.0_Installer.zip"
+      ]
+    },
+    {
+      "appid": "1226530",
+      "name": "女装神话",
+      "slug": "trap_legend",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_legend/",
+      "type": "installer",
+      "version": "Ver.1.00",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/trap_legend/Trap_Legend_Patch_v1.00_Installer.zip"
+      ]
+    },
+    {
+      "appid": "1028130",
+      "name": "Gamble Fight Plus",
+      "slug": "gamble_fight_plus",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/gamble_fight_plus/",
+      "type": "archive",
+      "version": "",
+      "patch_count": 4,
+      "urls": [
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_SC.zip",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_TC.zip",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_EN.zip",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_JP.zip"
+      ]
+    },
+    {
+      "appid": "951000",
+      "name": "女裝神社",
+      "slug": "trap_shrine",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_shrine/",
+      "type": "installer",
+      "version": "Ver.1.01",
+      "patch_count": 1,
+      "urls": [
+        "https://erogejapan.com/r18patch/trap_shrine/Trap_Shrine_Patch_v1.01_Installer.zip"
+      ]
+    }
+  ]
+}

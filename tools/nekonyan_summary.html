@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NekoNyan 官方 R18 补丁收录汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#101418;color:#e6edf3;
+font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:17px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #2b333c}
+.sub{color:#8b98a5;margin-bottom:24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.stat{flex:1;min-width:130px;background:#182028;border:1px solid #2b333c;
+border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;color:#6cc7ff}
+.stat span{color:#8b98a5;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#161d24;
+border:1px solid #2b333c;border-radius:8px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #232c35;vertical-align:top}
+th{background:#1c2530;color:#a9b7c6;font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.badge.ok{background:#123a2a;color:#5fd39b}
+.badge.fail{background:#4a1d1d;color:#ff8b8b}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px}
+.tag.new{background:#123a2a;color:#5fd39b}
+.tag.append{background:#3a2a12;color:#f0c674}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.small{font-size:12px;color:#a9b7c6}
+.note{background:#182028;border:1px solid #2b333c;border-left:3px solid #6cc7ff;
+border-radius:8px;padding:12px 16px;margin:14px 0;color:#c7d2dd}
+code{background:#1c2530;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{color:#6e7c8a;font-size:12px;margin-top:36px;border-top:1px solid #232c35;padding-top:14px}
+a{color:#6cc7ff;text-decoration:none}
+</style></head><body><div class="wrap">
+<h1>NekoNyan 官方 R18 补丁收录汇总</h1>
+<div class="sub">来源：<a href="https://patches.nekonyansoft.com/">https://patches.nekonyansoft.com/</a>
+ · 生成时间 2026-11-16T00:33:43+08:00</div>
+
+<div class="stats">
+<div class="stat"><b>42</b><span>官网 R18 补丁</span></div>
+<div class="stat"><b>35</b><span>涉及游戏</span></div>
+<div class="stat"><b>6</b><span>新建配置</span></div>
+<div class="stat"><b>29</b><span>追加配置</span></div>
+<div class="stat"><b>43/43</b><span>直链可用</span></div>
+<div class="stat"><b>23/23</b><span>校验通过</span></div>
+</div>
+
+<div class="note">
+<b>收录口径（用户选择「已有配置也追加官方条目」）：</b>6 份新建配置，
+29 份已有配置<b>只在 patches 数组末尾追加</b>官方条目，原有补丁、name、notes、
+header、installDir、r18 全部原样保留。全部 42 个条目 <code>category=r18</code>、
+<code>type=archive</code>、显式 <code>cert=vendor</code>；顶层不设 r18，未加 needsProxy。<br>
+<b>来源结构：</b>Remix SSR 单页，全部数据在
+<code>window.__remixContext → state.loaderData["routes/_index"]</code>。
+只收录 Steam Patches 分区；3 条中文版补丁的官网链接是带年龄确认的下载落地页，
+已解析成 <code>down.appendingpulse.jp/dl2/*.7z</code> 真实直链，
+落地页 / Google Drive / Dropbox 分享页只作文字说明，<b>不写进 altUrls</b>。<br>
+<b>官网数据纠错：</b>「Making＊Lovers After Stories」的 Steam 链接误写为
+<code>16196650</code>（appdetails 返回 success:false），storesearch 确认真实 APPID 为
+<code>2093420</code>，已归并到该 APPID 并在补丁说明里注明。<br>
+<b>安装方式：</b>发行商说明为「解压 → 把文件全部复制到 Steam 游戏安装目录 → 重启游戏」，
+因此按压缩包直装处理，程序自动备份被覆盖文件、可用「回滚」还原。
+CDN 走 Cloudflare：HEAD 有 200 + 二进制 MIME 但无 Content-Length，且不支持 Range
+（会回完整 1.1 GB 文件），故未做体积记录与 ZIP 结构抽样。
+</div>
+
+<h2>校验结果（23 项，0 项失败）</h2>
+<table><thead><tr><th style="width:70px">状态</th><th style="width:290px">检查项</th><th>说明</th></tr></thead>
+<tbody><tr><td><span class="badge ok">OK</span></td><td>GameConfig.from_dict 全部可解析</td><td>35/35 份通过</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>APPID 纯数字、来自官网商店链接、且文件名一致</td><td>35 个真实 Steam APPID；官网误写的 16196650 已更正为 2093420</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>config 与 dist/config 逐字节一致</td><td>35 份全部一致</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>ConfigStore 全库回归</td><td>加载 1904 款游戏，0 份解析错误</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>新增 42 个官方补丁条目</td><td>实际 42 / 官网 42 条，分布在 35 份配置</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>全部新增条目 category=r18</td><td>42 个条目均为 R18 分类（按用户口径）</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>type=archive 且 archiveFormat 与扩展名一致</td><td>发行商说明为「解压 → 把文件全部复制到游戏安装目录 → 重启游戏」，程序自动解压覆盖并备份；CDN 不支持 Range，故按官网说明判定而非抽样 ZIP 结构</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>压缩包格式逐条匹配</td><td>42 条 url 后缀与 archiveFormat 一致</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>「厂商认证」标记生效</td><td>cert=vendor → 蓝勾；cdn.nekonyansoft.com / down.appendingpulse.jp 均不在 VENDOR_HOSTS</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>主 url 全部为已验证直链（非网盘分享页）</td><td>42 条均为 cdn.nekonyansoft.com / down.appendingpulse.jp 直链，is_netdisk=False，程序可自动下载</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>网盘 / 落地页未写进 altUrls</td><td>落地页、Google Drive、Dropbox 分享页只作为文字说明写进 description</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>下载直链可访问（HEAD 探测）</td><td>43/43 返回 200 + 二进制 MIME；CDN 无 Content-Length 且不支持 Range；4 条 application/x-compressed 已加入 MIME 白名单</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>补丁 id 在游戏内唯一</td><td>35 份配置内 id 均无重复</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>enabled / backup / stripRoot 一致，未加 needsProxy</td><td>全部启用、自动备份、剥离单一顶层目录；本次未要求代理徽标</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>29 份已有配置只做末尾追加（生成前基线比）</td><td>29 份原有补丁条数全部吻合，新条目构成连续后缀</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>已有配置 notes 完全未改动</td><td>4 份 notes 前缀逐字一致，29 份均未混入本次来源文案</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>原有补丁条目未被替换或改写</td><td>29 份配置的原有条目仍全部指向第三方来源</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>6 份新配置结构完整</td><td>appid / name / installDir / r18=false / notes / patches 齐备</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>3 个中文版落地页已解析成真实 7z 直链</td><td>落地页 / Google Drive / Dropbox 只作文字说明；初雪樱的增量包与完整版内容不同，未写入 altUrls</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>官网 APPID 笔误已更正并写进说明</td><td>Steam appdetails 对 16196650 返回 success:false；storesearch 确认 Making Lovers After Stories = 2093420，配置已归并到该 APPID</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>Stove / Update 分区未误收录</td><td>Stove 补丁为韩文 Stove 商店专用且无 Steam APPID；Update 分区官网注明 NOT for the Steam version</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>35 个官网条目全部有明确去向</td><td>6 份新建 + 29 份追加 = 35 款；42 个官方条目</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>本任务未改动 Windows 共享源码</td><td>src/ 内无本次补丁痕迹；本次只写 config/ / dist/config/ / tools/</td></tr></tbody></table>
+
+<h2>配置清单（35 款）</h2>
+<table><thead><tr><th>APPID</th><th>游戏名</th><th>方式</th><th>补丁数变化</th>
+<th>新增官方条目</th><th>直链来源</th></tr></thead><tbody><tr><td class="mono">1009460</td><td>Hello, Goodbye</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1340120</td><td>IxSHE Tell</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1751630</td><td>淑女同萌！-Superior Entelecheia-</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2206340</td><td>苍之彼方的四重奏 EXTRA2</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2316290</td><td>Cerulean Days</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2599880</td><td>Happiness! Sakura Celebration!</td><td><span class="tag new">新建</span></td><td class="mono">0 → 1</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1009450</td><td>青春×好奇相伴的三角恋爱</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1044620</td><td>苍之彼方的四重奏</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1144400</td><td>千恋＊万花</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1200720</td><td>突然＊恋人</td><td><span class="tag append">追加</span></td><td class="mono">2 → 3</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1277930</td><td>RIDDLE JOKER</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1277940</td><td>金辉恋曲四重奏</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1340130</td><td>苍之彼方的四重奏 EXTRA1</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1340140</td><td>ドラクリオット</td><td><span class="tag append">追加</span></td><td class="mono">2 → 3</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1540220</td><td>Sugar * Style</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1662850</td><td>恋爱，我就借走咯</td><td><span class="tag append">追加</span></td><td class="mono">4 → 5</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1829980</td><td>星光咖啡馆与死神之蝶</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">1985260</td><td>金辉恋曲四重奏 -Golden Time-</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2093420</td><td>突然＊恋人 超甜蜜After Story</td><td><span class="tag append">追加</span></td><td class="mono">3 → 4</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2122430</td><td>恋爱×决胜战</td><td><span class="tag append">追加</span></td><td class="mono">3 → 4</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2156620</td><td>未来广播与人工鸽</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2370530</td><td>我们是不能延期了</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2370540</td><td>我的恋天使太废柴了好可怕</td><td><span class="tag append">追加</span></td><td class="mono">3 → 4</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2430690</td><td>幸运草的约定 | 四叶草的约定 | Clover Day&#x27;s</td><td><span class="tag append">追加</span></td><td class="mono">2 → 4</td><td class="mono">2</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2467540</td><td>Secret Agent～骑校忍者物语～</td><td><span class="tag append">追加</span></td><td class="mono">1 → 2</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2591380</td><td>五彩斑斓的世界</td><td><span class="tag append">追加</span></td><td class="mono">7 → 8</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">2741260</td><td>青鸟</td><td><span class="tag append">追加</span></td><td class="mono">3 → 4</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">3027600</td><td>恋爱与选举与巧克力</td><td><span class="tag append">追加</span></td><td class="mono">1 → 3</td><td class="mono">2</td><td class="mono small">AP + CDN</td></tr>
+<tr><td class="mono">3027620</td><td>闪耀★青春追逐记/绽放★青春全力向前冲！</td><td><span class="tag append">追加</span></td><td class="mono">1 → 3</td><td class="mono">2</td><td class="mono small">AP + CDN</td></tr>
+<tr><td class="mono">3113990</td><td>恋爱成双</td><td><span class="tag append">追加</span></td><td class="mono">3 → 5</td><td class="mono">2</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">3143290</td><td>娇羞之恋 -making*lovers-</td><td><span class="tag append">追加</span></td><td class="mono">1 → 3</td><td class="mono">2</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">3155290</td><td>哥哥，早起前要一直抱紧我哦！</td><td><span class="tag append">追加</span></td><td class="mono">2 → 4</td><td class="mono">2</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">3171460</td><td>初雪樱</td><td><span class="tag append">追加</span></td><td class="mono">2 → 4</td><td class="mono">2</td><td class="mono small">AP + CDN</td></tr>
+<tr><td class="mono">822760</td><td>朋友恋人 ～Friend to Lover～ HD Renewal Edition</td><td><span class="tag append">追加</span></td><td class="mono">4 → 5</td><td class="mono">1</td><td class="mono small">CDN</td></tr>
+<tr><td class="mono">888790</td><td>魔女的夜宴</td><td><span class="tag append">追加</span></td><td class="mono">2 → 3</td><td class="mono">1</td><td class="mono small">CDN</td></tr></tbody></table>
+
+<h2>未收录分区</h2>
+<table><thead><tr><th>分区</th><th>条数</th><th>原因</th></tr></thead><tbody><tr><td>Stove Patches</td><td class="mono">2</td><td class="small">—</td></tr>
+<tr><td>Update Patches</td><td class="mono">28</td><td class="small">These patches are NOT for the Steam version of games!!</td></tr></tbody></table>
+
+<h2>复现命令</h2>
+<div class="note">
+<code>python tools/nekonyan_scrape.py</code> → 解析 Remix 数据 + 中文版落地页 + Steam 名称核对<br>
+<code>python tools/nekonyan_links.py</code> → 探测 43 条直链（含 1 个增量包）<br>
+<code>python tools/nekonyan_gen_configs.py</code> → 新建 / 追加并同步 dist/config<br>
+<code>python tools/nekonyan_verify.py</code> → 校验 + 本汇总页
+</div>
+
+<div class="foot">报告：<code>tools/nekonyan_verify.json</code> ·
+结构化数据：<code>tools/nekonyan_raw.json</code> ·
+生成报告：<code>tools/nekonyan_gen_report.json</code> ·
+链接探测：<code>tools/nekonyan_links.json</code> ·
+配置目录被 <code>.gitignore</code> 忽略，故以本任务生成前的独立基线快照验证「只追加」。</div>
+</div></body></html>

@@ -1,0 +1,59 @@
+{
+  "checked": 6,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "资源链接替换正确",
+      "ok": true,
+      "detail": "替换 13 异常 0 []"
+    },
+    {
+      "name": "无资源条目已移除",
+      "ok": true,
+      "detail": "移除 13 残留 0 []"
+    },
+    {
+      "name": "受限条目不再指向 Keylol",
+      "ok": true,
+      "detail": "异常 0 []"
+    },
+    {
+      "name": "config/dist 全库字节一致",
+      "ok": true,
+      "detail": "配置 2750 异常 0 []"
+    },
+    {
+      "name": "非目标补丁未被误改",
+      "ok": true,
+      "detail": "异常 0 []"
+    },
+    {
+      "name": "全库配置解析",
+      "ok": true,
+      "detail": "错误 0 []"
+    }
+  ],
+  "blocked_total": 26,
+  "replaced": 13,
+  "removed": 13,
+  "deleted_configs": [
+    "config/3641000.json",
+    "dist/config/3641000.json",
+    "config/469820.json",
+    "dist/config/469820.json",
+    "config/812560.json",
+    "dist/config/812560.json",
+    "config/512180.json",
+    "dist/config/512180.json",
+    "config/3291080.json",
+    "dist/config/3291080.json",
+    "config/541640.json",
+    "dist/config/541640.json",
+    "config/541660.json",
+    "dist/config/541660.json",
+    "config/581520.json",
+    "dist/config/581520.json"
+  ],
+  "config_total": 2750,
+  "batch_patches_remaining": 736
+}

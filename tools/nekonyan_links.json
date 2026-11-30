@@ -1,0 +1,438 @@
+{
+  "total": 43,
+  "ok": 43,
+  "failed": [],
+  "note": "cdn.nekonyansoft.com 为 Cloudflare 分块传输，HEAD 无 Content-Length；仅按 200 + 二进制 MIME 判定，不记录体积。",
+  "results": [
+    {
+      "role": "primary",
+      "appid": "2370530",
+      "source_name": "Ready or Not - The Deadline is coming! 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/enki/ready-or-not-deadline-is-coming-patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3143290",
+      "source_name": "Making*Lovers: First Blush 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/hajilove/hajilove-patch-r18-v1.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3143290",
+      "source_name": "Making*Lovers: First Blush 18+ CN Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/hajilove/hajilove-patch-r18-cn-v3.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1340140",
+      "source_name": "DRACU-RIOT! 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/dracuriot/dracuriot_r18_patch_0227.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3155290",
+      "source_name": "Hold Me Tight All Night, Onii-chan! 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/onigyu/onigyu-patch-r18-r1.01.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3155290",
+      "source_name": "Hold Me Tight All Night, Onii-chan! (CN) 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/onigyu/onigyu-patch-cn-r18-r1.01.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3113990",
+      "source_name": "Futamata Renai: Two Times the Trouble 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/futamata-renai/futamata-renai-patch-r18-v1.01.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3113990",
+      "source_name": "Futamata Renai: Two Times the Trouble (CN) 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/futamata-renai/futamata-renai-cn-r18-patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2599880",
+      "source_name": "Happiness! Sakura Celebration!",
+      "url": "https://cdn.nekonyansoft.com/patch/happiness/happiness_steam_patch_r18.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3027600",
+      "source_name": "Love, Elections, and Chocolate 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/koichoco/koichoco_r18_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3027600",
+      "source_name": "《恋爱与选举与巧克力》的中文版玩家也可以使用以下链接来下载STEAM版对应的R18内容追加补丁",
+      "url": "https://down.appendingpulse.jp/dl2/koi9r7cw5vky/KoiChoco_Steam_Patch.7z",
+      "portal_url": "https://appendingpulse.jp/dl/koi9r7cw5vky",
+      "http_code": "200",
+      "content_type": "binary/octet-stream",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3171460",
+      "source_name": "中文版用户可以从这里下载《初雪樱》的额外内容:",
+      "url": "https://down.appendingpulse.jp/dl2/hatu82ns3zcq/Hatsuyuki_steam_patch_N.7z",
+      "portal_url": "https://appendingpulse.jp/dl/hatu82ns3zcq",
+      "http_code": "200",
+      "content_type": "binary/octet-stream",
+      "ok": true
+    },
+    {
+      "role": "incremental",
+      "appid": "3171460",
+      "source_name": "中文版用户可以从这里下载《初雪樱》的额外内容:",
+      "url": "https://down.appendingpulse.jp/dl2/hatu82ns3zcq/Hatsuyuki_steam_patch_add_1225.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "binary/octet-stream",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3171460",
+      "source_name": "Hatsuyuki Sakura 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/hatsuyuki/hatsuyuki_steam_patch_r18.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3027620",
+      "source_name": "中文版用户可以从这里下载《绽放★青春全力向前冲！》的额外内容",
+      "url": "https://down.appendingpulse.jp/dl2/kake567yKFPN/kakenuke_steam_patch.7z",
+      "portal_url": "https://appendingpulse.jp/dl/kake567yKFPN",
+      "http_code": "200",
+      "content_type": "binary/octet-stream",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "3027620",
+      "source_name": "Kakenuke 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/kakenuke/kakenuke-steam-patch.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2741260",
+      "source_name": "Aoi Tori 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/aoi-tori/aoitori-r18-patch-v1.04.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2591380",
+      "source_name": "Irotoridori No Sekai 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/irotoridori/iroseka_hd_en_r18_dlc_release.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2316290",
+      "source_name": "Cerulean Days 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/cerulean-days/cerulean-days-r18-patch.rar",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2467540",
+      "source_name": "Secret Agent 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/secretagent/secretagent18+patch_1.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2430690",
+      "source_name": "Clover Day's 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/clover-days/clover-days-r18-patch_1.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2430690",
+      "source_name": "Clover Day's Lossless Voice Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/clover-days/clover-days-lossless-voice-acting-patch_1.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2370540",
+      "source_name": "My Klutzy Cupid 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/my-klutzy-cupid/myklutzycupid_r18dlc_ver2.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2156620",
+      "source_name": "The Future Radio and the Artificial Pigeons 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/futureradio/futureradio_r18_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2206340",
+      "source_name": "Aokana Extra2 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/aokana-ex2/aokanaex2_r18dlc.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2122430",
+      "source_name": "Renai × Royale 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/renai/renairoyale_r18dlc.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "2093420",
+      "source_name": "Making＊Lovers After Stories 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/making-lovers-fd/makingloversfd_r18dlc.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1985260",
+      "source_name": "Kinkoi: Golden Time 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/kinkoi-gt/kinkoigt_r18dlc.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1829980",
+      "source_name": "Café Stella 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/cafe-stella/stella_r18_patch.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1751630",
+      "source_name": "Hello Lady 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/hello-lady/hl_r18_dlc.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1662850",
+      "source_name": "Renai Karichaimashita: Koikari - Love For Hire 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/koikari/koikari_r18dlc.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1277940",
+      "source_name": "Kinkoi 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/kinkoi/kinkoi_r18dlc.rar",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1540220",
+      "source_name": "Sugar＊Style 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/sugarstyle/ss_r18_patch.rar",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1277930",
+      "source_name": "Riddle Joker 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/riddle-joker/riddlejoker_r18dlc.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1340130",
+      "source_name": "Aokana Extra1 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/aokana-ex1/aokana_extra1_18+_patch.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1340120",
+      "source_name": "IxShe Tell 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/ixshe/ixshetell_r18steampatch1.04a.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1200720",
+      "source_name": "Making＊Lovers 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/making-lovers/makinglovers_18+dlc_steam_1.02.1.7z.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-7z-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1144400",
+      "source_name": "Senren＊Banka 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/senren-banka/senrenbanka_r18patch.7z",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1044620",
+      "source_name": "Aokana Perfect Edition 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/aokana/aokana_perfectedition+r18_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1009450",
+      "source_name": "Sankaku Renai: Love Triangle Trouble 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/sankaku/sankaku_r18_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "1009460",
+      "source_name": "Hello, Goodbye 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/hellogoodbye/hgb_r18_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "888790",
+      "source_name": "Sabbat of the Witch 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/sanobawitch/sabbatofthewitch_steam_r18dlc.rar",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/x-rar-compressed",
+      "ok": true
+    },
+    {
+      "role": "primary",
+      "appid": "822760",
+      "source_name": "Fureraba ~Friend to Lover~ 18+ Steam Patch",
+      "url": "https://cdn.nekonyansoft.com/patch/fureraba/fureraba_steam_uncensor_patch.zip",
+      "portal_url": "",
+      "http_code": "200",
+      "content_type": "application/zip",
+      "ok": true
+    }
+  ]
+}

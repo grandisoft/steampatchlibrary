@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "name": "config/dist 字节一致",
+      "ok": true,
+      "detail": "异常 0: []"
+    },
+    {
+      "name": "已有配置原有字段保全",
+      "ok": true,
+      "detail": "异常 0: []"
+    },
+    {
+      "name": "新条目字段规范",
+      "ok": true,
+      "detail": "新 tid 736 异常 0: []"
+    },
+    {
+      "name": "城通统一新域名",
+      "ok": true,
+      "detail": "旧域名 0: []"
+    },
+    {
+      "name": "新条目帖子均存活",
+      "ok": true,
+      "detail": "异常 0: []"
+    },
+    {
+      "name": "全库配置解析",
+      "ok": true,
+      "detail": "配置数=2750 错误=0 []"
+    }
+  ],
+  "failed": 0
+}

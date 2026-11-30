@@ -1,0 +1,1870 @@
+{
+  "source": "https://erogejapan.com/zh-Hans/patch/",
+  "site": "https://erogejapan.com",
+  "count": 18,
+  "games": [
+    {
+      "slug": "trap_yuri_tempest",
+      "patch_path": "/zh-Hans/patch/trap_yuri_tempest/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_yuri_tempest/",
+      "game_key": "trap_yuri_tempest",
+      "card_name": "女装百合岚",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.0922",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/trap-yuri-tempest-zh-Hans.webp",
+      "page_title": "女装百合岚 R18 Patch",
+      "game_path": "/zh-Hans/games/trap-yuri-tempest/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/trap-yuri-tempest/",
+      "version": "Ver.0922",
+      "release_date": "2026年9月26日",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/tRtRTKqR#R-PZY8yW6xbMnAxEfwwNNK8G2l0atO8mFjMXfDCTqDM",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/trap_yuri_tempest/Trap_Yuri_Tempest_Patch_v0922_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1WZVb11txE4shgPL2sh5a_g?pwd=qtne",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "qtne"
+          },
+          {
+            "url": "https://share.weiyun.com/NtLGartS",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/ja/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/zh-Hant/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/es-ES/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/es-419/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/ko/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/de/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/fr/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/pt-BR/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/it/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/ru/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/th/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/id/patch/trap_yuri_tempest/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://mega.nz/file/tRtRTKqR#R-PZY8yW6xbMnAxEfwwNNK8G2l0atO8mFjMXfDCTqDM",
+        "https://erogejapan.com/r18patch/trap_yuri_tempest/Trap_Yuri_Tempest_Patch_v0922_Installer.zip",
+        "https://pan.baidu.com/s/1WZVb11txE4shgPL2sh5a_g?pwd=qtne",
+        "https://share.weiyun.com/NtLGartS",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Ftrap_yuri_tempest%2F%3Fl%3Dzh-Hans&title=%E5%A5%B3%E8%A3%85%E7%99%BE%E5%90%88%E5%B2%9A%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "女装百合岚",
+      "appid": "4466710",
+      "all_appids": [
+        "4466710"
+      ]
+    },
+    {
+      "slug": "sinisistar2",
+      "patch_path": "/zh-Hans/patch/sinisistar2/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/sinisistar2/",
+      "game_key": "sinisistar2",
+      "card_name": "SiNiSistar 2",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.3.1",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/sinisistar-2.webp",
+      "page_title": "SiNiSistar 2 R18 Patch",
+      "game_path": "/zh-Hans/games/sinisistar-2/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/sinisistar-2/",
+      "version": "Ver.1.3.1",
+      "release_date": "2026年5月20日",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "PC": [
+          {
+            "url": "https://mega.nz/file/5BMiybpT#oR1UbE_0xB1f5wU_xqKs9mOygKlxEgMIbWjwylHLC8k",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://www.mediafire.com/file/0pgx2dhfh4ttgl1/SiNiSistar_2_Patch_v1.3.1_Installer.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1K_sWOPj-h6R1VO-pZH2kLg?pwd=jn3k",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "jn3k"
+          },
+          {
+            "url": "https://share.weiyun.com/KzagYdjP",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ],
+        "Mac": [
+          {
+            "url": "https://mega.nz/file/tI0gRTKa#G2GLEk_0_NA2pt-r6QsW3RkGPdVhmoFvZ5S1HJd-_58",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://www.mediafire.com/file/sowa2oqt3pnk8au/SiNiSistar2_Patch_v1_3_1_mac.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/0E1DWpgA",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#3",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” Mac 版请按照下载文件中附带的说明进行安装。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/sinisistar_2_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/sinisistar2/",
+        "https://erogejapan.com/patch/sinisistar2/",
+        "https://erogejapan.com/ja/patch/sinisistar2/",
+        "https://erogejapan.com/zh-Hant/patch/sinisistar2/",
+        "https://erogejapan.com/es-ES/patch/sinisistar2/",
+        "https://erogejapan.com/es-419/patch/sinisistar2/",
+        "https://erogejapan.com/ko/patch/sinisistar2/",
+        "https://erogejapan.com/de/patch/sinisistar2/",
+        "https://erogejapan.com/fr/patch/sinisistar2/",
+        "https://erogejapan.com/pt-BR/patch/sinisistar2/",
+        "https://erogejapan.com/it/patch/sinisistar2/",
+        "https://erogejapan.com/ru/patch/sinisistar2/",
+        "https://erogejapan.com/th/patch/sinisistar2/",
+        "https://erogejapan.com/id/patch/sinisistar2/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/sinisistar_2_unrated",
+        "https://mega.nz/file/5BMiybpT#oR1UbE_0xB1f5wU_xqKs9mOygKlxEgMIbWjwylHLC8k",
+        "https://www.mediafire.com/file/0pgx2dhfh4ttgl1/SiNiSistar_2_Patch_v1.3.1_Installer.zip/file",
+        "https://pan.baidu.com/s/1K_sWOPj-h6R1VO-pZH2kLg?pwd=jn3k",
+        "https://share.weiyun.com/KzagYdjP",
+        "https://mega.nz/file/tI0gRTKa#G2GLEk_0_NA2pt-r6QsW3RkGPdVhmoFvZ5S1HJd-_58",
+        "https://www.mediafire.com/file/sowa2oqt3pnk8au/SiNiSistar2_Patch_v1_3_1_mac.zip/file",
+        "https://share.weiyun.com/0E1DWpgA",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fsinisistar2%2F%3Fl%3Dzh-Hans&title=SiNiSistar%202%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "SiNiSistar 2",
+      "appid": "4466620",
+      "all_appids": [
+        "4466620"
+      ]
+    },
+    {
+      "slug": "dysthanasia",
+      "patch_path": "/zh-Hans/patch/dysthanasia/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/dysthanasia/",
+      "game_key": "dysthanasia",
+      "card_name": "DYSTHANASIA -终末期异化-",
+      "card_label": "R18G Patch",
+      "card_version": "Ver.1.0.8.2",
+      "badge": "R18G PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/dysthanasia.webp",
+      "page_title": "DYSTHANASIA -终末期异化- R18G Patch",
+      "game_path": "/zh-Hans/games/dysthanasia/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/dysthanasia/",
+      "version": "Ver.1.0.8.2",
+      "release_date": "2026年1月17日",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/QYsinZzR#1NdMGvDYp3j6bEZAa3wdM8IQlZuCQysA-8-ax3XsPgY",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/dysthanasia/DYSTHANASIA_Patch_v1.0.8.2_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1AoLTwGhx00NBdBKjyc8fXA?pwd=fwpu",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "fwpu"
+          },
+          {
+            "url": "https://share.weiyun.com/xaTrR14A",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/dysthanasia_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/dysthanasia/",
+        "https://erogejapan.com/patch/dysthanasia/",
+        "https://erogejapan.com/ja/patch/dysthanasia/",
+        "https://erogejapan.com/zh-Hant/patch/dysthanasia/",
+        "https://erogejapan.com/es-ES/patch/dysthanasia/",
+        "https://erogejapan.com/es-419/patch/dysthanasia/",
+        "https://erogejapan.com/ko/patch/dysthanasia/",
+        "https://erogejapan.com/de/patch/dysthanasia/",
+        "https://erogejapan.com/fr/patch/dysthanasia/",
+        "https://erogejapan.com/pt-BR/patch/dysthanasia/",
+        "https://erogejapan.com/it/patch/dysthanasia/",
+        "https://erogejapan.com/ru/patch/dysthanasia/",
+        "https://erogejapan.com/th/patch/dysthanasia/",
+        "https://erogejapan.com/id/patch/dysthanasia/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/dysthanasia_unrated",
+        "https://mega.nz/file/QYsinZzR#1NdMGvDYp3j6bEZAa3wdM8IQlZuCQysA-8-ax3XsPgY",
+        "https://erogejapan.com/r18patch/dysthanasia/DYSTHANASIA_Patch_v1.0.8.2_Installer.zip",
+        "https://pan.baidu.com/s/1AoLTwGhx00NBdBKjyc8fXA?pwd=fwpu",
+        "https://share.weiyun.com/xaTrR14A",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fdysthanasia%2F%3Fl%3Dzh-Hans&title=DYSTHANASIA%20-%E7%BB%88%E6%9C%AB%E6%9C%9F%E5%BC%82%E5%8C%96-%20R18G%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "DYSTHANASIA -终末期异化-",
+      "appid": "3211490",
+      "all_appids": [
+        "3211490"
+      ]
+    },
+    {
+      "slug": "womb_defence_force",
+      "patch_path": "/zh-Hans/patch/womb_defence_force/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/womb_defence_force/",
+      "game_key": "womb_defence_force",
+      "card_name": "子宫防卫GUN",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.2",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/womb-defense-force.webp",
+      "page_title": "子宫防卫GUN R18 Patch",
+      "game_path": "/zh-Hans/games/womb-defense-force/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/womb-defense-force/",
+      "version": "Ver.1.2",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/0NdC1IxC#K7rqaKEJVyJUjuymdbI-lO6Pb-X-B1QCB6SyviyhmwU",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/womb_defence_force/Womb_Defense_Force_Patch_v1.2_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1vLDx2maXHnER4pzln_2oEw?pwd=ugu3",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "ugu3"
+          },
+          {
+            "url": "https://share.weiyun.com/2DeaCv7g",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/womb_defence_force/",
+        "https://erogejapan.com/patch/womb_defence_force/",
+        "https://erogejapan.com/ja/patch/womb_defence_force/",
+        "https://erogejapan.com/zh-Hant/patch/womb_defence_force/",
+        "https://erogejapan.com/es-ES/patch/womb_defence_force/",
+        "https://erogejapan.com/es-419/patch/womb_defence_force/",
+        "https://erogejapan.com/ko/patch/womb_defence_force/",
+        "https://erogejapan.com/de/patch/womb_defence_force/",
+        "https://erogejapan.com/fr/patch/womb_defence_force/",
+        "https://erogejapan.com/pt-BR/patch/womb_defence_force/",
+        "https://erogejapan.com/it/patch/womb_defence_force/",
+        "https://erogejapan.com/ru/patch/womb_defence_force/",
+        "https://erogejapan.com/th/patch/womb_defence_force/",
+        "https://erogejapan.com/id/patch/womb_defence_force/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://mega.nz/file/0NdC1IxC#K7rqaKEJVyJUjuymdbI-lO6Pb-X-B1QCB6SyviyhmwU",
+        "https://erogejapan.com/r18patch/womb_defence_force/Womb_Defense_Force_Patch_v1.2_Installer.zip",
+        "https://pan.baidu.com/s/1vLDx2maXHnER4pzln_2oEw?pwd=ugu3",
+        "https://share.weiyun.com/2DeaCv7g",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fwomb_defence_force%2F%3Fl%3Dzh-Hans&title=%E5%AD%90%E5%AE%AB%E9%98%B2%E5%8D%ABGUN%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "子宫防卫GUN",
+      "appid": "2881090",
+      "all_appids": [
+        "2881090"
+      ]
+    },
+    {
+      "slug": "trap_yuri_garden",
+      "patch_path": "/zh-Hans/patch/trap_yuri_garden/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_yuri_garden/",
+      "game_key": "trap_yuri_garden",
+      "card_name": "女装百合畑",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.0611",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/trap-yuri-garden-zh-Hans.webp",
+      "page_title": "女装百合畑 R18 Patch",
+      "game_path": "/zh-Hans/games/trap-yuri-garden/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/trap-yuri-garden/",
+      "version": "Ver.0611",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/AEMkWQpY#UvHI0B6wzFInQ90ckxFHHep2_uqD9SgXu6GypuiSiys",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/trap_yuri_garden/Trap_Yuri_Garden_Patch_v0611_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1yGE-tRT-vT0h7GxKHHGLtA?pwd=2p9m",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "2p9m"
+          },
+          {
+            "url": "https://share.weiyun.com/iUcMW5EB",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/trap_yuri_garden_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/trap_yuri_garden/",
+        "https://erogejapan.com/patch/trap_yuri_garden/",
+        "https://erogejapan.com/ja/patch/trap_yuri_garden/",
+        "https://erogejapan.com/zh-Hant/patch/trap_yuri_garden/",
+        "https://erogejapan.com/es-ES/patch/trap_yuri_garden/",
+        "https://erogejapan.com/es-419/patch/trap_yuri_garden/",
+        "https://erogejapan.com/ko/patch/trap_yuri_garden/",
+        "https://erogejapan.com/de/patch/trap_yuri_garden/",
+        "https://erogejapan.com/fr/patch/trap_yuri_garden/",
+        "https://erogejapan.com/pt-BR/patch/trap_yuri_garden/",
+        "https://erogejapan.com/it/patch/trap_yuri_garden/",
+        "https://erogejapan.com/ru/patch/trap_yuri_garden/",
+        "https://erogejapan.com/th/patch/trap_yuri_garden/",
+        "https://erogejapan.com/id/patch/trap_yuri_garden/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/trap_yuri_garden_unrated",
+        "https://mega.nz/file/AEMkWQpY#UvHI0B6wzFInQ90ckxFHHep2_uqD9SgXu6GypuiSiys",
+        "https://erogejapan.com/r18patch/trap_yuri_garden/Trap_Yuri_Garden_Patch_v0611_Installer.zip",
+        "https://pan.baidu.com/s/1yGE-tRT-vT0h7GxKHHGLtA?pwd=2p9m",
+        "https://share.weiyun.com/iUcMW5EB",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Ftrap_yuri_garden%2F%3Fl%3Dzh-Hans&title=%E5%A5%B3%E8%A3%85%E7%99%BE%E5%90%88%E7%95%91%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "女装百合畑",
+      "appid": "2183910",
+      "all_appids": [
+        "2183910"
+      ]
+    },
+    {
+      "slug": "manager_can_be_tough",
+      "patch_path": "/zh-Hans/patch/manager_can_be_tough/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/manager_can_be_tough/",
+      "game_key": "manager_can_be_tough",
+      "card_name": "店长实在有够忙！ ～被擄走的店員～",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.06",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/manager-can-be-tough-zh-Hans.webp",
+      "page_title": "店长实在有够忙！ ～被擄走的店員～ R18 Patch",
+      "game_path": "/zh-Hans/games/manager-can-be-tough/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/manager-can-be-tough/",
+      "version": "Ver.1.06",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://www.mediafire.com/file/r68t6c8tz4shyve/Manager_R18Patch_1.06.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/manager_can_be_tough/Manager_R18Patch_1.06.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1Lmzm2ZzRuKefCcKyKq6i5A?pwd=7zmk",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "7zmk"
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/manager_can_be_tough/",
+        "https://erogejapan.com/patch/manager_can_be_tough/",
+        "https://erogejapan.com/ja/patch/manager_can_be_tough/",
+        "https://erogejapan.com/zh-Hant/patch/manager_can_be_tough/",
+        "https://erogejapan.com/es-ES/patch/manager_can_be_tough/",
+        "https://erogejapan.com/es-419/patch/manager_can_be_tough/",
+        "https://erogejapan.com/ko/patch/manager_can_be_tough/",
+        "https://erogejapan.com/de/patch/manager_can_be_tough/",
+        "https://erogejapan.com/fr/patch/manager_can_be_tough/",
+        "https://erogejapan.com/pt-BR/patch/manager_can_be_tough/",
+        "https://erogejapan.com/it/patch/manager_can_be_tough/",
+        "https://erogejapan.com/ru/patch/manager_can_be_tough/",
+        "https://erogejapan.com/th/patch/manager_can_be_tough/",
+        "https://erogejapan.com/id/patch/manager_can_be_tough/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.mediafire.com/file/r68t6c8tz4shyve/Manager_R18Patch_1.06.zip/file",
+        "https://erogejapan.com/r18patch/manager_can_be_tough/Manager_R18Patch_1.06.zip",
+        "https://pan.baidu.com/s/1Lmzm2ZzRuKefCcKyKq6i5A?pwd=7zmk",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fmanager_can_be_tough%2F%3Fl%3Dzh-Hans&title=%E5%BA%97%E9%95%BF%E5%AE%9E%E5%9C%A8%E6%9C%89%E5%A4%9F%E5%BF%99%EF%BC%81%20%EF%BD%9E%E8%A2%AB%E6%93%84%E8%B5%B0%E7%9A%84%E5%BA%97%E5%93%A1%EF%BD%9E%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "店长实在有够忙！ ～被擄走的店員～",
+      "appid": "2262990",
+      "all_appids": [
+        "2262990"
+      ]
+    },
+    {
+      "slug": "witchs_rhythm_puzzle",
+      "patch_path": "/zh-Hans/patch/witchs_rhythm_puzzle/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/witchs_rhythm_puzzle/",
+      "game_key": "witchs_rhythm_puzzle",
+      "card_name": "Witch's Rhythm Puzzle",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.00",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/witchs-rhythm-puzzle.webp",
+      "page_title": "Witch's Rhythm Puzzle R18 Patch",
+      "game_path": "/zh-Hans/games/witchs-rhythm-puzzle/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/witchs-rhythm-puzzle/",
+      "version": "Ver.1.00",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/oVMFmLDT#gy8DFeEQvQ7NolEGSmjru13I7Zp_aTHOx5W8NyQUSYg",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/witchs_rhythm_puzzle/Witch_s_Rhythm_Puzzle_Patch_v1.00_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1ItIo_dHS--npMndeotZkMQ?pwd=6pnr",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "6pnr"
+          },
+          {
+            "url": "https://share.weiyun.com/xyGZA8Xv",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/ja/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/zh-Hant/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/es-ES/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/es-419/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/ko/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/de/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/fr/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/pt-BR/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/it/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/ru/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/th/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/id/patch/witchs_rhythm_puzzle/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://mega.nz/file/oVMFmLDT#gy8DFeEQvQ7NolEGSmjru13I7Zp_aTHOx5W8NyQUSYg",
+        "https://erogejapan.com/r18patch/witchs_rhythm_puzzle/Witch_s_Rhythm_Puzzle_Patch_v1.00_Installer.zip",
+        "https://pan.baidu.com/s/1ItIo_dHS--npMndeotZkMQ?pwd=6pnr",
+        "https://share.weiyun.com/xyGZA8Xv",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fwitchs_rhythm_puzzle%2F%3Fl%3Dzh-Hans&title=Witch's%20Rhythm%20Puzzle%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "Witch's Rhythm Puzzle",
+      "appid": "2359170",
+      "all_appids": [
+        "2359170"
+      ]
+    },
+    {
+      "slug": "strip_fighter_zero_r18_patch",
+      "patch_path": "/zh-Hans/patch/strip_fighter_zero_r18_patch/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/strip_fighter_zero_r18_patch/",
+      "game_key": "strip_fighter_zero_r18_patch",
+      "card_name": "Strip Fighter ZERO",
+      "card_label": "R18 Patch",
+      "card_version": "",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/strip-fighter-zero.webp",
+      "page_title": "Strip Fighter ZERO R18 Patch",
+      "game_path": "/zh-Hans/games/strip-fighter-zero/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/strip-fighter-zero/",
+      "version": "",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "English": [
+          {
+            "url": "https://www.mediafire.com/file/wlxc14srzbh2k9x/SFZ_Patch_EN.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfz/SFZ_Patch_EN.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1sQQSnsDGYwxx0hz4uu3QwQ?pwd=gpap",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "gpap"
+          }
+        ],
+        "日本語": [
+          {
+            "url": "https://www.mediafire.com/file/ekf5s432alsmz44/SFZ_Patch_JP.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfz/SFZ_Patch_JP.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/10ko9Nut8Z64mx2nOCG0I1w?pwd=2944",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "2944"
+          }
+        ],
+        "简体中文": [
+          {
+            "url": "https://www.mediafire.com/file/29oevq24cg956mz/SFZ_Patch_SC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfz/SFZ_Patch_SC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1XlOeZdnbVQspyPGB5qkuBg?pwd=gqvg",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "gqvg"
+          }
+        ],
+        "繁體中文": [
+          {
+            "url": "https://www.mediafire.com/file/7g1fcasbc4pmlo9/SFZ_Patch_TC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfz/SFZ_Patch_TC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/169yXDG0ds6BQBhh8a7Ov3Q?pwd=77rq",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "77rq"
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/ja/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/zh-Hant/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/es-ES/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/es-419/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/ko/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/de/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/fr/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/pt-BR/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/it/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/ru/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/th/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/id/patch/strip_fighter_zero_r18_patch/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.mediafire.com/file/wlxc14srzbh2k9x/SFZ_Patch_EN.zip/file",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_EN.zip",
+        "https://pan.baidu.com/s/1sQQSnsDGYwxx0hz4uu3QwQ?pwd=gpap",
+        "https://www.mediafire.com/file/ekf5s432alsmz44/SFZ_Patch_JP.zip/file",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_JP.zip",
+        "https://pan.baidu.com/s/10ko9Nut8Z64mx2nOCG0I1w?pwd=2944",
+        "https://www.mediafire.com/file/29oevq24cg956mz/SFZ_Patch_SC.zip/file",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_SC.zip",
+        "https://pan.baidu.com/s/1XlOeZdnbVQspyPGB5qkuBg?pwd=gqvg",
+        "https://www.mediafire.com/file/7g1fcasbc4pmlo9/SFZ_Patch_TC.zip/file",
+        "https://erogejapan.com/r18patch/sfz/SFZ_Patch_TC.zip",
+        "https://pan.baidu.com/s/169yXDG0ds6BQBhh8a7Ov3Q?pwd=77rq",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fstrip_fighter_zero_r18_patch%2F%3Fl%3Dzh-Hans&title=Strip%20Fighter%20ZERO%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "Strip Fighter ZERO",
+      "appid": "2249070",
+      "all_appids": [
+        "2249070"
+      ]
+    },
+    {
+      "slug": "demon-sword-incubus",
+      "patch_path": "/zh-Hans/patch/demon-sword-incubus/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/demon-sword-incubus/",
+      "game_key": "demon-sword-incubus",
+      "card_name": "魔剑梦魇",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.17",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/demon-sword-incubus.webp",
+      "page_title": "魔剑梦魇 R18 Patch",
+      "game_path": "/zh-Hans/games/demon-sword-incubus/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/demon-sword-incubus/",
+      "version": "Ver.1.17",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/wFMUSYbD#b2SYDpQCpk75Rij1geafGXMpWmVd3rFgneAatnF81ds",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/demon_sword_incubus/Demon_Sword_Incubus_Patch_v1.17_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1h-9Xjxpzi3VA8FHDbDBS-A?pwd=7w8n",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "7w8n"
+          },
+          {
+            "url": "https://share.weiyun.com/histJVtv",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/demon_sword_incubus_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/demon-sword-incubus/",
+        "https://erogejapan.com/patch/demon-sword-incubus/",
+        "https://erogejapan.com/ja/patch/demon-sword-incubus/",
+        "https://erogejapan.com/zh-Hant/patch/demon-sword-incubus/",
+        "https://erogejapan.com/es-ES/patch/demon-sword-incubus/",
+        "https://erogejapan.com/es-419/patch/demon-sword-incubus/",
+        "https://erogejapan.com/ko/patch/demon-sword-incubus/",
+        "https://erogejapan.com/de/patch/demon-sword-incubus/",
+        "https://erogejapan.com/fr/patch/demon-sword-incubus/",
+        "https://erogejapan.com/pt-BR/patch/demon-sword-incubus/",
+        "https://erogejapan.com/it/patch/demon-sword-incubus/",
+        "https://erogejapan.com/ru/patch/demon-sword-incubus/",
+        "https://erogejapan.com/th/patch/demon-sword-incubus/",
+        "https://erogejapan.com/id/patch/demon-sword-incubus/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/demon_sword_incubus_unrated",
+        "https://mega.nz/file/wFMUSYbD#b2SYDpQCpk75Rij1geafGXMpWmVd3rFgneAatnF81ds",
+        "https://erogejapan.com/r18patch/demon_sword_incubus/Demon_Sword_Incubus_Patch_v1.17_Installer.zip",
+        "https://pan.baidu.com/s/1h-9Xjxpzi3VA8FHDbDBS-A?pwd=7w8n",
+        "https://share.weiyun.com/histJVtv",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fdemon-sword-incubus%2F%3Fl%3Dzh-Hans&title=%E9%AD%94%E5%89%91%E6%A2%A6%E9%AD%87%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "魔剑梦魇",
+      "appid": "1803960",
+      "all_appids": [
+        "1803960"
+      ]
+    },
+    {
+      "slug": "studios_fighters_r18_patch",
+      "patch_path": "/zh-Hans/patch/studios_fighters_r18_patch/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/studios_fighters_r18_patch/",
+      "game_key": "studios_fighters_r18_patch",
+      "card_name": "绝顶决战StudioS Fighters",
+      "card_label": "R18 Patch",
+      "card_version": "",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/studios-fighters-climax-champions.webp",
+      "page_title": "绝顶决战StudioS Fighters R18 Patch",
+      "game_path": "/zh-Hans/games/studios-fighters-climax-champions/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/studios-fighters-climax-champions/",
+      "version": "",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "English": [
+          {
+            "url": "https://www.mediafire.com/file/w9lxm88npvftvtf/StudioS_Fighters_Patch_EN.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_EN.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/197Crl5n7Zic-1yWFZRDYGQ?pwd=6kqy",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "6kqy"
+          }
+        ],
+        "日本語": [
+          {
+            "url": "https://www.mediafire.com/file/cpmqa0re0cu18l2/StudioS_Fighters_Patch_JP.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_JP.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1WU-_Qvg5EtbCRUlTNxXmmA?pwd=dcmf",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "dcmf"
+          }
+        ],
+        "简体中文": [
+          {
+            "url": "https://www.mediafire.com/file/2fkv000a6dp204b/StudioS_Fighters_Patch_SC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_SC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1CTfKwRKdmRQ-IbzC4HmYLA?pwd=uhia",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "uhia"
+          }
+        ],
+        "繁體中文": [
+          {
+            "url": "https://www.mediafire.com/file/4acfvf4rnwy9pub/StudioS_Fighters_Patch_TC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_TC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1YzSSqHtsNsNnZH8zzMU0jw?pwd=1h8p",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "1h8p"
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/ja/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/zh-Hant/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/es-ES/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/es-419/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/ko/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/de/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/fr/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/pt-BR/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/it/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/ru/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/th/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/id/patch/studios_fighters_r18_patch/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.mediafire.com/file/w9lxm88npvftvtf/StudioS_Fighters_Patch_EN.zip/file",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_EN.zip",
+        "https://pan.baidu.com/s/197Crl5n7Zic-1yWFZRDYGQ?pwd=6kqy",
+        "https://www.mediafire.com/file/cpmqa0re0cu18l2/StudioS_Fighters_Patch_JP.zip/file",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_JP.zip",
+        "https://pan.baidu.com/s/1WU-_Qvg5EtbCRUlTNxXmmA?pwd=dcmf",
+        "https://www.mediafire.com/file/2fkv000a6dp204b/StudioS_Fighters_Patch_SC.zip/file",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_SC.zip",
+        "https://pan.baidu.com/s/1CTfKwRKdmRQ-IbzC4HmYLA?pwd=uhia",
+        "https://www.mediafire.com/file/4acfvf4rnwy9pub/StudioS_Fighters_Patch_TC.zip/file",
+        "https://erogejapan.com/r18patch/studios_fighters/StudioS_Fighters_Patch_TC.zip",
+        "https://pan.baidu.com/s/1YzSSqHtsNsNnZH8zzMU0jw?pwd=1h8p",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fstudios_fighters_r18_patch%2F%3Fl%3Dzh-Hans&title=%E7%BB%9D%E9%A1%B6%E5%86%B3%E6%88%98StudioS%20Fighters%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "绝顶决战StudioS Fighters",
+      "appid": "1924820",
+      "all_appids": [
+        "1924820"
+      ]
+    },
+    {
+      "slug": "isekai_succubus",
+      "patch_path": "/zh-Hans/patch/isekai_succubus/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/isekai_succubus/",
+      "game_key": "isekai_succubus",
+      "card_name": "转生魅魔迷宫历险记",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.08",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/isekai-succubus-zh-Hans.webp",
+      "page_title": "转生魅魔迷宫历险记 R18 Patch",
+      "game_path": "/zh-Hans/games/isekai-succubus/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/isekai-succubus/",
+      "version": "Ver.1.08",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://www.mediafire.com/file/jnlne9z418ynqf8/Succubus_R18Patch_Ver.1.08.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/isekai_succubus/Succubus_R18Patch_Ver.1.08.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/t23AGQhS",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#3",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/isekai_succubus_my_genderbent_saga_in_another_world_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/isekai_succubus/",
+        "https://erogejapan.com/patch/isekai_succubus/",
+        "https://erogejapan.com/ja/patch/isekai_succubus/",
+        "https://erogejapan.com/zh-Hant/patch/isekai_succubus/",
+        "https://erogejapan.com/es-ES/patch/isekai_succubus/",
+        "https://erogejapan.com/es-419/patch/isekai_succubus/",
+        "https://erogejapan.com/ko/patch/isekai_succubus/",
+        "https://erogejapan.com/de/patch/isekai_succubus/",
+        "https://erogejapan.com/fr/patch/isekai_succubus/",
+        "https://erogejapan.com/pt-BR/patch/isekai_succubus/",
+        "https://erogejapan.com/it/patch/isekai_succubus/",
+        "https://erogejapan.com/ru/patch/isekai_succubus/",
+        "https://erogejapan.com/th/patch/isekai_succubus/",
+        "https://erogejapan.com/id/patch/isekai_succubus/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/isekai_succubus_my_genderbent_saga_in_another_world_unrated",
+        "https://www.mediafire.com/file/jnlne9z418ynqf8/Succubus_R18Patch_Ver.1.08.zip/file",
+        "https://erogejapan.com/r18patch/isekai_succubus/Succubus_R18Patch_Ver.1.08.zip",
+        "https://share.weiyun.com/t23AGQhS",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fisekai_succubus%2F%3Fl%3Dzh-Hans&title=%E8%BD%AC%E7%94%9F%E9%AD%85%E9%AD%94%E8%BF%B7%E5%AE%AB%E5%8E%86%E9%99%A9%E8%AE%B0%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "转生魅魔迷宫历险记",
+      "appid": "1383680",
+      "all_appids": [
+        "1383680"
+      ]
+    },
+    {
+      "slug": "sfv_ce",
+      "patch_path": "/zh-Hans/patch/sfv_ce/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/sfv_ce/",
+      "game_key": "sfv_ce",
+      "card_name": "Strip Fighter 5: Chimpocon Edition",
+      "card_label": "R18 Patch",
+      "card_version": "",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/strip-fighter-5-chimpocon-edition.webp",
+      "page_title": "Strip Fighter 5: Chimpocon Edition R18 Patch",
+      "game_path": "/zh-Hans/games/strip-fighter-5-chimpocon-edition/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/strip-fighter-5-chimpocon-edition/",
+      "version": "",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "English": [
+          {
+            "url": "https://www.mediafire.com/file/lykodglfrewr2kc/SFVCE_Patch_EN.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_EN.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/10gNUY3m5OCHnmMWBqTkABQ",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "rjud"
+          }
+        ],
+        "日本語": [
+          {
+            "url": "https://www.mediafire.com/file/5e5r8xxfxyki93f/SFVCE_Patch_JP.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_JP.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1wDfFlNrKBIZugcMXj-soDA",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "ss2i"
+          }
+        ],
+        "简体中文": [
+          {
+            "url": "https://www.mediafire.com/file/8bdb9p5zse5pbx0/SFVCE_Patch_SC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_SC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/17Khk9HoDbdKXyKqW2mYrRQ",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "axvm"
+          }
+        ],
+        "繁體中文": [
+          {
+            "url": "https://www.mediafire.com/file/oyl4ebpscez94on/SFVCE_Patch_TC.zip/file",
+            "mirror": "mediafire",
+            "name": "MediaFire",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_TC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/14qO2IN7B-FqoqnIVXw2xDg",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "cxu8"
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/sfv_ce/",
+        "https://erogejapan.com/patch/sfv_ce/",
+        "https://erogejapan.com/ja/patch/sfv_ce/",
+        "https://erogejapan.com/zh-Hant/patch/sfv_ce/",
+        "https://erogejapan.com/es-ES/patch/sfv_ce/",
+        "https://erogejapan.com/es-419/patch/sfv_ce/",
+        "https://erogejapan.com/ko/patch/sfv_ce/",
+        "https://erogejapan.com/de/patch/sfv_ce/",
+        "https://erogejapan.com/fr/patch/sfv_ce/",
+        "https://erogejapan.com/pt-BR/patch/sfv_ce/",
+        "https://erogejapan.com/it/patch/sfv_ce/",
+        "https://erogejapan.com/ru/patch/sfv_ce/",
+        "https://erogejapan.com/th/patch/sfv_ce/",
+        "https://erogejapan.com/id/patch/sfv_ce/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.mediafire.com/file/lykodglfrewr2kc/SFVCE_Patch_EN.zip/file",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_EN.zip",
+        "https://pan.baidu.com/s/10gNUY3m5OCHnmMWBqTkABQ",
+        "https://www.mediafire.com/file/5e5r8xxfxyki93f/SFVCE_Patch_JP.zip/file",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_JP.zip",
+        "https://pan.baidu.com/s/1wDfFlNrKBIZugcMXj-soDA",
+        "https://www.mediafire.com/file/8bdb9p5zse5pbx0/SFVCE_Patch_SC.zip/file",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_SC.zip",
+        "https://pan.baidu.com/s/17Khk9HoDbdKXyKqW2mYrRQ",
+        "https://www.mediafire.com/file/oyl4ebpscez94on/SFVCE_Patch_TC.zip/file",
+        "https://erogejapan.com/r18patch/sfv_ce/SFVCE_Patch_TC.zip",
+        "https://pan.baidu.com/s/14qO2IN7B-FqoqnIVXw2xDg",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fsfv_ce%2F%3Fl%3Dzh-Hans&title=Strip%20Fighter%205%3A%20Chimpocon%20Edition%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "Strip Fighter 5: Chimpocon Edition",
+      "appid": "1524470",
+      "all_appids": [
+        "1524470"
+      ]
+    },
+    {
+      "slug": "trap_genesis",
+      "patch_path": "/zh-Hans/patch/trap_genesis/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_genesis/",
+      "game_key": "trap_genesis",
+      "card_name": "女装创世记",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.0",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/trap-genesis-zh-Hans.webp",
+      "page_title": "女装创世记 R18 Patch",
+      "game_path": "/zh-Hans/games/trap-genesis/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/trap-genesis/",
+      "version": "Ver.1.0",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/UElwjIqY#mKAkD0OwiqOU7t0Ya613SVWnVXeTIt4lfM5_69JXAp8",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/trap_genesis/Trap_Genesis_Patch_v1.0_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1ngxCO58yndzoPIct8TF5dg?pwd=vprp",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "vprp"
+          },
+          {
+            "url": "https://share.weiyun.com/PX4OfiiO",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/trap_genesis_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/trap_genesis/",
+        "https://erogejapan.com/patch/trap_genesis/",
+        "https://erogejapan.com/ja/patch/trap_genesis/",
+        "https://erogejapan.com/zh-Hant/patch/trap_genesis/",
+        "https://erogejapan.com/es-ES/patch/trap_genesis/",
+        "https://erogejapan.com/es-419/patch/trap_genesis/",
+        "https://erogejapan.com/ko/patch/trap_genesis/",
+        "https://erogejapan.com/de/patch/trap_genesis/",
+        "https://erogejapan.com/fr/patch/trap_genesis/",
+        "https://erogejapan.com/pt-BR/patch/trap_genesis/",
+        "https://erogejapan.com/it/patch/trap_genesis/",
+        "https://erogejapan.com/ru/patch/trap_genesis/",
+        "https://erogejapan.com/th/patch/trap_genesis/",
+        "https://erogejapan.com/id/patch/trap_genesis/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/trap_genesis_unrated",
+        "https://mega.nz/file/UElwjIqY#mKAkD0OwiqOU7t0Ya613SVWnVXeTIt4lfM5_69JXAp8",
+        "https://erogejapan.com/r18patch/trap_genesis/Trap_Genesis_Patch_v1.0_Installer.zip",
+        "https://pan.baidu.com/s/1ngxCO58yndzoPIct8TF5dg?pwd=vprp",
+        "https://share.weiyun.com/PX4OfiiO",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Ftrap_genesis%2F%3Fl%3Dzh-Hans&title=%E5%A5%B3%E8%A3%85%E5%88%9B%E4%B8%96%E8%AE%B0%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "女装创世记",
+      "appid": "1585700",
+      "all_appids": [
+        "1585700"
+      ]
+    },
+    {
+      "slug": "sod_sh",
+      "patch_path": "/zh-Hans/patch/sod_sh/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/sod_sh/",
+      "game_key": "sod_sh",
+      "card_name": "Seed of the Dead: Sweet Home",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.2.103R",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/seed-of-the-dead-sweet-home.webp",
+      "page_title": "Seed of the Dead: Sweet Home R18 Patch",
+      "game_path": "/zh-Hans/games/seed-of-the-dead-sweet-home/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/seed-of-the-dead-sweet-home/",
+      "version": "Ver.2.103R",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含仅面向成人的极端暴力、血腥及性内容。未满 18 岁者，或对此类内容感到不适者，请绝对不要安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/VUMiGByA#fQIbuZNrPB1PTorM69J7FDoXn6uhxkwRtjntT6OFZGU",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/sodsh/Seed_of_the_Dead_Sweet_Home_Patch_v2.103R_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1Lnp82x8t7rV-vxWb-M881w?pwd=94ym",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "94ym"
+          },
+          {
+            "url": "https://share.weiyun.com/9TVFcJuK",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/sod_sh/",
+        "https://erogejapan.com/patch/sod_sh/",
+        "https://erogejapan.com/ja/patch/sod_sh/",
+        "https://erogejapan.com/zh-Hant/patch/sod_sh/",
+        "https://erogejapan.com/es-ES/patch/sod_sh/",
+        "https://erogejapan.com/es-419/patch/sod_sh/",
+        "https://erogejapan.com/ko/patch/sod_sh/",
+        "https://erogejapan.com/de/patch/sod_sh/",
+        "https://erogejapan.com/fr/patch/sod_sh/",
+        "https://erogejapan.com/pt-BR/patch/sod_sh/",
+        "https://erogejapan.com/it/patch/sod_sh/",
+        "https://erogejapan.com/ru/patch/sod_sh/",
+        "https://erogejapan.com/th/patch/sod_sh/",
+        "https://erogejapan.com/id/patch/sod_sh/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://mega.nz/file/VUMiGByA#fQIbuZNrPB1PTorM69J7FDoXn6uhxkwRtjntT6OFZGU",
+        "https://erogejapan.com/r18patch/sodsh/Seed_of_the_Dead_Sweet_Home_Patch_v2.103R_Installer.zip",
+        "https://pan.baidu.com/s/1Lnp82x8t7rV-vxWb-M881w?pwd=94ym",
+        "https://share.weiyun.com/9TVFcJuK",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fsod_sh%2F%3Fl%3Dzh-Hans&title=Seed%20of%20the%20Dead%3A%20Sweet%20Home%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "Seed of the Dead: Sweet Home",
+      "appid": "1566390",
+      "all_appids": [
+        "1566390"
+      ]
+    },
+    {
+      "slug": "slave_princess_sarah",
+      "patch_path": "/zh-Hans/patch/slave_princess_sarah/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/slave_princess_sarah/",
+      "game_key": "slave_princess_sarah",
+      "card_name": "奴隶斗士莎拉",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.0",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/slave-princess-sarah-zh-Hans.webp",
+      "page_title": "奴隶斗士莎拉 R18 Patch",
+      "game_path": "/zh-Hans/games/slave-princess-sarah/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/slave-princess-sarah/",
+      "version": "Ver.1.0",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/sRsgDarJ#D_xTx2AH5nk-qLg2JO9gxJbfY5XLvSRueMVWwkJOPys",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/slave_princess_sarah/Slave_Princess_Sarah_Patch_v1.0_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1ucuC7zgKc4Io6Xr3N-t4sA?pwd=cpd4",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "cpd4"
+          },
+          {
+            "url": "https://share.weiyun.com/myYMrLHN",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/slave_princess_sarah_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/slave_princess_sarah/",
+        "https://erogejapan.com/patch/slave_princess_sarah/",
+        "https://erogejapan.com/ja/patch/slave_princess_sarah/",
+        "https://erogejapan.com/zh-Hant/patch/slave_princess_sarah/",
+        "https://erogejapan.com/es-ES/patch/slave_princess_sarah/",
+        "https://erogejapan.com/es-419/patch/slave_princess_sarah/",
+        "https://erogejapan.com/ko/patch/slave_princess_sarah/",
+        "https://erogejapan.com/de/patch/slave_princess_sarah/",
+        "https://erogejapan.com/fr/patch/slave_princess_sarah/",
+        "https://erogejapan.com/pt-BR/patch/slave_princess_sarah/",
+        "https://erogejapan.com/it/patch/slave_princess_sarah/",
+        "https://erogejapan.com/ru/patch/slave_princess_sarah/",
+        "https://erogejapan.com/th/patch/slave_princess_sarah/",
+        "https://erogejapan.com/id/patch/slave_princess_sarah/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/slave_princess_sarah_unrated",
+        "https://mega.nz/file/sRsgDarJ#D_xTx2AH5nk-qLg2JO9gxJbfY5XLvSRueMVWwkJOPys",
+        "https://erogejapan.com/r18patch/slave_princess_sarah/Slave_Princess_Sarah_Patch_v1.0_Installer.zip",
+        "https://pan.baidu.com/s/1ucuC7zgKc4Io6Xr3N-t4sA?pwd=cpd4",
+        "https://share.weiyun.com/myYMrLHN",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fslave_princess_sarah%2F%3Fl%3Dzh-Hans&title=%E5%A5%B4%E9%9A%B6%E6%96%97%E5%A3%AB%E8%8E%8E%E6%8B%89%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "奴隶斗士莎拉",
+      "appid": "1202280",
+      "all_appids": [
+        "1202280"
+      ]
+    },
+    {
+      "slug": "trap_legend",
+      "patch_path": "/zh-Hans/patch/trap_legend/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_legend/",
+      "game_key": "trap_legend",
+      "card_name": "女装神话",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.00",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/trap-legend-zh-Hans.webp",
+      "page_title": "女装神话 R18 Patch",
+      "game_path": "/zh-Hans/games/trap-legend/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/trap-legend/",
+      "version": "Ver.1.00",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/dYMwhTrD#rN1x0krlZcnQ14w6Dx9v1qr6p4iRT--FwSicgTj50QY",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/trap_legend/Trap_Legend_Patch_v1.00_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1xP2cP61M_2rL_0vCR68tqA?pwd=e7nb",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "e7nb"
+          },
+          {
+            "url": "https://share.weiyun.com/LYYM6Nvu",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/trap_legend_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/trap_legend/",
+        "https://erogejapan.com/patch/trap_legend/",
+        "https://erogejapan.com/ja/patch/trap_legend/",
+        "https://erogejapan.com/zh-Hant/patch/trap_legend/",
+        "https://erogejapan.com/es-ES/patch/trap_legend/",
+        "https://erogejapan.com/es-419/patch/trap_legend/",
+        "https://erogejapan.com/ko/patch/trap_legend/",
+        "https://erogejapan.com/de/patch/trap_legend/",
+        "https://erogejapan.com/fr/patch/trap_legend/",
+        "https://erogejapan.com/pt-BR/patch/trap_legend/",
+        "https://erogejapan.com/it/patch/trap_legend/",
+        "https://erogejapan.com/ru/patch/trap_legend/",
+        "https://erogejapan.com/th/patch/trap_legend/",
+        "https://erogejapan.com/id/patch/trap_legend/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/trap_legend_unrated",
+        "https://mega.nz/file/dYMwhTrD#rN1x0krlZcnQ14w6Dx9v1qr6p4iRT--FwSicgTj50QY",
+        "https://erogejapan.com/r18patch/trap_legend/Trap_Legend_Patch_v1.00_Installer.zip",
+        "https://pan.baidu.com/s/1xP2cP61M_2rL_0vCR68tqA?pwd=e7nb",
+        "https://share.weiyun.com/LYYM6Nvu",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Ftrap_legend%2F%3Fl%3Dzh-Hans&title=%E5%A5%B3%E8%A3%85%E7%A5%9E%E8%AF%9D%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "女装神话",
+      "appid": "1226530",
+      "all_appids": [
+        "1226530"
+      ]
+    },
+    {
+      "slug": "gamble_fight_plus",
+      "patch_path": "/zh-Hans/patch/gamble_fight_plus/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/gamble_fight_plus/",
+      "game_key": "gamble_fight_plus",
+      "card_name": "Gamble Fight Plus",
+      "card_label": "R18 Patch",
+      "card_version": "",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/gamble-fight-plus.webp",
+      "page_title": "Gamble Fight Plus R18 Patch",
+      "game_path": "/zh-Hans/games/gamble-fight-plus/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/gamble-fight-plus/",
+      "version": "",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "English": [
+          {
+            "url": "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_EN.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/jddYGdLQ",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#2",
+            "code": ""
+          }
+        ],
+        "日本語": [
+          {
+            "url": "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_JP.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/xEghgp4q",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#2",
+            "code": ""
+          }
+        ],
+        "简体中文": [
+          {
+            "url": "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_SC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/zcVWSzug",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#2",
+            "code": ""
+          }
+        ],
+        "繁體中文": [
+          {
+            "url": "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_TC.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://share.weiyun.com/72KRzXXd",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#2",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [],
+      "install_text": "请阅读下载文件中附带的说明。 <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/gamble_fight_plus/",
+        "https://erogejapan.com/patch/gamble_fight_plus/",
+        "https://erogejapan.com/ja/patch/gamble_fight_plus/",
+        "https://erogejapan.com/zh-Hant/patch/gamble_fight_plus/",
+        "https://erogejapan.com/es-ES/patch/gamble_fight_plus/",
+        "https://erogejapan.com/es-419/patch/gamble_fight_plus/",
+        "https://erogejapan.com/ko/patch/gamble_fight_plus/",
+        "https://erogejapan.com/de/patch/gamble_fight_plus/",
+        "https://erogejapan.com/fr/patch/gamble_fight_plus/",
+        "https://erogejapan.com/pt-BR/patch/gamble_fight_plus/",
+        "https://erogejapan.com/it/patch/gamble_fight_plus/",
+        "https://erogejapan.com/ru/patch/gamble_fight_plus/",
+        "https://erogejapan.com/th/patch/gamble_fight_plus/",
+        "https://erogejapan.com/id/patch/gamble_fight_plus/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_EN.zip",
+        "https://share.weiyun.com/jddYGdLQ",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_JP.zip",
+        "https://share.weiyun.com/xEghgp4q",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_SC.zip",
+        "https://share.weiyun.com/zcVWSzug",
+        "https://erogejapan.com/r18patch/gamble_fight_plus/GFP_Patch_TC.zip",
+        "https://share.weiyun.com/72KRzXXd",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Fgamble_fight_plus%2F%3Fl%3Dzh-Hans&title=Gamble%20Fight%20Plus%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "Gamble Fight Plus",
+      "appid": "1028130",
+      "all_appids": [
+        "1028130"
+      ]
+    },
+    {
+      "slug": "trap_shrine",
+      "patch_path": "/zh-Hans/patch/trap_shrine/",
+      "patch_url": "https://erogejapan.com/zh-Hans/patch/trap_shrine/",
+      "game_key": "trap_shrine",
+      "card_name": "女裝神社",
+      "card_label": "R18 Patch",
+      "card_version": "Ver.1.01",
+      "badge": "R18 PATCH",
+      "keyart": "https://erogejapan.com/images/games/keyart/trap-shrine.webp",
+      "page_title": "女裝神社 R18 Patch",
+      "game_path": "/zh-Hans/games/trap-shrine/",
+      "game_url": "https://erogejapan.com/zh-Hans/games/trap-shrine/",
+      "version": "Ver.1.01",
+      "release_date": "",
+      "steam_only": true,
+      "download_note": "请选择连接顺畅的下载地址（内容均相同）。 持有 GOG 版的玩家，请使用 GOG 上的“UNRATED”DLC，而非本补丁。 GOG 上的 UNRATED DLC",
+      "warning_main": "本补丁包含露骨的性描写。未满 18 岁者，或对此类内容感到不适者，请勿安装本补丁。",
+      "warning_sub": "安装本补丁即表示您同意自行承担因使用本补丁而产生的一切问题。",
+      "files": {
+        "?": [
+          {
+            "url": "https://mega.nz/file/cFFCmCbQ#V0CyAjkjsYXpCuhfMKvCE3TeHcWVA0YAxsk6siP0WEQ",
+            "mirror": "mega",
+            "name": "MEGA",
+            "no": "Mirror#1",
+            "code": ""
+          },
+          {
+            "url": "https://erogejapan.com/r18patch/trap_shrine/Trap_Shrine_Patch_v1.01_Installer.zip",
+            "mirror": "erogejapan",
+            "name": "Eroge Japan",
+            "no": "Mirror#2",
+            "code": ""
+          },
+          {
+            "url": "https://pan.baidu.com/s/1TPS3ToCwU2Lz0riigX-h6Q?pwd=9vfb",
+            "mirror": "baidu",
+            "name": "百度网盘",
+            "no": "Mirror#3",
+            "code": "9vfb"
+          },
+          {
+            "url": "https://share.weiyun.com/EcvXbLxP",
+            "mirror": "weiyun",
+            "name": "腾讯微云",
+            "no": "Mirror#4",
+            "code": ""
+          }
+        ]
+      },
+      "install_steps": [
+        "1 解压 ZIP 文件",
+        "2 双击安装程序",
+        "3 点击“应用补丁”"
+      ],
+      "install_text": "1 解压 ZIP 文件 2 双击安装程序 3 点击“应用补丁” <div class=\"hd-share\" role=\"group\" aria-label=\"",
+      "gog_url": "https://www.gog.com/game/trap_shrine_unrated",
+      "external_links": [
+        "https://erogejapan.com/zh-Hans/patch/trap_shrine/",
+        "https://erogejapan.com/patch/trap_shrine/",
+        "https://erogejapan.com/ja/patch/trap_shrine/",
+        "https://erogejapan.com/zh-Hant/patch/trap_shrine/",
+        "https://erogejapan.com/es-ES/patch/trap_shrine/",
+        "https://erogejapan.com/es-419/patch/trap_shrine/",
+        "https://erogejapan.com/ko/patch/trap_shrine/",
+        "https://erogejapan.com/de/patch/trap_shrine/",
+        "https://erogejapan.com/fr/patch/trap_shrine/",
+        "https://erogejapan.com/pt-BR/patch/trap_shrine/",
+        "https://erogejapan.com/it/patch/trap_shrine/",
+        "https://erogejapan.com/ru/patch/trap_shrine/",
+        "https://erogejapan.com/th/patch/trap_shrine/",
+        "https://erogejapan.com/id/patch/trap_shrine/",
+        "https://erogejapan.com/presskit/",
+        "https://x.com/eroge_japan",
+        "https://www.youtube.com/@erogejapan854",
+        "https://space.bilibili.com/3546623078566678",
+        "https://store.steampowered.com/publisher/ErogeJP",
+        "https://www.gog.com/game/trap_shrine_unrated",
+        "https://mega.nz/file/cFFCmCbQ#V0CyAjkjsYXpCuhfMKvCE3TeHcWVA0YAxsk6siP0WEQ",
+        "https://erogejapan.com/r18patch/trap_shrine/Trap_Shrine_Patch_v1.01_Installer.zip",
+        "https://pan.baidu.com/s/1TPS3ToCwU2Lz0riigX-h6Q?pwd=9vfb",
+        "https://share.weiyun.com/EcvXbLxP",
+        "https://service.weibo.com/share/share.php?url=https%3A%2F%2Ferogejapan.com%2Fpatch%2Ftrap_shrine%2F%3Fl%3Dzh-Hans&title=%E5%A5%B3%E8%A3%9D%E7%A5%9E%E7%A4%BE%20R18%20Patch%20%7C%20Eroge%20Japan"
+      ],
+      "game_title": "女裝神社",
+      "appid": "951000",
+      "all_appids": [
+        "951000"
+      ]
+    }
+  ]
+}

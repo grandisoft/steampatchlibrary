@@ -1,0 +1,897 @@
+{
+  "source": "https://wasabi.sub.jp/",
+  "howto": "https://wasabi.sub.jp/how/",
+  "count": 66,
+  "known_appids": {
+    "Vampire Girl": "3855160",
+    "Alistella's Alchemy Lab": "3404810",
+    "Moonlit Lanterns": "3855140",
+    "Bessie's Milk Delivery": "3367320",
+    "Tale of Elisha": "3386200",
+    "Abduction": "3227350",
+    "Prison Break Princess": "3130080",
+    "Tales of Virginia": "2659870"
+  },
+  "known_patches": {
+    "3855160": "https://wasabi.sub.jp/patch/vampire_girl_patch.zip",
+    "3404810": "https://wasabi.sub.jp/patch/Alistella's_Alchemy_Lab_patch.zip"
+  },
+  "games": [
+    {
+      "index": 1,
+      "raw": "Vampire Girl – The Fallen Vampire -/vampire girl-堕落的吸血鬼-",
+      "parts": [
+        "Vampire Girl – The Fallen Vampire -",
+        "vampire girl-堕落的吸血鬼-"
+      ],
+      "en": "Vampire Girl – The Fallen Vampire -",
+      "aliases": [
+        "vampire girl-堕落的吸血鬼-"
+      ]
+    },
+    {
+      "index": 2,
+      "raw": "Alistella’s Alchemy Lab/阿莉斯特拉的炼金作坊/アリステラの錬金工房",
+      "parts": [
+        "Alistella’s Alchemy Lab",
+        "阿莉斯特拉的炼金作坊",
+        "アリステラの錬金工房"
+      ],
+      "en": "Alistella’s Alchemy Lab",
+      "aliases": [
+        "阿莉斯特拉的炼金作坊",
+        "アリステラの錬金工房"
+      ]
+    },
+    {
+      "index": 3,
+      "raw": "Moonlit Lanterns/月夜的灯火/月夜の灯火",
+      "parts": [
+        "Moonlit Lanterns",
+        "月夜的灯火",
+        "月夜の灯火"
+      ],
+      "en": "Moonlit Lanterns",
+      "aliases": [
+        "月夜的灯火",
+        "月夜の灯火"
+      ]
+    },
+    {
+      "index": 4,
+      "raw": "Bessie’s Milk Delivery/巴夫罗与色情陷阱迷宫/バッファローとエロトラップダンジョン",
+      "parts": [
+        "Bessie’s Milk Delivery",
+        "巴夫罗与色情陷阱迷宫",
+        "バッファローとエロトラップダンジョン"
+      ],
+      "en": "Bessie’s Milk Delivery",
+      "aliases": [
+        "巴夫罗与色情陷阱迷宫",
+        "バッファローとエロトラップダンジョン"
+      ]
+    },
+    {
+      "index": 5,
+      "raw": "Tale of Elisha, Hypnotized Sorcerer/魔法师艾丽莎的催眠出租奋斗记/魔術師エリシャのさいみん貸出奮闘記",
+      "parts": [
+        "Tale of Elisha, Hypnotized Sorcerer",
+        "魔法师艾丽莎的催眠出租奋斗记",
+        "魔術師エリシャのさいみん貸出奮闘記"
+      ],
+      "en": "Tale of Elisha, Hypnotized Sorcerer",
+      "aliases": [
+        "魔法师艾丽莎的催眠出租奋斗记",
+        "魔術師エリシャのさいみん貸出奮闘記"
+      ]
+    },
+    {
+      "index": 6,
+      "raw": "Abduction！？おっぱい星人",
+      "parts": [
+        "Abduction！？おっぱい星人"
+      ],
+      "en": "Abduction！？おっぱい星人",
+      "aliases": []
+    },
+    {
+      "index": 7,
+      "raw": "Prison Break Princess",
+      "parts": [
+        "Prison Break Princess"
+      ],
+      "en": "Prison Break Princess",
+      "aliases": []
+    },
+    {
+      "index": 8,
+      "raw": "Tales of Virginia/巴吉尼亚战记/バージニア戦記",
+      "parts": [
+        "Tales of Virginia",
+        "巴吉尼亚战记",
+        "バージニア戦記"
+      ],
+      "en": "Tales of Virginia",
+      "aliases": [
+        "巴吉尼亚战记",
+        "バージニア戦記"
+      ]
+    },
+    {
+      "index": 9,
+      "raw": "BIO SECRET",
+      "parts": [
+        "BIO SECRET"
+      ],
+      "en": "BIO SECRET",
+      "aliases": []
+    },
+    {
+      "index": 10,
+      "raw": "Burning High The Warrior of Fire/炎战士烈焰/炎の戦士バーニングハイ",
+      "parts": [
+        "Burning High The Warrior of Fire",
+        "炎战士烈焰",
+        "炎の戦士バーニングハイ"
+      ],
+      "en": "Burning High The Warrior of Fire",
+      "aliases": [
+        "炎战士烈焰",
+        "炎の戦士バーニングハイ"
+      ]
+    },
+    {
+      "index": 11,
+      "raw": "Prisseceal, the Dazzling-and-Flaring Peach Princess/光樱闪姫普利塞/光桜閃姫プリセシール",
+      "parts": [
+        "Prisseceal, the Dazzling-and-Flaring Peach Princess",
+        "光樱闪姫普利塞",
+        "光桜閃姫プリセシール"
+      ],
+      "en": "Prisseceal, the Dazzling-and-Flaring Peach Princess",
+      "aliases": [
+        "光樱闪姫普利塞",
+        "光桜閃姫プリセシール"
+      ]
+    },
+    {
+      "index": 12,
+      "raw": "Breathe With You/和你在一起生活的日子/君と過ごす日々",
+      "parts": [
+        "Breathe With You",
+        "和你在一起生活的日子",
+        "君と過ごす日々"
+      ],
+      "en": "Breathe With You",
+      "aliases": [
+        "和你在一起生活的日子",
+        "君と過ごす日々"
+      ]
+    },
+    {
+      "index": 13,
+      "raw": "Heroes and Test of Succubus/勇者一行与妖魔的考验/勇者一行と妖魔の試練",
+      "parts": [
+        "Heroes and Test of Succubus",
+        "勇者一行与妖魔的考验",
+        "勇者一行と妖魔の試練"
+      ],
+      "en": "Heroes and Test of Succubus",
+      "aliases": [
+        "勇者一行与妖魔的考验",
+        "勇者一行と妖魔の試練"
+      ]
+    },
+    {
+      "index": 14,
+      "raw": "Succubus Puttel",
+      "parts": [
+        "Succubus Puttel"
+      ],
+      "en": "Succubus Puttel",
+      "aliases": []
+    },
+    {
+      "index": 15,
+      "raw": "SlaveCorporation/奴隶公司/スレイヴ・コーポレーション",
+      "parts": [
+        "SlaveCorporation",
+        "奴隶公司",
+        "スレイヴ・コーポレーション"
+      ],
+      "en": "SlaveCorporation",
+      "aliases": [
+        "奴隶公司",
+        "スレイヴ・コーポレーション"
+      ]
+    },
+    {
+      "index": 16,
+      "raw": "Sister Lize’s suffering/修女莉濑的受难/シスターリゼの受難",
+      "parts": [
+        "Sister Lize’s suffering",
+        "修女莉濑的受难",
+        "シスターリゼの受難"
+      ],
+      "en": "Sister Lize’s suffering",
+      "aliases": [
+        "修女莉濑的受难",
+        "シスターリゼの受難"
+      ]
+    },
+    {
+      "index": 17,
+      "raw": "You’ve been banished./你被驱逐了/あなたは追放されました",
+      "parts": [
+        "You’ve been banished.",
+        "你被驱逐了",
+        "あなたは追放されました"
+      ],
+      "en": "You’ve been banished.",
+      "aliases": [
+        "你被驱逐了",
+        "あなたは追放されました"
+      ]
+    },
+    {
+      "index": 18,
+      "raw": "Succubus in Wonderland/不思議の国のサキュバス",
+      "parts": [
+        "Succubus in Wonderland",
+        "不思議の国のサキュバス"
+      ],
+      "en": "Succubus in Wonderland",
+      "aliases": [
+        "不思議の国のサキュバス"
+      ]
+    },
+    {
+      "index": 19,
+      "raw": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong/異世界で石に転生した俺は 女の子を護りたいので地道に強くなる",
+      "parts": [
+        "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong",
+        "異世界で石に転生した俺は 女の子を護りたいので地道に強くなる"
+      ],
+      "en": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong",
+      "aliases": [
+        "異世界で石に転生した俺は 女の子を護りたいので地道に強くなる"
+      ]
+    },
+    {
+      "index": 20,
+      "raw": "Melia’s Witch Test/梅尔的魔女试验/メイルの魔女試験",
+      "parts": [
+        "Melia’s Witch Test",
+        "梅尔的魔女试验",
+        "メイルの魔女試験"
+      ],
+      "en": "Melia’s Witch Test",
+      "aliases": [
+        "梅尔的魔女试验",
+        "メイルの魔女試験"
+      ]
+    },
+    {
+      "index": 21,
+      "raw": "The Tale of Nekomata/猫又奇谭/猫又奇譚",
+      "parts": [
+        "The Tale of Nekomata",
+        "猫又奇谭",
+        "猫又奇譚"
+      ],
+      "en": "The Tale of Nekomata",
+      "aliases": [
+        "猫又奇谭",
+        "猫又奇譚"
+      ]
+    },
+    {
+      "index": 22,
+      "raw": "Infiltrating a Cult/某个教团的潜入搜查/とある教団の潜入捜査",
+      "parts": [
+        "Infiltrating a Cult",
+        "某个教团的潜入搜查",
+        "とある教団の潜入捜査"
+      ],
+      "en": "Infiltrating a Cult",
+      "aliases": [
+        "某个教团的潜入搜查",
+        "とある教団の潜入捜査"
+      ]
+    },
+    {
+      "index": 23,
+      "raw": "Succubus Melnea/魅魔梅尔尼亚/サキュバス・メルネア",
+      "parts": [
+        "Succubus Melnea",
+        "魅魔梅尔尼亚",
+        "サキュバス・メルネア"
+      ],
+      "en": "Succubus Melnea",
+      "aliases": [
+        "魅魔梅尔尼亚",
+        "サキュバス・メルネア"
+      ]
+    },
+    {
+      "index": 24,
+      "raw": "Paze Knight Ellen and the Dungeon town Sodom/佩兹的骑士艾莲与迷宫城镇索多姆/ペイズの騎士エレンとダンジョンの街ソドム",
+      "parts": [
+        "Paze Knight Ellen and the Dungeon town Sodom",
+        "佩兹的骑士艾莲与迷宫城镇索多姆",
+        "ペイズの騎士エレンとダンジョンの街ソドム"
+      ],
+      "en": "Paze Knight Ellen and the Dungeon town Sodom",
+      "aliases": [
+        "佩兹的骑士艾莲与迷宫城镇索多姆",
+        "ペイズの騎士エレンとダンジョンの街ソドム"
+      ]
+    },
+    {
+      "index": 25,
+      "raw": "Phyllis, The Receptionist of The Guild/公会前台接待员菲利斯/ギルド受付嬢フィリス",
+      "parts": [
+        "Phyllis, The Receptionist of The Guild",
+        "公会前台接待员菲利斯",
+        "ギルド受付嬢フィリス"
+      ],
+      "en": "Phyllis, The Receptionist of The Guild",
+      "aliases": [
+        "公会前台接待员菲利斯",
+        "ギルド受付嬢フィリス"
+      ]
+    },
+    {
+      "index": 26,
+      "raw": "Alice in dreamland/梦中的爱丽丝/アリスは夢の中に",
+      "parts": [
+        "Alice in dreamland",
+        "梦中的爱丽丝",
+        "アリスは夢の中に"
+      ],
+      "en": "Alice in dreamland",
+      "aliases": [
+        "梦中的爱丽丝",
+        "アリスは夢の中に"
+      ]
+    },
+    {
+      "index": 27,
+      "raw": "hopeless.",
+      "parts": [
+        "hopeless."
+      ],
+      "en": "hopeless.",
+      "aliases": []
+    },
+    {
+      "index": 28,
+      "raw": "Intrusion of Alice/艾丽斯・英特鲁德/アリス・イントルード",
+      "parts": [
+        "Intrusion of Alice",
+        "艾丽斯・英特鲁德",
+        "アリス・イントルード"
+      ],
+      "en": "Intrusion of Alice",
+      "aliases": [
+        "艾丽斯・英特鲁德",
+        "アリス・イントルード"
+      ]
+    },
+    {
+      "index": 29,
+      "raw": "Omni Magic!/全能・魔法！/オムニ・マジック！",
+      "parts": [
+        "Omni Magic!",
+        "全能・魔法！",
+        "オムニ・マジック！"
+      ],
+      "en": "Omni Magic!",
+      "aliases": [
+        "全能・魔法！",
+        "オムニ・マジック！"
+      ]
+    },
+    {
+      "index": 30,
+      "raw": "Slaves/奴隶们",
+      "parts": [
+        "Slaves",
+        "奴隶们"
+      ],
+      "en": "Slaves",
+      "aliases": [
+        "奴隶们"
+      ]
+    },
+    {
+      "index": 31,
+      "raw": "The Claws of Blood/鲜血之爪/鮮血の爪",
+      "parts": [
+        "The Claws of Blood",
+        "鲜血之爪",
+        "鮮血の爪"
+      ],
+      "en": "The Claws of Blood",
+      "aliases": [
+        "鲜血之爪",
+        "鮮血の爪"
+      ]
+    },
+    {
+      "index": 32,
+      "raw": "Momo’s Conflict/小桃的纠结/モモの葛藤",
+      "parts": [
+        "Momo’s Conflict",
+        "小桃的纠结",
+        "モモの葛藤"
+      ],
+      "en": "Momo’s Conflict",
+      "aliases": [
+        "小桃的纠结",
+        "モモの葛藤"
+      ]
+    },
+    {
+      "index": 33,
+      "raw": "Welcome to Albion!/欢迎来到阿鲁毕恩！/アルビオンへようこそ！",
+      "parts": [
+        "Welcome to Albion!",
+        "欢迎来到阿鲁毕恩！",
+        "アルビオンへようこそ！"
+      ],
+      "en": "Welcome to Albion!",
+      "aliases": [
+        "欢迎来到阿鲁毕恩！",
+        "アルビオンへようこそ！"
+      ]
+    },
+    {
+      "index": 34,
+      "raw": "Exorcist Charlotte/驱魔少女夏洛特/祓魔少女シャルロット",
+      "parts": [
+        "Exorcist Charlotte",
+        "驱魔少女夏洛特",
+        "祓魔少女シャルロット"
+      ],
+      "en": "Exorcist Charlotte",
+      "aliases": [
+        "驱魔少女夏洛特",
+        "祓魔少女シャルロット"
+      ]
+    },
+    {
+      "index": 35,
+      "raw": "Re: Collector/Re: コレクター",
+      "parts": [
+        "Re: Collector",
+        "Re: コレクター"
+      ],
+      "en": "Re: Collector",
+      "aliases": [
+        "Re: コレクター"
+      ]
+    },
+    {
+      "index": 36,
+      "raw": "Mon-Musu Master/魔物娘大师/モンムスマスター",
+      "parts": [
+        "Mon-Musu Master",
+        "魔物娘大师",
+        "モンムスマスター"
+      ],
+      "en": "Mon-Musu Master",
+      "aliases": [
+        "魔物娘大师",
+        "モンムスマスター"
+      ]
+    },
+    {
+      "index": 37,
+      "raw": "Succubi’s Trap Dungeon of Seduction/魅魔的诱惑陷阱地牢/サキュバスの誘惑トラップダンジョン",
+      "parts": [
+        "Succubi’s Trap Dungeon of Seduction",
+        "魅魔的诱惑陷阱地牢",
+        "サキュバスの誘惑トラップダンジョン"
+      ],
+      "en": "Succubi’s Trap Dungeon of Seduction",
+      "aliases": [
+        "魅魔的诱惑陷阱地牢",
+        "サキュバスの誘惑トラップダンジョン"
+      ]
+    },
+    {
+      "index": 38,
+      "raw": "Mon-Musu Quest/勇者大战魔物娘/モンムスクエスト",
+      "parts": [
+        "Mon-Musu Quest",
+        "勇者大战魔物娘",
+        "モンムスクエスト"
+      ],
+      "en": "Mon-Musu Quest",
+      "aliases": [
+        "勇者大战魔物娘",
+        "モンムスクエスト"
+      ]
+    },
+    {
+      "index": 39,
+      "raw": "Dragon Princess Anastasia/龙姬阿纳斯塔西娅/竜姫アナスタシア",
+      "parts": [
+        "Dragon Princess Anastasia",
+        "龙姬阿纳斯塔西娅",
+        "竜姫アナスタシア"
+      ],
+      "en": "Dragon Princess Anastasia",
+      "aliases": [
+        "龙姬阿纳斯塔西娅",
+        "竜姫アナスタシア"
+      ]
+    },
+    {
+      "index": 40,
+      "raw": "Wailing Guignol/涙声のギニョル",
+      "parts": [
+        "Wailing Guignol",
+        "涙声のギニョル"
+      ],
+      "en": "Wailing Guignol",
+      "aliases": [
+        "涙声のギニョル"
+      ]
+    },
+    {
+      "index": 41,
+      "raw": "Runaway Princess/出走的王女/家出王女",
+      "parts": [
+        "Runaway Princess",
+        "出走的王女",
+        "家出王女"
+      ],
+      "en": "Runaway Princess",
+      "aliases": [
+        "出走的王女",
+        "家出王女"
+      ]
+    },
+    {
+      "index": 42,
+      "raw": "Got reincarnated into a world of RPG full of NPCs…/转生到RPG世界将NPC给…/RPG世界に転生してNPCを…",
+      "parts": [
+        "Got reincarnated into a world of RPG full of NPCs…",
+        "转生到RPG世界将NPC给…",
+        "RPG世界に転生してNPCを…"
+      ],
+      "en": "Got reincarnated into a world of RPG full of NPCs…",
+      "aliases": [
+        "转生到RPG世界将NPC给…",
+        "RPG世界に転生してNPCを…"
+      ]
+    },
+    {
+      "index": 43,
+      "raw": "Selobus Fantasy/瑟罗巴斯梦幻冒险",
+      "parts": [
+        "Selobus Fantasy",
+        "瑟罗巴斯梦幻冒险"
+      ],
+      "en": "Selobus Fantasy",
+      "aliases": [
+        "瑟罗巴斯梦幻冒险"
+      ]
+    },
+    {
+      "index": 44,
+      "raw": "The Monster PIMP/君の妖怪ハーレム/你的妖怪后宫",
+      "parts": [
+        "The Monster PIMP",
+        "君の妖怪ハーレム",
+        "你的妖怪后宫"
+      ],
+      "en": "The Monster PIMP",
+      "aliases": [
+        "君の妖怪ハーレム",
+        "你的妖怪后宫"
+      ]
+    },
+    {
+      "index": 45,
+      "raw": "Wizard Girl Anzu/魔法少女阿杏/魔法少女あんず",
+      "parts": [
+        "Wizard Girl Anzu",
+        "魔法少女阿杏",
+        "魔法少女あんず"
+      ],
+      "en": "Wizard Girl Anzu",
+      "aliases": [
+        "魔法少女阿杏",
+        "魔法少女あんず"
+      ]
+    },
+    {
+      "index": 46,
+      "raw": "Mireille and Amrita, the Forest of Illusions/米莱依优与幻惑森林的甘露/ミレイユと幻惑の森のアムリタ",
+      "parts": [
+        "Mireille and Amrita, the Forest of Illusions",
+        "米莱依优与幻惑森林的甘露",
+        "ミレイユと幻惑の森のアムリタ"
+      ],
+      "en": "Mireille and Amrita, the Forest of Illusions",
+      "aliases": [
+        "米莱依优与幻惑森林的甘露",
+        "ミレイユと幻惑の森のアムリタ"
+      ]
+    },
+    {
+      "index": 47,
+      "raw": "Meria and The Island of Orcs/梅里娅与恶鬼之岛/メリアと悪鬼の島",
+      "parts": [
+        "Meria and The Island of Orcs",
+        "梅里娅与恶鬼之岛",
+        "メリアと悪鬼の島"
+      ],
+      "en": "Meria and The Island of Orcs",
+      "aliases": [
+        "梅里娅与恶鬼之岛",
+        "メリアと悪鬼の島"
+      ]
+    },
+    {
+      "index": 48,
+      "raw": "Atelier Agnes/阿尼艾丝的工房/アニエスの工房",
+      "parts": [
+        "Atelier Agnes",
+        "阿尼艾丝的工房",
+        "アニエスの工房"
+      ],
+      "en": "Atelier Agnes",
+      "aliases": [
+        "阿尼艾丝的工房",
+        "アニエスの工房"
+      ]
+    },
+    {
+      "index": 49,
+      "raw": "Maken-shi Sara/魔拳师莎拉/魔拳師さら",
+      "parts": [
+        "Maken-shi Sara",
+        "魔拳师莎拉",
+        "魔拳師さら"
+      ],
+      "en": "Maken-shi Sara",
+      "aliases": [
+        "魔拳师莎拉",
+        "魔拳師さら"
+      ]
+    },
+    {
+      "index": 50,
+      "raw": "Hero Zex/勇者泽库斯/勇者ゼクス",
+      "parts": [
+        "Hero Zex",
+        "勇者泽库斯",
+        "勇者ゼクス"
+      ],
+      "en": "Hero Zex",
+      "aliases": [
+        "勇者泽库斯",
+        "勇者ゼクス"
+      ]
+    },
+    {
+      "index": 51,
+      "raw": "Nightmare/恶梦/ナイトメア",
+      "parts": [
+        "Nightmare",
+        "恶梦",
+        "ナイトメア"
+      ],
+      "en": "Nightmare",
+      "aliases": [
+        "恶梦",
+        "ナイトメア"
+      ]
+    },
+    {
+      "index": 52,
+      "raw": "Succubus Runa and the Erotic Dungeon/魅魔瑠奈和情色迷宫/サキュバス瑠奈とエッチなダンジョン",
+      "parts": [
+        "Succubus Runa and the Erotic Dungeon",
+        "魅魔瑠奈和情色迷宫",
+        "サキュバス瑠奈とエッチなダンジョン"
+      ],
+      "en": "Succubus Runa and the Erotic Dungeon",
+      "aliases": [
+        "魅魔瑠奈和情色迷宫",
+        "サキュバス瑠奈とエッチなダンジョン"
+      ]
+    },
+    {
+      "index": 53,
+      "raw": "Adventurer Liz and the Erotic Dungeon/冒险者莉兹和情色迷宫/冒険者リズとエッチなダンジョン",
+      "parts": [
+        "Adventurer Liz and the Erotic Dungeon",
+        "冒险者莉兹和情色迷宫",
+        "冒険者リズとエッチなダンジョン"
+      ],
+      "en": "Adventurer Liz and the Erotic Dungeon",
+      "aliases": [
+        "冒险者莉兹和情色迷宫",
+        "冒険者リズとエッチなダンジョン"
+      ]
+    },
+    {
+      "index": 54,
+      "raw": "Ecstasy Elf Shotenken -Naruru’s Sexy Adventure-/狂喜精灵升天拳 -娜露露的色情冒险武剧-/エクスタシーエルフ昇天拳 -ナルルのえっちな冒険活劇-",
+      "parts": [
+        "Ecstasy Elf Shotenken -Naruru’s Sexy Adventure-",
+        "狂喜精灵升天拳 -娜露露的色情冒险武剧-",
+        "エクスタシーエルフ昇天拳 -ナルルのえっちな冒険活劇-"
+      ],
+      "en": "Ecstasy Elf Shotenken -Naruru’s Sexy Adventure-",
+      "aliases": [
+        "狂喜精灵升天拳 -娜露露的色情冒险武剧-",
+        "エクスタシーエルフ昇天拳 -ナルルのえっちな冒険活劇-"
+      ]
+    },
+    {
+      "index": 55,
+      "raw": "Metempsychosis/轮回/メテンプシューコーシス",
+      "parts": [
+        "Metempsychosis",
+        "轮回",
+        "メテンプシューコーシス"
+      ],
+      "en": "Metempsychosis",
+      "aliases": [
+        "轮回",
+        "メテンプシューコーシス"
+      ]
+    },
+    {
+      "index": 56,
+      "raw": "Magical Girl Noble Rose/魔法少女诺布尔・劳斯/魔法少女ノーブル・ローズ",
+      "parts": [
+        "Magical Girl Noble Rose",
+        "魔法少女诺布尔・劳斯",
+        "魔法少女ノーブル・ローズ"
+      ],
+      "en": "Magical Girl Noble Rose",
+      "aliases": [
+        "魔法少女诺布尔・劳斯",
+        "魔法少女ノーブル・ローズ"
+      ]
+    },
+    {
+      "index": 57,
+      "raw": "Demon Lord Jill -REVIVAL-/魔王吉尔-REVIVAL-/魔王ジル-REVIVAL-",
+      "parts": [
+        "Demon Lord Jill -REVIVAL-",
+        "魔王吉尔-REVIVAL-",
+        "魔王ジル-REVIVAL-"
+      ],
+      "en": "Demon Lord Jill -REVIVAL-",
+      "aliases": [
+        "魔王吉尔-REVIVAL-",
+        "魔王ジル-REVIVAL-"
+      ]
+    },
+    {
+      "index": 58,
+      "raw": "Ren the Summoner and the Erotic Dungeon/召唤师莲和情色迷宫/召喚士レンとエッチなダンジョン",
+      "parts": [
+        "Ren the Summoner and the Erotic Dungeon",
+        "召唤师莲和情色迷宫",
+        "召喚士レンとエッチなダンジョン"
+      ],
+      "en": "Ren the Summoner and the Erotic Dungeon",
+      "aliases": [
+        "召唤师莲和情色迷宫",
+        "召喚士レンとエッチなダンジョン"
+      ]
+    },
+    {
+      "index": 59,
+      "raw": "KNIGHT SLAVE -The Dark Valkyrie of Depravity-/KNIGHT SLAVE ～堕落的暗黑女战士～/KNIGHT SLAVE ～堕落の黒きワルキューレ～",
+      "parts": [
+        "KNIGHT SLAVE -The Dark Valkyrie of Depravity-",
+        "KNIGHT SLAVE ～堕落的暗黑女战士～",
+        "KNIGHT SLAVE ～堕落の黒きワルキューレ～"
+      ],
+      "en": "KNIGHT SLAVE -The Dark Valkyrie of Depravity-",
+      "aliases": [
+        "KNIGHT SLAVE ～堕落的暗黑女战士～",
+        "KNIGHT SLAVE ～堕落の黒きワルキューレ～"
+      ]
+    },
+    {
+      "index": 60,
+      "raw": "DARK SPHERE/ダークスフィア",
+      "parts": [
+        "DARK SPHERE",
+        "ダークスフィア"
+      ],
+      "en": "DARK SPHERE",
+      "aliases": [
+        "ダークスフィア"
+      ]
+    },
+    {
+      "index": 61,
+      "raw": "Succubus★Connect!/魅魔★钟爱!/サキュバス★コネクト",
+      "parts": [
+        "Succubus★Connect!",
+        "魅魔★钟爱!",
+        "サキュバス★コネクト"
+      ],
+      "en": "Succubus★Connect!",
+      "aliases": [
+        "魅魔★钟爱!",
+        "サキュバス★コネクト"
+      ]
+    },
+    {
+      "index": 62,
+      "raw": "Spheria’s Familiar/苏菲利亚的使魔/スフィリアの使い魔",
+      "parts": [
+        "Spheria’s Familiar",
+        "苏菲利亚的使魔",
+        "スフィリアの使い魔"
+      ],
+      "en": "Spheria’s Familiar",
+      "aliases": [
+        "苏菲利亚的使魔",
+        "スフィリアの使い魔"
+      ]
+    },
+    {
+      "index": 63,
+      "raw": "DRINK BAR MAID -REGRESSION-/饮料吧侍女 -回归-/ドリンクバーメイド-リグレッション",
+      "parts": [
+        "DRINK BAR MAID -REGRESSION-",
+        "饮料吧侍女 -回归-",
+        "ドリンクバーメイド-リグレッション"
+      ],
+      "en": "DRINK BAR MAID -REGRESSION-",
+      "aliases": [
+        "饮料吧侍女 -回归-",
+        "ドリンクバーメイド-リグレッション"
+      ]
+    },
+    {
+      "index": 64,
+      "raw": "DEMON’S SWORD SNAKES -Sweet Dreams of the Cursed Snake-/DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～/DEMON’S SWORD SNAKES ～呪い蛇の甘き夢～",
+      "parts": [
+        "DEMON’S SWORD SNAKES -Sweet Dreams of the Cursed Snake-",
+        "DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～",
+        "DEMON’S SWORD SNAKES ～呪い蛇の甘き夢～"
+      ],
+      "en": "DEMON’S SWORD SNAKES -Sweet Dreams of the Cursed Snake-",
+      "aliases": [
+        "DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～",
+        "DEMON’S SWORD SNAKES ～呪い蛇の甘き夢～"
+      ]
+    },
+    {
+      "index": 65,
+      "raw": "Blood Price/血之代价",
+      "parts": [
+        "Blood Price",
+        "血之代价"
+      ],
+      "en": "Blood Price",
+      "aliases": [
+        "血之代价"
+      ]
+    },
+    {
+      "index": 66,
+      "raw": "LONGING RING OF ESCA",
+      "parts": [
+        "LONGING RING OF ESCA"
+      ],
+      "en": "LONGING RING OF ESCA",
+      "aliases": []
+    }
+  ]
+}

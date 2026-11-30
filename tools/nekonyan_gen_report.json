@@ -1,0 +1,467 @@
+{
+  "source": "https://patches.nekonyansoft.com/",
+  "generated_at": "2026-11-16T00:29:53",
+  "source_patches": 42,
+  "source_appids": 35,
+  "mode": "已有配置追加官方条目 + 缺失配置新建",
+  "created_configs": 6,
+  "appended_configs": 29,
+  "added_patches": 42,
+  "skipped": [],
+  "errors": [],
+  "appid_corrections": {
+    "16196650": "2093420"
+  },
+  "excluded_sections": [
+    {
+      "category": "Stove Patches",
+      "count": 2,
+      "note": ""
+    },
+    {
+      "category": "Update Patches",
+      "count": 28,
+      "note": "These patches are NOT for the Steam version of games!!"
+    }
+  ],
+  "link_probe": {
+    "total": 43,
+    "ok": 43
+  },
+  "rules": {
+    "category": "r18 (all)",
+    "type": "archive (发行商说明：解压并复制文件到游戏目录)",
+    "cert": "vendor (cdn.nekonyansoft.com / down.appendingpulse.jp 不在 VENDOR_HOSTS)",
+    "altUrls": [],
+    "top_level_r18": false,
+    "needsProxy": false,
+    "preserve_existing": "原有补丁/notes/name/header/installDir/r18 全部不动"
+  },
+  "created": [
+    {
+      "appid": "1009460",
+      "name": "Hello, Goodbye",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/hellogoodbye/hgb_r18_patch.zip"
+      ]
+    },
+    {
+      "appid": "1340120",
+      "name": "IxSHE Tell",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/ixshe/ixshetell_r18steampatch1.04a.7z"
+      ]
+    },
+    {
+      "appid": "1751630",
+      "name": "淑女同萌！-Superior Entelecheia-",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/hello-lady/hl_r18_dlc.zip"
+      ]
+    },
+    {
+      "appid": "2206340",
+      "name": "苍之彼方的四重奏 EXTRA2",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/aokana-ex2/aokanaex2_r18dlc.7z"
+      ]
+    },
+    {
+      "appid": "2316290",
+      "name": "Cerulean Days",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/cerulean-days/cerulean-days-r18-patch.rar"
+      ]
+    },
+    {
+      "appid": "2599880",
+      "name": "Happiness! Sakura Celebration!",
+      "patch_count": 1,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/happiness/happiness_steam_patch_r18.zip"
+      ]
+    }
+  ],
+  "appended": [
+    {
+      "appid": "1009450",
+      "name": "青春×好奇相伴的三角恋爱",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/sankaku/sankaku_r18_patch.zip"
+      ]
+    },
+    {
+      "appid": "1044620",
+      "name": "苍之彼方的四重奏",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/aokana/aokana_perfectedition+r18_patch.zip"
+      ]
+    },
+    {
+      "appid": "1144400",
+      "name": "千恋＊万花",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/senren-banka/senrenbanka_r18patch.7z"
+      ]
+    },
+    {
+      "appid": "1200720",
+      "name": "突然＊恋人",
+      "added": 1,
+      "total_patches": 3,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/making-lovers/makinglovers_18+dlc_steam_1.02.1.7z.7z"
+      ]
+    },
+    {
+      "appid": "1277930",
+      "name": "RIDDLE JOKER",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/riddle-joker/riddlejoker_r18dlc.7z"
+      ]
+    },
+    {
+      "appid": "1277940",
+      "name": "金辉恋曲四重奏",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/kinkoi/kinkoi_r18dlc.rar"
+      ]
+    },
+    {
+      "appid": "1340130",
+      "name": "苍之彼方的四重奏 EXTRA1",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/aokana-ex1/aokana_extra1_18+_patch.7z"
+      ]
+    },
+    {
+      "appid": "1340140",
+      "name": "ドラクリオット",
+      "added": 1,
+      "total_patches": 3,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/dracuriot/dracuriot_r18_patch_0227.zip"
+      ]
+    },
+    {
+      "appid": "1540220",
+      "name": "Sugar * Style",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/sugarstyle/ss_r18_patch.rar"
+      ]
+    },
+    {
+      "appid": "1662850",
+      "name": "恋爱，我就借走咯",
+      "added": 1,
+      "total_patches": 5,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/koikari/koikari_r18dlc.zip"
+      ]
+    },
+    {
+      "appid": "1829980",
+      "name": "星光咖啡馆与死神之蝶",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/cafe-stella/stella_r18_patch.7z"
+      ]
+    },
+    {
+      "appid": "1985260",
+      "name": "金辉恋曲四重奏 -Golden Time-",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/kinkoi-gt/kinkoigt_r18dlc.7z"
+      ]
+    },
+    {
+      "appid": "2093420",
+      "name": "突然＊恋人 超甜蜜After Story",
+      "added": 1,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/making-lovers-fd/makingloversfd_r18dlc.7z"
+      ]
+    },
+    {
+      "appid": "2122430",
+      "name": "恋爱×决胜战",
+      "added": 1,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/renai/renairoyale_r18dlc.7z"
+      ]
+    },
+    {
+      "appid": "2156620",
+      "name": "未来广播与人工鸽",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/futureradio/futureradio_r18_patch.zip"
+      ]
+    },
+    {
+      "appid": "2370530",
+      "name": "我们是不能延期了",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/enki/ready-or-not-deadline-is-coming-patch.zip"
+      ]
+    },
+    {
+      "appid": "2370540",
+      "name": "我的恋天使太废柴了好可怕",
+      "added": 1,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/my-klutzy-cupid/myklutzycupid_r18dlc_ver2.zip"
+      ]
+    },
+    {
+      "appid": "2430690",
+      "name": "幸运草的约定 | 四叶草的约定 | Clover Day's",
+      "added": 2,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/clover-days/clover-days-r18-patch_1.zip",
+        "https://cdn.nekonyansoft.com/patch/clover-days/clover-days-lossless-voice-acting-patch_1.zip"
+      ]
+    },
+    {
+      "appid": "2467540",
+      "name": "Secret Agent～骑校忍者物语～",
+      "added": 1,
+      "total_patches": 2,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/secretagent/secretagent18+patch_1.zip"
+      ]
+    },
+    {
+      "appid": "2591380",
+      "name": "五彩斑斓的世界",
+      "added": 1,
+      "total_patches": 8,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/irotoridori/iroseka_hd_en_r18_dlc_release.zip"
+      ]
+    },
+    {
+      "appid": "2741260",
+      "name": "青鸟",
+      "added": 1,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/aoi-tori/aoitori-r18-patch-v1.04.zip"
+      ]
+    },
+    {
+      "appid": "3027600",
+      "name": "恋爱与选举与巧克力",
+      "added": 2,
+      "total_patches": 3,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/koichoco/koichoco_r18_patch.zip",
+        "https://down.appendingpulse.jp/dl2/koi9r7cw5vky/KoiChoco_Steam_Patch.7z"
+      ]
+    },
+    {
+      "appid": "3027620",
+      "name": "闪耀★青春追逐记/绽放★青春全力向前冲！",
+      "added": 2,
+      "total_patches": 3,
+      "urls": [
+        "https://down.appendingpulse.jp/dl2/kake567yKFPN/kakenuke_steam_patch.7z",
+        "https://cdn.nekonyansoft.com/patch/kakenuke/kakenuke-steam-patch.7z"
+      ]
+    },
+    {
+      "appid": "3113990",
+      "name": "恋爱成双",
+      "added": 2,
+      "total_patches": 5,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/futamata-renai/futamata-renai-patch-r18-v1.01.zip",
+        "https://cdn.nekonyansoft.com/patch/futamata-renai/futamata-renai-cn-r18-patch.zip"
+      ]
+    },
+    {
+      "appid": "3143290",
+      "name": "娇羞之恋 -making*lovers-",
+      "added": 2,
+      "total_patches": 3,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/hajilove/hajilove-patch-r18-v1.zip",
+        "https://cdn.nekonyansoft.com/patch/hajilove/hajilove-patch-r18-cn-v3.zip"
+      ]
+    },
+    {
+      "appid": "3155290",
+      "name": "哥哥，早起前要一直抱紧我哦！",
+      "added": 2,
+      "total_patches": 4,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/onigyu/onigyu-patch-r18-r1.01.zip",
+        "https://cdn.nekonyansoft.com/patch/onigyu/onigyu-patch-cn-r18-r1.01.zip"
+      ]
+    },
+    {
+      "appid": "3171460",
+      "name": "初雪樱",
+      "added": 2,
+      "total_patches": 4,
+      "urls": [
+        "https://down.appendingpulse.jp/dl2/hatu82ns3zcq/Hatsuyuki_steam_patch_N.7z",
+        "https://cdn.nekonyansoft.com/patch/hatsuyuki/hatsuyuki_steam_patch_r18.7z"
+      ]
+    },
+    {
+      "appid": "822760",
+      "name": "朋友恋人 ～Friend to Lover～ HD Renewal Edition",
+      "added": 1,
+      "total_patches": 5,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/fureraba/fureraba_steam_uncensor_patch.zip"
+      ]
+    },
+    {
+      "appid": "888790",
+      "name": "魔女的夜宴",
+      "added": 1,
+      "total_patches": 3,
+      "urls": [
+        "https://cdn.nekonyansoft.com/patch/sanobawitch/sabbatofthewitch_steam_r18dlc.rar"
+      ]
+    }
+  ],
+  "configs": [
+    {
+      "appid": "1009460"
+    },
+    {
+      "appid": "1340120"
+    },
+    {
+      "appid": "1751630"
+    },
+    {
+      "appid": "2206340"
+    },
+    {
+      "appid": "2316290"
+    },
+    {
+      "appid": "2599880"
+    },
+    {
+      "appid": "1009450"
+    },
+    {
+      "appid": "1044620"
+    },
+    {
+      "appid": "1144400"
+    },
+    {
+      "appid": "1200720"
+    },
+    {
+      "appid": "1277930"
+    },
+    {
+      "appid": "1277940"
+    },
+    {
+      "appid": "1340130"
+    },
+    {
+      "appid": "1340140"
+    },
+    {
+      "appid": "1540220"
+    },
+    {
+      "appid": "1662850"
+    },
+    {
+      "appid": "1829980"
+    },
+    {
+      "appid": "1985260"
+    },
+    {
+      "appid": "2093420"
+    },
+    {
+      "appid": "2122430"
+    },
+    {
+      "appid": "2156620"
+    },
+    {
+      "appid": "2370530"
+    },
+    {
+      "appid": "2370540"
+    },
+    {
+      "appid": "2430690"
+    },
+    {
+      "appid": "2467540"
+    },
+    {
+      "appid": "2591380"
+    },
+    {
+      "appid": "2741260"
+    },
+    {
+      "appid": "3027600"
+    },
+    {
+      "appid": "3027620"
+    },
+    {
+      "appid": "3113990"
+    },
+    {
+      "appid": "3143290"
+    },
+    {
+      "appid": "3155290"
+    },
+    {
+      "appid": "3171460"
+    },
+    {
+      "appid": "822760"
+    },
+    {
+      "appid": "888790"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-11-30T18:10:40",
+  "dry_run": false,
+  "source_threads": 14,
+  "created": [
+    {
+      "appid": "1885750",
+      "name": "低调俱乐部的背叛",
+      "tid": "1056759",
+      "links": [
+        "https://github.com/zfyu222/betrayal-at-club-low/releases/",
+        "https://pan.baidu.com/s/5NEN04wtxO4gZVIUqn4MfIA"
+      ]
+    },
+    {
+      "appid": "1947750",
+      "name": "女王之愿2：折磨者",
+      "tid": "1056718",
+      "links": [
+        "https://github.com/zfyu222/queens-wish-2-the-tormentor/releases",
+        "https://pan.baidu.com/s/5y-9OZA1HrVYtsUehyDP-qQ"
+      ]
+    },
+    {
+      "appid": "2607060",
+      "name": "From Glory To Goo",
+      "tid": "1056700",
+      "links": [
+        "https://wwalv.lanzouu.com/i6hp34hr3haj"
+      ]
+    },
+    {
+      "appid": "3848900",
+      "name": "Sucker for Love: Crush Landing",
+      "tid": "1056683",
+      "links": [
+        "https://pan.baidu.com/s/1iTvC0JEeRIpoJ7e8pKFApA?pwd=Teng"
+      ]
+    },
+    {
+      "appid": "2201320",
+      "name": "Date Everything!",
+      "tid": "1056682",
+      "links": [
+        "https://wwbkn.lanzouc.com/iWx9b4h9613g",
+        "https://pan.baidu.com/s/1GC7ZiSBU0OeCQVTT1BRV2Q?pwd=7368"
+      ]
+    },
+    {
+      "appid": "3224600",
+      "name": "Am I Nima",
+      "tid": "1056681",
+      "links": [
+        "https://pan.baidu.com/s/1EbG1Wja2wxzTySuXuZgfsg"
+      ]
+    },
+    {
+      "appid": "1058130",
+      "name": "女王之愿：征服者",
+      "tid": "1056678",
+      "links": [
+        "https://github.com/zfyu222/queens-wish-the-conqueror/releases",
+        "https://github.com/zfyu222/queens-wish-the-conqueror/releases/download/v1.0/Queens_Wish_Enhancement_1.0.zip",
+        "https://pan.baidu.com/s/5aoO7kKBuJsJ11HNdBiQrag"
+      ]
+    },
+    {
+      "appid": "317320",
+      "name": "Nelly Cootalot: The Fowl Fleet",
+      "tid": "1056660",
+      "links": [
+        "https://github.com/newbility/Nelly_Cootalot_The_Fowl_Fleet_CN"
+      ]
+    },
+    {
+      "appid": "311480",
+      "name": "Vertical Drop Heroes HD",
+      "tid": "1056658",
+      "links": [
+        "https://github.com/lio990527/Vertical-Drop-Heroes_CN"
+      ]
+    },
+    {
+      "appid": "437160",
+      "name": "狮子之歌",
+      "tid": "1056614",
+      "links": [
+        "https://github.com/zfyu222/the-lions-song/releases/",
+        "https://pan.baidu.com/s/5OzG8yYVD1JD9UTDd34RYlA"
+      ]
+    },
+    {
+      "appid": "1038300",
+      "name": "新超级幸运狐",
+      "tid": "1056418",
+      "links": [
+        "https://github.com/zfyu222/new-super-luckys-tale/releases/",
+        "https://pan.baidu.com/s/5rYi8dFgkvMhFRuWmAOpCJw"
+      ]
+    },
+    {
+      "appid": "369070",
+      "name": "Slain: Back from Hell",
+      "tid": "1056149",
+      "links": [
+        "https://github.com/lio990527/Slain_cn"
+      ]
+    }
+  ],
+  "appended": [
+    {
+      "appid": "41900",
+      "tid": "1056793",
+      "before": 2,
+      "after": 3
+    },
+    {
+      "appid": "409870",
+      "tid": "1056763",
+      "before": 2,
+      "after": 3
+    }
+  ],
+  "skipped": []
+}

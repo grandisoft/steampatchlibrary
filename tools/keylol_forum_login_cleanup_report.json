@@ -1,0 +1,372 @@
+{
+  "dry_run": false,
+  "blocked_total": 26,
+  "actions": [
+    {
+      "tid": "164836",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    },
+    {
+      "tid": "166798",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "389460",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "431542",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    },
+    {
+      "tid": "624376",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "841597",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "846244",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    },
+    {
+      "tid": "860548",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    },
+    {
+      "tid": "916866",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "936964",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "975723",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "978400",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "980049",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "984881",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    },
+    {
+      "tid": "1011425",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1011660",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1025735",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1034574",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1035855",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1044393",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1046951",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1046617",
+      "action": "replace_with_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1049614",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1051871",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1052647",
+      "action": "remove_no_resource",
+      "found_in_config": 2
+    },
+    {
+      "tid": "1052651",
+      "action": "remove_no_resource_not_in_config",
+      "found_in_config": 0
+    }
+  ],
+  "replaced": [
+    {
+      "tid": "166798",
+      "title": "提示信息",
+      "url": "http://pan.baidu.com/s/1o6WPi2Y",
+      "alt_urls": [
+        "http://patch.ali213.net/showpatch/29936.html"
+      ],
+      "extracted_count": 2
+    },
+    {
+      "tid": "389460",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/1Eu-dgQ7OOW5-5QBxH8oBRw",
+      "alt_urls": [
+        "https://1drv.ms/u/s!Aq4ti9am8hG1asDqAib8PLSnFaQ?e=PB0fFu",
+        "https://drive.google.com/drive/folders/1S6ilvuuRIeSADbIgLU77so5xNTd9ws0N",
+        "https://pan.baidu.com/s/11J_zcCphnlmz3JK4HnJDtQ"
+      ],
+      "extracted_count": 4
+    },
+    {
+      "tid": "624376",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/137o7Dug3v6boo3ZIM82ldw",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "841597",
+      "title": "提示信息",
+      "url": "https://wwyt.lanzouu.com/b016ke4g5i",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "916866",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/1CvUsNbq0_-8eEi7XNX3-Hw",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "936964",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/145zVATJh6jmmJZdYlpzxcQ?pwd=jsac",
+      "alt_urls": [
+        "https://pan.baidu.com/s/1XRiRie2Q2zEknwj4VcZYPQ?pwd=mmk2",
+        "https://pan.baidu.com/s/1PermpIC72lerg17W1RhRQw?pwd=67ml",
+        "https://pan.baidu.com/s/1NJJ8gHl4sPA2HtJSzkKLqg?pwd=2qr2",
+        "https://pan.baidu.com/s/1rZieXAFEGXkQH4eJ5NhRxQ?pwd=g3g2",
+        "https://pan.baidu.com/s/16kpQuyN2R3TAX388M4UhaQ?pwd=3ofr",
+        "https://pan.baidu.com/s/1W_9ljljQ2mp7zwY2gtGh6g?pwd=ljq7",
+        "https://pan.baidu.com/s/1f7N4Z2heQ5OXSqyrlC12gg?pwd=68b2"
+      ],
+      "extracted_count": 8
+    },
+    {
+      "tid": "975723",
+      "title": "提示信息",
+      "url": "https://url66.ctfile.com/f/28712566-1422158584-dbd99e?p=4721",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "978400",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/13WVBWKCioH6ZsgcXMWIfFA?pwd=9gqp",
+      "alt_urls": [
+        "https://url66.ctfile.com/f/28712566-1428955456-4e5f8f?p=4721"
+      ],
+      "extracted_count": 2
+    },
+    {
+      "tid": "980049",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/1KUSH9Gg5DlZwI1Q-CC1FnA?pwd=o1kt",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "1011425",
+      "title": "提示信息",
+      "url": "https://anxing233.lanzouu.com/b0zk5lnej",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "1034574",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/13T85UwjYXmVrrtrsb19-IQ?pwd=xn18",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "1035855",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/1rnRe4Ougq4BeyAmB7s9wkw?pwd=xray",
+      "alt_urls": [],
+      "extracted_count": 1
+    },
+    {
+      "tid": "1046617",
+      "title": "提示信息",
+      "url": "https://pan.baidu.com/s/1EoLQzrz4eImF1rAxIG3v5g?pwd=EDLK",
+      "alt_urls": [],
+      "extracted_count": 1
+    }
+  ],
+  "removed": [
+    {
+      "tid": "164836",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "431542",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "846244",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "860548",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "984881",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1011660",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1025735",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1044393",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1046951",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1049614",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1051871",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1052647",
+      "title": "提示信息",
+      "extracted": []
+    },
+    {
+      "tid": "1052651",
+      "title": "提示信息",
+      "extracted": []
+    }
+  ],
+  "touched_configs": [
+    "12130",
+    "213670",
+    "214490",
+    "2229830",
+    "2229850",
+    "2731870",
+    "282400",
+    "3081840",
+    "321190",
+    "3291080",
+    "3641000",
+    "41500",
+    "469820",
+    "512180",
+    "530320",
+    "541640",
+    "541660",
+    "55230",
+    "579180",
+    "812560"
+  ],
+  "deleted_configs": [
+    "config/3641000.json",
+    "dist/config/3641000.json",
+    "config/469820.json",
+    "dist/config/469820.json",
+    "config/812560.json",
+    "dist/config/812560.json",
+    "config/512180.json",
+    "dist/config/512180.json",
+    "config/3291080.json",
+    "dist/config/3291080.json",
+    "config/541640.json",
+    "dist/config/541640.json",
+    "config/541660.json",
+    "dist/config/541660.json",
+    "config/581520.json",
+    "dist/config/581520.json"
+  ],
+  "archived_configs": [],
+  "deleted_files": [
+    "config/_removed_login_3641000.json",
+    "dist/config/_removed_login_3641000.json",
+    "config/_removed_login_469820.json",
+    "dist/config/_removed_login_469820.json",
+    "config/_removed_login_812560.json",
+    "dist/config/_removed_login_812560.json",
+    "config/_removed_login_512180.json",
+    "dist/config/_removed_login_512180.json",
+    "config/_removed_login_3291080.json",
+    "dist/config/_removed_login_3291080.json",
+    "config/_removed_login_541640.json",
+    "dist/config/_removed_login_541640.json",
+    "config/_removed_login_541660.json",
+    "dist/config/_removed_login_541660.json",
+    "config/_removed_login_581520.json",
+    "dist/config/_removed_login_581520.json"
+  ],
+  "cleanup_note": "另一 agent 停止占用后，已删除 8 份空配置的 config/dist 共 16 个归档文件。"
+}

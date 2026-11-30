@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>官方汉化游戏 Keylol 重复条目清理</title>
+<style>
+body { font-family: "Microsoft YaHei", system-ui, sans-serif; margin: 32px; color: #1f2329; background: #fff; }
+h1 { font-size: 22px; margin-bottom: 8px; }
+.meta { color: #646a73; margin-bottom: 18px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid #e5e6eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f5f6f7; }
+.ok { color: #1a7f37; font-weight: 600; }
+.note { background: #f0f7ff; border: 1px solid #b8d8ff; border-radius: 6px; padding: 12px; margin: 16px 0; }
+</style>
+</head>
+<body>
+<h1>官方汉化游戏 Keylol 重复条目清理</h1>
+<div class="meta">左栏置顶的 4 个官方汉化游戏各移除 1 条本次从其乐导入的重复补丁；官方补丁与导入前已有条目均保留。另按用户要求移除了 Killer is Dead 旧的 1.5.1 条目。</div>
+
+<div class="note">
+  这 4 个 APPID 在本次导入前已有官方汉化补丁，Keylol 批次只追加了 1 条，移除后补丁数正好回到导入前基线。
+  复核：<span class="ok">4 条重复全部移除，官方补丁仍在，config/dist 字节一致，全库解析 0 错误</span>。
+</div>
+
+<table>
+<thead><tr><th>APPID</th><th>游戏</th><th>保留的官方补丁</th><th>移除的 Keylol 条目</th><th>补丁数</th></tr></thead>
+<tbody>
+<tr><td>1414250</td><td>CORPSE FACTORY</td><td>简体中文汉化补丁 v1.0.0</td><td>CORPSE FACTORY 尸体工厂 汉化补丁<br><small>keylol-1053996</small></td><td>2 → 1</td></tr>
+<tr><td>261110</td><td>Killer is Dead - Nightmare Edition</td><td>简繁中文整合补丁 v1.5.2</td><td>Killer is Dead - Nightmare Edition 杀手已死 汉化补丁<br><small>keylol-113108</small></td><td>6 → 5</td></tr>
+<tr><td>626600</td><td>Lost Dimension</td><td>简体中文汉化补丁 v1.0</td><td>Lost Dimension 失落的次元 汉化补丁<br><small>keylol-1054869</small></td><td>3 → 2</td></tr>
+<tr><td>322630</td><td>Mind Zero (MIND≒0 / 意零)</td><td>繁体中文汉化补丁 v1.0.0</td><td>Mind Zero (MIND≒ 汉化补丁<br><small>keylol-1054931</small></td><td>2 → 1</td></tr>
+</tbody>
+</table>
+
+<h2>额外移除的旧 1.5.1 条目</h2>
+<table>
+<thead><tr><th>APPID</th><th>游戏</th><th>移除的条目</th><th>版本</th><th>补丁数</th></tr></thead>
+<tbody>
+<tr><td>261110</td><td>Killer is Dead - Nightmare Edition</td><td>Killer is Dead - Nightmare Edition 汉化补丁<br><small>keylol-241477</small></td><td>1.5.1</td><td>5 → 4</td></tr>
+</tbody>
+</table>
+</body>
+</html>

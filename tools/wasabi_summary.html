@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WASABI Entertainment R18 补丁收录汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#101418;color:#e6edf3;
+font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:17px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #2b333c}
+.sub{color:#8b98a5;margin-bottom:24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.stat{flex:1;min-width:140px;background:#182028;border:1px solid #2b333c;
+border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;color:#6cc7ff}
+.stat span{color:#8b98a5;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#161d24;
+border:1px solid #2b333c;border-radius:8px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #232c35;vertical-align:top}
+th{background:#1c2530;color:#a9b7c6;font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.badge.ok{background:#123a2a;color:#5fd39b}
+.badge.fail{background:#4a1f22;color:#ff8b8b}
+.mono{font-family:ui-monospace,Consolas,monospace;color:#a9c7e8}
+.small{font-size:12px;color:#9aa8b6}
+.note{background:#182028;border-left:3px solid #6cc7ff;padding:12px 16px;
+border-radius:0 8px 8px 0;margin:14px 0;color:#c6d2de}
+code{background:#222c36;padding:1px 5px;border-radius:4px;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>WASABI Entertainment · R18 补丁收录汇总</h1>
+<div class="sub">来源 <a href="https://wasabi.sub.jp/" style="color:#6cc7ff">https://wasabi.sub.jp/</a>
+ · 安装说明 <a href="https://wasabi.sub.jp/how/" style="color:#6cc7ff">https://wasabi.sub.jp/how/</a>
+ · 生成于 2026-11-15T22:43:25+08:00</div>
+
+<div class="stats">
+<div class="stat"><b>66</b><span>官网列出游戏</span></div>
+<div class="stat"><b>30</b><span>新增配置</span></div>
+<div class="stat"><b>36</b><span>仅 Steam DLC（不收录）</span></div>
+<div class="stat"><b>12</b><span>校验项</span></div>
+<div class="stat"><b>0</b><span>失败项</span></div>
+</div>
+
+<div class="note">
+<b>收录口径</b>：官网共 66 款游戏、66 个真实 Steam APPID。
+其中 30 款在官网 <code>patch/</code> 目录提供 R18 追加补丁 ZIP 直链，已全部收录；
+其余 36 款官网只放「Steam 免费 DLC」提示图，没有补丁包可下载，
+按「只收录补丁 / 增量包」的项目规则不建配置。<br><br>
+<b>为什么体积大仍算补丁</b>：这些 ZIP 为厂商官网发布的官方 R18 追加内容包
+（含大量 CG / 语音素材，故几百 MB ~ 1.8 GB），配官方 <code>/how</code> 安装向导：
+解压 ZIP → 运行包内 exe → 粘贴 Steam 游戏安装目录。它们依赖已安装的 Steam 全年龄版本体，
+不是游戏本体或完整整合包，与上次 shinnku 资源站的 <code>steam版 (files).rar</code> 性质不同。
+</div>
+
+<h2>安装方式（已写入每份配置的 notes / description）</h2>
+<div class="note">
+官网教程：Steam 库 → 右键游戏 → 属性 → 已安装文件 → 浏览，复制地址栏路径；
+把补丁 ZIP <b>完整解压</b>，运行包内 exe 安装程序，在向导里粘贴该路径。
+本工具按 <code>type=installer</code> 处理，只负责下载与弹窗提示：
+请在「安装包已就绪」弹窗选「否」，再到 <code>downloads/&lt;APPID&gt;/</code> 手动解压运行，
+切勿把压缩包内容直接覆盖进游戏目录。找不到路径时可在配置里填 <code>installDir</code>。
+</div>
+
+<h2>校验结果（12 项，0 项失败）</h2>
+<table><thead><tr><th style="width:70px">状态</th><th style="width:290px">校验项</th><th>说明</th></tr></thead>
+<tbody><tr><td><span class="badge ok">OK</span></td><td>GameConfig.from_dict 全部可解析</td><td>30/30 份通过</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>APPID 与官网一一对应，且与文件名一致</td><td>30 个真实 Steam APPID，均为纯数字且来自官网商店链接</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>全部补丁 category=r18 / type=installer / 官网直链</td><td>30 个条目均为 R18 安装包，url 指向官网 patch/ 目录</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>「厂商认证」标记生效</td><td>cert=vendor → UI 显示厂商认证蓝勾（VENDOR_HOSTS 未含该域名，故显式写入）</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>notes 含安装向导与手动解压说明</td><td>30 份均写明「解压 zip → 运行 exe → 粘贴 Steam 目录」</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>config 与 dist/config 逐字节一致</td><td>30 份全部一致</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>ConfigStore 全库回归</td><td>加载 1881 款游戏，0 份解析错误</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>补丁 id 在游戏内唯一</td><td>每个 APPID 仅一条 wasabi-r18-patch</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>36 款仅 Steam DLC 的作品未误建配置</td><td>36 款官网无补丁包，保持不收录</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>未改动任何现有配置</td><td>检查其余 1852 份配置，无 wasabi 补丁痕迹</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>官网补丁直链可访问（HEAD 探测）</td><td>30/30 个返回 200 application/zip</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>补丁包体积已记录并判定为增量补丁</td><td>1.8 MB ~ 1769.7 MB；来源为厂商官网 patch/ 目录 + 官方安装向导 + 依赖 Steam 全年龄本体，属 R18 追加内容包而非游戏本体</td></tr></tbody></table>
+
+<h2>新增配置清单（30 份，config 与 dist/config 各一份）</h2>
+<table><thead><tr><th style="width:110px">APPID</th><th>游戏名</th><th>补丁包</th><th style="width:130px">直链探测</th></tr></thead>
+<tbody><tr><td class="mono">3855160</td><td>vampire girl-堕落的吸血鬼-</td><td class="mono small">vampire_girl_patch.zip</td><td><span class="badge ok">200 · 2 MB</span></td></tr>
+<tr><td class="mono">3404810</td><td>阿莉斯特拉的炼金作坊</td><td class="mono small">Alistella&#x27;s_Alchemy_Lab_patch.zip</td><td><span class="badge ok">200 · 7 MB</span></td></tr>
+<tr><td class="mono">1965280</td><td>光樱闪姫普利塞</td><td class="mono small">prisseceal_patch.zip</td><td><span class="badge ok">200 · 1302 MB</span></td></tr>
+<tr><td class="mono">2164630</td><td>和你在一起生活的日子</td><td class="mono small">Breathe_With_You_patch.zip</td><td><span class="badge ok">200 · 611 MB</span></td></tr>
+<tr><td class="mono">2056150</td><td>勇者一行与妖魔的考验</td><td class="mono small">Heroes_and_Test_of_Succubus_patch.zip</td><td><span class="badge ok">200 · 298 MB</span></td></tr>
+<tr><td class="mono">1963740</td><td>Succubus Puttel</td><td class="mono small">SuccubusPuttel_patch.zip</td><td><span class="badge ok">200 · 1770 MB</span></td></tr>
+<tr><td class="mono">1964670</td><td>Succubus in Wonderland</td><td class="mono small">Succubus_In_Wonderland_patch.zip</td><td><span class="badge ok">200 · 1034 MB</span></td></tr>
+<tr><td class="mono">2024890</td><td>Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong</td><td class="mono small">isekaideishi_patch.zip</td><td><span class="badge ok">200 · 503 MB</span></td></tr>
+<tr><td class="mono">1901450</td><td>某个教团的潜入搜查</td><td class="mono small">Infiltrating_a_Cult_patch.zip</td><td><span class="badge ok">200 · 40 MB</span></td></tr>
+<tr><td class="mono">1995280</td><td>hopeless.</td><td class="mono small">hopeless_patch.zip</td><td><span class="badge ok">200 · 1433 MB</span></td></tr>
+<tr><td class="mono">1963060</td><td>奴隶们</td><td class="mono small">slaves_patch.zip</td><td><span class="badge ok">200 · 409 MB</span></td></tr>
+<tr><td class="mono">1896800</td><td>小桃的纠结</td><td class="mono small">momoconflict_patch.zip</td><td><span class="badge ok">200 · 648 MB</span></td></tr>
+<tr><td class="mono">1885520</td><td>欢迎来到阿鲁毕恩！</td><td class="mono small">welcome_to_albion_patch.zip</td><td><span class="badge ok">200 · 657 MB</span></td></tr>
+<tr><td class="mono">1892700</td><td>驱魔少女夏洛特</td><td class="mono small">Exorcist_Charlotte_patch.zip</td><td><span class="badge ok">200 · 745 MB</span></td></tr>
+<tr><td class="mono">1893960</td><td>Re: Collector</td><td class="mono small">Re_collector.zip</td><td><span class="badge ok">200 · 887 MB</span></td></tr>
+<tr><td class="mono">1836520</td><td>Wailing Guignol</td><td class="mono small">Wailing_Guignol_patch.zip</td><td><span class="badge ok">200 · 565 MB</span></td></tr>
+<tr><td class="mono">1786750</td><td>出走的王女</td><td class="mono small">iedeoujo_patch.zip</td><td><span class="badge ok">200 · 439 MB</span></td></tr>
+<tr><td class="mono">1809250</td><td>转生到RPG世界将NPC给…</td><td class="mono small">got_reincarnated_into_a_world_of_rpg_full_of_npcs_patch.zip</td><td><span class="badge ok">200 · 534 MB</span></td></tr>
+<tr><td class="mono">1747300</td><td>瑟罗巴斯梦幻冒险</td><td class="mono small">SelobusFantasy_patch.zip</td><td><span class="badge ok">200 · 324 MB</span></td></tr>
+<tr><td class="mono">1789130</td><td>你的妖怪后宫</td><td class="mono small">monster_PIMP_patch</td><td><span class="badge ok">200 · 250 MB</span></td></tr>
+<tr><td class="mono">1751070</td><td>魔法少女阿杏</td><td class="mono small">mahoushoujo_anzu_patch.zip</td><td><span class="badge ok">200 · 456 MB</span></td></tr>
+<tr><td class="mono">1684480</td><td>阿尼艾丝的工房</td><td class="mono small">atelier_agnes_patch.zip</td><td><span class="badge ok">200 · 748 MB</span></td></tr>
+<tr><td class="mono">1724840</td><td>魔拳师莎拉</td><td class="mono small">makenshi_sara_patch.zip</td><td><span class="badge ok">200 · 256 MB</span></td></tr>
+<tr><td class="mono">1684780</td><td>勇者泽库斯</td><td class="mono small">hero_zex_patch.zip</td><td><span class="badge ok">200 · 753 MB</span></td></tr>
+<tr><td class="mono">1646180</td><td>魅魔瑠奈和情色迷宫</td><td class="mono small">Succubus_Runa.zip</td><td><span class="badge ok">200 · 1228 MB</span></td></tr>
+<tr><td class="mono">1678770</td><td>狂喜精灵升天拳 -娜露露的色情冒险武剧-</td><td class="mono small">ecstasy_elf_shotenken_patch.zip</td><td><span class="badge ok">200 · 378 MB</span></td></tr>
+<tr><td class="mono">1667110</td><td>轮回</td><td class="mono small">Metempsychosis_patch.zip</td><td><span class="badge ok">200 · 694 MB</span></td></tr>
+<tr><td class="mono">1607170</td><td>魔法少女诺布尔・劳斯</td><td class="mono small">noble_rose_patch.zip</td><td><span class="badge ok">200 · 606 MB</span></td></tr>
+<tr><td class="mono">1500110</td><td>KNIGHT SLAVE ～堕落的暗黑女战士～</td><td class="mono small">Knightslave_patch.zip</td><td><span class="badge ok">200 · 444 MB</span></td></tr>
+<tr><td class="mono">1435010</td><td>魅魔★钟爱!</td><td class="mono small">succubus_connect_patch.zip</td><td><span class="badge ok">200 · 1252 MB</span></td></tr></tbody></table>
+
+<h2>未收录：仅 Steam 免费 DLC / 官网无补丁包（36 款）</h2>
+<div class="sub">这些作品的 R18 内容由 Steam 客户端以免费 DLC 形式分发，无需补丁文件，
+因此不进补丁库；如需改成占位配置，可另行补录。</div>
+<table><thead><tr><th style="width:110px">APPID</th><th>游戏名</th><th style="width:220px">官网形态</th></tr></thead>
+<tbody><tr><td class="mono">3855140</td><td>月夜的灯火</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">3367320</td><td>巴夫罗与色情陷阱迷宫</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">3386200</td><td>魔法师艾丽莎的催眠出租奋斗记</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">3227350</td><td>Abduction！？おっぱい星人</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">3130080</td><td>Prison Break Princess</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2659870</td><td>巴吉尼亚战记</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2659850</td><td>BIO SECRET</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2659860</td><td>炎战士烈焰</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2107150</td><td>奴隶公司</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2120870</td><td>修女莉濑的受难</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2098120</td><td>你被驱逐了</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">2052080</td><td>梅尔的魔女试验</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1894370</td><td>猫又奇谭</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1934360</td><td>魅魔梅尔尼亚</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1997130</td><td>佩兹的骑士艾莲与迷宫城镇索多姆</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1989840</td><td>公会前台接待员菲利斯</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1931710</td><td>梦中的爱丽丝</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1989820</td><td>艾丽斯・英特鲁德</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1994450</td><td>全能・魔法！</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1896090</td><td>鲜血之爪</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1886150</td><td>魔物娘大师</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1864530</td><td>魅魔的诱惑陷阱地牢</td><td class="small">官网未列补丁按钮</td></tr>
+<tr><td class="mono">1855760</td><td>勇者大战魔物娘</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1864650</td><td>龙姬阿纳斯塔西娅</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1743530</td><td>米莱依优与幻惑森林的甘露</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1720040</td><td>梅里娅与恶鬼之岛</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1665250</td><td>恶梦</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1652220</td><td>冒险者莉兹和情色迷宫</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1667720</td><td>魔王吉尔-REVIVAL-</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1653030</td><td>召唤师莲和情色迷宫</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1500120</td><td>DARK SPHERE</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1500100</td><td>苏菲利亚的使魔</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1449330</td><td>饮料吧侍女 -回归-</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1307560</td><td>DEMON’S SWORD SNAKES ～诅咒之蛇的美梦～</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1300270</td><td>血之代价</td><td class="small">Steam 免费 DLC 提示</td></tr>
+<tr><td class="mono">1056050</td><td>LONGING RING OF ESCA</td><td class="small">Steam 免费 DLC 提示</td></tr></tbody></table>
+
+<h2>可复跑脚本</h2>
+<div class="note">
+<code>tools/wasabi_scrape.py</code> 解析 REST API 首页 →
+<code>tools/wasabi_links.py</code> 批量探测直链 →
+<code>tools/wasabi_gen_configs.py --dry-run</code> 预演 / 正式生成 →
+<code>tools/wasabi_verify.py</code> 校验并刷新本报告。
+中间产物：<code>wasabi_rest.json</code>（完整首页 HTML）、<code>wasabi_raw.json</code>（66 行标题）、
+<code>wasabi_games.json</code>（结构化清单）、<code>wasabi_gen_report.json</code>、<code>wasabi_links.json</code>。
+</div>
+</div></body></html>

@@ -34,6 +34,11 @@ signing/*.pfx
 nul
 *.log
 
+# 抓取过程中的中间产物：网页存档、清理前的配置备份（备份里含 <APPID>.json，绝不能入库）
+tools/*_pages/
+tools/*_html/
+tools/*_backup/
+
 # SteamOS 构建：下载的打包工具与自检生成的报告页不入库
 steamos/packaging/appimagetool-x86_64.AppImage
 steamos/packaging/runtime-x86_64

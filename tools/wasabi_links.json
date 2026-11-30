@@ -1,0 +1,277 @@
+{
+  "count": 30,
+  "ok": 30,
+  "failed": 0,
+  "results": [
+    {
+      "url": "https://wasabi.sub.jp/patch/succubus_connect_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1312973428,
+      "ok": true,
+      "appid": "1435010",
+      "name": "魅魔★钟爱!"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Knightslave_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 465591633,
+      "ok": true,
+      "appid": "1500110",
+      "name": "KNIGHT SLAVE ～堕落的暗黑女战士～"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/noble_rose_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 635246105,
+      "ok": true,
+      "appid": "1607170",
+      "name": "Magical Girl Noble Rose"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Succubus_Runa.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1287130393,
+      "ok": true,
+      "appid": "1646180",
+      "name": "魅魔瑠奈和情色迷宫"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Metempsychosis_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 727285728,
+      "ok": true,
+      "appid": "1667110",
+      "name": "轮回"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/ecstasy_elf_shotenken_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 395842127,
+      "ok": true,
+      "appid": "1678770",
+      "name": "狂喜精灵升天拳 -娜露露的色情冒险武剧-"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/atelier_agnes_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 784104334,
+      "ok": true,
+      "appid": "1684480",
+      "name": "阿尼艾丝的工房"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/hero_zex_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 789311386,
+      "ok": true,
+      "appid": "1684780",
+      "name": "勇者泽库斯"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/makenshi_sara_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 268943252,
+      "ok": true,
+      "appid": "1724840",
+      "name": "魔拳师莎拉"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/SelobusFantasy_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 340134922,
+      "ok": true,
+      "appid": "1747300",
+      "name": "瑟罗巴斯梦幻冒险"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/mahoushoujo_anzu_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 478592727,
+      "ok": true,
+      "appid": "1751070",
+      "name": "魔法少女阿杏"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/iedeoujo_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 460575723,
+      "ok": true,
+      "appid": "1786750",
+      "name": "出走的王女"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/monster_PIMP_patch",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 261976844,
+      "ok": true,
+      "appid": "1789130",
+      "name": "你的妖怪后宫"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/got_reincarnated_into_a_world_of_rpg_full_of_npcs_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 560254698,
+      "ok": true,
+      "appid": "1809250",
+      "name": "转生到RPG世界将NPC给…"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Wailing_Guignol_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 591931178,
+      "ok": true,
+      "appid": "1836520",
+      "name": "Wailing Guignol"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/welcome_to_albion_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 689227514,
+      "ok": true,
+      "appid": "1885520",
+      "name": "欢迎来到阿鲁毕恩！"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Exorcist_Charlotte_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 780887306,
+      "ok": true,
+      "appid": "1892700",
+      "name": "驱魔少女夏洛特"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Re_collector.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 930387012,
+      "ok": true,
+      "appid": "1893960",
+      "name": "Re: Collector"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/momoconflict_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 679295961,
+      "ok": true,
+      "appid": "1896800",
+      "name": "小桃的纠结"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Infiltrating_a_Cult_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 41509632,
+      "ok": true,
+      "appid": "1901450",
+      "name": "某个教团的潜入搜查"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/slaves_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 428780603,
+      "ok": true,
+      "appid": "1963060",
+      "name": "奴隶们"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/SuccubusPuttel_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1855648258,
+      "ok": true,
+      "appid": "1963740",
+      "name": "Succubus Puttel"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Succubus_In_Wonderland_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1084274272,
+      "ok": true,
+      "appid": "1964670",
+      "name": "Succubus in Wonderland"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/prisseceal_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1365616737,
+      "ok": true,
+      "appid": "1965280",
+      "name": "光樱闪姫普利塞"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/hopeless_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1502474193,
+      "ok": true,
+      "appid": "1995280",
+      "name": "hopeless."
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/isekaideishi_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 527728977,
+      "ok": true,
+      "appid": "2024890",
+      "name": "Reincarnated in a stone in a different world, I want to protect the girl, so I will be strong"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Heroes_and_Test_of_Succubus_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 312036580,
+      "ok": true,
+      "appid": "2056150",
+      "name": "勇者一行与妖魔的考验"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Breathe_With_You_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 640689802,
+      "ok": true,
+      "appid": "2164630",
+      "name": "和你在一起生活的日子"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/Alistella's_Alchemy_Lab_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 7257648,
+      "ok": true,
+      "appid": "3404810",
+      "name": "阿莉斯特拉的炼金作坊"
+    },
+    {
+      "url": "https://wasabi.sub.jp/patch/vampire_girl_patch.zip",
+      "http": 200,
+      "content_type": "application/zip",
+      "size": 1920640,
+      "ok": true,
+      "appid": "3855160",
+      "name": "vampire girl-堕落的吸血鬼-"
+    }
+  ]
+}

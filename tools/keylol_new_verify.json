@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "config/dist 字节一致",
+      "ok": true,
+      "detail": "异常 []"
+    },
+    {
+      "name": "已有配置基线保留",
+      "ok": true,
+      "detail": "异常 []"
+    },
+    {
+      "name": "新条目字段规范",
+      "ok": true,
+      "detail": "tid 14 命中 14 异常 []"
+    },
+    {
+      "name": "城通旧域名为零",
+      "ok": true,
+      "detail": "异常 []"
+    },
+    {
+      "name": "帖子与资源说明正确",
+      "ok": true,
+      "detail": "异常 []"
+    },
+    {
+      "name": "全库配置可解析",
+      "ok": true,
+      "detail": "异常 []"
+    }
+  ],
+  "failed": 0,
+  "config_total": 2784,
+  "new_patches": 14,
+  "source_threads": 14
+}

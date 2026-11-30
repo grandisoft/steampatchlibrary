@@ -1,0 +1,74 @@
+{
+  "generated_at": "2026-11-15T22:43:25+08:00",
+  "source": "https://wasabi.sub.jp/",
+  "page_games": 66,
+  "created": 30,
+  "skipped": 0,
+  "no_patch": 36,
+  "checked": 12,
+  "failed": 0,
+  "link_ok": 30,
+  "link_total": 30,
+  "results": [
+    {
+      "name": "GameConfig.from_dict 全部可解析",
+      "state": "ok",
+      "detail": "30/30 份通过"
+    },
+    {
+      "name": "APPID 与官网一一对应，且与文件名一致",
+      "state": "ok",
+      "detail": "30 个真实 Steam APPID，均为纯数字且来自官网商店链接"
+    },
+    {
+      "name": "全部补丁 category=r18 / type=installer / 官网直链",
+      "state": "ok",
+      "detail": "30 个条目均为 R18 安装包，url 指向官网 patch/ 目录"
+    },
+    {
+      "name": "「厂商认证」标记生效",
+      "state": "ok",
+      "detail": "cert=vendor → UI 显示厂商认证蓝勾（VENDOR_HOSTS 未含该域名，故显式写入）"
+    },
+    {
+      "name": "notes 含安装向导与手动解压说明",
+      "state": "ok",
+      "detail": "30 份均写明「解压 zip → 运行 exe → 粘贴 Steam 目录」"
+    },
+    {
+      "name": "config 与 dist/config 逐字节一致",
+      "state": "ok",
+      "detail": "30 份全部一致"
+    },
+    {
+      "name": "ConfigStore 全库回归",
+      "state": "ok",
+      "detail": "加载 1881 款游戏，0 份解析错误"
+    },
+    {
+      "name": "补丁 id 在游戏内唯一",
+      "state": "ok",
+      "detail": "每个 APPID 仅一条 wasabi-r18-patch"
+    },
+    {
+      "name": "36 款仅 Steam DLC 的作品未误建配置",
+      "state": "ok",
+      "detail": "36 款官网无补丁包，保持不收录"
+    },
+    {
+      "name": "未改动任何现有配置",
+      "state": "ok",
+      "detail": "检查其余 1852 份配置，无 wasabi 补丁痕迹"
+    },
+    {
+      "name": "官网补丁直链可访问（HEAD 探测）",
+      "state": "ok",
+      "detail": "30/30 个返回 200 application/zip"
+    },
+    {
+      "name": "补丁包体积已记录并判定为增量补丁",
+      "state": "ok",
+      "detail": "1.8 MB ~ 1769.7 MB；来源为厂商官网 patch/ 目录 + 官方安装向导 + 依赖 Steam 全年龄本体，属 R18 追加内容包而非游戏本体"
+    }
+  ]
+}

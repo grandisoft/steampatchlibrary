@@ -1,0 +1,3163 @@
+{
+  "generated_at": "2026-11-17T01:57:57",
+  "source_threads": 754,
+  "created": [
+    {
+      "appid": "726340",
+      "name": "Alchemist's Castle",
+      "patches": 1
+    },
+    {
+      "appid": "245300",
+      "name": "Disney Epic Mickey 2: The Power of Two 迪士尼传奇米奇 2",
+      "patches": 1
+    },
+    {
+      "appid": "2380320",
+      "name": "Choice of Life: Wild Islands（人生抉择：野生岛屿）",
+      "patches": 1
+    },
+    {
+      "appid": "278360",
+      "name": "A Story About My Uncle",
+      "patches": 1
+    },
+    {
+      "appid": "314410",
+      "name": "SmileRampage Knights/暴虐骑士",
+      "patches": 1
+    },
+    {
+      "appid": "527190",
+      "name": "World End Economica Epsoid",
+      "patches": 1
+    },
+    {
+      "appid": "33100",
+      "name": "AlienShooter",
+      "patches": 1
+    },
+    {
+      "appid": "275200",
+      "name": "Westerado: Double Barreled 西部正义:双管猎枪",
+      "patches": 1
+    },
+    {
+      "appid": "3139140",
+      "name": "This Is Not Your House 这不是你的房子",
+      "patches": 1
+    },
+    {
+      "appid": "989040",
+      "name": "After Hours",
+      "patches": 1
+    },
+    {
+      "appid": "241620",
+      "name": "审判官",
+      "patches": 1
+    },
+    {
+      "appid": "466500",
+      "name": "35MM",
+      "patches": 1
+    },
+    {
+      "appid": "2240600",
+      "name": "シンセティック・デイズ，",
+      "patches": 1
+    },
+    {
+      "appid": "1147690",
+      "name": "NGU Idle",
+      "patches": 1
+    },
+    {
+      "appid": "3200060",
+      "name": "与东风谷早苗的神风一起",
+      "patches": 2
+    },
+    {
+      "appid": "42670",
+      "name": "转载【经典FPS】奇点（Singularity）剧情字幕",
+      "patches": 2
+    },
+    {
+      "appid": "6880",
+      "name": "正当防卫1",
+      "patches": 1
+    },
+    {
+      "appid": "91700",
+      "name": "E.Y.E: Divine Cybermancy",
+      "patches": 1
+    },
+    {
+      "appid": "21010",
+      "name": "Watchmen: The End Is Nigh 守望者：终结将至",
+      "patches": 1
+    },
+    {
+      "appid": "13530",
+      "name": "波斯王子：王者无双",
+      "patches": 1
+    },
+    {
+      "appid": "254460",
+      "name": "恶夜杀机",
+      "patches": 1
+    },
+    {
+      "appid": "42730",
+      "name": "007血石 汉化补丁",
+      "patches": 1
+    },
+    {
+      "appid": "460700",
+      "name": "Song of the Deep",
+      "patches": 1
+    },
+    {
+      "appid": "271760",
+      "name": "地牢领主 Dungeon Lords MMXII",
+      "patches": 1
+    },
+    {
+      "appid": "1106830",
+      "name": "Rainbow Billy The Curse of the Leviathan 彩虹比利：利维坦的诅咒",
+      "patches": 1
+    },
+    {
+      "appid": "1708010",
+      "name": "The Expanse: A Telltale Series 苍穹浩瀚",
+      "patches": 1
+    },
+    {
+      "appid": "1574240",
+      "name": "Dread Delusion",
+      "patches": 1
+    },
+    {
+      "appid": "241410",
+      "name": "CastleStorm",
+      "patches": 1
+    },
+    {
+      "appid": "552500",
+      "name": "战锤：末世鼠疫2",
+      "patches": 1
+    },
+    {
+      "appid": "3909960",
+      "name": "病房：封闭病区",
+      "patches": 1
+    },
+    {
+      "appid": "2019300",
+      "name": "Dokimon",
+      "patches": 1
+    },
+    {
+      "appid": "5342930",
+      "name": "病房2",
+      "patches": 1
+    },
+    {
+      "appid": "4243940",
+      "name": "SnowBot",
+      "patches": 1
+    },
+    {
+      "appid": "1035050",
+      "name": "Alt-Frequencies",
+      "patches": 1
+    },
+    {
+      "appid": "46550",
+      "name": "Post Mortem（超能力侦探）",
+      "patches": 1
+    },
+    {
+      "appid": "2121510",
+      "name": "Tenebris Somnia暗夜梦魇，融合像素与真人影像的心理恐怖，噩梦侵蚀现...",
+      "patches": 1
+    },
+    {
+      "appid": "2844850",
+      "name": "FANTASIAN Neo Dimension",
+      "patches": 2
+    },
+    {
+      "appid": "258010",
+      "name": "Ring Runner: Flight of the Sages",
+      "patches": 1
+    },
+    {
+      "appid": "741140",
+      "name": "Baldr Sky",
+      "patches": 1
+    },
+    {
+      "appid": "1793030",
+      "name": "沙加全系列PC",
+      "patches": 1
+    },
+    {
+      "appid": "694500",
+      "name": "ArmyMen RTS",
+      "patches": 1
+    },
+    {
+      "appid": "245170",
+      "name": "骷髅女孩：二度返场/Skullgirls",
+      "patches": 1
+    },
+    {
+      "appid": "363090",
+      "name": "信长之野望-革新 威力加强版",
+      "patches": 1
+    },
+    {
+      "appid": "628140",
+      "name": "信长之野望：天下创世 威力加强版",
+      "patches": 1
+    },
+    {
+      "appid": "606680",
+      "name": "银色幻想",
+      "patches": 1
+    },
+    {
+      "appid": "5061200",
+      "name": "STEAM深渊号角",
+      "patches": 1
+    },
+    {
+      "appid": "285500",
+      "name": "燃烧飞车 系列",
+      "patches": 1
+    },
+    {
+      "appid": "1286830",
+      "name": "（转发）星球大战：旧共和国ol",
+      "patches": 1
+    },
+    {
+      "appid": "338800",
+      "name": "七个王国 2 HD",
+      "patches": 1
+    },
+    {
+      "appid": "4249140",
+      "name": "DINO CRISIS",
+      "patches": 1
+    },
+    {
+      "appid": "1303670",
+      "name": "WORLD OF ART JIGSAW PUZZLES",
+      "patches": 1
+    },
+    {
+      "appid": "4921760",
+      "name": "英雄无敌3",
+      "patches": 1
+    },
+    {
+      "appid": "635940",
+      "name": "Little Busters Switch版本",
+      "patches": 2
+    },
+    {
+      "appid": "1373550",
+      "name": "吸血莱恩2：终极剪辑版",
+      "patches": 1
+    },
+    {
+      "appid": "3669870",
+      "name": "控制：共振",
+      "patches": 1
+    },
+    {
+      "appid": "3861710",
+      "name": "「Otterly Lost」",
+      "patches": 1
+    },
+    {
+      "appid": "3575980",
+      "name": "幻想少女大战",
+      "patches": 1
+    },
+    {
+      "appid": "1018010",
+      "name": "2026中秋献礼！恶魔城Advance+多米纳斯+周年纪念 正式汉化发布",
+      "patches": 1
+    },
+    {
+      "appid": "5099430",
+      "name": "西风狂诗曲 重制版",
+      "patches": 1
+    },
+    {
+      "appid": "525240",
+      "name": "失落的斯菲尔",
+      "patches": 1
+    },
+    {
+      "appid": "875800",
+      "name": "废土",
+      "patches": 1
+    },
+    {
+      "appid": "218740",
+      "name": "皮德",
+      "patches": 1
+    },
+    {
+      "appid": "1875670",
+      "name": "Gigant",
+      "patches": 1
+    },
+    {
+      "appid": "254780",
+      "name": "地球帝国",
+      "patches": 1
+    },
+    {
+      "appid": "4027450",
+      "name": "特鲁尼克大冒险",
+      "patches": 1
+    },
+    {
+      "appid": "400160",
+      "name": "Concrete Jungle",
+      "patches": 1
+    },
+    {
+      "appid": "3971730",
+      "name": "Donutal",
+      "patches": 1
+    },
+    {
+      "appid": "2369900",
+      "name": "恶魔城多米纳斯合集（Castlevania Dominus Collection）完整",
+      "patches": 2
+    },
+    {
+      "appid": "2176930",
+      "name": "圣塔神记",
+      "patches": 1
+    },
+    {
+      "appid": "252630",
+      "name": "Eldritch",
+      "patches": 1
+    },
+    {
+      "appid": "687260",
+      "name": "Tokyo Dark 东京暗影",
+      "patches": 1
+    },
+    {
+      "appid": "242570",
+      "name": "Space Hulk (Classic)",
+      "patches": 1
+    },
+    {
+      "appid": "25990",
+      "name": "Majesty HD",
+      "patches": 1
+    },
+    {
+      "appid": "337000",
+      "name": "杀出重围：人类分裂",
+      "patches": 3
+    },
+    {
+      "appid": "311010",
+      "name": "The Way",
+      "patches": 1
+    },
+    {
+      "appid": "324680",
+      "name": "Impossible Creatures",
+      "patches": 2
+    },
+    {
+      "appid": "253980",
+      "name": "Enclave",
+      "patches": 2
+    },
+    {
+      "appid": "73020",
+      "name": "王权",
+      "patches": 1
+    },
+    {
+      "appid": "3247030",
+      "name": "瑞尔：扭曲世界与动荡时代（Rhell: Warped Worlds & Troubled Times）",
+      "patches": 1
+    },
+    {
+      "appid": "3516590",
+      "name": "基于GPT制作的Allumeria",
+      "patches": 1
+    },
+    {
+      "appid": "1182310",
+      "name": "霍布地冢的发掘The Excavation of Hob's Barrow",
+      "patches": 1
+    },
+    {
+      "appid": "3859630",
+      "name": "合金装备",
+      "patches": 1
+    },
+    {
+      "appid": "2080800",
+      "name": "死啮/死印2/Spirit Hunter: Death Mark II",
+      "patches": 1
+    },
+    {
+      "appid": "1269640",
+      "name": "灯塔松镇（Beacon Pines）",
+      "patches": 1
+    },
+    {
+      "appid": "12130",
+      "name": "侠盗猎魔",
+      "patches": 2
+    },
+    {
+      "appid": "1243850",
+      "name": "This Bed We Made",
+      "patches": 1
+    },
+    {
+      "appid": "3934250",
+      "name": "静谧田园",
+      "patches": 1
+    },
+    {
+      "appid": "20530",
+      "name": "红色派系",
+      "patches": 1
+    },
+    {
+      "appid": "1373510",
+      "name": "吸血莱恩：终极剪辑版",
+      "patches": 1
+    },
+    {
+      "appid": "32370",
+      "name": "星球大战：旧共和国武士",
+      "patches": 1
+    },
+    {
+      "appid": "44350",
+      "name": "GRID",
+      "patches": 1
+    },
+    {
+      "appid": "2747770",
+      "name": "星期三",
+      "patches": 1
+    },
+    {
+      "appid": "441830",
+      "name": "祭物与雪之刹那/我是刹那",
+      "patches": 1
+    },
+    {
+      "appid": "1594040",
+      "name": "Dangerous Driving 本地化+本地音乐模组（火爆狂飙原核心团队制作的独立游戏）",
+      "patches": 1
+    },
+    {
+      "appid": "1872790",
+      "name": "Luckitown",
+      "patches": 1
+    },
+    {
+      "appid": "405290",
+      "name": "Charlie Murder/杀戮查理",
+      "patches": 1
+    },
+    {
+      "appid": "13570",
+      "name": "细胞分裂3：混沌理论",
+      "patches": 1
+    },
+    {
+      "appid": "1416960",
+      "name": "「永瀑镇｜Everafter Falls」",
+      "patches": 1
+    },
+    {
+      "appid": "1890740",
+      "name": "卡牌之声：被囚禁的魔物",
+      "patches": 1
+    },
+    {
+      "appid": "963000",
+      "name": "「青蛙侦探三部曲｜Frog Detective",
+      "patches": 1
+    },
+    {
+      "appid": "268990",
+      "name": "The Dishwasher: Vampire Smile/洗碗工：吸血鬼的微笑",
+      "patches": 1
+    },
+    {
+      "appid": "17430",
+      "name": "极品飞车",
+      "patches": 1
+    },
+    {
+      "appid": "1409530",
+      "name": "类rogue游戏Neophyte/魔法学徒",
+      "patches": 1
+    },
+    {
+      "appid": "1615100",
+      "name": "最后的战役传承合集/The Last Stand Legacy Collection",
+      "patches": 1
+    },
+    {
+      "appid": "4656700",
+      "name": "老爹摩卡咖啡店豪华版/Papa's Mocharia Deluxe",
+      "patches": 1
+    },
+    {
+      "appid": "4782890",
+      "name": "The bird of the north",
+      "patches": 1
+    },
+    {
+      "appid": "2800080",
+      "name": "神偷VR：暗影遗产 Steam版",
+      "patches": 1
+    },
+    {
+      "appid": "336140",
+      "name": "Unavowed（秘密结社）",
+      "patches": 1
+    },
+    {
+      "appid": "252370",
+      "name": "The Shivah（七日丧期：犹太教版）",
+      "patches": 1
+    },
+    {
+      "appid": "4249150",
+      "name": "Breath of Fire IV 龙战士",
+      "patches": 1
+    },
+    {
+      "appid": "4449410",
+      "name": "东京迷城 ex+",
+      "patches": 1
+    },
+    {
+      "appid": "2667690",
+      "name": "免费游戏「TEST TEST TEST」个人",
+      "patches": 1
+    },
+    {
+      "appid": "4515660",
+      "name": "好评如潮的免费游戏「Control, I'm Not Coming Back」个人",
+      "patches": 1
+    },
+    {
+      "appid": "80310",
+      "name": "Gemini Rue（双子座行动）",
+      "patches": 1
+    },
+    {
+      "appid": "648390",
+      "name": "免费游戏「Marie's Room|玛丽的房间」个人",
+      "patches": 1
+    },
+    {
+      "appid": "384110",
+      "name": "瘟疫",
+      "patches": 1
+    },
+    {
+      "appid": "37000",
+      "name": "膨压",
+      "patches": 1
+    },
+    {
+      "appid": "360740",
+      "name": "Downwell",
+      "patches": 1
+    },
+    {
+      "appid": "286160",
+      "name": "桌游模拟器 上古卷轴第二纪元的背叛者 基础+一扩 全",
+      "patches": 1
+    },
+    {
+      "appid": "33230",
+      "name": "刺客信条2(Assassin's Creed II)",
+      "patches": 1
+    },
+    {
+      "appid": "203160",
+      "name": "古墓丽影",
+      "patches": 1
+    },
+    {
+      "appid": "3340810",
+      "name": "王国英雄：失落传说3",
+      "patches": 3
+    },
+    {
+      "appid": "2600",
+      "name": "吸血鬼避世血族",
+      "patches": 1
+    },
+    {
+      "appid": "1650590",
+      "name": "Nightmare Frames噩梦映画",
+      "patches": 1
+    },
+    {
+      "appid": "379720",
+      "name": "转载 毁灭战士",
+      "patches": 1
+    },
+    {
+      "appid": "364390",
+      "name": "Downfall坠落",
+      "patches": 1
+    },
+    {
+      "appid": "329380",
+      "name": "Stealth Inc 2（潜行公司2）",
+      "patches": 1
+    },
+    {
+      "appid": "253110",
+      "name": "The Cat Lady猫夫人",
+      "patches": 1
+    },
+    {
+      "appid": "4659940",
+      "name": "Booster Pack Heroes Demo",
+      "patches": 1
+    },
+    {
+      "appid": "1426010",
+      "name": "克苏鲁式 科幻恐怖解密神作 沉睡：骨图腾 STASIS: BONE TOTEM STEAM",
+      "patches": 1
+    },
+    {
+      "appid": "3336240",
+      "name": "「呱呱归家记|Walk The Frog」个人",
+      "patches": 1
+    },
+    {
+      "appid": "1395520",
+      "name": "超自然推理之旅 布莱克庄园降灵会The Seance of Blake Manor",
+      "patches": 1
+    },
+    {
+      "appid": "3081840",
+      "name": "Chrono Gear: Warden of Time",
+      "patches": 1
+    },
+    {
+      "appid": "2536520",
+      "name": "暗黑破坏神2（Diablo II）",
+      "patches": 1
+    },
+    {
+      "appid": "1578720",
+      "name": "「Scrabdackle」个人",
+      "patches": 1
+    },
+    {
+      "appid": "6910",
+      "name": "初代Deus Ex（杀出重围）民间",
+      "patches": 1
+    },
+    {
+      "appid": "15270",
+      "name": "Cold Fear 极度深寒手柄修复+",
+      "patches": 2
+    },
+    {
+      "appid": "300550",
+      "name": "暗影狂奔：龙陨",
+      "patches": 1
+    },
+    {
+      "appid": "2776090",
+      "name": "「Lay of the Land」个人",
+      "patches": 1
+    },
+    {
+      "appid": "1388770",
+      "name": "Cruelty Squad",
+      "patches": 1
+    },
+    {
+      "appid": "2107540",
+      "name": "Seafrog",
+      "patches": 1
+    },
+    {
+      "appid": "3195790",
+      "name": "White Knuckle/白色关节",
+      "patches": 1
+    },
+    {
+      "appid": "368160",
+      "name": "WORLD END ECONOMiCA episode.",
+      "patches": 1
+    },
+    {
+      "appid": "3762790",
+      "name": "Terraformental",
+      "patches": 1
+    },
+    {
+      "appid": "1887400",
+      "name": "好评如潮「ANTONBLAST」个人",
+      "patches": 1
+    },
+    {
+      "appid": "966320",
+      "name": "好评如潮「Later Alligator」个人",
+      "patches": 1
+    },
+    {
+      "appid": "3929740",
+      "name": "细胞分裂：明日潘多拉",
+      "patches": 1
+    },
+    {
+      "appid": "1484720",
+      "name": "重大更新",
+      "patches": 1
+    },
+    {
+      "appid": "1907440",
+      "name": "Super Lone Survivor",
+      "patches": 1
+    },
+    {
+      "appid": "1722860",
+      "name": "「Munchkin Digital | 小白世纪」个人",
+      "patches": 1
+    },
+    {
+      "appid": "3054820",
+      "name": "2026元旦献礼 Furry でびるコネクショん/恶魔链接 官方授权简体中文汉化补丁发布",
+      "patches": 1
+    },
+    {
+      "appid": "3667230",
+      "name": "The Deadseat",
+      "patches": 1
+    },
+    {
+      "appid": "3243190",
+      "name": "「Psychopomp GOLD」个人",
+      "patches": 1
+    },
+    {
+      "appid": "1305300",
+      "name": "Love Love School Days",
+      "patches": 1
+    },
+    {
+      "appid": "2097890",
+      "name": "UE",
+      "patches": 1
+    },
+    {
+      "appid": "257030",
+      "name": "机甲游戏「Project Nimbus: Complete Edition」个人",
+      "patches": 1
+    },
+    {
+      "appid": "1892420",
+      "name": "「The Bunny Graveyard」个人",
+      "patches": 1
+    },
+    {
+      "appid": "3015510",
+      "name": "夺城之誓：遗产收藏/Decision Legacy Collection",
+      "patches": 1
+    },
+    {
+      "appid": "3619760",
+      "name": "宵暗饼干/yoiyami biscuit",
+      "patches": 1
+    },
+    {
+      "appid": "1259420",
+      "name": "往日不再 Days Gone",
+      "patches": 1
+    },
+    {
+      "appid": "2870350",
+      "name": "Pipistrello and the Cursed Yoyo",
+      "patches": 1
+    },
+    {
+      "appid": "868520",
+      "name": "杀手",
+      "patches": 1
+    },
+    {
+      "appid": "3108510",
+      "name": "FlyKnight",
+      "patches": 1
+    },
+    {
+      "appid": "571310",
+      "name": "SteamWorld/蒸汽世界系列官方",
+      "patches": 1
+    },
+    {
+      "appid": "20",
+      "name": "沙加 碧翠之境",
+      "patches": 2
+    },
+    {
+      "appid": "359390",
+      "name": "Amnesia™: Memories",
+      "patches": 1
+    },
+    {
+      "appid": "729040",
+      "name": "无主之地",
+      "patches": 1
+    },
+    {
+      "appid": "2446600",
+      "name": "类火焰纹章战棋游戏——晦暗神祇",
+      "patches": 1
+    },
+    {
+      "appid": "1494470",
+      "name": "全员恶人（BUSTAFELLOWS）",
+      "patches": 1
+    },
+    {
+      "appid": "1271100",
+      "name": "Deadly Premonition",
+      "patches": 1
+    },
+    {
+      "appid": "1190400",
+      "name": "The Wonderful",
+      "patches": 1
+    },
+    {
+      "appid": "10150",
+      "name": "(适配官方",
+      "patches": 3
+    },
+    {
+      "appid": "33220",
+      "name": "Splinter Cell Conviction 细胞分裂 断罪 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "1359980",
+      "name": "夺命邮差脑损伤/POSTAL Brain Damaged",
+      "patches": 1
+    },
+    {
+      "appid": "1186740",
+      "name": "凯尔正出名/Kyle is Famous",
+      "patches": 1
+    },
+    {
+      "appid": "530320",
+      "name": "流浪之歌/Wandersong",
+      "patches": 1
+    },
+    {
+      "appid": "2668430",
+      "name": "黎之轨迹2",
+      "patches": 1
+    },
+    {
+      "appid": "6850",
+      "name": "Hitman",
+      "patches": 1
+    },
+    {
+      "appid": "494600",
+      "name": "地球黎明绿色",
+      "patches": 1
+    },
+    {
+      "appid": "229480",
+      "name": "龙与地下城：秘影历代记 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "3046550",
+      "name": "VoiceAttack2",
+      "patches": 1
+    },
+    {
+      "appid": "648100",
+      "name": "人狼村之谜黄泉",
+      "patches": 1
+    },
+    {
+      "appid": "3527290",
+      "name": "最新版",
+      "patches": 1
+    },
+    {
+      "appid": "269250",
+      "name": "WORLD END ECONOMiCA episode.",
+      "patches": 1
+    },
+    {
+      "appid": "252610",
+      "name": "加拿大死亡之路",
+      "patches": 2
+    },
+    {
+      "appid": "686720",
+      "name": "沙加：绯红恩典 绯色的野望",
+      "patches": 1
+    },
+    {
+      "appid": "34270",
+      "name": "SEGA Mega Drive and Genesis Classics 前端",
+      "patches": 1
+    },
+    {
+      "appid": "3580580",
+      "name": "杰克驴铁匠：武器与战士/Jacksmith: Weapons and Warriors",
+      "patches": 1
+    },
+    {
+      "appid": "209120",
+      "name": "街霸X铁拳 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "3373660",
+      "name": "Look Outside",
+      "patches": 1
+    },
+    {
+      "appid": "1681600",
+      "name": "Cornucopia/丰饶镇物语",
+      "patches": 1
+    },
+    {
+      "appid": "2365810",
+      "name": "伪王权/Pseudoregalia",
+      "patches": 1
+    },
+    {
+      "appid": "1877650",
+      "name": "无命令战术",
+      "patches": 1
+    },
+    {
+      "appid": "882100",
+      "name": "XCOM奇美拉-和风史诗武器MOD",
+      "patches": 1
+    },
+    {
+      "appid": "4720",
+      "name": "死刑犯：罪恶起源",
+      "patches": 1
+    },
+    {
+      "appid": "2274610",
+      "name": "桃の華は鮮血に染まる",
+      "patches": 1
+    },
+    {
+      "appid": "3433490",
+      "name": "suki suki love demo",
+      "patches": 1
+    },
+    {
+      "appid": "223810",
+      "name": "伊苏",
+      "patches": 1
+    },
+    {
+      "appid": "3038340",
+      "name": "混乱大格斗传承合集/Chaos Faction Legacy Collection",
+      "patches": 1
+    },
+    {
+      "appid": "790060",
+      "name": "虚空之雨落在她的心上",
+      "patches": 1
+    },
+    {
+      "appid": "1458300",
+      "name": "The Gap（心隙）",
+      "patches": 1
+    },
+    {
+      "appid": "1606340",
+      "name": "艾略西斯征服",
+      "patches": 1
+    },
+    {
+      "appid": "2882080",
+      "name": "DE:Fanastasis",
+      "patches": 2
+    },
+    {
+      "appid": "3259470",
+      "name": "老爹披萨店豪华版/Papa's Pizzaria Deluxe",
+      "patches": 1
+    },
+    {
+      "appid": "305980",
+      "name": "Heavy Fire Shattered Spear / Afghanistan 战火纷飞 破碎之矛/阿富汗 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "1812370",
+      "name": "宵夜",
+      "patches": 1
+    },
+    {
+      "appid": "2719200",
+      "name": "战国无双",
+      "patches": 1
+    },
+    {
+      "appid": "601150",
+      "name": "鬼泣",
+      "patches": 1
+    },
+    {
+      "appid": "28050",
+      "name": "杀出重围：人类革命",
+      "patches": 1
+    },
+    {
+      "appid": "31180",
+      "name": "Telltale出的猴岛传奇全五章-绿色",
+      "patches": 1
+    },
+    {
+      "appid": "730820",
+      "name": "猴岛的诅咒（The Curse of Monkey Island）",
+      "patches": 2
+    },
+    {
+      "appid": "35000",
+      "name": "迷你忍者 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "1448030",
+      "name": "Press Any Button",
+      "patches": 1
+    },
+    {
+      "appid": "55230",
+      "name": "SteamDeck&GOG可用】Saints Row 黑道圣徒系列 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "2229830",
+      "name": "命令与征服：秘密行动",
+      "patches": 1
+    },
+    {
+      "appid": "2731870",
+      "name": "伊苏",
+      "patches": 1
+    },
+    {
+      "appid": "339190",
+      "name": "死亡同步：明日到今日 Dead Synchronicity",
+      "patches": 1
+    },
+    {
+      "appid": "1082710",
+      "name": "Bug Fables虫虫寓言",
+      "patches": 1
+    },
+    {
+      "appid": "426690",
+      "name": "Narcissu",
+      "patches": 1
+    },
+    {
+      "appid": "2738750",
+      "name": "雷纳提斯",
+      "patches": 1
+    },
+    {
+      "appid": "650510",
+      "name": "折腾ZONE OF THE ENDERS THE",
+      "patches": 1
+    },
+    {
+      "appid": "335300",
+      "name": "魂",
+      "patches": 1
+    },
+    {
+      "appid": "1748660",
+      "name": "卡牌之声 不成器之巫女",
+      "patches": 1
+    },
+    {
+      "appid": "296490",
+      "name": "Gemcraft（宝石争霸）系列：暗影争霸&寒霜之怒完美",
+      "patches": 1
+    },
+    {
+      "appid": "1250",
+      "name": "杀戮空间",
+      "patches": 1
+    },
+    {
+      "appid": "1034940",
+      "name": "寒蝉鸣泣之时：皆杀篇",
+      "patches": 1
+    },
+    {
+      "appid": "2291760",
+      "name": "老爹冰淇淋店豪华版/Papa's Freezeria Deluxe",
+      "patches": 1
+    },
+    {
+      "appid": "577480",
+      "name": "寒蝉鸣泣之时：目明篇",
+      "patches": 1
+    },
+    {
+      "appid": "2299900",
+      "name": "Felvidek",
+      "patches": 1
+    },
+    {
+      "appid": "526490",
+      "name": "寒蝉鸣泣之时：暇溃篇",
+      "patches": 1
+    },
+    {
+      "appid": "472870",
+      "name": "寒蝉鸣泣之时：祟杀篇",
+      "patches": 1
+    },
+    {
+      "appid": "1849250",
+      "name": "EA SPORTS™ WRC",
+      "patches": 1
+    },
+    {
+      "appid": "42700",
+      "name": "使命召唤7：黑色行动",
+      "patches": 1
+    },
+    {
+      "appid": "481510",
+      "name": "林中之夜Night in the Woods",
+      "patches": 1
+    },
+    {
+      "appid": "1367550",
+      "name": "王国保卫战",
+      "patches": 1
+    },
+    {
+      "appid": "230780",
+      "name": "游戏开发工具 Articy:Draft",
+      "patches": 1
+    },
+    {
+      "appid": "2229850",
+      "name": "命令与征服系列正版",
+      "patches": 1
+    },
+    {
+      "appid": "2741560",
+      "name": "模拟城市",
+      "patches": 1
+    },
+    {
+      "appid": "383180",
+      "name": "死亡岛：激流-终极版",
+      "patches": 1
+    },
+    {
+      "appid": "15190",
+      "name": "战火兄弟连",
+      "patches": 2
+    },
+    {
+      "appid": "1647550",
+      "name": "新美妙世界",
+      "patches": 1
+    },
+    {
+      "appid": "1998530",
+      "name": "宵暗舞者/Yoiyami Dancers",
+      "patches": 1
+    },
+    {
+      "appid": "2443110",
+      "name": "骨雕南岛 第一部",
+      "patches": 1
+    },
+    {
+      "appid": "1005300",
+      "name": "The Jackbox Party Pack",
+      "patches": 1
+    },
+    {
+      "appid": "1290490",
+      "name": "用XUnity机翻大多数Unity游戏，以UNBEATABLE [white label]为例，附微修机翻",
+      "patches": 1
+    },
+    {
+      "appid": "2131680",
+      "name": "合金装备",
+      "patches": 1
+    },
+    {
+      "appid": "7000",
+      "name": "古墓丽影7：传说",
+      "patches": 1
+    },
+    {
+      "appid": "8000",
+      "name": "古墓丽影十周年纪念版",
+      "patches": 1
+    },
+    {
+      "appid": "1055850",
+      "name": "点击解谜 Inspector Waffles",
+      "patches": 1
+    },
+    {
+      "appid": "1434950",
+      "name": "高空舰队/HighFleet",
+      "patches": 1
+    },
+    {
+      "appid": "245730",
+      "name": "flashback",
+      "patches": 1
+    },
+    {
+      "appid": "17480",
+      "name": "STEAM版命令与征服系列",
+      "patches": 2
+    },
+    {
+      "appid": "231990",
+      "name": "超凡蜘蛛侠",
+      "patches": 1
+    },
+    {
+      "appid": "264140",
+      "name": "Pixel Piracy",
+      "patches": 1
+    },
+    {
+      "appid": "316430",
+      "name": "帝国之战",
+      "patches": 1
+    },
+    {
+      "appid": "24960",
+      "name": "Battlefield Bad Company 2（战地：叛逆连队2）",
+      "patches": 1
+    },
+    {
+      "appid": "220700",
+      "name": "RPG Maker VX Ace",
+      "patches": 1
+    },
+    {
+      "appid": "292030",
+      "name": "巫师",
+      "patches": 2
+    },
+    {
+      "appid": "1971650",
+      "name": "官中",
+      "patches": 1
+    },
+    {
+      "appid": "47790",
+      "name": "荣誉勋章2010",
+      "patches": 1
+    },
+    {
+      "appid": "371660",
+      "name": "孤岛惊魂：原始杀戮",
+      "patches": 1
+    },
+    {
+      "appid": "1620",
+      "name": "Jagged Alliance",
+      "patches": 1
+    },
+    {
+      "appid": "22320",
+      "name": "上古卷轴",
+      "patches": 1
+    },
+    {
+      "appid": "1172650",
+      "name": "INDUSTRIA已更新",
+      "patches": 1
+    },
+    {
+      "appid": "1659420",
+      "name": "神秘海域 盗贼传奇合集日语配音",
+      "patches": 1
+    },
+    {
+      "appid": "71250",
+      "name": "索尼克大冒险 DX",
+      "patches": 1
+    },
+    {
+      "appid": "1271280",
+      "name": "裂隙巫师",
+      "patches": 1
+    },
+    {
+      "appid": "700820",
+      "name": "TFM: The First Men",
+      "patches": 1
+    },
+    {
+      "appid": "948740",
+      "name": "AI：梦境档案",
+      "patches": 1
+    },
+    {
+      "appid": "703320",
+      "name": "Hidden & Dangerous",
+      "patches": 1
+    },
+    {
+      "appid": "1708520",
+      "name": "F",
+      "patches": 1
+    },
+    {
+      "appid": "311210",
+      "name": "cod",
+      "patches": 1
+    },
+    {
+      "appid": "12",
+      "name": "龙腾世纪审判",
+      "patches": 1
+    },
+    {
+      "appid": "1246020",
+      "name": "NOeSIS的开发者C大新作，Q-bit（第一章）",
+      "patches": 1
+    },
+    {
+      "appid": "421020",
+      "name": "尘埃4（DiRT 4）",
+      "patches": 1
+    },
+    {
+      "appid": "9450",
+      "name": "Warhammer®",
+      "patches": 1
+    },
+    {
+      "appid": "1237970",
+      "name": "泰坦陨落",
+      "patches": 1
+    },
+    {
+      "appid": "3920",
+      "name": "Sid Meier's Pirates! - 席德梅尔海盗 绿色",
+      "patches": 1
+    },
+    {
+      "appid": "1250650",
+      "name": "AI*少女",
+      "patches": 1
+    },
+    {
+      "appid": "758370",
+      "name": "个人",
+      "patches": 1
+    },
+    {
+      "appid": "22450",
+      "name": "猎杀：恶魔熔炉/Hunted: The Demon’s Forge™",
+      "patches": 1
+    },
+    {
+      "appid": "938380",
+      "name": "家园：重建王国",
+      "patches": 1
+    },
+    {
+      "appid": "208500",
+      "name": "F",
+      "patches": 1
+    },
+    {
+      "appid": "395620",
+      "name": "小不点寻宝记2 Ittle Dew2",
+      "patches": 1
+    },
+    {
+      "appid": "315340",
+      "name": "A.R.E.S.灭绝计划EX",
+      "patches": 1
+    },
+    {
+      "appid": "369230",
+      "name": "功夫熊猫:传奇对决绿色",
+      "patches": 1
+    },
+    {
+      "appid": "587100",
+      "name": "伊苏",
+      "patches": 1
+    },
+    {
+      "appid": "11420",
+      "name": "Jericho 耶利哥 动画字幕版",
+      "patches": 1
+    },
+    {
+      "appid": "339340",
+      "name": "生化危机",
+      "patches": 2
+    },
+    {
+      "appid": "464920",
+      "name": "Surviving Mars简",
+      "patches": 1
+    },
+    {
+      "appid": "449960",
+      "name": "壓倒性好評~迷宮探索RPG~惡魔之書Book of Demons~Tacodream",
+      "patches": 1
+    },
+    {
+      "appid": "25890",
+      "name": "看大家对钢",
+      "patches": 1
+    },
+    {
+      "appid": "431540",
+      "name": "Frosty Kiss（Everlasting Summer后传）",
+      "patches": 1
+    },
+    {
+      "appid": "21090",
+      "name": "极度恐慌/战栗突击 和 极度恐慌撤离点/战栗突击复仇之路 官方",
+      "patches": 2
+    },
+    {
+      "appid": "435150",
+      "name": "神界：原罪",
+      "patches": 1
+    },
+    {
+      "appid": "366380",
+      "name": "汉化大佬r514783确定将进行Myth游戏的官方汉化工作",
+      "patches": 1
+    },
+    {
+      "appid": "238090",
+      "name": "狙击精英3",
+      "patches": 1
+    },
+    {
+      "appid": "388880",
+      "name": "抱着希望看了下 oxenfree 居然",
+      "patches": 1
+    },
+    {
+      "appid": "352520",
+      "name": "沉默年代/the silent age",
+      "patches": 1
+    },
+    {
+      "appid": "312450",
+      "name": "分享一个Order of Battle: World War II 的",
+      "patches": 1
+    },
+    {
+      "appid": "427190",
+      "name": "Dead Rising 丧尸围城",
+      "patches": 1
+    },
+    {
+      "appid": "358130",
+      "name": "The Curious Expedition（奇妙探险）",
+      "patches": 1
+    },
+    {
+      "appid": "434310",
+      "name": "imprint-X 社区翻译 （参与完成别忘了在Translated By里署名）",
+      "patches": 1
+    },
+    {
+      "appid": "402710",
+      "name": "Osiris:NewDawn“奥西里斯:新黎明”",
+      "patches": 1
+    },
+    {
+      "appid": "7670",
+      "name": "生化奇兵重制版",
+      "patches": 1
+    },
+    {
+      "appid": "901583",
+      "name": "横行霸道",
+      "patches": 1
+    },
+    {
+      "appid": "285330",
+      "name": "过山车大亨2",
+      "patches": 1
+    },
+    {
+      "appid": "63910",
+      "name": "Kings Bounty - CrossWorlds/国王的恩赐：交错世界",
+      "patches": 1
+    },
+    {
+      "appid": "19930",
+      "name": "工人物语",
+      "patches": 1
+    },
+    {
+      "appid": "56437",
+      "name": "战锤",
+      "patches": 1
+    },
+    {
+      "appid": "367500",
+      "name": "龙之信条 蒹葭-游侠",
+      "patches": 1
+    },
+    {
+      "appid": "413410",
+      "name": "弹丸论破：希望的学园与绝望的高中生 扑家",
+      "patches": 1
+    },
+    {
+      "appid": "418300",
+      "name": "Wick 烛芯正版可用",
+      "patches": 1
+    },
+    {
+      "appid": "246420",
+      "name": "皇家守卫军",
+      "patches": 1
+    },
+    {
+      "appid": "25900",
+      "name": "国王的恩赐：传奇",
+      "patches": 3
+    },
+    {
+      "appid": "227220",
+      "name": "Sang-Froid - Tales of Werewolv/冷静:狼人传说",
+      "patches": 1
+    },
+    {
+      "appid": "48210",
+      "name": "工人物语",
+      "patches": 1
+    },
+    {
+      "appid": "35130",
+      "name": "劳拉与光之守护者正确的",
+      "patches": 1
+    },
+    {
+      "appid": "233470",
+      "name": "Evoland 进化之地",
+      "patches": 1
+    },
+    {
+      "appid": "17460",
+      "name": "Mass Effect",
+      "patches": 1
+    },
+    {
+      "appid": "207400",
+      "name": "eXceed 3rd / 翡翠击破3",
+      "patches": 1
+    },
+    {
+      "appid": "342580",
+      "name": "12 Labours of Hercules 正版可用 可解成就",
+      "patches": 1
+    },
+    {
+      "appid": "305620",
+      "name": "The Long Dark",
+      "patches": 1
+    },
+    {
+      "appid": "289580",
+      "name": "侵略：统治欧洲 Aggression: Reign over Europe",
+      "patches": 1
+    },
+    {
+      "appid": "206440",
+      "name": "去月球",
+      "patches": 1
+    },
+    {
+      "appid": "3020",
+      "name": "狂野西部",
+      "patches": 1
+    },
+    {
+      "appid": "239030",
+      "name": "Papers, Please-steam",
+      "patches": 1
+    },
+    {
+      "appid": "34010",
+      "name": "Alpha Protocol",
+      "patches": 1
+    },
+    {
+      "appid": "269050",
+      "name": "Year Walk（漫漫旅途）",
+      "patches": 1
+    },
+    {
+      "appid": "12150",
+      "name": "马克思佩恩",
+      "patches": 1
+    },
+    {
+      "appid": "111800",
+      "name": "Blocks That Matter 台湾",
+      "patches": 1
+    },
+    {
+      "appid": "3170",
+      "name": "King's Bounty:Armored Princess/国王的恩赐：戎装公主",
+      "patches": 1
+    },
+    {
+      "appid": "33280",
+      "name": "3DM漢化。阿凡達。STEAM正版可用。",
+      "patches": 1
+    },
+    {
+      "appid": "15170",
+      "name": "英雄无敌V",
+      "patches": 1
+    }
+  ],
+  "appended": [
+    {
+      "appid": "610080",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "527280",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "20900",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "268050",
+      "before": 5,
+      "added": 2
+    },
+    {
+      "appid": "427510",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "214250",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "46480",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "235540",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "314830",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "240660",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "589360",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "549160",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "541670",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "783170",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "287700",
+      "before": 6,
+      "added": 2
+    },
+    {
+      "appid": "294860",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "2552430",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "399670",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "372360",
+      "before": 2,
+      "added": 3
+    },
+    {
+      "appid": "237630",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "987720",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "252030",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "23310",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "205230",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "245390",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "411300",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "57620",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "219150",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "206420",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "978300",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "351860",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "2006140",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "690790",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "645730",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "346940",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "446390",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "312780",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1238080",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "15100",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "952540",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "19980",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "241560",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "13600",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "250900",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "425580",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "410320",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "17470",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "13500",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "466300",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "4175330",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "242760",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1998340",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "208200",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "2056220",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1856600",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "6900",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "321190",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1173220",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1668540",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "719040",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "24840",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "4327530",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1393820",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1985690",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "377160",
+      "before": 3,
+      "added": 3
+    },
+    {
+      "appid": "980830",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "4122860",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "2240530",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "21690",
+      "before": 2,
+      "added": 4
+    },
+    {
+      "appid": "115320",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "1583230",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "589590",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "311560",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "289650",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "970560",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1030300",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "247430",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1355650",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "1846170",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "6860",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "2093940",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1154030",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1418180",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "202750",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "411830",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "542050",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1222700",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "286690",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "387290",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "205100",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "221040",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1593500",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "524220",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "1817070",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "1043810",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "38400",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "377840",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "1174940",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "460790",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "307690",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "401890",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1590230",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "692850",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "102500",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1973530",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "365770",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "12770",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "41500",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "13580",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "330830",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "204100",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "249680",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "8980",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "33440",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "42650",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "55150",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "65930",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "202310",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "930910",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "7110",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "551730",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "17410",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "3700",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "254700",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "234140",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "55110",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "4500",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "587260",
+      "before": 7,
+      "added": 2
+    },
+    {
+      "appid": "538680",
+      "before": 4,
+      "added": 2
+    },
+    {
+      "appid": "208730",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1145360",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1961950",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1552550",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "49540",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "225540",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "203750",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "208520",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "362960",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "47780",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "2518960",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1996010",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "41900",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "531200",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "970570",
+      "before": 4,
+      "added": 2
+    },
+    {
+      "appid": "438130",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "11480",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "40300",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "237110",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "438490",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "322190",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "311340",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "489830",
+      "before": 1,
+      "added": 4
+    },
+    {
+      "appid": "2620",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1055540",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "40800",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "4760",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "410890",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "17390",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "2291020",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "282400",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "2106840",
+      "before": 4,
+      "added": 2
+    },
+    {
+      "appid": "1378990",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1939160",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "45740",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "313690",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "597220",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "39680",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "222480",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "12140",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "220440",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "214490",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "587620",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "1746860",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "26500",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1238040",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "350080",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "1113570",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "10680",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "1198090",
+      "before": 4,
+      "added": 2
+    },
+    {
+      "appid": "313120",
+      "before": 2,
+      "added": 3
+    },
+    {
+      "appid": "291650",
+      "before": 5,
+      "added": 3
+    },
+    {
+      "appid": "913740",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "19000",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "46500",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "1328670",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "400170",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "991270",
+      "before": 5,
+      "added": 3
+    },
+    {
+      "appid": "22330",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "356050",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "105600",
+      "before": 10,
+      "added": 1
+    },
+    {
+      "appid": "1289310",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "209100",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "318020",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "590380",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "248820",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "231430",
+      "before": 4,
+      "added": 2
+    },
+    {
+      "appid": "945710",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "798460",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "1011390",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "527270",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "954740",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "736260",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "433340",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "858810",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "834530",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "57900",
+      "before": 2,
+      "added": 3
+    },
+    {
+      "appid": "619700",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "414700",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "838310",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "741510",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "208140",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "203770",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "638970",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "471010",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "11450",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "241600",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "579180",
+      "before": 2,
+      "added": 2
+    },
+    {
+      "appid": "281990",
+      "before": 5,
+      "added": 2
+    },
+    {
+      "appid": "202200",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "239140",
+      "before": 4,
+      "added": 3
+    },
+    {
+      "appid": "501590",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "222420",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "304650",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "345820",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "105450",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "424370",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "251150",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "237930",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "232050",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "239160",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "312660",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "231330",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "310060",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "208580",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "312840",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "383150",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "329490",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "399820",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "41070",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "304240",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "4570",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "67370",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "329050",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "212630",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "267490",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "348470",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "19900",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "213670",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "330840",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "232790",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "241930",
+      "before": 3,
+      "added": 2
+    },
+    {
+      "appid": "289130",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "219740",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "310490",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "246110",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "306550",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "237990",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "222730",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "329440",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "345370",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "335670",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "218620",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "253250",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "218820",
+      "before": 1,
+      "added": 3
+    },
+    {
+      "appid": "313730",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "24980",
+      "before": 1,
+      "added": 2
+    },
+    {
+      "appid": "281690",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "243970",
+      "before": 4,
+      "added": 1
+    },
+    {
+      "appid": "216910",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "260230",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "304930",
+      "before": 3,
+      "added": 1
+    },
+    {
+      "appid": "283270",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "298110",
+      "before": 6,
+      "added": 1
+    },
+    {
+      "appid": "12100",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "313480",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "245620",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "211400",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "233290",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "236730",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "264380",
+      "before": 5,
+      "added": 1
+    },
+    {
+      "appid": "236090",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "22230",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "226620",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "234670",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "6800",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "220820",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "225260",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "99900",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "58610",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "630",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "48720",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "63500",
+      "before": 2,
+      "added": 1
+    },
+    {
+      "appid": "40100",
+      "before": 1,
+      "added": 1
+    },
+    {
+      "appid": "3720",
+      "before": 1,
+      "added": 1
+    }
+  ],
+  "skipped_no_appid": 540,
+  "login_cleanup": {
+    "replaced": 13,
+    "removed": 13,
+    "deleted_configs": 14
+  },
+  "official_dup_cleanup": {
+    "removed": 4,
+    "targets": {
+      "1414250": "1053996",
+      "261110": "113108",
+      "626600": "1054869",
+      "322630": "1054931"
+    }
+  }
+}

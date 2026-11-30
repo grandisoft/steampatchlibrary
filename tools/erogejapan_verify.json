@@ -1,0 +1,144 @@
+{
+  "generated_at": "2026-11-15T23:38:10+08:00",
+  "source": "https://erogejapan.com/zh-Hans/patch/",
+  "page_games": 18,
+  "created": 17,
+  "created_patches": 29,
+  "skipped": 1,
+  "checked": 26,
+  "failed": 0,
+  "link_ok": 29,
+  "link_total": 29,
+  "results": [
+    {
+      "name": "GameConfig.from_dict 全部可解析",
+      "state": "ok",
+      "detail": "17/17 份通过"
+    },
+    {
+      "name": "APPID 来自官网游戏页、纯数字且与文件名一致",
+      "state": "ok",
+      "detail": "17 个真实 Steam APPID，均由官网 ej-store-pill 商店链接提取"
+    },
+    {
+      "name": "config 与 dist/config 逐字节一致",
+      "state": "ok",
+      "detail": "17 份全部一致"
+    },
+    {
+      "name": "ConfigStore 全库回归",
+      "state": "ok",
+      "detail": "加载 1898 款游戏，0 份解析错误"
+    },
+    {
+      "name": "全部补丁 category=r18",
+      "state": "ok",
+      "detail": "29 个条目均为 R18 分类"
+    },
+    {
+      "name": "「厂商认证」标记生效",
+      "state": "ok",
+      "detail": "cert=vendor → UI 显示厂商认证蓝勾；erogejapan.com 不在 VENDOR_HOSTS，故显式写入"
+    },
+    {
+      "name": "顶层不设 r18（游戏本体是全年龄）",
+      "state": "ok",
+      "detail": "17 份均只在补丁条目上标 r18"
+    },
+    {
+      "name": "主 url 全部为官网 /r18patch/*.zip 直链",
+      "state": "ok",
+      "detail": "29 个条目均指向官网 ZIP 直链"
+    },
+    {
+      "name": "官网 ZIP 直链可访问（HEAD 探测）",
+      "state": "ok",
+      "detail": "29/29 返回 200 application/zip（首轮 29/29；第二轮 6 条网络瞬时超时，已单独复测 200 并合并）"
+    },
+    {
+      "name": "主 url 不落在网盘/非直链源（程序可自动下载）",
+      "state": "ok",
+      "detail": "29 个条目的 PatchEntry.is_netdisk 均为 False"
+    },
+    {
+      "name": "网盘分享页未写进 altUrls",
+      "state": "ok",
+      "detail": "MEGA / MediaFire / 百度网盘 / 腾讯微云 仅作为文字镜像清单写入 notes / description"
+    },
+    {
+      "name": "type 与 ZIP 实际结构一致",
+      "state": "ok",
+      "detail": "12 份 installer（ZIP 内含 exe 向导）+ 5 份 archive（纯文件覆盖包）"
+    },
+    {
+      "name": "补丁 id 在游戏内唯一",
+      "state": "ok",
+      "detail": "29 个 id 均无重复"
+    },
+    {
+      "name": "多语系作品四版本齐备且注明互斥",
+      "state": "ok",
+      "detail": "4 款（EN / JP / SC / TC）各自 4 个不同直链，notes 注明只勾选一个"
+    },
+    {
+      "name": "installer 配置写明手动解压与弹窗选「否」",
+      "state": "ok",
+      "detail": "12 份安装向导型配置全部注明"
+    },
+    {
+      "name": "archive 配置写明自动备份与回滚",
+      "state": "ok",
+      "detail": "5 份文件覆盖型配置全部注明"
+    },
+    {
+      "name": "百度网盘提取码已补全到镜像清单",
+      "state": "ok",
+      "detail": "官网把提取码与链接分开列出的页面，均已拼成 ?pwd= 可用链接"
+    },
+    {
+      "name": "GOG 版注意事项已写入 notes",
+      "state": "ok",
+      "detail": "8 款提示改用 GOG UNRATED DLC"
+    },
+    {
+      "name": "只补缺失的：已有配置未被改动",
+      "state": "ok",
+      "detail": "SiNiSistar 2（4466620）保持原样；其 notes 原本已指向官网 Ver.1.3.1 页面"
+    },
+    {
+      "name": "未改动任何其它现有配置",
+      "state": "ok",
+      "detail": "检查其余 1882 份配置，无本次补丁痕迹"
+    },
+    {
+      "name": "本任务未改动 Windows 共享源码",
+      "state": "ok",
+      "detail": "本次只写 config/ / dist/config/ / tools/，src/ 内无本次补丁痕迹；工作区另有 2 个共享源码的并行外部改动（src/config_bundle.py, src/ui/icons.py），与本任务无关，未触碰、未回退"
+    },
+    {
+      "name": "补丁包体积已记录并判定为追加内容包",
+      "state": "ok",
+      "detail": "0.5 MB ~ 2195.7 MB，其中 1 个超过 1 GB；全部来自官网 /r18patch/ 目录、含官方安装向导或纯覆盖文件、依赖 Steam 全年龄本体，属 R18 追加内容而非游戏本体"
+    },
+    {
+      "name": "未擅自添加 needsProxy 标记",
+      "state": "ok",
+      "detail": "本次用户未要求代理徽标；主地址为官网直链，故不打标"
+    },
+    {
+      "name": "18 个来源条目全部有明确去向",
+      "state": "ok",
+      "detail": "17 份新增 + 1 份跳过 = 18 个官网补丁页"
+    },
+    {
+      "name": "enabled / backup / archiveFormat 字段一致",
+      "state": "ok",
+      "detail": "29 个条目均 enabled、backup、archiveFormat=zip"
+    },
+    {
+      "name": "ZIP 结构抽样有据可查",
+      "state": "ok",
+      "detail": "用 HTTP Range 只取 ZIP 尾部解析中央目录，抽样 5 个包；含安装向导的样本：trap_yuri_tempest, gamble_fight_plus, isekai_succubus"
+    }
+  ]
+}

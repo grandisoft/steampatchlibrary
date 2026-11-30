@@ -1,0 +1,130 @@
+{
+  "generated_at": "2026-11-16T00:33:43+08:00",
+  "source": "https://patches.nekonyansoft.com/",
+  "page_patches": 42,
+  "page_appids": 35,
+  "created_configs": 6,
+  "appended_configs": 29,
+  "added_patches": 42,
+  "link_ok": 43,
+  "link_total": 43,
+  "checked": 23,
+  "failed": 0,
+  "results": [
+    {
+      "name": "GameConfig.from_dict 全部可解析",
+      "state": "ok",
+      "detail": "35/35 份通过"
+    },
+    {
+      "name": "APPID 纯数字、来自官网商店链接、且文件名一致",
+      "state": "ok",
+      "detail": "35 个真实 Steam APPID；官网误写的 16196650 已更正为 2093420"
+    },
+    {
+      "name": "config 与 dist/config 逐字节一致",
+      "state": "ok",
+      "detail": "35 份全部一致"
+    },
+    {
+      "name": "ConfigStore 全库回归",
+      "state": "ok",
+      "detail": "加载 1904 款游戏，0 份解析错误"
+    },
+    {
+      "name": "新增 42 个官方补丁条目",
+      "state": "ok",
+      "detail": "实际 42 / 官网 42 条，分布在 35 份配置"
+    },
+    {
+      "name": "全部新增条目 category=r18",
+      "state": "ok",
+      "detail": "42 个条目均为 R18 分类（按用户口径）"
+    },
+    {
+      "name": "type=archive 且 archiveFormat 与扩展名一致",
+      "state": "ok",
+      "detail": "发行商说明为「解压 → 把文件全部复制到游戏安装目录 → 重启游戏」，程序自动解压覆盖并备份；CDN 不支持 Range，故按官网说明判定而非抽样 ZIP 结构"
+    },
+    {
+      "name": "压缩包格式逐条匹配",
+      "state": "ok",
+      "detail": "42 条 url 后缀与 archiveFormat 一致"
+    },
+    {
+      "name": "「厂商认证」标记生效",
+      "state": "ok",
+      "detail": "cert=vendor → 蓝勾；cdn.nekonyansoft.com / down.appendingpulse.jp 均不在 VENDOR_HOSTS"
+    },
+    {
+      "name": "主 url 全部为已验证直链（非网盘分享页）",
+      "state": "ok",
+      "detail": "42 条均为 cdn.nekonyansoft.com / down.appendingpulse.jp 直链，is_netdisk=False，程序可自动下载"
+    },
+    {
+      "name": "网盘 / 落地页未写进 altUrls",
+      "state": "ok",
+      "detail": "落地页、Google Drive、Dropbox 分享页只作为文字说明写进 description"
+    },
+    {
+      "name": "下载直链可访问（HEAD 探测）",
+      "state": "ok",
+      "detail": "43/43 返回 200 + 二进制 MIME；CDN 无 Content-Length 且不支持 Range；4 条 application/x-compressed 已加入 MIME 白名单"
+    },
+    {
+      "name": "补丁 id 在游戏内唯一",
+      "state": "ok",
+      "detail": "35 份配置内 id 均无重复"
+    },
+    {
+      "name": "enabled / backup / stripRoot 一致，未加 needsProxy",
+      "state": "ok",
+      "detail": "全部启用、自动备份、剥离单一顶层目录；本次未要求代理徽标"
+    },
+    {
+      "name": "29 份已有配置只做末尾追加（生成前基线比）",
+      "state": "ok",
+      "detail": "29 份原有补丁条数全部吻合，新条目构成连续后缀"
+    },
+    {
+      "name": "已有配置 notes 完全未改动",
+      "state": "ok",
+      "detail": "4 份 notes 前缀逐字一致，29 份均未混入本次来源文案"
+    },
+    {
+      "name": "原有补丁条目未被替换或改写",
+      "state": "ok",
+      "detail": "29 份配置的原有条目仍全部指向第三方来源"
+    },
+    {
+      "name": "6 份新配置结构完整",
+      "state": "ok",
+      "detail": "appid / name / installDir / r18=false / notes / patches 齐备"
+    },
+    {
+      "name": "3 个中文版落地页已解析成真实 7z 直链",
+      "state": "ok",
+      "detail": "落地页 / Google Drive / Dropbox 只作文字说明；初雪樱的增量包与完整版内容不同，未写入 altUrls"
+    },
+    {
+      "name": "官网 APPID 笔误已更正并写进说明",
+      "state": "ok",
+      "detail": "Steam appdetails 对 16196650 返回 success:false；storesearch 确认 Making Lovers After Stories = 2093420，配置已归并到该 APPID"
+    },
+    {
+      "name": "Stove / Update 分区未误收录",
+      "state": "ok",
+      "detail": "Stove 补丁为韩文 Stove 商店专用且无 Steam APPID；Update 分区官网注明 NOT for the Steam version"
+    },
+    {
+      "name": "35 个官网条目全部有明确去向",
+      "state": "ok",
+      "detail": "6 份新建 + 29 份追加 = 35 款；42 个官方条目"
+    },
+    {
+      "name": "本任务未改动 Windows 共享源码",
+      "state": "ok",
+      "detail": "src/ 内无本次补丁痕迹；本次只写 config/ / dist/config/ / tools/"
+    }
+  ]
+}

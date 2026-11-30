@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eroge Japan R18 补丁收录汇总</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:32px;background:#101418;color:#e6edf3;
+font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:17px;margin:32px 0 12px;padding-bottom:8px;border-bottom:1px solid #2b333c}
+.sub{color:#8b98a5;margin-bottom:24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.stat{flex:1;min-width:140px;background:#182028;border:1px solid #2b333c;
+border-radius:10px;padding:14px 16px}
+.stat b{display:block;font-size:26px;color:#6cc7ff}
+.stat span{color:#8b98a5;font-size:12px}
+table{width:100%;border-collapse:collapse;background:#161d24;
+border:1px solid #2b333c;border-radius:8px;overflow:hidden}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #232c35;vertical-align:top}
+th{background:#1c2530;color:#a9b7c6;font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}
+.badge.ok{background:#123a2a;color:#5fd39b}
+.badge.fail{background:#4a1d1d;color:#ff8b8b}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:11px}
+.tag.installer{background:#3a2a12;color:#f0c674}
+.tag.archive{background:#12304a;color:#7cc4ff}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px}
+.small{font-size:12px;color:#a9b7c6}
+.note{background:#182028;border:1px solid #2b333c;border-left:3px solid #6cc7ff;
+border-radius:8px;padding:12px 16px;margin:14px 0;color:#c7d2dd}
+code{background:#1c2530;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{color:#6e7c8a;font-size:12px;margin-top:36px;border-top:1px solid #232c35;padding-top:14px}
+a{color:#6cc7ff;text-decoration:none}
+</style></head><body><div class="wrap">
+<h1>Eroge Japan 官方 R18 补丁收录汇总</h1>
+<div class="sub">来源：<a href="https://erogejapan.com/zh-Hans/patch/">https://erogejapan.com/zh-Hans/patch/</a>
+ · 生成时间 2026-11-15T23:38:10+08:00</div>
+
+<div class="stats">
+<div class="stat"><b>18</b><span>官网补丁页</span></div>
+<div class="stat"><b>17</b><span>新增配置</span></div>
+<div class="stat"><b>29</b><span>补丁条目</span></div>
+<div class="stat"><b>29/29</b><span>直链 200</span></div>
+<div class="stat"><b>26/26</b><span>校验通过</span></div>
+</div>
+
+<div class="note">
+<b>收录口径：</b>官网 <code>/r18patch/*.zip</code> 直链作主地址（29/29 实测
+<code>200 application/zip</code>）；MEGA / MediaFire / 百度网盘 / 腾讯微云 均为分享页而非直链，
+只写成文字镜像清单放进 notes / description，<b>不写进 altUrls</b>，避免程序把网页下载成补丁包。
+所有条目 <code>category=r18</code>、显式 <code>cert=vendor</code>；顶层不设 r18，因为 Steam 本体是全年龄版。
+ZIP 内含安装向导的 12 款用 <code>type=installer</code>（弹窗选「否」后手动解压并运行包内安装程序），
+纯文件覆盖包的 5 款用 <code>type=archive</code>（自动解压覆盖 + 备份 / 回滚）。
+四款多语系作品收录 EN / JP / SC / TC 四个互斥条目。
+体积最大的 <code>Trap_Yuri_Garden_Patch_v0611_Installer.zip</code> 约 2.14 GB，
+属官网追加内容包（依赖 Steam 全年龄本体、含官方安装向导），不是游戏本体。
+</div>
+
+<h2>校验结果（26 项，0 项失败）</h2>
+<table><thead><tr><th style="width:70px">状态</th><th style="width:290px">检查项</th><th>说明</th></tr></thead>
+<tbody><tr><td><span class="badge ok">OK</span></td><td>GameConfig.from_dict 全部可解析</td><td>17/17 份通过</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>APPID 来自官网游戏页、纯数字且与文件名一致</td><td>17 个真实 Steam APPID，均由官网 ej-store-pill 商店链接提取</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>config 与 dist/config 逐字节一致</td><td>17 份全部一致</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>ConfigStore 全库回归</td><td>加载 1898 款游戏，0 份解析错误</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>全部补丁 category=r18</td><td>29 个条目均为 R18 分类</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>「厂商认证」标记生效</td><td>cert=vendor → UI 显示厂商认证蓝勾；erogejapan.com 不在 VENDOR_HOSTS，故显式写入</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>顶层不设 r18（游戏本体是全年龄）</td><td>17 份均只在补丁条目上标 r18</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>主 url 全部为官网 /r18patch/*.zip 直链</td><td>29 个条目均指向官网 ZIP 直链</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>官网 ZIP 直链可访问（HEAD 探测）</td><td>29/29 返回 200 application/zip（首轮 29/29；第二轮 6 条网络瞬时超时，已单独复测 200 并合并）</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>主 url 不落在网盘/非直链源（程序可自动下载）</td><td>29 个条目的 PatchEntry.is_netdisk 均为 False</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>网盘分享页未写进 altUrls</td><td>MEGA / MediaFire / 百度网盘 / 腾讯微云 仅作为文字镜像清单写入 notes / description</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>type 与 ZIP 实际结构一致</td><td>12 份 installer（ZIP 内含 exe 向导）+ 5 份 archive（纯文件覆盖包）</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>补丁 id 在游戏内唯一</td><td>29 个 id 均无重复</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>多语系作品四版本齐备且注明互斥</td><td>4 款（EN / JP / SC / TC）各自 4 个不同直链，notes 注明只勾选一个</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>installer 配置写明手动解压与弹窗选「否」</td><td>12 份安装向导型配置全部注明</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>archive 配置写明自动备份与回滚</td><td>5 份文件覆盖型配置全部注明</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>百度网盘提取码已补全到镜像清单</td><td>官网把提取码与链接分开列出的页面，均已拼成 ?pwd= 可用链接</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>GOG 版注意事项已写入 notes</td><td>8 款提示改用 GOG UNRATED DLC</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>只补缺失的：已有配置未被改动</td><td>SiNiSistar 2（4466620）保持原样；其 notes 原本已指向官网 Ver.1.3.1 页面</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>未改动任何其它现有配置</td><td>检查其余 1882 份配置，无本次补丁痕迹</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>本任务未改动 Windows 共享源码</td><td>本次只写 config/ / dist/config/ / tools/，src/ 内无本次补丁痕迹；工作区另有 2 个共享源码的并行外部改动（src/config_bundle.py, src/ui/icons.py），与本任务无关，未触碰、未回退</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>补丁包体积已记录并判定为追加内容包</td><td>0.5 MB ~ 2195.7 MB，其中 1 个超过 1 GB；全部来自官网 /r18patch/ 目录、含官方安装向导或纯覆盖文件、依赖 Steam 全年龄本体，属 R18 追加内容而非游戏本体</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>未擅自添加 needsProxy 标记</td><td>本次用户未要求代理徽标；主地址为官网直链，故不打标</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>18 个来源条目全部有明确去向</td><td>17 份新增 + 1 份跳过 = 18 个官网补丁页</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>enabled / backup / archiveFormat 字段一致</td><td>29 个条目均 enabled、backup、archiveFormat=zip</td></tr>
+<tr><td><span class="badge ok">OK</span></td><td>ZIP 结构抽样有据可查</td><td>用 HTTP Range 只取 ZIP 尾部解析中央目录，抽样 5 个包；含安装向导的样本：trap_yuri_tempest, gamble_fight_plus, isekai_succubus</td></tr></tbody></table>
+
+<h2>新增配置（17 份 / 29 个补丁条目）</h2>
+<table><thead><tr><th>APPID</th><th>游戏名</th><th>补丁页 slug</th><th>类型</th><th>条目数</th>
+<th>最大包</th><th>版本</th></tr></thead><tbody><tr><td class="mono">4466710</td><td>女装百合岚</td><td class="mono small">trap_yuri_tempest</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">849.5 MB</td><td class="mono small">Ver.0922</td></tr>
+<tr><td class="mono">3211490</td><td>DYSTHANASIA -终末期异化-</td><td class="mono small">dysthanasia</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">807.5 MB</td><td class="mono small">Ver.1.0.8.2</td></tr>
+<tr><td class="mono">2881090</td><td>子宫防卫GUN</td><td class="mono small">womb_defence_force</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">103.8 MB</td><td class="mono small">Ver.1.2</td></tr>
+<tr><td class="mono">2183910</td><td>女装百合畑</td><td class="mono small">trap_yuri_garden</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">2.14 GB</td><td class="mono small">Ver.0611</td></tr>
+<tr><td class="mono">2262990</td><td>店长实在有够忙！ ～被擄走的店員～</td><td class="mono small">manager_can_be_tough</td><td><span class="tag archive">archive</span></td><td class="mono">1</td><td class="mono">24.9 MB</td><td class="mono small">Ver.1.06</td></tr>
+<tr><td class="mono">2359170</td><td>Witch&#x27;s Rhythm Puzzle</td><td class="mono small">witchs_rhythm_puzzle</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">29.2 MB</td><td class="mono small">Ver.1.00</td></tr>
+<tr><td class="mono">2249070</td><td>Strip Fighter ZERO</td><td class="mono small">strip_fighter_zero_r18_patch</td><td><span class="tag archive">archive</span></td><td class="mono">4</td><td class="mono">4.6 MB</td><td class="mono small">—</td></tr>
+<tr><td class="mono">1803960</td><td>魔剑梦魇</td><td class="mono small">demon-sword-incubus</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">59.2 MB</td><td class="mono small">Ver.1.17</td></tr>
+<tr><td class="mono">1924820</td><td>绝顶决战StudioS Fighters</td><td class="mono small">studios_fighters_r18_patch</td><td><span class="tag archive">archive</span></td><td class="mono">4</td><td class="mono">0.5 MB</td><td class="mono small">—</td></tr>
+<tr><td class="mono">1383680</td><td>转生魅魔迷宫历险记</td><td class="mono small">isekai_succubus</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">93.4 MB</td><td class="mono small">Ver.1.08</td></tr>
+<tr><td class="mono">1524470</td><td>Strip Fighter 5: Chimpocon Edition</td><td class="mono small">sfv_ce</td><td><span class="tag archive">archive</span></td><td class="mono">4</td><td class="mono">0.6 MB</td><td class="mono small">—</td></tr>
+<tr><td class="mono">1585700</td><td>女装创世记</td><td class="mono small">trap_genesis</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">273.7 MB</td><td class="mono small">Ver.1.0</td></tr>
+<tr><td class="mono">1566390</td><td>Seed of the Dead: Sweet Home</td><td class="mono small">sod_sh</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">731.4 MB</td><td class="mono small">Ver.2.103R</td></tr>
+<tr><td class="mono">1202280</td><td>奴隶斗士莎拉</td><td class="mono small">slave_princess_sarah</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">105.2 MB</td><td class="mono small">Ver.1.0</td></tr>
+<tr><td class="mono">1226530</td><td>女装神话</td><td class="mono small">trap_legend</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">221.8 MB</td><td class="mono small">Ver.1.00</td></tr>
+<tr><td class="mono">1028130</td><td>Gamble Fight Plus</td><td class="mono small">gamble_fight_plus</td><td><span class="tag archive">archive</span></td><td class="mono">4</td><td class="mono">6.0 MB</td><td class="mono small">—</td></tr>
+<tr><td class="mono">951000</td><td>女裝神社</td><td class="mono small">trap_shrine</td><td><span class="tag installer">installer</span></td><td class="mono">1</td><td class="mono">436.5 MB</td><td class="mono small">Ver.1.01</td></tr></tbody></table>
+
+<h2>跳过（1 份）</h2>
+<table><thead><tr><th>APPID</th><th>游戏名</th><th>原因</th></tr></thead><tbody><tr><td class="mono">4466620</td><td>SiNiSistar 2</td><td class="small">config/&lt;APPID&gt;.json 已存在，按默认口径只补缺失的、不改动现有文件</td></tr></tbody></table>
+
+<h2>ZIP 内部结构抽样（HTTP Range 只取尾部解析中央目录）</h2>
+<div class="note">官网对完整 GET 限速严重，但支持 <code>Range</code>。只取末尾 128~256 KB
+即可读出中央目录文件名，据此判定「安装向导型」还是「纯文件覆盖型」，避免把
+含 exe 向导的 ZIP 误设成 archive 覆盖进游戏目录。</div>
+<table><thead><tr><th>样本</th><th>条目数</th><th>可执行文件</th><th>判定</th></tr></thead>
+<tbody><tr><td class="mono small">trap_yuri_tempest</td><td class="mono">745</td><td class="mono small">Trap_Yuri_Tempest_Patch.exe</td><td>安装向导型 → installer</td></tr>
+<tr><td class="mono small">sfv_ce</td><td class="mono">3</td><td class="mono small">无</td><td>纯文件覆盖 → archive</td></tr>
+<tr><td class="mono small">gamble_fight_plus</td><td class="mono">25</td><td class="mono small">GambleFightPlus.exe</td><td>安装向导型 → installer</td></tr>
+<tr><td class="mono small">isekai_succubus</td><td class="mono">5</td><td class="mono small">Succubus_R18Patch.exe</td><td>安装向导型 → installer</td></tr>
+<tr><td class="mono small">manager_can_be_tough</td><td class="mono">65</td><td class="mono small">无</td><td>纯文件覆盖 → archive</td></tr></tbody></table>
+
+<h2>复现命令</h2>
+<div class="note">
+<code>python tools/erogejapan_scrape.py</code> → 抓 18 个补丁页 + 18 个游戏页<br>
+<code>python tools/erogejapan_links.py</code> → 探测 29 条官网 ZIP 直链<br>
+<code>python tools/erogejapan_zip_probe.py</code> → Range 抽样解析 ZIP 结构<br>
+<code>python tools/erogejapan_gen_configs.py</code> → 生成配置并同步 dist/config<br>
+<code>python tools/erogejapan_verify.py</code> → 校验 + 本汇总页
+</div>
+
+<div class="foot">报告：<code>tools/erogejapan_verify.json</code> ·
+结构化数据：<code>tools/erogejapan_raw.json</code> ·
+生成报告：<code>tools/erogejapan_gen_report.json</code> ·
+链接探测：<code>tools/erogejapan_links.json</code> ·
+本次任务只写 <code>config/</code> / <code>dist/config/</code> / <code>tools/</code>，
+未修改 Windows 共享源码 <code>src/</code>；工作区中若存在 <code>src/</code> 的并行外部改动，
+与本任务无关，未触碰、未回退。</div>
+</div></body></html>

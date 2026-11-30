@@ -1,0 +1,20 @@
+{
+  "dry_run": false,
+  "rows": [
+    {
+      "appid": "261110",
+      "game": "Killer is Dead - Nightmare Edition",
+      "tid": "241477",
+      "action": "remove_old_151",
+      "before": 5,
+      "after": 4,
+      "official_patches": [
+        "简繁中文整合补丁 v1.5.2"
+      ],
+      "removed_name": "Killer is Dead - Nightmare Edition 汉化补丁",
+      "removed_version": "",
+      "removed_url": "https://pan.baidu.com/s/1qerOY94BKpwItNSxZTpTug",
+      "removed_description": "来源：其乐 Keylol 华语汉化板块汇总帖《[1.27更新] 杀手已死 梦魇版 (Killer is dead NE) 简繁中文汉化补丁v1.5.1  起源汉...》。\n帖子：https://keylol.com/t241477-1-1\n\n  - https://mega.nz/#F!bRklmagI!3ygbim3GV3zD-j1l5WuuUA\n网盘分发、无直链：点「复制链接并打开网盘」下载对应压缩包，再点「选择文件并安装」选中它。第三方民间汉化，无厂商认证。"
+    }
+  ]
+}

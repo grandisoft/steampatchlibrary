@@ -1,0 +1,22 @@
+{
+  "41900": {
+    "name": "The Bard's Tale",
+    "installDir": "",
+    "notes": "来源：其乐 Keylol 华语汉化板块汇总帖。\nAPPID 来自帖内 Steam 商店链接；游戏名取帖子标题（Steam 当前不可达，未二次核验）。\n补丁为第三方民间汉化，无厂商认证。下载方式见各补丁条目说明。",
+    "patch_ids": [
+      "keylol-660305",
+      "keylol-958858"
+    ],
+    "patch_count": 2
+  },
+  "409870": {
+    "name": "灵武战记（Phantom Brave PC）",
+    "installDir": "",
+    "notes": "来源：游民星空下载中心 https://down.gamersky.com/pc/201608/788127.shtml 《灵武战记》轩辕简体汉化补丁v1.0。APPID 由该页面标注的 Steam 商店链接（store.steampowered.com/app/409870）确认。\n本站共收录该游戏 2 个不同的汉化补丁。\n下载：游民的补丁包都在网盘上，配置里已把详情页的下载通道解析成网盘分享地址（城通网盘），点「复制链接并打开下载页」直接打开网盘即可。",
+    "patch_ids": [
+      "gamersky-788127",
+      "gamersky-785172"
+    ],
+    "patch_count": 2
+  }
+}
