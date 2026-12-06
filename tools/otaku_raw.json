@@ -2430,10 +2430,24 @@
   {
     "appid": "4459420",
     "name": "Moonlight Cornelia",
-    "status": "coming-soon",
+    "status": "released",
     "detail_name": "Moonlight Cornelia",
-    "sections": [],
-    "patches": [],
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 2
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1PFEJpuDXYZzyquDJIOwOjvUhf8ubSU0q/view?usp=sharing",
+        "label": "GOOGLE DRIVE"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/7d3walxexzmp5sfnk0ij3/Moonlight-Cornelia-EN-Patch.exe?rlkey=5iojvpzokjc24zpjv9ur310yx&st=nm1s2p1h&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
     "steam_appids": [
       "4459420"
     ],
@@ -2452,5 +2466,36 @@
     ],
     "page_url": "https://otaku-plan.net/games/4532460",
     "name_zh": "迷宫都市阿萨伊拉姆"
+  },
+  {
+    "appid": "4762560",
+    "name": "Etranger In the City of Doom",
+    "status": "released",
+    "detail_name": "Etranger In the City of Doom",
+    "sections": [
+      {
+        "title": "PATCH",
+        "count": 3
+      }
+    ],
+    "patches": [
+      {
+        "url": "https://drive.google.com/file/d/1nQEZMirY8n0oijYBV4EVH14aTqhGDhY7/view?usp=sharing",
+        "label": "GOOGLE DRIVE 1"
+      },
+      {
+        "url": "https://drive.google.com/file/d/1foerwgGfpi7Rk5YNZNnMTADnoAtsntQS/view?usp=sharing",
+        "label": "GOOGLE DRIVE 2"
+      },
+      {
+        "url": "https://www.dropbox.com/scl/fi/03azhuzy478eqz4dbxxnt/Etranger-In-the-City-of-Doom-Patch.exe?rlkey=yjrhu53rvlivztemhybb0sfkc&st=31n8szr0&dl=0",
+        "label": "DROPBOX"
+      }
+    ],
+    "steam_appids": [
+      "4762560"
+    ],
+    "page_url": "https://otaku-plan.net/games/4762560",
+    "name_zh": "毁灭之城的异邦人"
   }
 ]

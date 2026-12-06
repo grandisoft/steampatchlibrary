@@ -1,603 +1,115 @@
 {
   "created": [
     {
-      "appid": "1348180",
-      "name": "来自边境",
-      "en": "From Frontier",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1379900",
-      "name": "四国志 ～酒池肉面战记～",
-      "en": "Shikokushi ~food and sightseeing and beauties~",
-      "patches": 4,
-      "links": 4
-    },
-    {
-      "appid": "1395850",
-      "name": "美好家园与地下城",
-      "en": "Home and Dungeon",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1421700",
-      "name": "噬欲之书 ~谎言与复仇的抒情诗~",
-      "en": "BegieAde ~a lyric of lie and retribution~",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1441840",
-      "name": "迷宫物语 - FALL IN LABYRINTH",
-      "en": "FALL IN LABYRINTH",
+      "appid": "4459420",
+      "name": "月红神姬柯妮莉亚",
+      "en": "Moonlight Cornelia",
       "patches": 1,
       "links": 2
     },
     {
-      "appid": "1462650",
-      "name": "终末之子 -起源物语-",
-      "en": "LAST EMBRYO -EITHER OF BRAVE TO STORY-",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1490410",
-      "name": "你所不知道的童话故事",
-      "en": "The fairy tale you don't know",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1515820",
-      "name": "梦魔之枪",
-      "en": "Guns of Succubus",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1516080",
-      "name": "关于我转生变成兽人这档事",
-      "en": "That Time I Got Reincarnated as an Orc",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1558510",
-      "name": "梅卡妮可 -兔子与水星之谣-",
-      "en": "MECHANICA: A Ballad of the Rabbit and Mercury",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1572330",
-      "name": "魔兽英雄",
-      "en": "Hero of the Demon",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1572340",
-      "name": "乐园的阿尔忒弥斯",
-      "en": "Ark of Artemis",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1588410",
-      "name": "温泉勇者",
-      "en": "Hot Spring Hero",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1648560",
-      "name": "与史莱姆少女的奇妙日常",
-      "en": "Nursery Slime",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1648590",
-      "name": "卧底女特工",
-      "en": "UndercoverAgent",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1658930",
-      "name": "闪红的艾丽丝",
-      "en": "Blazing Aries",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1731200",
-      "name": "调皮主人俏女仆",
-      "en": "TRATRITLE",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1738520",
-      "name": "比基尼铠甲探险队",
-      "en": "Bikini Armour Explorers",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "1767310",
-      "name": "深夜麻将",
-      "en": "Midnight Mahjong",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1767740",
-      "name": "Lust&Magic -花篮中的琪莎拉-",
-      "en": "Lust&Magic -Chisalla in a Flower Basket-",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1802850",
-      "name": "Yes My Lord",
-      "en": "Yes My Lord",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1804020",
-      "name": "HERO'S PARTY R",
-      "en": "HERO'S PARTY R",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1815010",
-      "name": "女仆骑士艾莉西亚",
-      "en": "Maid Knight Alicia",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1826160",
-      "name": "魔界公主与森林魔女",
-      "en": "The Asmodian Princesses and the Witch in the Forest",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1934990",
-      "name": "前辈与不可思议迷宫",
-      "en": "Senpai and the Mysterious Dungeon",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1973730",
-      "name": "魔法少女小羊",
-      "en": "Sheep in Dreams",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "1975340",
-      "name": "传承勇者成名录~不穿胖次的世界",
-      "en": "HAITENAI RPG",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1981500",
-      "name": "大魔法师立花",
-      "en": "Archmage Ricka",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "1987220",
-      "name": "埃那托斯 -转世英雄与失忆少女-",
-      "en": "Enatus Radi",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "1990590",
-      "name": "梦魔猎手",
-      "en": "Nightmare Hunter",
+      "appid": "4762560",
+      "name": "毁灭之城的异邦人",
+      "en": "Etranger In the City of Doom",
       "patches": 1,
       "links": 3
-    },
-    {
-      "appid": "2007930",
-      "name": "新婚妻子小惠的堕落",
-      "en": "Fallen Bride Mege",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2007980",
-      "name": "米斯蒂闪耀繁盛记",
-      "en": "Misty's Shining Blacksmithing",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2074940",
-      "name": "魅影炼金 ~西尔维娅的心跳都市计划~",
-      "en": "Phantom Alchemy ~Silvia's Dynamic Urban Planning~",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2097770",
-      "name": "奴隶皇女菲妮",
-      "en": "Slave Princess Finne, why did she sell out her own kingdom?",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2099790",
-      "name": "怪异恐剧院",
-      "en": "The Monstrous Horror Show",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2114350",
-      "name": "在地下城赚钱还债是否搞错了什么",
-      "en": "Is It Wrong to Repay the Debt in a Dungeon?",
-      "patches": 2,
-      "links": 2
-    },
-    {
-      "appid": "2162790",
-      "name": "普莉西亚公主塔防",
-      "en": "Pricia Defense",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2162810",
-      "name": "异常状态少女 ~魔纹/禁书/寄生篇~",
-      "en": "Abnormal Status ~Tattoo / Prohibited Books / Parasites~",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2169830",
-      "name": "隐居军师的救国战略",
-      "en": "How a Retired Strategist Saved the Country",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2180550",
-      "name": "龙姬饿坏了",
-      "en": "Dragon Princess is Hungry",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2244080",
-      "name": "涩尔达传说",
-      "en": "erozld",
-      "patches": 2,
-      "links": 2
-    },
-    {
-      "appid": "2274530",
-      "name": "降魔彩风",
-      "en": "GOMA AYAKAZE",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2288080",
-      "name": "猫猫迷宫记~禁忌的魔族法典~",
-      "en": "Maumau and the Labyrinth",
-      "patches": 2,
-      "links": 5
-    },
-    {
-      "appid": "2307300",
-      "name": "纯情的可洛妮 ~星降之村的见习魔女~",
-      "en": "Kurone's Feelings",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2337090",
-      "name": "超潜视界",
-      "en": "Real Dive World",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2346500",
-      "name": "那个夏天的小岛",
-      "en": "Desert Island in Summer?",
-      "patches": 3,
-      "links": 7
-    },
-    {
-      "appid": "2398590",
-      "name": "群青孤儿战记~堕落的无垢少女~",
-      "en": "Azure Orphanage",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2415480",
-      "name": "暗黑地下城",
-      "en": "Dungeon And Darkness",
-      "patches": 2,
-      "links": 4
-    },
-    {
-      "appid": "2445430",
-      "name": "转生勇者传说",
-      "en": "Tensei Brave",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2449530",
-      "name": "永恒的黄昏",
-      "en": "Gehenna",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "2474830",
-      "name": "梦魔之枪2",
-      "en": "Guns of Succubus 2",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2488050",
-      "name": "新人军师公主大人的制胜秘诀",
-      "en": "The Winning Secret of the Newbie Strategist Princess",
-      "patches": 1,
-      "links": 1
-    },
-    {
-      "appid": "2497170",
-      "name": "零月的拉芙拉",
-      "en": "Laura of Reigetsu",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2529520",
-      "name": "魔法少女木叶",
-      "en": "Magical Girl Konoha",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "2566350",
-      "name": "囚于魅魔梦乡",
-      "en": "I Got Trapped in the Succubus's Dream!",
-      "patches": 2,
-      "links": 4
-    },
-    {
-      "appid": "2583430",
-      "name": "梦狱之国的爱丽丝 ~猎奇密室逃脱游戏~",
-      "en": "Alice in the Nightmare Land",
-      "patches": 2,
-      "links": 5
-    },
-    {
-      "appid": "2607320",
-      "name": "黑道麻将",
-      "en": "Illegal Mahjong",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "2630020",
-      "name": "梦魇骑士 ~圣洁少女与堕落魔法~",
-      "en": "Nightmare Knight ~Sacred Maiden & Fallen Magic~",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "2659960",
-      "name": "奋斗吧！播种牧场",
-      "en": "Let's Go! My Harem Farm",
-      "patches": 3,
-      "links": 5
-    },
-    {
-      "appid": "2752520",
-      "name": "战令姬蕾西娅与失落的要塞",
-      "en": "Warrior Maiden Lecia and the Lost Fortress",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "2804550",
-      "name": "最强☆天使 沙利叶！",
-      "en": "Strongest Angel Zerachiel",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "2817390",
-      "name": "失足女友",
-      "en": "FALLEN GF",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "3028010",
-      "name": "怠惰魔王与解咒石",
-      "en": "The Lazy Demon Lord and the Four Stones of Dispel",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "3075150",
-      "name": "乐园的克尼库斯",
-      "en": "The Cuniculus of Paradise",
-      "patches": 2,
-      "links": 4
-    },
-    {
-      "appid": "3364970",
-      "name": "亚里莎的魔法书",
-      "en": "Alisa's Grimoire",
-      "patches": 4,
-      "links": 4
-    },
-    {
-      "appid": "3470170",
-      "name": "女王游戏",
-      "en": "Queens Casino",
-      "patches": 1,
-      "links": 4
-    },
-    {
-      "appid": "3561800",
-      "name": "勇者被宠坏的奇幻世界RPG",
-      "en": "Hero in an All-Forgiving Fantasy World RPG",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "3586200",
-      "name": "我与人造少女的日常",
-      "en": "Life with a Homunculus",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "3586450",
-      "name": "世界树牧场：精灵传承",
-      "en": "World Tree Ranch: Elven Legacy",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "3675160",
-      "name": "TAIMA MIKO",
-      "en": "TAIMA MIKO",
-      "patches": 1,
-      "links": 3
-    },
-    {
-      "appid": "3713480",
-      "name": "魔女改造计划",
-      "en": "How to create a witch",
-      "patches": 2,
-      "links": 4
-    },
-    {
-      "appid": "3755860",
-      "name": "BLACK SOULS",
-      "en": "BLACK SOULS",
-      "patches": 3,
-      "links": 7
-    },
-    {
-      "appid": "3800850",
-      "name": "樱御前",
-      "en": "Sakura Gozen",
-      "patches": 2,
-      "links": 5
-    },
-    {
-      "appid": "3803780",
-      "name": "沉沦梦魔世界",
-      "en": "Lost in the World of Succubi",
-      "patches": 1,
-      "links": 6
-    },
-    {
-      "appid": "3855540",
-      "name": "BLACK SOULS II",
-      "en": "BLACK SOULS II",
-      "patches": 3,
-      "links": 7
-    },
-    {
-      "appid": "3941770",
-      "name": "人妻对魔战士美月",
-      "en": "Mizuki: Demon-Slaying Housewife",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "3956070",
-      "name": "梦魔陷阱岛",
-      "en": "The Succubus Trap Island",
-      "patches": 2,
-      "links": 5
-    },
-    {
-      "appid": "3975500",
-      "name": "星之牧歌",
-      "en": "Poem of the Starherd",
-      "patches": 2,
-      "links": 5
-    },
-    {
-      "appid": "4145350",
-      "name": "爱丽丝与恶魔的牢狱",
-      "en": "Alice and the Devil's Prison",
-      "patches": 4,
-      "links": 6
-    },
-    {
-      "appid": "4148100",
-      "name": "激情四射高尔夫传奇",
-      "en": "Splash Shot Golf Legend",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "4223590",
-      "name": "魅魔幸存者",
-      "en": "Succubus Survivors",
-      "patches": 2,
-      "links": 4
-    },
-    {
-      "appid": "4330940",
-      "name": "神官木叶之自由征程2 ~纯白~",
-      "en": "Lord Liberty Quest II ~Pure White~",
-      "patches": 1,
-      "links": 2
-    },
-    {
-      "appid": "4382510",
-      "name": "魔物娘大富翁",
-      "en": "Monster Girls Dice Board",
-      "patches": 1,
-      "links": 2
     }
   ],
-  "skipped_existing_appid": [],
+  "skipped_existing_appid": [
+    "1348180",
+    "1379900",
+    "1395850",
+    "1421700",
+    "1441840",
+    "1462650",
+    "1490410",
+    "1515820",
+    "1516080",
+    "1558510",
+    "1572330",
+    "1572340",
+    "1588410",
+    "1648560",
+    "1648590",
+    "1658930",
+    "1731200",
+    "1738520",
+    "1767310",
+    "1767740",
+    "1802850",
+    "1804020",
+    "1815010",
+    "1826160",
+    "1934990",
+    "1973730",
+    "1975340",
+    "1981500",
+    "1987220",
+    "1990590",
+    "2007930",
+    "2007980",
+    "2074940",
+    "2097770",
+    "2099790",
+    "2114350",
+    "2162790",
+    "2162810",
+    "2169830",
+    "2180550",
+    "2244080",
+    "2274530",
+    "2288080",
+    "2307300",
+    "2337090",
+    "2346500",
+    "2398590",
+    "2415480",
+    "2445430",
+    "2449530",
+    "2474830",
+    "2488050",
+    "2497170",
+    "2529520",
+    "2566350",
+    "2583430",
+    "2607320",
+    "2630020",
+    "2659960",
+    "2752520",
+    "2804550",
+    "2817390",
+    "3028010",
+    "3075150",
+    "3364970",
+    "3470170",
+    "3561800",
+    "3586200",
+    "3586450",
+    "3675160",
+    "3713480",
+    "3755860",
+    "3800850",
+    "3803780",
+    "3855540",
+    "3941770",
+    "3956070",
+    "3975500",
+    "4145350",
+    "4148100",
+    "4223590",
+    "4330940",
+    "4382510"
+  ],
   "skipped_no_patch": [
     "1346770",
     "2795550",
     "4442130",
-    "4459420",
     "4532460"
   ],
   "skipped_duplicate": [],
   "missing_filename": [],
   "dll_links": [],
   "patches_by_lang": {
-    "otaku-en-patch": 83,
-    "otaku-en-patch-2": 6,
-    "otaku-tc-patch": 17,
-    "otaku-tc-patch-2": 3,
-    "otaku-kr-patch": 3
+    "otaku-en-patch": 2
   }
 }
