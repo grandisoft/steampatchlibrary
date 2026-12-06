@@ -1,12 +1,12 @@
 {
-  "version": "1.2.5",
-  "tag": "v1.2.5",
-  "title": "v1.2.5",
-  "date": "2026-12-01",
-  "notes": "**配置库：2787 款 / 4459 条**\n\n**新增**\n- patch.moe（Shiravune 官方 R18 补丁站）三语清单新增 3 款：夺人所爱才是爱（3830590，1.21 GB，含简繁英三份片尾动画）、Muv-Luv 少女庭园（4789870，1.4 KB 的启用标记文件）、Monkeys!¡（3883050，1.27 GB 追加数据包；该作原已有社区汉化，现为两条补丁可选）。\n- Alphadia Genesis（323450）更新到 v2.1：修正序言乱码、段首重复数字、缺字与术语统一，仍是等长原地改字节。\n- Blade Runner: Enhanced Edition（1678420）更新到 v1.4，并拆成两条：经典修复版（12.1 MB，覆盖 Classic 目录才生效）与增强版本体（1.6 MB，解压后需在 BladeRunner_EE_CHS 里运行 install_ee.bat，游戏语言保持 English）。两条互不影响，可以都装。\n\n**说明**\n- 本版没有代码改动，只随安装包带上最新配置。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.5",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.5.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.5/SteamPatchLibrary-windows-x64-v1.2.5.7z",
-  "package_size": 67825132,
-  "package_sha256": "abf579bdfac9ebf021637be957c85fe17a22fc4ec7646d8a417e72d7f02473b7"
+  "version": "1.2.6",
+  "tag": "v1.2.6",
+  "title": "v1.2.6",
+  "date": "2026-12-06",
+  "notes": "**配置库：2792 款 / 4464 条**\n\n**新增**\n- Getsuei Gakuen -kou-（411390，月英学园 -浩-）简体中文全剧本补丁 v1.0.0：237 个剧本包约 62 万汉字、日文残留 0，字体重新烘焙至 42 号；附夸克分流。\n- 勇者伊尔米娜英雄传0（4419990）中文无码补丁 v1.00，约 200MB，Steam / GOG 通用，三个神乐下载镜像互为备用。\n- Saimin Gakuen: Intrusion Edition（4093040）R18 补丁：官网标注 12 月 10 日上线，文件目前还没上传，现已提前入库，发售日后再下载即可。\n- OTAKU Plan 官方页新增两款 R18 补丁：毁灭之城的异邦人（4762560）、月红神姬柯妮莉亚（4459420）。\n\n**说明**\n- 本版没有代码改动，只随安装包带上最新配置。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.6",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.6.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.6/SteamPatchLibrary-windows-x64-v1.2.6.7z",
+  "package_size": 68390033,
+  "package_sha256": "39a72571dcd468eab786c3834806325eaeb0b1d501dd7ed375374971577d14be"
 }
