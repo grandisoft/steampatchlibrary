@@ -1,12 +1,12 @@
 {
-  "version": "1.2.6",
-  "tag": "v1.2.6",
-  "title": "v1.2.6",
-  "date": "2026-12-06",
-  "notes": "**配置库：2792 款 / 4464 条**\n\n**新增**\n- Getsuei Gakuen -kou-（411390，月英学园 -浩-）简体中文全剧本补丁 v1.0.0：237 个剧本包约 62 万汉字、日文残留 0，字体重新烘焙至 42 号；附夸克分流。\n- 勇者伊尔米娜英雄传0（4419990）中文无码补丁 v1.00，约 200MB，Steam / GOG 通用，三个神乐下载镜像互为备用。\n- Saimin Gakuen: Intrusion Edition（4093040）R18 补丁：官网标注 12 月 10 日上线，文件目前还没上传，现已提前入库，发售日后再下载即可。\n- OTAKU Plan 官方页新增两款 R18 补丁：毁灭之城的异邦人（4762560）、月红神姬柯妮莉亚（4459420）。\n\n**说明**\n- 本版没有代码改动，只随安装包带上最新配置。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.6",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.6.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.6/SteamPatchLibrary-windows-x64-v1.2.6.7z",
-  "package_size": 68390033,
-  "package_sha256": "39a72571dcd468eab786c3834806325eaeb0b1d501dd7ed375374971577d14be"
+  "version": "1.2.7",
+  "tag": "v1.2.7",
+  "title": "v1.2.7",
+  "date": "2026-12-12",
+  "notes": "**配置库：2793 款 / 4465 条**\n\n**修复**\n- 城通网盘：此前把 71 条 `545c.com` / `474b.com` 的 `/file/` 老链接改写成 `ctfile.com` 的 `/fs/`，实测会报「页面地址无效」。本版全部回滚为原链接，并让程序重新把这两个老域名识别为「城通网盘」手动下载源（不会当成可直连）；以后抓取也不再自动改写。\n\n**新增**\n- 虚魂剑拉姆达尼洛斯R（4466080）中文无码补丁 v1.01（约 2.85 GB，Steam / GOG 通用，三个神乐镜像互为备用）。\n- Saimin Gakuen: Intrusion Edition（4093040）补丁已正式上线，说明中的「尚未上传 / 404」预告文字已清除。\n\n**说明**\n- 本版含代码改动（城通来源识别）与配置更新。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.7",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.7.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.7/SteamPatchLibrary-windows-x64-v1.2.7.7z",
+  "package_size": 68620524,
+  "package_sha256": "355672cee5b778f7d39bb2b55ec98988e186ccad9c15f6bec9ebee708fd4db3f"
 }
