@@ -663,15 +663,16 @@ def main() -> int:
         check("Saikey 试玩补丁未混入配置",
               all("demo" not in p.url.lower() for p in g_sk.patches)
               and p_sk.url.startswith("https://saikeystudios.com/zh-hans/patches/?patch_product="))
-        check("城通网盘只登记正牌域名，历史短域名已从库里清掉",
-              nd.provider_name("https://url93.ctfile.com/fs/2014893-406461200")
+        check("城通网盘正牌域名与 /file/ 老域名都识别为手动源",
+              nd.provider_name("https://url93.ctfile.com/f/2014893-406461200")
               == "城通网盘"
               and nd.provider_name("https://u2014893.ctfile.com/f/2014893-485049175-0e0add")
               == "城通网盘"
-              and nd.classify_url("https://url93.ctfile.com/f/2014893-485049175-0e0add")
-              [0] == "netdisk"
-              and "545c.com" not in nd.PROVIDERS
-              and "474b.com" not in nd.PROVIDERS)
+              and nd.provider_name("https://545c.com/file/2014893-406461200")
+              == "城通网盘"
+              and nd.provider_name("https://474b.com/file/2014893-453288054")
+              == "城通网盘"
+              and nd.classify_url("https://545c.com/file/2014893-406461200")[0] == "netdisk")
 
         # 真实队列：百度网盘手动源 + installer 类型 -> 弹窗确认后交给用户，不解压 exe
         from src.models import PatchType  # noqa: E402

@@ -46,7 +46,8 @@ OLD_CTFILE = re.compile(r"(https?://)(?:[a-z0-9-]+\.)?(?:545c|474b)\.com", re.I)
 
 
 def normalize(url):
-    return OLD_CTFILE.sub(r"\1url93.ctfile.com", url)
+    # 2026-12 回滚：保留老域名，/file/ -> /fs/ 的改写会失效
+    return url
 
 
 def host(url):

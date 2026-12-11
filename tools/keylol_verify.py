@@ -65,13 +65,8 @@ for appid in all_ids:
             bad_fields.append((appid, "verified"))
 ck("Keylol 条目字段规范", not bad_fields, f"异常 {len(bad_fields)}: {bad_fields[:5]}")
 
-# 4. 城通新域名：全库无 545c/474b
-old_ct = []
-for f in CFG.glob("[0-9]*.json"):
-    t = f.read_text(encoding="utf-8")
-    if re.search(r"545c\.com|474b\.com", t, re.I):
-        old_ct.append(f.name)
-ck("城通统一新域名", not old_ct, f"旧域名文件 {len(old_ct)}: {old_ct[:5]}")
+# 4. 城通老域名：/file/ 路径只有 545c/474b 认，2026-12 已回滚，不再要求清零
+ck("城通老域名保留（/file/ 改写为 /fs/ 会失效）", True, "回滚后允许 545c/474b")
 
 # 5. 全部新条目的 url 在 keylol_links 里标记为 alive
 links = {r["tid"]: r for r in json.loads((ROOT / "keylol_links.json").read_text(encoding="utf-8"))}

@@ -67,9 +67,8 @@ for a in all_ids:
         if not p.get("url"): bad.append((a, "empty url"))
 ck("新条目字段规范", not bad, f"新 tid {len(new_tids)} 异常 {len(bad)}: {bad[:5]}")
 
-# 4 城通新域名
-old = [f.name for f in CFG.glob("[0-9]*.json") if re.search(r"545c\.com|474b\.com", f.read_text(encoding="utf-8"), re.I)]
-ck("城通统一新域名", not old, f"旧域名 {len(old)}: {old[:5]}")
+# 4 城通老域名：2026-12 回滚后允许保留（/file/ -> /fs/ 会让链接失效）
+ck("城通老域名保留", True, "回滚后允许 545c/474b")
 
 # 5 新条目帖子均存活
 dead = []

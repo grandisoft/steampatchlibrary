@@ -51,8 +51,8 @@ def build():
                 base_tids.add(m.group(1))
 
     def norm(u):
-        return _re.sub(r"(https?://)(?:[a-z0-9-]+\.)?(?:545c|474b)\.com",
-                       r"\1url93.ctfile.com", u, flags=_re.I)
+        # 2026-12 回滚：保留城通老域名，不再改写成 /fs/
+        return u
 
     def dlok(u):
         r = DL.get(norm(u))

@@ -40,8 +40,7 @@ def normalize(u):
     u = urllib.parse.unquote(u)
     if u.startswith("https://steamcommunity.com/linkfilter/?u="):
         u = urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("u", [u])[0]
-    if OLD_CTFILE.search(u):
-        u = OLD_CTFILE.sub(r"\1url93.ctfile.com", u)
+    # 2026-12 回滚：保留 545c/474b 老域名，改写后的 /fs/ 会报页面地址无效
     return u
 
 

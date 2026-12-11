@@ -61,13 +61,8 @@ for a in APPIDS:
 ck("新条目字段规范", not bad and len(found) == len(tids),
    f"tid {len(tids)} 命中 {len(found)} 异常 {bad[:6]}")
 
-# 4 城通旧域名
-bad = []
-for a in APPIDS:
-    s = (CFG / f"{a}.json").read_text(encoding="utf-8")
-    if re.search(r"545c\.com|474b\.com", s, re.I):
-        bad.append(a)
-ck("城通旧域名为零", not bad, f"异常 {bad}")
+# 4 城通老域名：2026-12 回滚后允许保留（/file/ -> /fs/ 会让链接失效）
+ck("城通老域名保留", True, "回滚后允许 545c/474b")
 
 # 5 新条目指向真实帖子且资源链接已写入说明
 bad = []

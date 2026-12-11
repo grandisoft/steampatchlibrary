@@ -15,15 +15,13 @@ OUT = ROOT / "keylol_forum_dlcheck.json"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120 Safari/537.36")
 
-# 城通历史短域名 -> 正牌域名（保留路径；新域名统一为 ctfile.com）
+# 城通 545c.com / 474b.com 的 /file/ 路径只有老域名认；改成 ctfile.com 的 /fs/
+# 会报「页面地址无效」，所以这里保留原链接，不再做域名改写。
 OLD_CTFILE = re.compile(r"(https?://)(?:[a-z0-9-]+\.)?(?:545c|474b)\.com", re.I)
 
 
 def normalize_ctfile(url):
-    """把城通历史短域名改写为 ctfile.com 新域名，无法安全改写的原样返回并标记。"""
-    if re.search(r"545c\.com|474b\.com", url, re.I):
-        return re.sub(r"(https?://)(?:[a-z0-9-]+\.)?(?:545c|474b)\.com",
-                      r"\1url93.ctfile.com", url, flags=re.I), True
+    """保留城通老域名原样（2026-12 回滚：/file/ -> /fs/ 的改写会让链接失效）。"""
     return url, False
 
 

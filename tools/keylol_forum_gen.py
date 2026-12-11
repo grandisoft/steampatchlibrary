@@ -22,8 +22,8 @@ names = {a: v["name"] for a, v in BASE.items()}
 
 
 def normalize_ctfile(s):
-    return re.sub(r"(https?://)(?:[a-z0-9-]+\.)?(?:545c|474b)\.com",
-                  r"\1url93.ctfile.com", s, flags=re.I)
+    # 2026-12 回滚：老域名的 /file/ 不能用 ctfile.com 的 /fs/ 代替（页面地址无效）
+    return s
 
 
 def build_patch(x):
