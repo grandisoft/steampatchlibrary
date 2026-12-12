@@ -1,12 +1,12 @@
 {
-  "version": "1.2.7",
-  "tag": "v1.2.7",
-  "title": "v1.2.7",
+  "version": "1.2.8",
+  "tag": "v1.2.8",
+  "title": "v1.2.8",
   "date": "2026-12-12",
-  "notes": "**配置库：2793 款 / 4465 条**\n\n**修复**\n- 城通网盘：此前把 71 条 `545c.com` / `474b.com` 的 `/file/` 老链接改写成 `ctfile.com` 的 `/fs/`，实测会报「页面地址无效」。本版全部回滚为原链接，并让程序重新把这两个老域名识别为「城通网盘」手动下载源（不会当成可直连）；以后抓取也不再自动改写。\n\n**新增**\n- 虚魂剑拉姆达尼洛斯R（4466080）中文无码补丁 v1.01（约 2.85 GB，Steam / GOG 通用，三个神乐镜像互为备用）。\n- Saimin Gakuen: Intrusion Edition（4093040）补丁已正式上线，说明中的「尚未上传 / 404」预告文字已清除。\n\n**说明**\n- 本版含代码改动（城通来源识别）与配置更新。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.7",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.7.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.7/SteamPatchLibrary-windows-x64-v1.2.7.7z",
-  "package_size": 68620524,
-  "package_sha256": "355672cee5b778f7d39bb2b55ec98988e186ccad9c15f6bec9ebee708fd4db3f"
+  "notes": "**配置库：2793 款 / 4465 条**\n\n**更新**\n- 月英学园 -浩-（411390）简体中文汉化补丁升级到 v1.0.1：修复上一版部分剧本包字体图集越界导致的竖条状花屏。237 个剧本包全部按原版图集尺寸重新烘焙，译文一字未改，另有 75 个包的字号回到原版 42 号。夸克网盘分流同步换成新地址。\n\n**说明**\n- 本版只有配置改动，程序功能与 v1.2.7 相同。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.8",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.8.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.8/SteamPatchLibrary-windows-x64-v1.2.8.7z",
+  "package_size": 68621060,
+  "package_sha256": "192ae6a582469498cbb6ae91e5ca6064a8dcdb2b740e811825d815ba225b244f"
 }
