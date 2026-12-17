@@ -1,12 +1,12 @@
 {
-  "version": "1.2.8",
-  "tag": "v1.2.8",
-  "title": "v1.2.8",
-  "date": "2026-12-12",
-  "notes": "**配置库：2793 款 / 4465 条**\n\n**更新**\n- 月英学园 -浩-（411390）简体中文汉化补丁升级到 v1.0.1：修复上一版部分剧本包字体图集越界导致的竖条状花屏。237 个剧本包全部按原版图集尺寸重新烘焙，译文一字未改，另有 75 个包的字号回到原版 42 号。夸克网盘分流同步换成新地址。\n\n**说明**\n- 本版只有配置改动，程序功能与 v1.2.7 相同。",
-  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.8",
-  "package_name": "SteamPatchLibrary-windows-x64-v1.2.8.7z",
-  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.8/SteamPatchLibrary-windows-x64-v1.2.8.7z",
-  "package_size": 68621060,
-  "package_sha256": "192ae6a582469498cbb6ae91e5ca6064a8dcdb2b740e811825d815ba225b244f"
+  "version": "1.2.9",
+  "tag": "v1.2.9",
+  "title": "v1.2.9",
+  "date": "2026-12-17",
+  "notes": "**配置库：2813 款 / 4493 条**\n\n**新增**\n- 社区汉化合集 19 款（This Way Madness Lies、Shadow Man Remastered、Cosmic Star Heroine、BloodRayne 1/2 Legacy、仙剑奇侠传4 16:9 宽屏化国际繁体版与大陆简体版等），另收录 Thank You Bus Driver 简体中文汉化补丁包 v1.3。\n- 8 款已有游戏补入 GitHub 汉化：彩虹比利、守望者：终结将至、迪士尼传奇米奇 2、西部正义：双管猎枪、不倒带就得死、红色派系、病房：封闭病区、病房 2。\n\n**更新**\n- 尸体工厂（CORPSE FACTORY）汉化升到 v2.0.1：修复音量滑块无法调节，并补齐 402 条单词/短句台词配音映射；夸克分流同步换新。\n\n**说明**\n- 本版只有配置改动，程序功能与 v1.2.8 相同。",
+  "release": "https://gitlab.com/wknet1988/steampatchlibrary/-/releases/v1.2.9",
+  "package_name": "SteamPatchLibrary-windows-x64-v1.2.9.7z",
+  "package": "https://gitlab.com/api/v4/projects/88943995/packages/generic/steampatchlibrary/1.2.9/SteamPatchLibrary-windows-x64-v1.2.9.7z",
+  "package_size": 68670466,
+  "package_sha256": "b3de59a303133cb5a79db75e14430581e7934a4743ddd7f3cf58c0d6e816fa2b"
 }
